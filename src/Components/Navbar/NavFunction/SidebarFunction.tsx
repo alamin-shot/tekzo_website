@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import type { TouchEvent } from "react";
 import type { SidebarFunctionProps } from "@/types/props/layout";
 import { lockScroll, unlockScroll } from "@/utils/scrollLock";
+import { useIsClient } from "@/hooks/useIsClient";
 import { createPortal } from "react-dom";
 import { RxCross1 } from "react-icons/rx";
 import Image from "next/image";
@@ -19,7 +20,7 @@ const lengthOpt = (value: unknown): unknown => (value === null || value === unde
 const SidebarFunction = ({ children, categories, brands, companySetting }: SidebarFunctionProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [renderContent, setRenderContent] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [fetchedCategories, setFetchedCategories] = useState<unknown>([]);
   const [fetchedBrands, setFetchedBrands] = useState<unknown>([]);
 
@@ -52,18 +53,16 @@ const SidebarFunction = ({ children, categories, brands, companySetting }: Sideb
   // Ref to store the starting X position of a touch
   const touchStartX = useRef<number | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  // Render the items as soon as the sidebar opens (during render, not in an
+  // effect); keep them for the 500ms close animation, then drop them.
+  if (isSidebarOpen && !renderContent) {
+    setRenderContent(true);
+  }
 
   useEffect(() => {
-    if (isSidebarOpen) {
-      setRenderContent(true);
-    } else {
-      const timer = setTimeout(() => setRenderContent(false), 500);
-      return () => clearTimeout(timer);
-    }
+    if (isSidebarOpen) return;
+    const timer = setTimeout(() => setRenderContent(false), 500);
+    return () => clearTimeout(timer);
   }, [isSidebarOpen]);
 
   // Tied to the open state rather than the open/close handlers: tapping a link

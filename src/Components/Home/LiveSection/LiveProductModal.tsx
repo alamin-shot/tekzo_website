@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { lockScroll, unlockScroll } from "@/utils/scrollLock";
+import { useIsClient } from "@/hooks/useIsClient";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -506,20 +507,20 @@ export default function LiveProductModal({
   const [index, setIndex] = useState(() => initialIndex);
   // Default to false (unmuted) as requested for mobile context
   const [muted, setMuted] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const isMobile = useIsMobile(1024);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
+  // Jump to the tapped reel each time the modal opens (adjusting state during
+  // render instead of in an effect).
+  const [lastOpen, setLastOpen] = useState({ isOpen, initialIndex, isMobile });
+  if (lastOpen.isOpen !== isOpen || lastOpen.initialIndex !== initialIndex || lastOpen.isMobile !== isMobile) {
+    setLastOpen({ isOpen, initialIndex, isMobile });
     if (isOpen) {
       setIndex(initialIndex);
       // Ensure it's unmuted on mobile open
       if (isMobile) setMuted(false);
     }
-  }, [isOpen, initialIndex, isMobile]);
+  }
 
   useEffect(() => {
     if (isOpen) {

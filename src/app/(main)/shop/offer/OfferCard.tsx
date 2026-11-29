@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useNowSeconds } from "@/hooks/useNowSeconds";
 import Link from "next/link";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import type { CountdownParts, OfferCardItemProps, OfferCardProps, TimeUnitProps } from "@/types/props/offer";
@@ -9,16 +9,10 @@ import { fieldsOf, mapList, toDateInput } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
 
 function useCountdown(endAt: unknown): CountdownParts {
-  const [total, setTotal] = useState(0);
-
-  useEffect(() => {
-    // `new Date(endAt) - Date.now()` (Date subtraction uses getTime())
-    const getRemaining = () =>
-      Math.max(0, Math.floor((new Date(toDateInput(endAt)).getTime() - Date.now()) / 1000));
-    setTotal(getRemaining());
-    const id = setInterval(() => setTotal((t) => Math.max(0, t - 1)), 1000);
-    return () => clearInterval(id);
-  }, [endAt]);
+  // 0 until the first client render, as before (no server/client mismatch)
+  const now = useNowSeconds();
+  const total =
+    now === null ? 0 : Math.max(0, Math.floor(new Date(toDateInput(endAt)).getTime() / 1000) - now);
 
   return {
     days: Math.floor(total / 86400),

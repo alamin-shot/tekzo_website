@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useIsClient } from "@/hooks/useIsClient";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -61,12 +62,22 @@ export default function CartModal({
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  const productSlug =
+    slug || (name ? requireString(name).toLowerCase().replace(/\s+/g, "-") : "");
+
+  // Reset when the modal closes, and show the loader when it opens for a
+  // product (adjusting state during render instead of in the effect below).
+  const [lastRequest, setLastRequest] = useState<{ isModalOpen: boolean; productSlug: unknown }>({ isModalOpen: false, productSlug: "" });
+  if (lastRequest.isModalOpen !== isModalOpen || lastRequest.productSlug !== productSlug) {
+    setLastRequest({ isModalOpen, productSlug });
+    if (isModalOpen) {
+      setLoading(Boolean(productSlug));
+    } else {
+      setIsAdded(false);
+    }
+  }
 
   useEffect(() => {
     if (isModalOpen) {
@@ -78,22 +89,13 @@ export default function CartModal({
   }, [isModalOpen]);
 
   useEffect(() => {
-    if (!isModalOpen) {
-      setIsAdded(false);
-      return;
-    }
-
-    const productSlug =
-      slug || (name ? requireString(name).toLowerCase().replace(/\s+/g, "-") : "");
-    if (!productSlug) {
-      setLoading(false);
+    if (!isModalOpen || !productSlug) {
       return;
     }
 
     const controller = new AbortController();
 
     const loadProduct = async () => {
-      setLoading(true);
       try {
         const res = await fetch(
           `${process.env.NEXT_PUBLIC_API_URL}/product/${String(productSlug)}`,
@@ -164,7 +166,7 @@ export default function CartModal({
 
     loadProduct();
     return () => controller.abort();
-  }, [isModalOpen, slug, name]);
+  }, [isModalOpen, productSlug]);
 
   const handleSelectColor = (colorId: unknown) => {
     if (!productData) return;

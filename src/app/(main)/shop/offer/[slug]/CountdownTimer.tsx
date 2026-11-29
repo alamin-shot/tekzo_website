@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useNowSeconds } from "@/hooks/useNowSeconds";
 import type { CountdownParts, CountdownTimerProps, TimeUnitProps } from "@/types/props/offer";
 import { toDateInput } from "@/lib/json";
 
@@ -18,16 +18,10 @@ function TimeUnit({ value, label }: TimeUnitProps) {
 }
 
 export default function CountdownTimer({ endAt }: CountdownTimerProps) {
-  const [total, setTotal] = useState(0);
-
-  useEffect(() => {
-    // `new Date(endAt) - Date.now()` (Date subtraction uses getTime())
-    const getRemaining = () =>
-      Math.max(0, Math.floor((new Date(toDateInput(endAt)).getTime() - Date.now()) / 1000));
-    setTotal(getRemaining());
-    const id = setInterval(() => setTotal((t) => Math.max(0, t - 1)), 1000);
-    return () => clearInterval(id);
-  }, [endAt]);
+  // 0 until the first client render, as before (no server/client mismatch)
+  const now = useNowSeconds();
+  const total =
+    now === null ? 0 : Math.max(0, Math.floor(new Date(toDateInput(endAt)).getTime() / 1000) - now);
 
   const time: CountdownParts = {
     days: Math.floor(total / 86400),

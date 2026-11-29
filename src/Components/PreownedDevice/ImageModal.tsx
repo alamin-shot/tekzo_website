@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useEffectEvent, useRef } from "react";
+import { useIsClient } from "@/hooks/useIsClient";
 import { lockScroll, unlockScroll } from "@/utils/scrollLock";
 import {
   X,
@@ -32,7 +33,7 @@ export default function ImageModal({
 }: ImageModalProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(1);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -40,71 +41,26 @@ export default function ImageModal({
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef({ x: 0, y: 0, distance: 0 });
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Start from the requested image, un-zoomed, each time the modal opens
+  // (adjusting state during render instead of in an effect).
+  const [lastOpen, setLastOpen] = useState({ isOpen, initialIndex });
+  if (lastOpen.isOpen !== isOpen || lastOpen.initialIndex !== initialIndex) {
+    setLastOpen({ isOpen, initialIndex });
+    if (isOpen) {
+      setCurrentIndex(initialIndex);
+      setZoom(1);
+      setPosition({ x: 0, y: 0 });
+    }
+  }
 
   useEffect(() => {
     if (isOpen) {
       lockScroll();
-      setCurrentIndex(initialIndex);
-      setZoom(1);
-      setPosition({ x: 0, y: 0 });
     } else {
       unlockScroll();
     }
 
     return () => unlockScroll();
-  }, [isOpen, initialIndex]);
-
-  // Handle keyboard navigation and space key
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") handlePrevious();
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "Escape") onClose();
-      if (e.key === "+") handleZoomIn();
-      if (e.key === "-") handleZoomOut();
-      if (e.key === "0") handleResetZoom();
-      if (e.code === "Space") {
-        e.preventDefault();
-        setIsSpacePressed(true);
-      }
-    };
-
-    const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.code === "Space") {
-        setIsSpacePressed(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("keyup", handleKeyUp);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("keyup", handleKeyUp);
-    };
-  }, [isOpen, currentIndex]);
-
-  // Handle Ctrl+Wheel zoom
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey) return;
-      e.preventDefault();
-
-      const delta = e.deltaY > 0 ? -0.5 : 0.5;
-      setZoom((prev) => Math.max(1, Math.min(prev + delta, 4)));
-    };
-
-    const container = imageContainerRef.current;
-    if (container) {
-      container.addEventListener("wheel", handleWheel, { passive: false });
-      return () => container.removeEventListener("wheel", handleWheel);
-    }
   }, [isOpen]);
 
   const handleNext = () => {
@@ -131,6 +87,59 @@ export default function ImageModal({
     setZoom(1);
     setPosition({ x: 0, y: 0 });
   };
+
+  // Always sees the latest props/handlers without re-subscribing.
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "ArrowLeft") handlePrevious();
+    if (e.key === "ArrowRight") handleNext();
+    if (e.key === "Escape") onClose();
+    if (e.key === "+") handleZoomIn();
+    if (e.key === "-") handleZoomOut();
+    if (e.key === "0") handleResetZoom();
+    if (e.code === "Space") {
+      e.preventDefault();
+      setIsSpacePressed(true);
+    }
+  });
+
+  // Handle keyboard navigation and space key
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => onKeyDown(e);
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.code === "Space") {
+        setIsSpacePressed(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+    };
+  }, [isOpen]);
+
+  // Handle Ctrl+Wheel zoom
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+
+      const delta = e.deltaY > 0 ? -0.5 : 0.5;
+      setZoom((prev) => Math.max(1, Math.min(prev + delta, 4)));
+    };
+
+    const container = imageContainerRef.current;
+    if (container) {
+      container.addEventListener("wheel", handleWheel, { passive: false });
+      return () => container.removeEventListener("wheel", handleWheel);
+    }
+  }, [isOpen]);
 
   // Mouse drag handlers - only work when space is pressed
   const handleMouseDown = (e: ReactMouseEvent<HTMLDivElement>) => {

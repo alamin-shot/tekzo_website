@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useNowSeconds } from "@/hooks/useNowSeconds";
 import type { HomeSectionProps } from "@/types/props/home";
 import { toDateInput } from "@/lib/json";
 
@@ -9,30 +9,11 @@ function pad(n: number) {
 }
 
 export default function FlashSaleCountdown({ endAt }: HomeSectionProps) {
-  const [timeLeft, setTimeLeft] = useState(0);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    // Mark component as hydrated
-    setHydrated(true);
-
-    if (!endAt) return;
-
-    // Calculate initial time remaining
-    const calculateTimeLeft = () => {
-      const endDate = new Date(toDateInput(endAt)).getTime();
-      const now = new Date().getTime();
-      const remaining = Math.max(0, endDate - now);
-      setTimeLeft(remaining);
-    };
-
-    // Calculate immediately on mount
-    calculateTimeLeft();
-
-    // Update every second
-    const interval = setInterval(calculateTimeLeft, 1000);
-    return () => clearInterval(interval);
-  }, [endAt]);
+  // null on the server and during hydration: the placeholder renders first
+  const now = useNowSeconds();
+  const hydrated = now !== null;
+  const timeLeft =
+    hydrated && endAt ? Math.max(0, new Date(toDateInput(endAt)).getTime() - now * 1000) : 0;
 
   const totalSeconds = Math.floor(timeLeft / 1000);
   const days = Math.floor(totalSeconds / (3600 * 24));

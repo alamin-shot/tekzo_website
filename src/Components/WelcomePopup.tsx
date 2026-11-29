@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useIsClient } from "@/hooks/useIsClient";
 import type { MouseEvent } from "react";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -13,7 +14,7 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 export default function WelcomePopup() {
   const LAST_PATHNAME_KEY = "lastPathname";
 
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [popup, setPopup] = useState<WelcomePopupState>({
     data: null,
     show: false,
@@ -22,7 +23,6 @@ export default function WelcomePopup() {
 
   useEffect(() => {
     let isMounted = true;
-    setMounted(true);
 
     // Get current pathname
     const currentPathname = typeof window !== "undefined" ? window.location.pathname : "";
