@@ -20,13 +20,14 @@ export default function FooterAnimations() {
           className="w-full h-full opacity-40"
         />
       </div>
-      {/* robot animation */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center">
+      {/* robot animation: in the empty bottom-right corner, clear of the
+          link columns it used to sit behind */}
+      <div className="absolute right-4 bottom-2 xl:right-10 hidden lg:block">
         <Lottie
           animationData={robotAssistant}
           loop={true}
           autoplay={true}
-          className="w-[320px] h-auto opacity-70 lg:mr-45"
+          className="w-[150px] xl:w-[170px] h-auto opacity-80"
         />
       </div>
     </div>

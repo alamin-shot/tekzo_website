@@ -50,7 +50,7 @@ const FooterBottom = ({ companySetting }: CompanySettingProps) => {
   ];
 
   return (
-    <div className="w-full my-rounded  bg-dark py-8 px-4 mt-4 ]">
+    <div className="w-full my-rounded bg-white border border-gray-200/80 py-8 px-4 mt-4">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
         {/* Top Row: Title and Icons */}
         <div className="flex flex-col md:flex-row items-center gap-5 lg:gap-15">

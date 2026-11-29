@@ -36,7 +36,7 @@ const Footer = ({ children, companySetting }: CompanySettingWithChildrenProps) =
 
   return (
     <footer className="relative p-3 md:px-5 lg:px-7 xl:px-10 pb-[84px] my-mt ">
-      <div ref={containerRef} className="relative overflow-hidden my-rounded bg-dark z-0">
+      <div ref={containerRef} className="relative overflow-hidden my-rounded bg-white border border-gray-200/80 z-0">
         {/* Background Animations Layer */}
         {showAnimations && <FooterAnimations />}
 
