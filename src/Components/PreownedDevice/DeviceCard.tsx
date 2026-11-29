@@ -241,7 +241,7 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
           </div>
 
           {/* Price & Stock Section */}
-          <div className=" pt-3 mb-3">
+          <div className="mt-auto pt-3 mb-3">
             <div className="flex flex-col gap-1">
               {/* Main Price */}
               <p className="text-xl lg:text-2xl font-semibold text-gray-900 leading-none">
@@ -265,24 +265,24 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
           {/* Buttons with 50/50 width split */}
 
           {isStock ? (
-            <div className="mt-auto flex gap-2">
+            <div className="flex gap-2">
               <button
                 onClick={handleBuyNow}
                 disabled={buyingNow}
-                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"} flex-1 bg-primary text-white py-1.5 text-xs 2xl:text-sm whitespace-nowrap font-semibold cursor-pointer disabled:opacity-70 transition-all`}
+                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"} flex-1 bg-primary text-white py-2 lg:py-2.5 text-xs lg:text-sm whitespace-nowrap font-semibold cursor-pointer disabled:opacity-70 transition-all hover:brightness-110`}
               >
                 {buyingNow ? "Processing..." : "Buy Now"}
               </button>
               <Link
                 prefetch={false}
                 href={`/used-device/product/${String(lst?.slug)}?preOwnedId=${String(lst?.id)}`}
-                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"}  flex-1 bg-secondary text-white py-1.5 text-xs 2xl:text-sm whitespace-nowrap cursor-pointer inline-block text-center`}
+                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"}  flex-1 bg-secondary text-white py-2 lg:py-2.5 text-xs lg:text-sm whitespace-nowrap font-semibold cursor-pointer inline-block text-center transition-all hover:brightness-110`}
               >
                 View Details
               </Link>
             </div>
           ) : (
-            <button className="mt-auto bg-gray-400 text-white rounded-lg py-1.5 text-xs lg:text-sm cursor-pointer">
+            <button className="bg-gray-400 text-white rounded-lg py-2 lg:py-2.5 text-xs lg:text-sm cursor-pointer">
               Out of Stock
             </button>
           )}
