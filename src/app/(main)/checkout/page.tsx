@@ -753,7 +753,9 @@ export default function CheckoutPage() {
       is_agree: agreed ? 1 : 0,
     };
 
-    if (requireString(couponCode).trim()) {
+    // Only an applied (validated) coupon goes with the order. A code that was typed but
+    // rejected, or never applied, made the API reject the whole order ("Invalid your coupon").
+    if (couponApplied && requireString(couponCode).trim()) {
       payload.coupon_code = requireString(couponCode).trim();
     }
 
