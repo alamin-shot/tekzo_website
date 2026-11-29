@@ -5,7 +5,7 @@ import { getAuthUser } from "@/utils/getAuthUser";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import AuthorizeUserAddress from "./AuthorizeUserAddress";
 import { Loader2, X, Phone, PhoneCall, CircleStar, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -112,6 +112,12 @@ function normalizeApiCartItem(item: unknown): JsonRecord {
   };
 }
 
+// The checkout layout's inline scripts set these globals before hydration;
+// read them as an external store so the server renders the defaults and the
+// client picks up the real values without a mismatch or an effect.
+const noopSubscribe = () => () => {};
+const DEFAULT_CHECKOUT_BANNER = "/loginPage/contact-about-bg.webp";
+
 export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [payOption, setPayOption] = useState("total");
@@ -120,7 +126,6 @@ export default function CheckoutPage() {
   const [apiBookingTotal, setApiBookingTotal] = useState(0);
 
   // Track if we've initialized payment method based on booking amount
-  const paymentInitializedRef = useRef(false);
   const [otpSent, setOtpSent] = useState(false);
   const [otpVerified, setOtpVerified] = useState(false);
   const [otpInput, setOtpInput] = useState("");
@@ -145,8 +150,19 @@ export default function CheckoutPage() {
   const [agreed, setAgreed] = useState(true);
   const [errors, setErrors] = useState<unknown[]>([]);
   const [emailError, setEmailError] = useState("");
-  const [bannerImage, setBannerImage] = useState<unknown>("/loginPage/contact-about-bg.webp");
-  const [companySetting, setCompanySetting] = useState<unknown>(null);
+  const bannerImage = useSyncExternalStore(
+    noopSubscribe,
+    (): unknown => window.__CHECKOUT_BANNER__ || DEFAULT_CHECKOUT_BANNER,
+    (): unknown => DEFAULT_CHECKOUT_BANNER,
+  );
+  const preloadedCompanySetting = useSyncExternalStore(
+    noopSubscribe,
+    (): unknown => window.__COMPANY_SETTING__ || null,
+    (): unknown => null,
+  );
+  const [fetchedCompanySetting, setFetchedCompanySetting] = useState<unknown>(null);
+  // Fresh settings from the API win over the copy the layout preloaded.
+  const companySetting = fetchedCompanySetting || preloadedCompanySetting;
   const [loading, setLoading] = useState(true);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deletingId, setDeletingId] = useState<unknown>(null);
@@ -184,15 +200,9 @@ export default function CheckoutPage() {
   }, [otpCountdown]);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.__CHECKOUT_BANNER__) {
-      setBannerImage(window.__CHECKOUT_BANNER__);
-    }
-    if (typeof window !== "undefined" && window.__COMPANY_SETTING__) {
-      setCompanySetting(window.__COMPANY_SETTING__);
-    }
     getSettings()
       .then((data) => {
-        if (data) setCompanySetting(data);
+        if (data) setFetchedCompanySetting(data);
       })
       .catch((err) => console.error("Error loading company settings:", err));
   }, []);
@@ -204,18 +214,6 @@ export default function CheckoutPage() {
       localStorage.removeItem(k),
     );
   }, []);
-
-  // Restore guest coupon on page reload
-  useEffect(() => {
-    if (typeof window === "undefined" || user) return;
-    const savedCode = localStorage.getItem("guestCouponCode");
-    if (savedCode) {
-      setCouponCode(savedCode);
-      setCouponApplied(true);
-      const savedDiscount = localStorage.getItem("guestCouponDiscount");
-      if (savedDiscount) setDiscount(Number(savedDiscount) || 0);
-    }
-  }, [user]);
 
   // Close dropdowns on click outside
   useEffect(() => {
@@ -237,14 +235,23 @@ export default function CheckoutPage() {
       .catch((err) => console.error(err));
   }, []);
 
-  // 2. Fetch Areas when district ID changes
+  // 2. Fetch Areas when district ID changes. The list is cleared and the
+  // loader shown during render; the effect only fetches.
+  const [areasDistrict, setAreasDistrict] = useState<unknown>(district);
+  if (district !== areasDistrict) {
+    setAreasDistrict(district);
+    if (district) {
+      setIsAreasLoading(true);
+    } else {
+      setAreasList([]);
+    }
+  }
+
   useEffect(() => {
     if (!district) {
-      setAreasList([]);
       return;
     }
     const fetchAreas = async () => {
-      setIsAreasLoading(true);
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/areas/${String(district)}`);
         const result: unknown = await res.json();
@@ -396,30 +403,33 @@ export default function CheckoutPage() {
     }
   };
 
-  // Auto-activate booking option when cart has booking amount
-  useEffect(() => {
+  // Auto-activate booking option when cart has booking amount. Only once,
+  // when the cart first finishes loading (set during render, not in an
+  // effect, so there is no flash of the wrong option).
+  if (!loading && !isPaymentMethodLoaded) {
     const total = apiBookingTotal || cartItems.reduce((sum, item) => sum + Number(item.bookingAmount || rec(item.product)?.booking_amount || 0) * Number(item.quantity), 0);
-
-    // Only initialize payment method once, when data loads
-    if (!paymentInitializedRef.current && !loading) {
-      if (total > 0) {
-        setPayOption("booking");
-        // Set payment method to online immediately (no flash)
-        setPaymentMethod("online");
-      }
-      paymentInitializedRef.current = true;
-      setIsPaymentMethodLoaded(true);
-    } else if (!loading) {
-      // Data loaded but we already initialized
-      setIsPaymentMethodLoaded(true);
+    if (total > 0) {
+      setPayOption("booking");
+      setPaymentMethod("online");
     }
-  }, [cartItems, apiBookingTotal, loading]);
+    setIsPaymentMethodLoaded(true);
+  }
 
+  // `loading` starts true; reloads go through reloadCartData below.
   const loadCartData = useCallback(async () => {
-    setLoading(true);
     try {
       const u = await getAuthUser();
       setUser(u);
+      if (!u) {
+        // Restore guest coupon on page reload
+        const savedCode = localStorage.getItem("guestCouponCode");
+        if (savedCode) {
+          setCouponCode(savedCode);
+          setCouponApplied(true);
+          const savedDiscount = localStorage.getItem("guestCouponDiscount");
+          if (savedDiscount) setDiscount(Number(savedDiscount) || 0);
+        }
+      }
       if (u) {
         const response = await clientFetchAPI("/customer/carts", "GET");
         const responseData = rec(rec(response)?.data);
@@ -537,8 +547,13 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
-    loadCartData();
+    void loadCartData();
   }, [loadCartData]);
+
+  const reloadCartData = async () => {
+    setLoading(true);
+    await loadCartData();
+  };
 
   const handleDeleteItem = async (variantId: unknown) => {
     // Just mark as deleting, DON'T update cartItems yet
@@ -606,7 +621,7 @@ export default function CheckoutPage() {
       }
 
       // Success - reload the cart data from source
-      await loadCartData();
+      await reloadCartData();
     } catch (error) {
       console.error("Error deleting item:", error);
     } finally {

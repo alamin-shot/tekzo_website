@@ -38,6 +38,7 @@ export default function NavAuthClient() {
 
   useLayoutEffect(() => {
     const cached = readCachedUser();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberate: seed from localStorage before first paint without a hydration mismatch (see above)
     if (cached) setUser(cached);
   }, []);
 

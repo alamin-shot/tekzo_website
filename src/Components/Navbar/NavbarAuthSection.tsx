@@ -20,14 +20,17 @@ export default function NavbarAuthSection() {
   const [checked, setChecked] = useState(false);
 
   useEffect(() => {
-    if (!hasAuthCookie()) {
+    // Signed-out visitors resolve to null without a request; state is only
+    // set once the answer is in.
+    const profile: Promise<NavUser> = hasAuthCookie()
+      ? clientFetchAPI("/customer/profile", "GET")
+          .then((res) => (rec(res)?.data || null) as NavUser)
+          .catch(() => null)
+      : Promise.resolve(null);
+    void profile.then((profileUser) => {
+      setUser(profileUser);
       setChecked(true);
-      return;
-    }
-    clientFetchAPI("/customer/profile", "GET")
-      .then((res) => setUser(rec(res)?.data || null))
-      .catch(() => setUser(null))
-      .finally(() => setChecked(true));
+    });
   }, []);
 
   const isLoggedIn = checked && !!user;

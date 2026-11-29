@@ -3,7 +3,7 @@
 import RecipientLine from "@/Components/Dashboard/AddressBook/RecipientLine";
 import AddAddressPopup from "@/Components/Dashboard/AddressBook/AddAddressPopup";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useEffectEvent } from "react";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { FiMapPin, FiPlus, FiEdit3, FiPhone, FiCheckCircle } from "react-icons/fi";
 import type { AddressSavePayload } from "@/types/props/dashboard";
@@ -16,20 +16,25 @@ export default function AddressBook() {
   const [editData, setEditData] = useState<unknown>(null);
 
   // ✅ Addresses fetch
+  // State is only set in promise callbacks, so this can run straight from mount.
+  const loadAddresses = () =>
+    clientFetchAPI("/customer/addresses", "GET")
+      .then((data: unknown) => setAddresses(rec(data)?.data || []))
+      .catch((err: unknown) => console.error("Failed to fetch addresses:", err))
+      .finally(() => setLoading(false));
+
   const fetchAddresses = async () => {
     setLoading(true);
-    try {
-      const data = await clientFetchAPI("/customer/addresses", "GET");
-      setAddresses(rec(data)?.data || []);
-    } catch (err) {
-      console.error("Failed to fetch addresses:", err);
-    } finally {
-      setLoading(false);
-    }
+    await loadAddresses();
   };
 
+  // `loading` starts true, so the first load needs no reset.
+  const loadInitialAddresses = useEffectEvent(() => {
+    void loadAddresses();
+  });
+
   useEffect(() => {
-    fetchAddresses();
+    loadInitialAddresses();
   }, []);
 
   const handleSaveAddress = async (formData: AddressSavePayload) => {

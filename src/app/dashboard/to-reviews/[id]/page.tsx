@@ -10,31 +10,40 @@ import type { ParamsOnlyProps } from "@/types/route";
 import { errMessage, fieldsOf, isList, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 
+const MISSING_ID_MESSAGE = "Product ID is missing in the route. Please check your URL or navigation.";
+
 export default function ReviewProductPage({ params }: ParamsOnlyProps) {
+  const { id } = use(params);
   const [rating, setRating] = useState(5);
   const [hoveredRating, setHoveredRating] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState("");
   const [product, setProduct] = useState<unknown>(null);
-  const [loading, setLoading] = useState(false);
+  // Starts loading straight away when there is a product to fetch
+  const [loading, setLoading] = useState(() => Boolean(id));
   const [error, setError] = useState<unknown>(null);
   const [success, setSuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { id } = use(params);
+
+  // A different product in the URL starts a fresh load (adjusting state
+  // during render instead of in the effect below).
+  const [loadedId, setLoadedId] = useState(id);
+  if (id !== loadedId) {
+    setLoadedId(id);
+    setProduct(null);
+    setError(null);
+    setLoading(Boolean(id));
+  }
+
+  const shownError = id ? error : MISSING_ID_MESSAGE;
 
   useEffect(() => {
     if (!id) {
-      setError(
-        "Product ID is missing in the route. Please check your URL or navigation.",
-      );
-      setProduct(null);
       return;
     }
     const fetchProduct = async () => {
       try {
-        setLoading(true);
-        setError(null);
         const res = await clientFetchAPI(
           `/customer/delivered-products/${id}`,
           "GET",
@@ -132,9 +141,9 @@ export default function ReviewProductPage({ params }: ParamsOnlyProps) {
         </div>
       )}
 
-      {nodeOf(error && (
+      {nodeOf(shownError && (
         <div className="p-4 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-2xl">
-          {nodeOf(error)}
+          {nodeOf(shownError)}
         </div>
       ))}
 

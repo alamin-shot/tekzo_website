@@ -200,32 +200,29 @@ export default function MyWishlistPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
 
-  const fetchWishlist = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await clientFetchAPI("/customer/wishlists", "GET");
-
-      const payload = rec(res)?.data ?? res ?? {};
-      const pl = rec(payload);
-      const rawItems =
-        pl?.wishlists ??
-        pl?.wishlistItems ??
-        pl?.cartItems ??
-        pl?.items ??
-        pl?.data ??
-        (isList(payload) ? payload : []);
-
-      setProducts(mapList(rawItems, mapWishlistItem));
-    } catch (err) {
-      setError(errMessage(err) || "Failed to load wishlist");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // `loading` starts true and `error` null, so the load needs no reset; state
+  // is only set in the promise callbacks.
   useEffect(() => {
-    fetchWishlist();
+    clientFetchAPI("/customer/wishlists", "GET")
+      .then((res: unknown) => {
+        const payload = rec(res)?.data ?? res ?? {};
+        const pl = rec(payload);
+        const rawItems =
+          pl?.wishlists ??
+          pl?.wishlistItems ??
+          pl?.cartItems ??
+          pl?.items ??
+          pl?.data ??
+          (isList(payload) ? payload : []);
+
+        setProducts(mapList(rawItems, mapWishlistItem));
+      })
+      .catch((err: unknown) => {
+        setError(errMessage(err) || "Failed to load wishlist");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   const handleRemove = async (id: unknown) => {

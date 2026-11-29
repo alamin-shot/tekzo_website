@@ -13,9 +13,7 @@ const Products = ({ link }: ProductsProps) => {
   const [loading, setLoading] = useState(true); // Start as true
 
   useEffect(() => {
-    // 1. Ensure loading is true when the effect starts
-    setLoading(true);
-
+    // 1. `loading` starts true, so the request can begin straight away
     fetch("/card/products.json")
       .then((res) => {
         if (!res.ok) throw new Error("Network response was not ok");

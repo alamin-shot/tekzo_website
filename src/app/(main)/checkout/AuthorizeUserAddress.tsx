@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useEffectEvent } from "react";
 import { Home, Briefcase, MapPin, Plus, Check, Loader2 } from "lucide-react";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import AddAddressPopup from "@/Components/Dashboard/AddressBook/AddAddressPopup";
@@ -29,36 +29,42 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
   const [isAddPopupOpen, setIsAddPopupOpen] = useState(false);
 
   // ── Fetch ────────────────────────────────────────────────────────────────
-  const fetchAddresses = async () => {
-    setLoading(true);
-    try {
-      const data = await clientFetchAPI("/customer/addresses", "GET");
-      const list = rec(data)?.data || [];
-      setRawAddresses(list);
+  // State is only set in promise callbacks, so this can run straight from mount.
+  const loadAddresses = () =>
+    clientFetchAPI("/customer/addresses", "GET")
+      .then((data: unknown) => {
+        const list = rec(data)?.data || [];
+        setRawAddresses(list);
 
-      // Auto-select first available tab
-      if (Number(lengthStrict(list)) > 0) {
-        // prefer default_shipping address's label, else first
-        const defaultAddr = findList(list, (a) => fieldsOf(a).is_default_shipping);
-        const initialTab = defaultAddr ? fieldsOf(defaultAddr).label : fieldsOf(itemAt(list, 0)).label;
-        setSelectedTab((prev: unknown) => prev || initialTab);
-        if (defaultAddr && !selectedId) {
-          setSelectedId(fieldsOf(defaultAddr).id);
-          onAddressSelect?.(defaultAddr);
-        } else if (!selectedId && itemAt(list, 0)) {
-          setSelectedId(fieldsOf(itemAt(list, 0)).id);
-          onAddressSelect?.(itemAt(list, 0));
+        // Auto-select first available tab
+        if (Number(lengthStrict(list)) > 0) {
+          // prefer default_shipping address's label, else first
+          const defaultAddr = findList(list, (a) => fieldsOf(a).is_default_shipping);
+          const initialTab = defaultAddr ? fieldsOf(defaultAddr).label : fieldsOf(itemAt(list, 0)).label;
+          setSelectedTab((prev: unknown) => prev || initialTab);
+          if (defaultAddr && !selectedId) {
+            setSelectedId(fieldsOf(defaultAddr).id);
+            onAddressSelect?.(defaultAddr);
+          } else if (!selectedId && itemAt(list, 0)) {
+            setSelectedId(fieldsOf(itemAt(list, 0)).id);
+            onAddressSelect?.(itemAt(list, 0));
+          }
         }
-      }
-    } catch (err) {
-      console.error("Failed to fetch addresses:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
+      })
+      .catch((err: unknown) => {
+        console.error("Failed to fetch addresses:", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
+  // `loading` starts true, so the first load needs no reset.
+  const loadInitialAddresses = useEffectEvent(() => {
+    void loadAddresses();
+  });
 
   useEffect(() => {
-    fetchAddresses();
+    loadInitialAddresses();
   }, []);
 
   // ── Handlers ─────────────────────────────────────────────────────────────
