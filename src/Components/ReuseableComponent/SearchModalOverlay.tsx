@@ -26,6 +26,7 @@ export default function SearchModalOverlay({
       // `contains(e.target)`: event targets here are DOM nodes.
       const target = e.target instanceof Node ? e.target : null;
       if (micRef?.current?.contains(target)) return;
+      if (target instanceof Element && target.closest("[data-mic-button]")) return;
       if (clearBtnRef?.current?.contains(target)) return;
       if (
         modalRef.current &&

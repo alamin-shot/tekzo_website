@@ -236,10 +236,11 @@ const CardMain = ({
               <Image
                 src={"/product-details/tekzo-care.webp"}
                 alt="warranty logo"
-                width={120}
-                height={39}
+                width={160}
+                height={52}
                 priority={false}
-                className="w-14 lg:w-[95px] 2xl:w-[120px] absolute bottom-1 right-1.5 lg:bottom-3.5 lg:right-4 z-10"
+                style={{ height: "auto" }}
+                className="w-14 lg:w-[95px] 2xl:w-[120px] h-auto absolute bottom-1 right-1.5 lg:bottom-3.5 lg:right-4 z-10"
               />
             </PreFetchLink>
           ) : (
@@ -254,7 +255,8 @@ const CardMain = ({
                 width={80}
                 height={55}
                 priority={false}
-                className={`w-8 sm:w-10 lg:w-[60px] 2xl:w-[80px] absolute left-1 lg:left-3.5 z-10 ${p?.gift ? "bottom-4.5 lg:bottom-9  border" : "bottom-1 lg:bottom-3.5"}`}
+                style={{ height: "auto" }}
+                className={`w-8 sm:w-10 lg:w-[60px] 2xl:w-[80px] h-auto absolute left-1 lg:left-3.5 z-10 ${p?.gift ? "bottom-4.5 lg:bottom-9  border" : "bottom-1 lg:bottom-3.5"}`}
               />
             </PreFetchLink>
           ) : (

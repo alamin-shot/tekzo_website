@@ -24,12 +24,13 @@ const nextConfig = {
                         key: "Referrer-Policy",
                         value: "strict-origin-when-cross-origin",
                     },
-                    // Unused browser APIs are denied outright; none of the
-                    // storefront's own code or known GTM tags need them.
+                    // Unused browser APIs are denied outright; microphone=(self)
+                    // allows the search bar's voice input while still blocking
+                    // third-party iframes from accessing it.
                     {
                         key: "Permissions-Policy",
                         value:
-                            "camera=(), microphone=(), geolocation=(), payment=()",
+                            "camera=(), microphone=(self), geolocation=(), payment=()",
                     },
                     // Report-only for now: GTM injects Facebook/TikTok
                     // Pixel, Clarity, and a CAPI bundle at runtime from its

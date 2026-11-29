@@ -62,13 +62,16 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
         </SwiperSlider4>
 
         {banner?.image ? (
-          <PreFetchLink prefetch={false} href={str(banner.url) || "/"} className="inline-block w-full mt-4 lg:mt-6 xl:mt-8 mb-2 lg:mb-4 overflow-x-clip">
+          <PreFetchLink
+            prefetch={false}
+            href={str(banner.url) || "/"}
+            className="relative block w-full h-25 xl:h-50 mt-4 lg:mt-6 xl:mt-8 mb-2 lg:mb-4 overflow-hidden rounded-2xl xl:rounded-4xl"
+          >
             <Image
               src={str(banner.image) ?? ""}
               alt={str(banner.banner_feature) || "home page banner"}
-              className="w-full h-25 xl:h-50 object-cover rounded-2xl xl:rounded-4xl"
-              width={1200}
-              height={200}
+              className="object-cover"
+              fill
               sizes="100vw"
               loading="lazy"
             />

@@ -35,11 +35,14 @@ const MicIcon = ({ size = 22, isListening }: MicIconProps) => (
 export default function MicButton({ className, isListening, onClick, micRef }: MicButtonProps) {
   return (
     <button
+      type="button"
       ref={micRef}
+      data-mic-button="true"
       onClick={onClick}
       className={`${className} cursor-pointer active:scale-95 transition-transform`}
       style={{ pointerEvents: "auto" }}
       aria-label={isListening ? "Stop voice input" : "Start voice input"}
+      aria-pressed={isListening}
       title={isListening ? "Stop voice input" : "Start voice input"}
     >
       <MicIcon size={22} isListening={isListening} />

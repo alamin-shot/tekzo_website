@@ -87,7 +87,7 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
           width={70}
           height={46}
           className="w-auto h-[64px] lg:h-[53px]"
-          loading="lazy"
+          loading="eager"
         />
         <PreFetchLink prefetch={false} href={"/"}>
           <Image

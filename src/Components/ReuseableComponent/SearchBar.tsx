@@ -7,6 +7,7 @@ import { useVoiceSearch } from "@/hooks/useVoiceSearch";
 import MicButton from "./SearchBarParts/MicButton";
 import SearchBarAction from "./SearchBarParts/SearchBarAction";
 import SearchInput from "./SearchBarParts/SearchInput";
+import VoiceListeningModal from "./SearchBarParts/VoiceListeningModal";
 
 // framer-motion + the search results UI only ship to the client once the
 // modal actually opens, instead of bloating every page's initial JS bundle
@@ -32,7 +33,7 @@ const SearchBar = () => {
   const clearBtnRef = useRef<HTMLButtonElement>(null);
 
   const { results, isLoading, error } = useProductSearch(searchQuery);
-  const { isListening, toggleListening } = useVoiceSearch((transcript: string) => {
+  const { isListening, liveTranscript, voiceError, clearVoiceError, stopListening, toggleListening } = useVoiceSearch((transcript: string) => {
     setSearchQuery(transcript);
     setIsModalOpen(true);
   });
@@ -41,6 +42,11 @@ const SearchBar = () => {
 
   return (
     <>
+      <VoiceListeningModal
+        isListening={isListening}
+        liveTranscript={liveTranscript}
+        onStop={stopListening}
+      />
       {hasOpenedSearch && (
         <SearchModalOverlay
           isModalOpen={isModalOpen}
@@ -69,7 +75,10 @@ const SearchBar = () => {
 
             <SearchInput
               value={searchQuery}
-              onChange={setSearchQuery}
+              onChange={(value) => {
+                clearVoiceError();
+                setSearchQuery(value);
+              }}
               onFocus={() => setIsModalOpen(true)}
               isModalOpen={isModalOpen}
               isListening={isListening}
@@ -78,7 +87,7 @@ const SearchBar = () => {
             />
 
             {/* Desktop Mic */}
-            <MicButton {...micProps} className="hidden lg:flex absolute top-1/2 -translate-y-1/2 ml-[41%] items-center justify-center z-[200]" />
+            <MicButton {...micProps} className="hidden lg:flex absolute top-1/2 -translate-y-1/2 ml-[41%] w-8 h-8 items-center justify-center z-[200]" />
           </div>
 
           <SearchBarAction
@@ -89,6 +98,24 @@ const SearchBar = () => {
             }}
           />
         </div>
+
+        {voiceError && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mx-auto mt-1.5 w-fit max-w-[90vw] rounded-full bg-zinc-900/95 px-3.5 py-1.5 text-xs text-white shadow-lg flex items-center gap-2 z-[2960] relative"
+          >
+            <span>{voiceError}</span>
+            <button
+              type="button"
+              onClick={clearVoiceError}
+              className="text-zinc-400 hover:text-white leading-none cursor-pointer"
+              aria-label="Dismiss voice search message"
+            >
+              ×
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

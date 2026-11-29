@@ -9,6 +9,11 @@ export type ProductSearchState = {
   error: string | null;
 };
 
+export type SpeechRecognitionErrorEventLike = {
+  error?: string;
+  message?: string;
+};
+
 /** Minimal Web Speech API recognizer (not declared by lib.dom; webkit-prefixed in Chrome/Safari). */
 export type SpeechRecognitionLike = {
   continuous: boolean;
@@ -17,13 +22,18 @@ export type SpeechRecognitionLike = {
   onstart: (() => void) | null;
   onresult: ((event: SpeechRecognitionResultEventLike) => void) | null;
   onend: (() => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
   start: () => void;
   stop: () => void;
+  abort?: () => void;
+};
+
+export type SpeechRecognitionResultLike = ArrayLike<{ transcript: string }> & {
+  isFinal?: boolean;
 };
 
 export type SpeechRecognitionResultEventLike = {
-  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+  results: ArrayLike<SpeechRecognitionResultLike>;
 };
 
 export type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
@@ -31,6 +41,10 @@ export type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 /** useVoiceSearch() */
 export type VoiceSearchState = {
   isListening: boolean;
+  liveTranscript: string;
+  voiceError: string | null;
+  clearVoiceError: () => void;
+  stopListening: () => void;
   toggleListening: (e: MouseEvent<HTMLElement>) => void;
 };
 
