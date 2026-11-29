@@ -333,6 +333,27 @@ export default function CheckoutPage() {
     }
   };
 
+  // A guest cart line as the coupon quote prices it: the same product, variant, quantity,
+  // pre-owned unit and Tekzo Care the order will carry, so the quote matches the order.
+  const toGuestCouponLine = (item: CheckoutCartLine | JsonRecord): GuestCouponCartEntry => {
+    const line = rec(item);
+    const entry: GuestCouponCartEntry = {
+      product_id: line?.productId || line?.product_id || rec(line?.variant)?.product_id,
+      product_variant_id: line?.productVariantId || line?.product_variant_id || rec(line?.variant)?.id || line?.variantId,
+      quantity: Number(line?.quantity) || 1,
+    };
+    if (line?.pre_owned_id) entry.pre_owned_id = line.pre_owned_id;
+    const careId = line?.tekzoCareId || line?.care_id;
+    if (careId) entry.care_id = careId;
+    return entry;
+  };
+
+  // Lets the API refuse a coupon this guest (by email or phone) has already used, at quote time.
+  const guestCouponIdentity = () => ({
+    ...(form.email.trim() && validateEmail(form.email) ? { email: form.email.trim() } : {}),
+    ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
+  });
+
   const handleApplyCoupon = async () => {
     if (!requireString(couponCode).trim()) return;
     if (!user) {
@@ -340,17 +361,12 @@ export default function CheckoutPage() {
       setCouponError("");
       try {
         const guestCarts = cartItems.map((item) => {
-          const cartEntry: GuestCouponCartEntry = {
-            product_id: item.productId || item.product_id || rec(item.variant)?.product_id,
-            product_variant_id: item.productVariantId || item.product_variant_id || rec(item.variant)?.id || item.variantId,
-            quantity: Number(item.quantity) || 1,
-          };
-          if (item.pre_owned_id) cartEntry.pre_owned_id = item.pre_owned_id;
-          return cartEntry;
+          return toGuestCouponLine(item);
         });
         const res = await clientFetchAPI("/customer/gust-check-coupon", "POST", {
           coupon_code: requireString(couponCode).trim(),
           carts: guestCarts,
+          ...guestCouponIdentity(),
         });
         const discountAmount = Number(rec(rec(res)?.data)?.discount_amount || 0);
         setDiscount(discountAmount);
@@ -567,17 +583,12 @@ export default function CheckoutPage() {
         if (couponApplied && requireString(couponCode).trim() && updatedCart.length > 0) {
           try {
             const guestCarts = updatedCart.map((item) => {
-              const cartEntry: GuestCouponCartEntry = {
-                product_id: item.productId || item.product_id,
-                product_variant_id: item.productVariantId || item.product_variant_id || item.variantId,
-                quantity: Number(item.quantity) || 1,
-              };
-              if (item.pre_owned_id) cartEntry.pre_owned_id = item.pre_owned_id;
-              return cartEntry;
+              return toGuestCouponLine(item);
             });
             const res = await clientFetchAPI("/customer/gust-check-coupon", "POST", {
               coupon_code: requireString(couponCode).trim(),
               carts: guestCarts,
+              ...guestCouponIdentity(),
             });
             const newDiscount = Number(rec(rec(res)?.data)?.discount_amount || 0);
             setDiscount(newDiscount);

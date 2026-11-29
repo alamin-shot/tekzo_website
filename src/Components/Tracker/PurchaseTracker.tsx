@@ -54,7 +54,7 @@ export default function PurchaseTracker({ order }: PurchaseTrackerProps) {
         shipping: money(o?.shipping_charge),
         currency: "BDT",
         coupon: o?.coupon_code || "",
-        discount_amount: money(o?.discount_amount),
+        discount_amount: money(o?.discount_total ?? o?.discount_amount),
         items: items,
       },
       user_data: {

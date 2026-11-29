@@ -30,7 +30,8 @@ export function readOrderSummary(order: unknown): OrderSummaryView {
     invoiceNumber: o?.invoice_number,
     subTotal: o?.sub_total ?? o?.subTotal,
     shippingCharge: o?.shipping_charge,
-    discountAmount: o?.discount_amount,
+    // The coupon discount is stored as discount_total (older payloads: discount_amount).
+    discountAmount: o?.discount_total ?? o?.discount_amount,
     grandTotal: o?.grand_total,
     paymentMethod: paymentMethodOf(order),
     paymentStatus: status,

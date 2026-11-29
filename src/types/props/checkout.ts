@@ -49,6 +49,7 @@ export type GuestCouponCartEntry = {
   product_variant_id: unknown;
   quantity: number;
   pre_owned_id?: unknown;
+  care_id?: unknown;
 };
 
 /** One `carts[]` entry for /customer/checkouts and /customer/gust-buy-now (key order as sent). */
