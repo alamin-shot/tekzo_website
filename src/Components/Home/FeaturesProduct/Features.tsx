@@ -18,7 +18,7 @@ const Features = async ({ slidersData, brands }: HomeSectionProps) => {
   const products = await getFeaturedProducts();
 
   return (
-    <Section>
+    <Section className="flex flex-col gap-6 md:gap-8 lg:gap-10">
       <Suspense fallback={<FeatureProductsCategorySkeleton />}>
         <FeatureProductsCategory slidersData={slidersData}></FeatureProductsCategory>
       </Suspense>

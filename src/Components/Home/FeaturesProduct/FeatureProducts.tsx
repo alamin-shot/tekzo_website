@@ -21,13 +21,13 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   const banner = rec(homePageLargeBannerImage);
 
   return (
-    <div className="mt-4 lg:mt-6">
-      <TitleHeading className="flex items-center justify-between gap-2">
-        <Title className="text-base sm:text-lg md:text-xl truncate">Today&apos;s Best Tech Deals</Title>
-
-        <SeeAllLink href="/featured-products" className="shrink-0" />
-      </TitleHeading>
-      <div className=" xl:mt-8 overflow-x-clip">
+    // Three blocks on the page's section rhythm: deals, banner, best sellers.
+    <div className="flex flex-col gap-6 md:gap-8 lg:gap-10">
+      <div className="overflow-x-clip">
+        <TitleHeading>
+          <Title>Today&apos;s Best Tech Deals</Title>
+          <SeeAllLink href="/featured-products" />
+        </TitleHeading>
         <SwiperSlider4>
           {mapList(sliceOf(productList, 0, 4), (entry) => {
             const product = rec(entry);
@@ -51,9 +51,10 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
             );
           })}
         </SwiperSlider4>
+      </div>
 
-        {banner?.image ? (
-          <PreFetchLink prefetch={false} href={str(banner.url) || "/"} className="inline-block w-full mt-4 lg:mt-6 xl:mt-8 mb-2 lg:mb-4 overflow-x-clip">
+      {banner?.image ? (
+          <PreFetchLink prefetch={false} href={str(banner.url) || "/"} className="block w-full overflow-x-clip">
             <Image
               src={str(banner.image) ?? ""}
               alt={str(banner.banner_feature) || "home page banner"}
@@ -67,10 +68,12 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
         ) : (
           nodeOf(banner?.image)
         )}
-        <div className="mb-4 lg:mb-6">
-          <Title className="text-base sm:text-lg md:text-xl truncate">Best Selling Smartphones</Title>
-        </div>
 
+      <div className="overflow-x-clip">
+        <TitleHeading>
+          <Title>Best Selling Smartphones</Title>
+          <SeeAllLink href="/featured-products" />
+        </TitleHeading>
         <SwiperSlider44>
           {mapList(sliceOf(productList, 4, 8), (entry) => {
             const product = rec(entry);

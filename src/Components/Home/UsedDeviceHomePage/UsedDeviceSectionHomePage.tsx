@@ -12,7 +12,9 @@ import { idKey } from "@/lib/render";
 
 export default function UsedDeviceSectionHomePage({ products }: HomeSectionProps) {
   return (
-    <div className="">
+    // pb-8: room for the slider's dots (positioned 25px below the cards) so
+    // they don't eat into the gap before the next section
+    <div className="pb-8">
       {/* Responsive grid: 2 cols on mobile, 5 cols on larger screens */}
       <div className="overflow-x-clip rounded-2xl">
         {/* {products.map((listing) => (

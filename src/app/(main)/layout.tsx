@@ -141,7 +141,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MainLayout({ children }: LayoutProps) {
   const companySetting = await getSettings();
   return (
-    <div className="bg-[#E5E4E8]">
+    <div className="bg-[#E5E4E8] min-h-screen">
       <GTM />
       <WebVitalsReporter />
       {/* Structured Data JSON-LD */}
