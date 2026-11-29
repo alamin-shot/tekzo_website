@@ -32,7 +32,7 @@ const TrustFeatures = () => {
   ];
 
   return (
-    <section className="bg-gradient-to-tl from-secondary/20 to-secondary/5 rounded-[20px] py-12 lg:py-16">
+    <section className="bg-dark rounded-[20px] py-10 lg:py-14">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
           {features.map((feature, index) => {

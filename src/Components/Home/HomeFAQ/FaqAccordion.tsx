@@ -30,7 +30,7 @@ export function FaqCard({ index, question, children }: FaqCardProps) {
 
   return (
     <div
-      className={`rounded-2xl md:rounded-3xl transition-[box-shadow,border-color] duration-300 bg-gradient-to-br from-secondary/20 to-secondary/5  ${
+      className={`rounded-2xl md:rounded-3xl transition-[box-shadow,border-color] duration-300 bg-dark ${
         isOpen ? "border-secondary/40 shadow-md ring-1 ring-secondary/25" : "border-secondary/20 hover:border-secondary/35 shadow-xs hover:shadow-md"
       }`}
     >

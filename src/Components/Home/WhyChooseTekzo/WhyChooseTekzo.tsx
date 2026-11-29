@@ -7,7 +7,6 @@ const benefits = [
     title: "Absolute Factory-Fresh Authenticity",
     description:
       "When you buy brand-new, you deserve zero doubt—not resealed boxes or gray-market compromises. At TEKZO, our Absolute Factory-Fresh Authenticity ensures every smartphone, earbud, smartwatch, and power accessory arrives straight from authorized channels in untouched, original packaging. Experience pristine, genuine technology delivered exactly as the manufacturer intended.",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -15,7 +14,6 @@ const benefits = [
     icon: FaShieldAlt,
     title: "Backed by Manufacturer Warranties and Effortless Replacements",
     description: "Zero post-purchase anxiety: enjoy complete manufacturer protection and transparent, hassle-free replacements on every device.",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -24,7 +22,6 @@ const benefits = [
     title: "Transparent Pricing With Maximum Value",
     description:
       "True innovation shouldn't come with an inflated price tag. We deliver competitive, transparent pricing across elite names like Apple, Samsung, Honor, OnePlus, Nothing, Anker, and Voltme—backed by TEKZO's exclusive seasonal promotions that maximize every taka you spend.",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -33,7 +30,6 @@ const benefits = [
     title: "Upgrade Now, Pay on Your Own Terms",
     description:
       "Upgrading your ecosystem is completely stress-free with TEKZO's versatile financial options. Enjoy tailored Credit Card EMIs, smooth digital wallet transfers (bKash/Nagad), secure card payments, and trusted Cash on Delivery delivered right to your doorstep nationwide.",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -42,7 +38,6 @@ const benefits = [
     title: "Expert Guidance and Responsive Client Care",
     description:
       "Our seasoned tech advisors provide personalized guidance— navigating complex regional smartphone variants and specifications to curating accessories tailored to your lifestyle, we deliver a consultative experience both in-store and digitally.",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -50,7 +45,6 @@ const benefits = [
     icon: FaTruck,
     title: "Secure Doorstep Delivery",
     description: "Secure, Drop-Proof Packaging • Trusted Parcel Check • Live Order Tracking",
-    gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
@@ -64,7 +58,7 @@ export default function WhyChooseTekzo() {
     <section>
       <div className="">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 lg:mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Why Smart Shoppers Choose <span className="text-secondary">TEKZO?</span>
           </h2>
@@ -78,7 +72,7 @@ export default function WhyChooseTekzo() {
             return (
               <div
                 key={index}
-                className={`bg-gradient-to-br ${benefit.gradient} rounded-3xl p-5 
+                className={`bg-dark rounded-3xl p-5 
                            flex items-center gap-4 shadow-xs 
                            hover:shadow-md transition-all duration-300 group`}
               >
@@ -107,7 +101,7 @@ export default function WhyChooseTekzo() {
               return (
                 <div
                   key={index}
-                  className={`flex-1 bg-gradient-to-br ${benefit.gradient} rounded-[20px] p-8 
+                  className={`flex-1 bg-dark rounded-[20px] p-8 
                            flex flex-col items-center justify-center text-center
                            shadow-xs hover:shadow-md 
                            transition-all duration-300 group`}
@@ -133,7 +127,7 @@ export default function WhyChooseTekzo() {
               return (
                 <div
                   key={index}
-                  className={`flex-1 bg-gradient-to-br ${benefit.gradient} rounded-3xl p-5 
+                  className={`flex-1 bg-dark rounded-3xl p-5 
                            flex items-center gap-4 shadow-xs 
                            hover:shadow-md transition-all duration-300 group`}
                 >
