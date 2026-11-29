@@ -13,6 +13,7 @@ import type { Transition } from "framer-motion";
 import type { LiveProductModalProps, MediaPlayerProps, ReelProductDetailProps, ReelTrackProps } from "@/types/props/home";
 import { itemAt, lengthOf, mapList, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { discountText, taka } from "@/lib/money";
 
 // Returns true if the URL is a playable video file
 function isVideoUrl(url: unknown) {
@@ -142,11 +143,11 @@ function ProductDetail({ product, onClose, isMobile }: ReelProductDetailProps) {
             <div className="mb-2 lg:mb-2">
               <div className="flex items-baseline gap-2 lg:gap-3 flex-wrap">
                 <span className="text-xl font-bold text-gray-900">
-                  ৳{Number(productData?.final_price || 0).toLocaleString()}
+                  {taka(productData?.final_price || 0)}
                 </span>
                 {priceCond ? (
                     <span className="text-xs lg:text-sm text-gray-600 line-through">
-                      ৳{Number(productData?.regular_price).toLocaleString()}
+                      {taka(productData?.regular_price)}
                     </span>
                   ) : (
                     nodeOf(priceCond)
@@ -154,7 +155,7 @@ function ProductDetail({ product, onClose, isMobile }: ReelProductDetailProps) {
               </div>
               {productData?.discount_label ? (
                 <span className="inline-block text-[10px] lg:text-xs font-bold text-primary uppercase tracking-wide mt-0.5">
-                  {nodeOf(productData.discount_label)}
+                  {discountText(productData.discount_label)}
                 </span>
               ) : (
                 nodeOf(productData?.discount_label)

@@ -345,7 +345,8 @@ const CardMain = ({
       {/* Card content */}
       <div className="p-1.5 lg:p-2.5 xl:p-4 text-gray-700 relative flex flex-col flex-1 ">
         <PreFetchLink prefetch={false} className="cursor-pointer flex flex-col flex-1" href={`/${from === "preOwned" ? "used-device" : "product"}/${link}`}>
-          <TitleTag className="text-xs lg:text-base xl:text-xl line-clamp-2 pb-1 lg:pb-2">{nodeOf(name)}</TitleTag>
+          {/* margin, not padding: padding inside a line-clamp box shows the top of the hidden 3rd line */}
+          <TitleTag className="text-xs lg:text-base xl:text-xl line-clamp-2 mb-1 lg:mb-2">{nodeOf(name)}</TitleTag>
 
           {from === "preOwned" && <div className="text-xs md:text-sm text-primary pb-1 lg:pb-2 ">Starting Price</div>}
           <div className="flex items-center justify-between mt-auto border-t border-gray-300 pt-1  ">
@@ -359,18 +360,21 @@ const CardMain = ({
                 </span>
               ) : showPreOrderPrice ? (
                 <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">
-                  ৳ {preOrderPrice?.toLocaleString()} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-700">(Booking Money) </span>
+                  {taka(preOrderPrice)} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-700">(Booking Money) </span>
                 </span>
               ) : (
-                <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">৳ {currentPrice?.toLocaleString()}</span>
+                Number(currentPrice) > 0 ? (
+                  <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">{taka(currentPrice)}</span>
+                ) : (
+                  // A product without a price yet showed "৳ 0"
+                  <span className="font-semibold text-xs lg:text-base text-gray-500 whitespace-nowrap">Price coming soon</span>
+                )
               )}
 
-              {/* AUDIT_NOTES N16 (preserved): renders a stray "0" when originalPrice is 0 */}
-              {originalPriceCond ? (
-                <span className="text-gray-600 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {originalPrice?.toLocaleString()}</span>
-              ) : (
-                nodeOf(originalPriceCond)
-              )}
+              {/* AUDIT_NOTES N16 fixed: a 0 original price no longer renders a stray "0" */}
+              {originalPriceCond && Number(originalPrice) > 0 ? (
+                <span className="text-gray-600 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">{taka(originalPrice)}</span>
+              ) : null}
             </div>
             {discountCond && discountPercentageCalc ? (
               <span className="bg-primary text-white px-1 md:px-2 py-0.5 rounded text-[8px] md:text-xs font-semibold uppercase tracking-wide whitespace-nowrap">{discountPercentageCalc}% OFF</span>

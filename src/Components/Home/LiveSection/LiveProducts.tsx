@@ -4,8 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import LiveProductModal from "./LiveProductModal";
 import type { LiveProductsProps, ReelCardItem, ReelCardProps } from "@/types/props/home";
-import { fieldsOf, localeOpt, mapList, rec } from "@/lib/json";
+import { fieldsOf, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { discountText, taka } from "@/lib/money";
 
 function isVideoUrl(url: unknown) {
   if (!url) return false;
@@ -105,13 +106,13 @@ function ProductCard({ product, onClick }: ReelCardProps) {
                   {Number(product.originalPrice) > 0 &&
                     product.originalPrice !== product.currentPrice && (
                       <span className="text-[10px] lg:text-[12px] text-gray-600 line-through">
-                        ৳{localeOpt(product.originalPrice)}
+                        {taka(product.originalPrice)}
                       </span>
                     )}
                 </div>
                 {product.discount ? (
                   <span className="text-[9px] lg:text-xs font-bold text-red-500  block mt-[-2px]">
-                    {nodeOf(product.discount)}
+                    {discountText(product.discount)}
                   </span>
                 ) : (
                   nodeOf(product.discount)
@@ -137,7 +138,7 @@ export default function LiveProducts({ reels = [] }: LiveProductsProps) {
     id: reel.id,
     name: product?.product_name || "",
     brand: rec(product?.brand)?.name || "",
-    price: `৳${Number(product?.final_price || 0).toLocaleString()}`,
+    price: taka(product?.final_price || 0),
     currentPrice: product?.final_price || 0,
     originalPrice: product?.regular_price || 0,
     discount: product?.discount_label || "",

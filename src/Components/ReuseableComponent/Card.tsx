@@ -9,6 +9,7 @@ import dynamic from "next/dynamic";
 import type { CardProps } from "@/types/props/catalog";
 import { lengthOf, requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { taka } from "@/lib/money";
 
 // framer-motion + the modal UI only ship once the user actually opens it,
 // instead of bloating every listing page's initial JS bundle.
@@ -98,16 +99,14 @@ const Card = ({
           <div className="flex items-center lg:gap-2 md:mb-1">
             <div className="flex items-baseline gap-1 md:gap-2">
               <span className="text-gray-600 text-xs md:text-xl lg:text-lg font-semibold md:font-bold tracking-tight">
-                ৳ {currentPrice?.toLocaleString()}
+                {Number(currentPrice) > 0 ? taka(currentPrice) : "Price coming soon"}
               </span>
-              {/* AUDIT_NOTES N16 (preserved): renders a stray "0" when originalPrice is 0 */}
-              {originalPrice && discountPercentage ? (
+              {/* AUDIT_NOTES N16 fixed: a 0 original price no longer renders a stray "0" */}
+              {originalPrice && discountPercentage && Number(originalPrice) > 0 ? (
                 <span className="text-gray-600 line-through text-[10px] md:text-sm font-normal">
-                  ৳ {originalPrice?.toLocaleString()}
+                  {taka(originalPrice)}
                 </span>
-              ) : (
-                nodeOf(originalPrice && discountPercentage)
-              )}
+              ) : null}
             </div>
             {discountPercentage ? (
               <span className="bg-primary/10 text-primary ml-1 md:ml-2 px-1 md:px-2 py-0.5 rounded text-[9px] md:text-xs font-semibold md:font-bold uppercase tracking-wide">
