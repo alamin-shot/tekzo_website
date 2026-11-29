@@ -79,7 +79,7 @@ function ProductCard({ product, onClick }: ReelCardProps) {
             loading="lazy"
           />
 
-          <div className="absolute inset-0 px-3 md:px-4 pt-5 lg:pt-9">
+          <div className="absolute inset-0 px-3.5 md:px-5 pt-5 lg:pt-9">
             <div className="absolute top-2 lg:top-2.5 2xl:top-4 left-[34px] lg:left-[36px] 2xl:left-13  w-8 h-8 lg:w-9 lg:h-9 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ">
               <Image
                 src={str(product.image) ?? ""}
@@ -93,25 +93,25 @@ function ProductCard({ product, onClick }: ReelCardProps) {
             <span className="absolute left-4/6 -translate-x-1/2 mt-0.5 lg:-mt-2 2xl:-mt-0.5 p-2 text-[10px] lg:text-[12px] font-bold text-primary uppercase tracking-tight mb-0.5">
               {nodeOf(product.brand)}
             </span>
-            <div className="space-y-1 mt-10 lg:mt-7 2xl:mt-12">
-              <h3 className="text-[11px] lg:text-[15px] mt-1 font-bold text-gray-900 leading-tight line-clamp-1 group-hover:text-primary transition-colors">
+            <div className="space-y-1 lg:space-y-1.5 2xl:space-y-2 mt-10 lg:mt-7 2xl:mt-14">
+              <h3 className="text-xs lg:text-base 2xl:text-lg mt-1 font-semibold text-gray-900 leading-tight line-clamp-1 group-hover:text-primary transition-colors">
                 {nodeOf(product.name)}
               </h3>
 
-              <div className="flex flex-col space-y-1">
-                <div className="flex items-center gap-1.5 leading-none">
-                  <span className="text-[14px] lg:text-lg font-bold text-gray-900">
+              <div className="flex flex-col space-y-1 2xl:space-y-1.5">
+                <div className="flex items-center gap-2 leading-none">
+                  <span className="text-[15px] lg:text-xl 2xl:text-2xl font-bold text-gray-900">
                     {product.price}
                   </span>
                   {Number(product.originalPrice) > 0 &&
                     product.originalPrice !== product.currentPrice && (
-                      <span className="text-[10px] lg:text-[12px] text-gray-600 line-through">
+                      <span className="text-[10px] lg:text-[13px] 2xl:text-sm text-gray-500 line-through">
                         {taka(product.originalPrice)}
                       </span>
                     )}
                 </div>
                 {product.discount ? (
-                  <span className="text-[9px] lg:text-xs font-bold text-red-500  block mt-[-2px]">
+                  <span className="text-[10px] lg:text-[13px] 2xl:text-sm font-semibold text-red-500 block">
                     {discountText(product.discount)}
                   </span>
                 ) : (
