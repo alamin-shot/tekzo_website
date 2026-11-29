@@ -357,25 +357,40 @@ table, th, td, blockquote,
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: 0.75rem;
-  font-weight: 200;
-  color: white;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgb(255 255 255 / 0.75);
+  transition: color 0.2s ease;
+}
+.nav-item:hover,
+.nav-item:hover .nav-icon {
+  color: #ee8045;
 }
 .nav-icon {
   font-size: 21px;
-  color: white;
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.2s ease;
 }
 .nav-item-lg {
   display: flex;
   align-items: center;
-  color: white;
+  gap: 2px;
+  color: rgb(255 255 255 / 0.75);
   font-size: 0.875rem;
-  font-weight: 200;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
 }
 .nav-item-lg:hover {
-  transition: 0.3s;
   color: #ee8045;
+}
+/* Small laptops: the bar keeps its side margins (clear of the WhatsApp button), so the labels shrink a touch to stop "Offers" running into "Marketplace". */
+@media (max-width: 1279px) {
+  .nav-item-lg {
+    font-size: 0.8125rem;
+  }
 }
 .flex-center {
   display: flex;

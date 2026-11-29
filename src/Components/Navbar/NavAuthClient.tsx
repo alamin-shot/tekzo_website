@@ -92,9 +92,9 @@ export default function NavAuthClient() {
       </div>
 
       {/* Large screen: company profile + offers + user badges */}
-      <div className="hidden lg:flex justify-around w-full">
+      <div className="hidden lg:flex justify-around gap-3 w-full xl:pr-8">
         <PreFetchLink prefetch={false} href={"/shop/offer"} className="nav-item group" style={{ flexDirection: "row" }}>
-          <p className="text-sm mr-1 group-hover:text-[#ee8045] duration-300">Offers</p>
+          <p className="text-[13px] xl:text-sm mr-1 group-hover:text-[#ee8045] duration-300">Offers</p>
           <GoGift className="text-[21px] group-hover:text-[#ee8045] duration-300" />
         </PreFetchLink>
         <NavHoverEffect title={"usedDevice"}>

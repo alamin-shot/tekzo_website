@@ -100,7 +100,7 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
           />
         </PreFetchLink>
 
-        <div className="absolute left-1/2 -translate-x-1/2 top-[26px] lg:top-6 nav-item-lg text-white">
+        <div className="absolute left-1/2 -translate-x-1/2 top-[26px] lg:top-6 nav-item-lg">
           <PreFetchLink prefetch={false} href={"/"} className={``}>
             Home
           </PreFetchLink>
