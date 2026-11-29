@@ -82,12 +82,13 @@ export default function PreownedDeviceClient({
     return filtered;
   }, [initialProducts, searchInput, currentFilters]);
 
-  // Sync search input with URL param on mount/navigation (browser back/forward)
-  // This is intentional - we need to update local state when URL changes externally
-  useEffect(() => {
+  // Sync search input with URL param on mount/navigation (browser back/forward),
+  // adjusting state during render instead of in an effect.
+  const [syncedSearchTerm, setSyncedSearchTerm] = useState<unknown>(null);
+  if (searchTerm !== syncedSearchTerm) {
+    setSyncedSearchTerm(searchTerm);
     setSearchInput(searchTerm || "");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchTerm]);
+  }
 
   const handleBrandFilter = (brandSlug: unknown) => {
     startTransition(() => {

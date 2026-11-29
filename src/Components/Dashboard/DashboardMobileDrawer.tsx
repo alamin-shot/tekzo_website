@@ -29,9 +29,13 @@ export default function DashboardMobileDrawer({
   const pu = rec(profileUser);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  useEffect(() => {
+  // Follow a new `user` prop (adjusting state during render, not in an effect);
+  // local profile updates still win until the prop itself changes.
+  const [syncedUser, setSyncedUser] = useState<unknown>(user);
+  if (user !== syncedUser) {
+    setSyncedUser(user);
     setProfileUser(user);
-  }, [user]);
+  }
 
   useEffect(() => {
     // `{ ...prev, ...event.detail }` — Object.assign({}, x) copies what spread copies.

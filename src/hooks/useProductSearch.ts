@@ -15,14 +15,19 @@ export function useProductSearch(query: string): ProductSearchState {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Clearing the box also clears a loading flag left behind by a request
+  // that was aborted mid-flight (previously stuck on skeleton). Done during
+  // render rather than in the effect below.
+  const isEmptyQuery = !query.trim();
+  if (isEmptyQuery && (results.length > 0 || isLoading || error !== null)) {
+    setResults([]);
+    setIsLoading(false);
+    setError(null);
+  }
+
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) {
-      // Clearing the box also clears a loading flag left behind by a
-      // request that was aborted mid-flight (previously stuck on skeleton).
-      setResults([]);
-      setIsLoading(false);
-      setError(null);
       return;
     }
 

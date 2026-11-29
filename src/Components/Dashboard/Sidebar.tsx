@@ -207,9 +207,13 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
 
   const { isLight, isSidebarCollapsed, toggleSidebar } = useDashboardTheme();
 
-  useEffect(() => {
+  // Follow a new `user` prop (adjusting state during render, not in an effect);
+  // local profile updates still win until the prop itself changes.
+  const [syncedUser, setSyncedUser] = useState<unknown>(user);
+  if (user !== syncedUser) {
+    setSyncedUser(user);
     setProfileUser(user);
-  }, [user]);
+  }
 
   useEffect(() => {
     // `{ ...prev, ...event.detail }` — Object.assign({}, x) copies what spread copies.
@@ -226,11 +230,9 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
   }, []);
 
   // Clear tooltip if sidebar expands
-  useEffect(() => {
-    if (!isSidebarCollapsed) {
-      setHoveredTooltip(null);
-    }
-  }, [isSidebarCollapsed]);
+  if (!isSidebarCollapsed && hoveredTooltip !== null) {
+    setHoveredTooltip(null);
+  }
 
   const cleanPath = pathname?.split("?")[0]?.replace(/\/$/, "") || "/dashboard";
 

@@ -28,11 +28,14 @@ const SingleCategory = ({
   const [isTyping, setIsTyping] = useState(false);
   const isInitialMount = useRef(true);
 
-  // Sync state if URL changes externally (e.g. back/forward navigation)
-  useEffect(() => {
+  // Sync state if URL changes externally (e.g. back/forward navigation),
+  // adjusting during render instead of in an effect.
+  const [syncedSearch, setSyncedSearch] = useState(currentSearch);
+  if (currentSearch !== syncedSearch) {
+    setSyncedSearch(currentSearch);
     setSearchQuery(currentSearch);
     setIsTyping(false);
-  }, [currentSearch]);
+  }
 
   const updateSearchParam = useCallback(
     (term: string) => {

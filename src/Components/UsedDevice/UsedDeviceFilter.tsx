@@ -104,12 +104,17 @@ export default function UsedDeviceFilter({ currentFilters = {} }: UsedFilterProp
   const [stock, setStock] = useState<unknown>(currentFilters.stock || "");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  useEffect(() => {
+  // Follow the URL (back/forward, shared links): adjust state during render
+  // when the query string changes, instead of in an effect.
+  const paramsKey = searchParams.toString();
+  const [syncedParamsKey, setSyncedParamsKey] = useState<string | null>(null);
+  if (paramsKey !== syncedParamsKey) {
+    setSyncedParamsKey(paramsKey);
     setMinPrice(searchParams.get("min_price") || "");
     setMaxPrice(searchParams.get("max_price") || "");
     setSortBy(searchParams.get("sort_by") || "");
     setStock(searchParams.get("stock") || "");
-  }, [searchParams]);
+  }
 
   const applyFilters = useCallback(
     (overrides: UsedFilterOverrides = {}) => {
@@ -158,7 +163,7 @@ export default function UsedDeviceFilter({ currentFilters = {} }: UsedFilterProp
 
   const hasActiveFilters = Boolean(minPrice || maxPrice || sortBy || stock);
 
-  const ActivePill = () =>
+  const activePill =
     hasActiveFilters ? (
       <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-teal-50 text-teal-600 border border-teal-200 rounded-full px-2 py-0.5">
         <span className="w-1.5 h-1.5 rounded-full bg-secondary inline-block" />
@@ -286,7 +291,7 @@ export default function UsedDeviceFilter({ currentFilters = {} }: UsedFilterProp
             <span className="text-[15px] font-semibold text-gray-900">
               Filters
             </span>
-            <ActivePill />
+            {activePill}
           </div>
           <button
             onClick={() => setSidebarOpen(false)}

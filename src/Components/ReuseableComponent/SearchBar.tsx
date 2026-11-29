@@ -23,9 +23,9 @@ const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isHovered, setIsHovered] = useState(false);
 
-  useEffect(() => {
-    if (isModalOpen) setHasOpenedSearch(true);
-  }, [isModalOpen]);
+  if (isModalOpen && !hasOpenedSearch) {
+    setHasOpenedSearch(true);
+  }
 
   const inputRef = useRef<HTMLInputElement>(null);
   const micRef = useRef<HTMLButtonElement>(null);

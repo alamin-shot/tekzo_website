@@ -29,13 +29,21 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
   const stock = searchParams.get("stock") || "";
   const search = searchParams.get("search") || "";
 
-  // Show loading state when filter params change
-  useEffect(() => {
+  // Show loading state when filter params change (set during render, not in
+  // an effect). The server-rendered products show as-is on first load.
+  const filterKey = [minPrice, maxPrice, sortBy, stock, search].join("\u0000");
+  const [loadingKey, setLoadingKey] = useState(filterKey);
+  if (filterKey !== loadingKey) {
+    setLoadingKey(filterKey);
     setIsLoading(true);
+  }
+
+  useEffect(() => {
+    if (!isLoading) return;
     // Slightly longer delay for smoother transition
     const timer = setTimeout(() => setIsLoading(false), 400);
     return () => clearTimeout(timer);
-  }, [minPrice, maxPrice, sortBy, stock, search]);
+  }, [isLoading, filterKey]);
 
   // Returns the falsy `url` itself (rendered by `&&` below) or the match result.
   const isValidImage = (url: unknown): unknown => {
