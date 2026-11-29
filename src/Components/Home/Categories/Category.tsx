@@ -66,7 +66,7 @@ const Category = ({ categoriesData = [] }: CategorySliderProps) => {
   const visibleSlides = mounted ? slides : slides.slice(0, 1);
 
   return (
-    <div className="relative w-full overflow-hidden circle-pagination-container pb-2">
+    <div className="relative w-full overflow-hidden circle-pagination-container pt-2 pb-2">
       <LazySwiper
         modules={[Autoplay, Pagination]}
         slidesPerView={1}
@@ -82,7 +82,7 @@ const Category = ({ categoriesData = [] }: CategorySliderProps) => {
         pagination={{
           clickable: true,
         }}
-        className="pt-2 pb-1 !overflow-visible"
+        className="pb-1 !overflow-visible"
       >
         {visibleSlides.map((slideItems, slideIndex) => (
           <SwiperSlide key={slideIndex}>

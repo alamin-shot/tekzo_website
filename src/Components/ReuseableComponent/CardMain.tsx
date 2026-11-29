@@ -22,6 +22,7 @@ const ROW_HEIGHT = "h-8 lg:h-11 xl:h-13 2xl:h-14";
 const PILL_OUTER = `${ROW_HEIGHT} flex-1 min-w-0 block rounded-full overflow-hidden p-px xl:p-[1.5px]`;
 const PILL_INNER = "h-full bg-white rounded-full flex items-center justify-center gap-1 lg:gap-2 px-2 text-[11px] lg:text-sm 2xl:text-lg font-semibold whitespace-nowrap";
 const GRADIENT_TEXT = "bg-linear-to-r from-secondary to-primary bg-clip-text text-transparent truncate";
+const PILL_ARROW = "text-primary shrink-0";
 
 const CardMain = ({
   name,
@@ -149,75 +150,49 @@ const CardMain = ({
   // before. It isn't a typed <a> prop, so it is passed through a spread.
   const preOwnedLinkAttrs = { disabled: !isStock };
 
+  // The notch holds the card's label link; its left span is a concave corner (a quarter circle cut from the body colour) so it curves into the white panel.
+  // The notch holds the card's label link; the row under the image only shows when it has something.
+  const hasLabel = Boolean(fromCategory || from === "offer" || categoryPageCond || brandLink || categoryCond);
+  const hasStripContent = Boolean(badge || couponCond || (from === "preOwned" && quantity !== undefined));
+  const warrantyBadge = "w-11 lg:w-[72px] 2xl:w-[88px] absolute top-2 right-2 lg:top-3 lg:right-3 z-10";
+  const productHref = `/${from === "preOwned" ? "used-device" : "product"}/${link}`;
+
   return (
-    <div className="rounded-2xl xl:rounded-4xl bg-[#F3F2F7] group flex flex-col">
-      {" "}
-      {/* Image + category/badge overlay */}
-      <div className="relative block ">
+    <div className="group flex flex-col overflow-hidden rounded-2xl xl:rounded-3xl bg-[#F4F5F6] border border-gray-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.1)]">
+      {/* Image panel (white): points, warranty, gift/offer/TEKZO Care sit on it; the label notch cuts into its corner */}
+      <div className="relative bg-white rounded-t-2xl xl:rounded-t-3xl">
         {p?.official_warranty ? (
-          <Image
-            src={"/official-logoo.webp"}
-            alt="warranty logo"
-            width={120}
-            height={39}
-            priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
-          />
+          <Image src={"/official-logoo.webp"} alt="warranty logo" width={120} height={39} priority={false} className={warrantyBadge} />
         ) : (
           nodeOf(p?.official_warranty)
         )}
-
         {p?.is_unofficial ? (
-          <Image
-            src={"/unofficial-iconn.webp"}
-            alt="warranty logo"
-            width={120}
-            height={39}
-            priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
-          />
+          <Image src={"/unofficial-iconn.webp"} alt="warranty logo" width={120} height={39} priority={false} className={warrantyBadge} />
         ) : (
           nodeOf(p?.is_unofficial)
         )}
-        {p?.is_chinese ? (
-          <Image src={"/Chinese.svg"} alt="warranty logo" width={120} height={45} priority={false} className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10" />
-        ) : (
-          nodeOf(p?.is_chinese)
-        )}
+        {p?.is_chinese ? <Image src={"/Chinese.svg"} alt="warranty logo" width={120} height={45} priority={false} className={warrantyBadge} /> : nodeOf(p?.is_chinese)}
         {p?.is_refurbished ? (
-          <Image
-            src={"/Refurbish.webp"}
-            alt="warranty logo"
-            width={120}
-            height={39}
-            priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
-          />
+          <Image src={"/Refurbish.webp"} alt="warranty logo" width={120} height={39} priority={false} className={warrantyBadge} />
         ) : (
           nodeOf(p?.is_refurbished)
         )}
 
-        {/* {from === "preOwned" && (
-          <span className="bg-primary text-white px-2 py-px rounded-md absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10">
-            brand name
-          </span>
-        )} */}
-
         {p?.purchase_point ? (
-          <div className="absolute top-1.5 left-1.5 lg:top-4 lg:left-4 z-10 flex items-start gap-0.5 lg:gap-1 2xl:gap-1.5">
-            <Image src={"/pointCardLogo.svg"} alt="warranty logo" width={24} height={27} priority={false} className="w-3 lg:w-5 2xl:w-6 " />
-            <div className="">
-              <p className="text-[6px] lg:text-[11px] 2xl:text-[13px] text-gray-700 leading-1.5 lg:leading-2 2xl:leading-2.5 2xl:mt-px">Get</p>
-              <p className="text-[6px] lg:text-[12px] 2xl:text-[13px] text-gray-700 font-semibold">{nodeOf(p?.purchase_point)} Points</p>
+          <div className="absolute top-2 left-2 lg:top-3 lg:left-3 z-10 flex items-center gap-0.5 lg:gap-1 rounded-full bg-[#F4F5F6] pl-1 pr-1.5 lg:pl-1.5 lg:pr-2.5 py-0.5 lg:py-1">
+            <Image src={"/pointCardLogo.svg"} alt="warranty logo" width={24} height={27} priority={false} className="w-2.5 lg:w-4 2xl:w-5" />
+            <div className="leading-tight">
+              <p className="text-[6px] lg:text-[10px] 2xl:text-[11px] text-gray-500">Get</p>
+              <p className="text-[6px] lg:text-[11px] 2xl:text-[12px] text-gray-800 font-semibold">{nodeOf(p?.purchase_point)} Points</p>
             </div>
           </div>
         ) : (
           nodeOf(p?.purchase_point)
         )}
 
-        <div className="relative w-full aspect-square overflow-hidden flex items-center rounded-t-xl md:rounded-t-2xl xl:rounded-t-4xl">
+        <div className="relative w-full aspect-square overflow-hidden flex items-center">
           {!imageLoaded && <div className="skeleton absolute inset-0 rounded-none" />}
-          <PreFetchLink prefetch={false} href={`/${from === "preOwned" ? "used-device" : "product"}/${link}`} className="relative w-full  flex items-center justify-center p-3.5 lg:p-0">
+          <PreFetchLink prefetch={false} href={productHref} className={`relative w-full flex items-center justify-center ${from === "preOwned" ? "" : "p-4 pb-9 lg:p-6 lg:pb-14"}`}>
             <Image
               ref={imageRef}
               src={str(image) ?? ""}
@@ -227,99 +202,89 @@ const CardMain = ({
               priority={false}
               sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 20vw"
               onLoad={() => setImageLoaded(true)}
-              className={`${from === "preOwned" ? "w-full" : "w-[90%] xl:w-[70%] "} h-auto object-contain transition-[transform,opacity] duration-300 ease-in-out group-hover:scale-105 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+              className={`${from === "preOwned" ? "w-full" : "w-[88%] xl:w-[74%]"} h-auto object-contain transition-[transform,opacity] duration-300 ease-in-out group-hover:scale-105 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
             />
           </PreFetchLink>
-          {/* tekzo care */}
-          {p?.is_care ? (
-            <PreFetchLink prefetch={false} href={"/tekzo-care"}>
-              <Image
-                src={"/product-details/tekzo-care.webp"}
-                alt="warranty logo"
-                width={160}
-                height={52}
-                priority={false}
-                style={{ height: "auto" }}
-                className="w-14 lg:w-[95px] 2xl:w-[120px] h-auto absolute bottom-1 right-1.5 lg:bottom-3.5 lg:right-4 z-10"
-              />
-            </PreFetchLink>
-          ) : (
-            nodeOf(p?.is_care)
-          )}
-          {/* offer */}
-          {p?.is_offer ? (
-            <PreFetchLink prefetch={false} href={"/shop/offer"}>
-              <Image
-                src={"/Offer.svg"}
-                alt="warranty logo"
-                width={80}
-                height={55}
-                priority={false}
-                style={{ height: "auto" }}
-                className={`w-8 sm:w-10 lg:w-[60px] 2xl:w-[80px] h-auto absolute left-1 lg:left-3.5 z-10 ${p?.gift ? "bottom-4.5 lg:bottom-9  border" : "bottom-1 lg:bottom-3.5"}`}
-              />
-            </PreFetchLink>
-          ) : (
-            nodeOf(p?.is_offer)
-          )}
         </div>
-        <div
-          className={`relative rounded-b-xl lg:rounded-b-3xl flex justify-between items-center text-[10px] lg:text-xs xl:text-sm w-full bg-[#DCDEE3] px-2 lg:px-4 h-6 lg:h-10 xl:h-12 text-[#0b666b]`}
-        >
-          {p?.gift ? (
-            <div className="absolute -top-[67%] lg:-top-[62%] 2xl:-top-[63%] rounded-tr-lg lg:rounded-tr-2xl left-0 bg-[#DCDEE3]  text-primary text-[7px] lg:text-[10px] 2xl:text-[11px] font-medium px-1.5 lg:px-2.5 py-0.5 lg:py-1.5 pr-2 lg:pr-4 tracking-wide uppercase">
-              With Amazing Gift
+
+        {/* bottom-left: gift pill, then the TEKZO Care and offer stamps */}
+        {p?.gift || p?.is_offer || p?.is_care ? (
+          <div className="absolute bottom-2 left-2 lg:bottom-3 lg:left-3 z-10 flex flex-col items-start gap-1">
+            {p?.gift ? (
+              <span className="rounded-full bg-secondary text-white text-[7px] lg:text-[10px] 2xl:text-[11px] font-semibold px-2 lg:px-3 py-0.5 lg:py-1 tracking-wide uppercase">With Amazing Gift</span>
+            ) : (
+              nodeOf(p?.gift)
+            )}
+            <div className="flex items-center gap-1 lg:gap-1.5">
+              {p?.is_care ? (
+                <PreFetchLink prefetch={false} href={"/tekzo-care"}>
+                  <Image src={"/product-details/tekzo-care.webp"} alt="warranty logo" width={160} height={52} priority={false} style={{ height: "auto" }} className="w-12 lg:w-[78px] 2xl:w-[92px] h-auto" />
+                </PreFetchLink>
+              ) : (
+                nodeOf(p?.is_care)
+              )}
+              {p?.is_offer ? (
+                <PreFetchLink prefetch={false} href={"/shop/offer"}>
+                  <Image src={"/Offer.svg"} alt="warranty logo" width={80} height={55} priority={false} style={{ height: "auto" }} className="w-7 sm:w-8 lg:w-[46px] 2xl:w-[58px] h-auto" />
+                </PreFetchLink>
+              ) : (
+                nodeOf(p?.is_offer)
+              )}
             </div>
-          ) : (
-            nodeOf(p?.gift)
-          )}
+          </div>
+        ) : null}
 
-          {fromCategory ? (
-            <PreFetchLink prefetch={false} href={`/brands/${requireString(categoryLink).toLowerCase()}`} className="capitalize hover:text-primary">
-              {nodeOf(categoryName)}
-            </PreFetchLink>
-          ) : (
-            nodeOf(fromCategory)
-          )}
+        {/* bottom-right: the card's label (category, or brand/offer name on those pages) in a notch curved into the image panel */}
+        {hasLabel ? (
+          <div className="absolute -bottom-px right-0 z-10 max-w-[55%] rounded-tl-2xl lg:rounded-tl-3xl bg-[#F4F5F6] pl-2.5 pr-2 pt-1.5 pb-1 lg:pl-4 lg:pr-4 lg:pt-2.5 lg:pb-1.5 text-[10px] lg:text-xs xl:text-sm font-medium text-[#0b666b]">
+            <span aria-hidden className="pointer-events-none bg-[radial-gradient(circle_at_0_0,transparent_70.5%,#F4F5F6_71%)] absolute bottom-px right-full size-3 lg:size-5" />
+            {/* truncate here, not on the notch: its overflow:hidden would clip the corner spans */}
+            <span className="block truncate">
+            {fromCategory ? (
+              <PreFetchLink prefetch={false} href={`/brands/${requireString(categoryLink).toLowerCase()}`} className="capitalize hover:text-primary">
+                {nodeOf(categoryName)}
+              </PreFetchLink>
+            ) : (
+              nodeOf(fromCategory)
+            )}
+            {from === "offer" && (
+              <PreFetchLink prefetch={false} href={`/brands/${requireString(offerLink).toLowerCase()}`} className="capitalize hover:text-primary">
+                {nodeOf(offerName)}
+              </PreFetchLink>
+            )}
+            {categoryPageCond ? (
+              <PreFetchLink prefetch={false} href={`/brands/${categoryPageLink}`} className="capitalize hover:text-primary">
+                {nodeOf(categoryPageName)}
+              </PreFetchLink>
+            ) : (
+              nodeOf(categoryPageCond)
+            )}
+            {brandLink ? (
+              <PreFetchLink prefetch={false} href={`/categories/${requireString(brandLink).toLowerCase()}`} className="capitalize hover:text-primary">
+                {nodeOf(brandName)}
+              </PreFetchLink>
+            ) : (
+              nodeOf(brandLink)
+            )}
+            {categoryCond ? (
+              <PreFetchLink prefetch={false} href={`/categories/${categoryLink}`} className={`capitalize hover:text-primary ${from === "flashSale" ? "whitespace-nowrap" : ""}`}>
+                {nodeOf(category)}
+              </PreFetchLink>
+            ) : (
+              nodeOf(categoryCond)
+            )}
+            </span>
+          </div>
+        ) : null}
+      </div>
 
-          {from === "offer" && (
-            <PreFetchLink prefetch={false} href={`/brands/${requireString(offerLink).toLowerCase()}`} className="capitalize hover:text-primary">
-              {nodeOf(offerName)}
-            </PreFetchLink>
-          )}
-
-          {categoryPageCond ? (
-            <PreFetchLink prefetch={false} href={`/brands/${categoryPageLink}`} className="capitalize hover:text-primary">
-              {nodeOf(categoryPageName)}
-            </PreFetchLink>
-          ) : (
-            nodeOf(categoryPageCond)
-          )}
-
-          {brandLink ? (
-            <PreFetchLink prefetch={false} href={`/categories/${requireString(brandLink).toLowerCase()}`} className="capitalize hover:text-primary">
-              {nodeOf(brandName)}
-            </PreFetchLink>
-          ) : (
-            nodeOf(brandLink)
-          )}
-
-          {categoryCond ? (
-            <PreFetchLink
-              prefetch={false}
-              href={`/categories/${categoryLink}`}
-              className={`capitalize hover:text-primary ${from === "flashSale" ? "text-[8px] lg:text-xs xl:text-sm whitespace-nowrap" : ""}`}
-            >
-              {nodeOf(category)}
-            </PreFetchLink>
-          ) : (
-            nodeOf(categoryCond)
-          )}
-
-          {badge ? <span className="bg-primary text-white text-[8px] lg:text-xs px-2 py-px rounded">{nodeOf(badge)}</span> : nodeOf(badge)}
+      {/* Badge, pre-owned brand + quantity, coupon */}
+      {hasStripContent ? (
+        <div className="flex justify-between items-center gap-2 px-2 lg:px-4 pt-2 lg:pt-3 text-[10px] lg:text-xs xl:text-sm text-[#0b666b] min-w-0">
+          {badge ? <span className="bg-primary text-white text-[8px] lg:text-xs px-2 py-px rounded-full">{nodeOf(badge)}</span> : nodeOf(badge)}
 
           {from === "preOwned" && quantity !== undefined && (
-            <div className="flex justify-between items-center  w-full">
+            <div className="flex justify-between items-center w-full">
               <PreFetchLink prefetch={false} href={`/used-device?brand=${brand?.slug}`} className="capitalize hover:text-primary cursor-pointer">
                 {nodeOf(brand?.name)}
               </PreFetchLink>
@@ -329,54 +294,55 @@ const CardMain = ({
             </div>
           )}
 
-          {/* coupon cui */}
           {couponCond ? (
-            <span className={`bg-gray-600/70 text-white px-2 py-0.5 lg:py-1 rounded ${from === "flashSale" ? "text-[6px] lg:text-xs whitespace-nowrap" : "text-[8px] lg:text-xs "}`}>
+            <span className={`bg-gray-800 text-white px-2 py-0.5 lg:py-1 rounded-full ${from === "flashSale" ? "text-[6px] lg:text-xs whitespace-nowrap" : "text-[8px] lg:text-xs"}`}>
               Coupon: Get {nodeOf(rec(p?.coupon)?.amount)} OFF
             </span>
           ) : (
             nodeOf(couponCond)
           )}
         </div>
-      </div>
+      ) : null}
+
       {/* Card content */}
-      <div className="p-1.5 lg:p-2.5 xl:p-4 text-gray-700 relative flex flex-col flex-1 ">
-        <PreFetchLink prefetch={false} className="cursor-pointer flex flex-col flex-1" href={`/${from === "preOwned" ? "used-device" : "product"}/${link}`}>
-          <TitleTag className="text-xs lg:text-base xl:text-xl line-clamp-2 pb-1 lg:pb-2">{nodeOf(name)}</TitleTag>
+      <div className={`px-2 lg:px-4 ${hasStripContent ? "pt-1.5 lg:pt-2" : "pt-2.5 lg:pt-4"} pb-2 lg:pb-4 text-gray-700 relative flex flex-col flex-1`}>
+        <PreFetchLink prefetch={false} className="cursor-pointer flex flex-col flex-1" href={productHref}>
+          {/* margin, not padding: padding inside a line-clamp box shows the top of the hidden 3rd line */}
+          <TitleTag className="text-xs lg:text-base xl:text-lg font-medium text-gray-800 line-clamp-2 mb-1.5 lg:mb-3">{nodeOf(name)}</TitleTag>
 
           {from === "preOwned" && <div className="text-xs md:text-sm text-primary pb-1 lg:pb-2 ">Starting Price</div>}
-          <div className="flex items-center justify-between mt-auto border-t border-gray-300 pt-1  ">
-            <div className="flex items-baseline gap-1 lg:gap-2 2xl:gap-3">
+          <div className="flex items-center justify-between gap-1 mt-auto">
+            <div className="flex items-baseline gap-1 lg:gap-2 2xl:gap-3 min-w-0">
               {from === "preOwned" ? (
-                <span className="font-semibold text-sm lg:text-lg xl:text-[26px] whitespace-nowrap">
+                <span className="font-bold text-gray-900 text-sm lg:text-lg xl:text-2xl whitespace-nowrap">
                   ৳ {localeOpt(rec(priceRange)?.min)} - ৳ {localeOpt(rec(priceRange)?.max)}
                 </span>
               ) : showPreOrderPrice ? (
-                <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">
-                  ৳ {preOrderPrice?.toLocaleString()} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-700">(Booking Money) </span>
+                <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">
+                  ৳ {preOrderPrice?.toLocaleString()} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-600">(Booking Money) </span>
                 </span>
               ) : (
-                <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">৳ {currentPrice?.toLocaleString()}</span>
+                <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">৳ {currentPrice?.toLocaleString()}</span>
               )}
 
               {/* AUDIT_NOTES N16 (preserved): renders a stray "0" when originalPrice is 0 */}
               {originalPriceCond ? (
-                <span className="text-gray-600 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {originalPrice?.toLocaleString()}</span>
+                <span className="text-gray-400 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {originalPrice?.toLocaleString()}</span>
               ) : (
                 nodeOf(originalPriceCond)
               )}
             </div>
             {discountCond ? (
-              <span className="bg-secondary text-white px-1 md:px-2 py-0.5 rounded text-[8px]  md:text-xs font-semibold uppercase tracking-wide whitespace-nowrap">{discountPercentageCalc}% OFF</span>
+              <span className="shrink-0 bg-primary/10 text-primary px-1.5 md:px-2.5 py-0.5 md:py-1 rounded-full text-[8px] md:text-xs font-semibold whitespace-nowrap">{discountPercentageCalc}% OFF</span>
             ) : (
               nodeOf(discountCond)
             )}
           </div>
         </PreFetchLink>
 
-        <div className="h-1.5 lg:h-3 xl:h-4 mt-auto"></div>
+        <div className="h-2 lg:h-3.5 xl:h-4 mt-auto"></div>
         {/* Button row: pill + round action share one fixed height so every card lines up */}
-        <div className="flex items-center gap-1.5 lg:gap-2.5 xl:gap-3">
+        <div className="flex items-center gap-1.5 lg:gap-2.5">
           {from === "preOwned" ? (
             /* Pre-owned: navigate to detail page */
             <PreFetchLink
@@ -387,7 +353,7 @@ const CardMain = ({
             >
               <div className={PILL_INNER}>
                 <span className={isStock ? GRADIENT_TEXT : "text-gray-500"}>{isStock ? "View all Products" : "Out of Stock"}</span>
-                {isStock ? <MdArrowForwardIos className="text-primary shrink-0" /> : nodeOf(isStock)}
+                {isStock ? <MdArrowForwardIos className={PILL_ARROW} /> : nodeOf(isStock)}
               </div>
             </PreFetchLink>
           ) : isPreOrder ? (
@@ -395,7 +361,7 @@ const CardMain = ({
             <PreFetchLink prefetch={false} href={`/product/${link}`} className={`${PILL_OUTER} gradient cursor-pointer`}>
               <div className={PILL_INNER}>
                 <span className={GRADIENT_TEXT}>Pre Order</span>
-                <MdArrowForwardIos className="text-primary shrink-0" />
+                <MdArrowForwardIos className={PILL_ARROW} />
               </div>
             </PreFetchLink>
           ) : (
@@ -412,7 +378,7 @@ const CardMain = ({
                     </>
                   )}
                 </span>
-                <MdArrowForwardIos className="text-primary shrink-0" />
+                <MdArrowForwardIos className={PILL_ARROW} />
               </div>
             </button>
           )}
