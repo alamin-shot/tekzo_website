@@ -14,8 +14,8 @@ const BrandCard = ({ item }: HomeItemProps) => {
   const i = rec(item);
   return (
   <PreFetchLink prefetch={false} href={`/brands/${lowerOpt(i?.slug)}`} aria-label={`${i?.name} home brand`} className="flex flex-col items-center group w-full text-center">
-    {/* Premium Box: crisp white surface, subtle border, gentle shadow and micro-lift on hover */}
-    <div className="w-full aspect-square bg-white border border-gray-200/80 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 shadow-xs group-hover:shadow-md group-hover:border-secondary/40 group-hover:-translate-y-1 transition-all duration-300 ease-out">
+    {/* White box with a subtle border; on hover only the border darkens and the name turns teal */}
+    <div className="w-full aspect-square bg-white border border-gray-200/80 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 shadow-xs group-hover:border-gray-300 transition-colors duration-200">
       <Image
         src={str(i?.primary_logo || i?.logo || i?.secondary_logo || "/placeholder.jpg") ?? ""}
         alt={`${i?.name} brand`}
@@ -25,7 +25,7 @@ const BrandCard = ({ item }: HomeItemProps) => {
         // fills 66% of it; without sizes the browser fetched a 384px file for
         // a ~45px logo on mobile.
         sizes="(max-width: 767px) 16vw, 9vw"
-        className="w-[66%] h-[66%] object-contain group-hover:scale-108 transition-transform duration-300 ease-out"
+        className="w-[66%] h-[66%] object-contain"
       />
     </div>
 

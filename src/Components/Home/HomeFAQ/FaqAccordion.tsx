@@ -45,7 +45,7 @@ export function FaqCard({ index, question, children }: FaqCardProps) {
       >
         <div className="flex items-start gap-3 min-w-0">
           <span
-            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-[transform,background-color,color,box-shadow] duration-300 ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-[scale,rotate,background-color,color,box-shadow] duration-300 ${
               isOpen ? "bg-secondary text-white shadow-sm" : "bg-white/80 text-secondary shadow-xs group-hover:bg-white group-hover:scale-105"
             }`}
           >
@@ -54,7 +54,7 @@ export function FaqCard({ index, question, children }: FaqCardProps) {
           <span className={`text-sm md:text-base font-bold leading-snug transition-colors ${isOpen ? "text-secondary" : "text-gray-900 group-hover:text-secondary"}`}>{question}</span>
         </div>
         <span
-          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ml-1 transition-[transform,background-color,color,box-shadow] duration-300 ${
+          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ml-1 transition-[scale,rotate,background-color,color,box-shadow] duration-300 ${
             isOpen ? "bg-secondary text-white rotate-180 shadow-xs" : "bg-white/70 text-gray-500 group-hover:text-secondary group-hover:bg-white rotate-0 shadow-xs"
           }`}
         >
