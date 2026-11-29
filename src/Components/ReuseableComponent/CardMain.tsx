@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import type { CardMainProps } from "@/types/props/catalog";
 import { useCompareActions } from "@/context/CompareContext";
 import { localeOpt, rec, requireString } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { nodeOf, str } from "@/lib/render";
 import PreFetchLink from "./CustomUIComponent/PreFetchLink";
 
@@ -351,7 +352,10 @@ const CardMain = ({
             <div className="flex items-baseline gap-1 lg:gap-2 2xl:gap-3">
               {from === "preOwned" ? (
                 <span className="font-semibold text-sm lg:text-lg xl:text-[26px] whitespace-nowrap">
-                  ৳ {localeOpt(rec(priceRange)?.min)} - ৳ {localeOpt(rec(priceRange)?.max)}
+                  {/* One price when every listing costs the same ("৳ 23,500", not "৳ 23,500 - ৳ 23,500") */}
+                  {Number(rec(priceRange)?.min) === Number(rec(priceRange)?.max)
+                    ? taka(rec(priceRange)?.min)
+                    : `${taka(rec(priceRange)?.min)} - ${taka(rec(priceRange)?.max)}`}
                 </span>
               ) : showPreOrderPrice ? (
                 <span className="font-semibold text-sm lg:text-2xl 2xl:text-[26px] whitespace-nowrap">
