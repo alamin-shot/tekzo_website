@@ -19,9 +19,11 @@ const CartModal = dynamic(() => import("./CartModal"), { ssr: false });
 
 // One height for the whole button row (pill + round action) at every breakpoint.
 const ROW_HEIGHT = "h-8 lg:h-11 xl:h-13 2xl:h-14";
-const PILL_OUTER = `${ROW_HEIGHT} flex-1 min-w-0 block rounded-full overflow-hidden p-px xl:p-[1.5px]`;
-const PILL_INNER = "h-full bg-white rounded-full flex items-center justify-center gap-1 lg:gap-2 px-2 text-[11px] lg:text-sm 2xl:text-lg font-semibold whitespace-nowrap";
-const GRADIENT_TEXT = "bg-linear-to-r from-secondary to-primary bg-clip-text text-transparent truncate";
+// Secondary action: a quiet outline button beside the solid "Buy".
+const PILL_OUTER = `${ROW_HEIGHT} flex-1 min-w-0 block rounded-xl xl:rounded-2xl border border-gray-300 bg-white text-gray-800 transition-colors hover:border-secondary hover:text-secondary`;
+const PILL_INNER = "h-full flex items-center justify-center gap-1 lg:gap-1.5 px-2 text-[11px] lg:text-sm 2xl:text-base font-semibold whitespace-nowrap";
+const GRADIENT_TEXT = "truncate";
+const PILL_ARROW = "shrink-0 text-[9px] lg:text-[11px] opacity-60";
 
 const CardMain = ({
   name,
@@ -129,9 +131,11 @@ const CardMain = ({
   const calculateDiscount = (original: number, current: number) => {
     if (!original || !current || original <= current) return null;
 
-    const discount = ((original - current) / original) * 100;
+    // Whole percent ("56% OFF" reads faster than "56.31% OFF"); a discount
+    // that rounds to 0 shows no badge.
+    const discount = Math.round(((original - current) / original) * 100);
 
-    return discount.toFixed(2);
+    return discount > 0 ? String(discount) : null;
   };
 
   const discountPercentageCalc = calculateDiscount(originalPrice, currentPrice);
@@ -161,7 +165,7 @@ const CardMain = ({
             width={120}
             height={39}
             priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
+            className="w-10 lg:w-[68px] 2xl:w-[84px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
           />
         ) : (
           nodeOf(p?.official_warranty)
@@ -174,13 +178,13 @@ const CardMain = ({
             width={120}
             height={39}
             priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
+            className="w-10 lg:w-[68px] 2xl:w-[84px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
           />
         ) : (
           nodeOf(p?.is_unofficial)
         )}
         {p?.is_chinese ? (
-          <Image src={"/Chinese.svg"} alt="warranty logo" width={120} height={45} priority={false} className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10" />
+          <Image src={"/Chinese.svg"} alt="warranty logo" width={120} height={45} priority={false} className="w-10 lg:w-[68px] 2xl:w-[84px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10" />
         ) : (
           nodeOf(p?.is_chinese)
         )}
@@ -191,7 +195,7 @@ const CardMain = ({
             width={120}
             height={39}
             priority={false}
-            className="w-11 lg:w-[80px] 2xl:w-[100px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
+            className="w-10 lg:w-[68px] 2xl:w-[84px] absolute top-1.5 right-1.5 lg:top-4 lg:right-4 z-10"
           />
         ) : (
           nodeOf(p?.is_refurbished)
@@ -239,7 +243,7 @@ const CardMain = ({
                 width={120}
                 height={39}
                 priority={false}
-                className="w-14 lg:w-[95px] 2xl:w-[120px] absolute bottom-1 right-1.5 lg:bottom-3.5 lg:right-4 z-10"
+                className="w-12 lg:w-[76px] 2xl:w-[92px] absolute bottom-1 right-1.5 lg:bottom-3.5 lg:right-4 z-10"
               />
             </PreFetchLink>
           ) : (
@@ -254,7 +258,7 @@ const CardMain = ({
                 width={80}
                 height={55}
                 priority={false}
-                className={`w-8 sm:w-10 lg:w-[60px] 2xl:w-[80px] absolute left-1 lg:left-3.5 z-10 ${p?.gift ? "bottom-4.5 lg:bottom-9  border" : "bottom-1 lg:bottom-3.5"}`}
+                className={`w-7 sm:w-8 lg:w-[46px] 2xl:w-[60px] absolute left-1 lg:left-3.5 z-10 ${p?.gift ? "bottom-4.5 lg:bottom-9  border" : "bottom-1 lg:bottom-3.5"}`}
               />
             </PreFetchLink>
           ) : (
@@ -364,10 +368,10 @@ const CardMain = ({
                 nodeOf(originalPriceCond)
               )}
             </div>
-            {discountCond ? (
-              <span className="bg-secondary text-white px-1 md:px-2 py-0.5 rounded text-[8px]  md:text-xs font-semibold uppercase tracking-wide whitespace-nowrap">{discountPercentageCalc}% OFF</span>
+            {discountCond && discountPercentageCalc ? (
+              <span className="bg-primary text-white px-1 md:px-2 py-0.5 rounded text-[8px] md:text-xs font-semibold uppercase tracking-wide whitespace-nowrap">{discountPercentageCalc}% OFF</span>
             ) : (
-              nodeOf(discountCond)
+              nodeOf(discountCond && discountPercentageCalc)
             )}
           </div>
         </PreFetchLink>
@@ -381,36 +385,28 @@ const CardMain = ({
               prefetch={false}
               href={isStock ? `/used-device/${link}` : "#"}
               {...preOwnedLinkAttrs}
-              className={`${PILL_OUTER} ${isStock ? "gradient cursor-pointer" : "bg-gray-300 cursor-not-allowed"}`}
+              className={`${PILL_OUTER} ${isStock ? "cursor-pointer" : "bg-gray-100 cursor-not-allowed"}`}
             >
               <div className={PILL_INNER}>
                 <span className={isStock ? GRADIENT_TEXT : "text-gray-500"}>{isStock ? "View all Products" : "Out of Stock"}</span>
-                {isStock ? <MdArrowForwardIos className="text-primary shrink-0" /> : nodeOf(isStock)}
+                {isStock ? <MdArrowForwardIos className={PILL_ARROW} /> : nodeOf(isStock)}
               </div>
             </PreFetchLink>
           ) : isPreOrder ? (
             /* Pre-order product: link to product details */
-            <PreFetchLink prefetch={false} href={`/product/${link}`} className={`${PILL_OUTER} gradient cursor-pointer`}>
+            <PreFetchLink prefetch={false} href={`/product/${link}`} className={`${PILL_OUTER} cursor-pointer`}>
               <div className={PILL_INNER}>
                 <span className={GRADIENT_TEXT}>Pre Order</span>
-                <MdArrowForwardIos className="text-primary shrink-0" />
+                <MdArrowForwardIos className={PILL_ARROW} />
               </div>
             </PreFetchLink>
           ) : (
             /* Standard product: add to compare, then go to /compare */
-            <button type="button" onClick={handleCompare} disabled={isComparing} className={`${PILL_OUTER} gradient cursor-pointer`}>
+            <button type="button" onClick={handleCompare} disabled={isComparing} className={`${PILL_OUTER} cursor-pointer`}>
               <div className={PILL_INNER}>
-                {/* Short label on narrow cards (mobile), full label from lg up */}
-                <span className={GRADIENT_TEXT}>
-                  {isComparing ? (
-                    "Adding..."
-                  ) : (
-                    <>
-                      <span className="hidden lg:inline">Add to </span>Compare
-                    </>
-                  )}
-                </span>
-                <MdArrowForwardIos className="text-primary shrink-0" />
+                {/* "Compare" fits every card width ("Add to Compare" was cut off) */}
+                <span className={GRADIENT_TEXT}>{isComparing ? "Adding..." : "Compare"}</span>
+                <MdArrowForwardIos className={PILL_ARROW} />
               </div>
             </button>
           )}
@@ -423,7 +419,7 @@ const CardMain = ({
             disabled={cardStockOut}
             aria-disabled={cardStockOut}
             aria-label={cardStockOut ? `${name} is stock out` : `Buy ${name}`}
-            className={`${ROW_HEIGHT} shrink-0 rounded-full flex items-center justify-center gap-1.5 lg:gap-2 text-xs lg:text-base 2xl:text-lg font-semibold whitespace-nowrap ${cardStockOut ? "px-3 lg:px-5 xl:px-6 bg-gray-300 text-gray-600 cursor-not-allowed" : "px-4 lg:px-7 xl:px-9 text-white gradient cursor-pointer shadow-sm hover:brightness-110 hover:shadow-md"}`}
+            className={`${ROW_HEIGHT} shrink-0 rounded-xl xl:rounded-2xl flex items-center justify-center gap-1.5 lg:gap-2 text-xs lg:text-base 2xl:text-lg font-semibold whitespace-nowrap ${cardStockOut ? "px-3 lg:px-5 xl:px-6 bg-gray-300 text-gray-600 cursor-not-allowed" : "px-4 lg:px-7 xl:px-9 text-white bg-secondary cursor-pointer transition-colors hover:bg-[#0b666b]"}`}
           >
             <span>{cardStockOut ? "Stock Out" : "Buy"}</span>
             {!cardStockOut && <ShoppingBag className="size-3.5 lg:size-5 2xl:size-6" strokeWidth={2.25} />}
