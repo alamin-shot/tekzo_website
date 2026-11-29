@@ -18,8 +18,6 @@ function Modal({ news: entry, onClose }: NewsHomeModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showScrollIndicator, setShowScrollIndicator] = useState(false);
 
-  if (!news) return null;
-
   const checkScroll = () => {
     const el = scrollRef.current;
     if (el) {
@@ -29,15 +27,19 @@ function Modal({ news: entry, onClose }: NewsHomeModalProps) {
     }
   };
 
+  // Hooks must run on every render, so this sits above the early return below.
   useEffect(() => {
-    checkScroll();
+    const frame = requestAnimationFrame(checkScroll);
     const timeout = setTimeout(checkScroll, 500);
     window.addEventListener("resize", checkScroll);
     return () => {
       window.removeEventListener("resize", checkScroll);
+      cancelAnimationFrame(frame);
       clearTimeout(timeout);
     };
   }, [entry]);
+
+  if (!news) return null;
 
   return (
     <motion.div
