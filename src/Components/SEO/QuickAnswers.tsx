@@ -38,7 +38,7 @@ export default function QuickAnswers({ title, items = [], sources = [], quote, p
   };
 
   return (
-    <section aria-labelledby="quick-answers-title" className="my-6 lg:my-10 rounded-2xl lg:rounded-[32px] bg-[#F3F2F7] p-5 md:p-8 lg:p-10">
+    <section aria-labelledby="quick-answers-title" className="my-6 lg:my-10 rounded-2xl lg:rounded-[20px] bg-[#F3F2F7] p-5 md:p-8 lg:p-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <h2 id="quick-answers-title" className="text-lg md:text-2xl font-bold text-gray-900 mb-4 lg:mb-6">

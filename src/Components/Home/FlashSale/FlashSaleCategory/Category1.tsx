@@ -24,7 +24,7 @@ const Category1 = ({ slidersData }: HomeSectionProps) => {
           <SwiperSlide key={index} className="!h-auto flex">
             <Link prefetch={false} href={str(card.url) ?? ""} className="relative w-full h-full flex flex-col">
               <div className="relative w-full h-full grow">
-                <Image src={str(card.image) ?? ""} alt={str(card.heading) ?? ""} className="w-full h-full object-cover rounded-2xl md:rounded-[40px]" width={4000} height={3000} />
+                <Image src={str(card.image) ?? ""} alt={str(card.heading) ?? ""} className="w-full h-full object-cover rounded-2xl md:rounded-[20px]" width={4000} height={3000} />
               </div>
             </Link>
           </SwiperSlide>

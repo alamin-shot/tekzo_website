@@ -73,7 +73,7 @@ const ProductReview = ({ initialData }: ProductReviewProps) => {
   const maxStarCount = Math.max(...valuesOf(stars).map(Number), 1);
 
   return (
-    <div className="text-gray-800 rounded-[32px] bg-2 overflow-hidden">
+    <div className="text-gray-800 rounded-[20px] bg-2 overflow-hidden">
       {/* TOP SUMMARY CARD */}
       <div className="p-4  ">
         <div className="bg-white p-4 lg:p-8 rounded-[26px] flex flex-col md:flex-row justify-between items-center shadow-sm border border-gray-100 ">

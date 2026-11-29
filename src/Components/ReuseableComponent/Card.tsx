@@ -54,7 +54,7 @@ const Card = ({
         className="w-full"
       ></Image>
       {/* card bg shape */}
-      <div className="absolute top-3 right-3 lg:top-5 lg:right-5 bg-gray-300/50 w-[50%] aspect-square rounded-xl lg:rounded-[40px] rounded-tr-2xl lg:rounded-tr-3xl"></div>
+      <div className="absolute top-3 right-3 lg:top-5 lg:right-5 bg-gray-300/50 w-[50%] aspect-square rounded-xl lg:rounded-[20px] rounded-tr-2xl lg:rounded-tr-3xl"></div>
       <Link
         href={`/categories/${categoryLink}`}
         className="absolute top-1 md:top-4 left-2 md:left-4 lg:left-5 text-gray-500 capitalize text-[9px] md:text-xs xl:text-sm hover:text-primary"

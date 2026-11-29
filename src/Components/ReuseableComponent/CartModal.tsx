@@ -326,7 +326,7 @@ export default function CartModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[45px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[78vh] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide"
+            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[20px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[78vh] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide"
             onClick={(e) => e.stopPropagation()}
           >
             <button

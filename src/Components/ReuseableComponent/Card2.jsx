@@ -40,7 +40,7 @@ const Card2 = ({
         height={3000}
       ></Image>
       {/* card bg shape */}
-      <div className="absolute top-4 right-4 lg:right-5 bg-gray-300/50 w-[50%] aspect-square rounded-3xl lg:rounded-[40px] rounded-tr-2xl lg:rounded-tr-3xl"></div>
+      <div className="absolute top-4 right-4 lg:right-5 bg-gray-300/50 w-[50%] aspect-square rounded-3xl lg:rounded-[20px] rounded-tr-2xl lg:rounded-tr-3xl"></div>
       <p className="absolute top-2 md:top-4 left-2 md:left-4 lg:left-5 text-gray-500 capitalize text-[9px] md:text-xs xl:text-sm">
         {category}
       </p>

@@ -12,7 +12,7 @@ const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 const LoginPageAnimation = ({ children, title }: LoginPageAnimationProps) => {
   return (
-    <div className="bg-dark rounded-3xl lg:rounded-[40px] lg:w-full px-4 pt-4 lg:pt-15 mt-6 lg:mt-0">
+    <div className="bg-dark rounded-3xl lg:rounded-[20px] lg:w-full px-4 pt-4 lg:pt-15 mt-6 lg:mt-0">
       {children}
       <h3 className="text-2xl lg:text-3xl text-gray-500 py-10 text-center capitalize">
         {title} Your Account

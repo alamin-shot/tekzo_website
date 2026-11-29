@@ -128,7 +128,7 @@ export default async function DiscoveryPage() {
       <Banner image={"/all-product-banner.webp"} title={"careers"} />
       <main className="min-h-screen my-mt">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-secondary/10 via-primary/5 to-secondary/10 py-16 lg:py-24 rounded-3xl lg:rounded-[40px]">
+        <section className="bg-gradient-to-br from-secondary/10 via-primary/5 to-secondary/10 py-16 lg:py-24 rounded-3xl lg:rounded-[20px]">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
               Discover the{" "}
@@ -240,7 +240,7 @@ export default async function DiscoveryPage() {
         </section>
 
         {/* TEKZO Care Section */}
-        <section className="py-12 lg:py-20 rounded-3xl lg:rounded-[40px]">
+        <section className="py-12 lg:py-20 rounded-3xl lg:rounded-[20px]">
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Section Header */}
@@ -475,7 +475,7 @@ export default async function DiscoveryPage() {
         </section>
 
         {/* Contact Us Section */}
-        <section className="py-12 lg:py-20 rounded-3xl lg:rounded-[40px]">
+        <section className="py-12 lg:py-20 rounded-3xl lg:rounded-[20px]">
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Section Header */}
@@ -607,7 +607,7 @@ export default async function DiscoveryPage() {
         </section>
 
         {/* Bottom CTA Banner */}
-        <section className="py-12 lg:py-16 mt-12 lg:mt-16 bg-gradient-to-tl lg:bg-gradient-to-r from-primary lg:from-secondary lg:via-primary to-secondary rounded-3xl lg:rounded-[40px]">
+        <section className="py-12 lg:py-16 mt-12 lg:mt-16 bg-gradient-to-tl lg:bg-gradient-to-r from-primary lg:from-secondary lg:via-primary to-secondary rounded-3xl lg:rounded-[20px]">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Experience the TEKZO Difference

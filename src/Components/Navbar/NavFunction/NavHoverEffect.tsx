@@ -46,7 +46,7 @@ const NavHoverEffect = ({ children, title, categories, brands }: NavHoverEffectP
               ${isHovered ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto" : "opacity-0 translate-y-12 scale-90 invisible pointer-events-none"}`}
       >
         {/* Modal Box with  */}
-        <div className="bg-gray-50 h-[50vh] border border-gray-100  rounded-[40px] overflow-auto w-full scrollbar mb-0.5">
+        <div className="bg-gray-50 h-[50vh] border border-gray-100  rounded-[20px] overflow-auto w-full scrollbar mb-0.5">
           <div className="px-2 md:px-3 lg:px-[2%] xl:px-[3%] pt-8 text-center mb-4 lg:mb-6 xl:mb-8 md:mb-6">
             <ModalBox title={title} setIsHovered={setIsHovered} categories={categories} brands={brands}></ModalBox>
           </div>

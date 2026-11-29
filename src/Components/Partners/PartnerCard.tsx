@@ -65,7 +65,7 @@ const PartnerCard = () => {
           {partnerData.map((item, index) => (
             <div
               key={index}
-              className={`relative bg-dark rounded-3xl lg:rounded-[40px] p-2 lg:p-12 pt-12 pb-6 lg:pt-16 flex flex-col items-center justify-between transition-all duration-300 hover:shadow-xl ${
+              className={`relative bg-dark rounded-3xl lg:rounded-[20px] p-2 lg:p-12 pt-12 pb-6 lg:pt-16 flex flex-col items-center justify-between transition-all duration-300 hover:shadow-xl ${
                 index >= 3
                   ? "lg:translate-x-1/2"
                   : "" /* Centers the bottom two on desktop */

@@ -6,6 +6,13 @@
   --color-primary: #e55a40;
   --color-secondary: #0e7a80;
   --color-dark: #f3f2f7;
+  /* Tighter corner scale (defaults: 0.75 / 1 / 1.5 / 2rem). Large radii on
+     every card and banner read soft and generic; these keep the rounded
+     feel but give the layout some edges. */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+  --radius-4xl: 1.25rem;
   --font-sans: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-switzer: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-bornomala: var(--font-bornomala), var(--font-switzer), sans-serif;

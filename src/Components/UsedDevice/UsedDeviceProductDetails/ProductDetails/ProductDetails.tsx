@@ -289,7 +289,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
           </div>
           <div className="bg-[#E7E9EB] my-rounded-b  pb-5 lg:pb-0 overflow-hidden grid grid-cols-1 lg:grid-cols-3  ">
             {/* LEFT SIDE: Product Info */}
-            <div className="  rounded-bl-[40px] bg-dark px-4 lg:px-8  space-y-3  order-2 lg:order-1 my-rounded-b">
+            <div className="  rounded-bl-[20px] bg-dark px-4 lg:px-8  space-y-3  order-2 lg:order-1 my-rounded-b">
               <h1 className="text-3xl text-gray-800">{nodeOf(pd?.product_name)}</h1>
               <p className="text-sm text-gray-500 leading-relaxed">{nodeOf(pd?.headline)}</p>
 
@@ -531,7 +531,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
             </div>
 
             {/* RIGHT SIDE: VARIANTS */}
-            <div className="order-3 flex flex-col gap-3 pt-4 lg:pt-0 lg:pb-5 px-4 lg:px-8 lg:bg-dark rounded-br-[40px] lg:rounded-br-none">
+            <div className="order-3 flex flex-col gap-3 pt-4 lg:pt-0 lg:pb-5 px-4 lg:px-8 lg:bg-dark rounded-br-[20px] lg:rounded-br-none">
               <div className="bg-[#E7E9EB] h-[300px] 2xl:min-h-[360px] z-10 rounded-[20px] p-4 lg:p-3 2xl:p-6 hidden lg:flex flex-col gap-2.5">
                 {/* Header: Label and Logo / Icon for Variants */}
                 <div className="flex items-center justify-between gap-2.5 shrink-0 pb-2 border-b border-slate-300/70">
@@ -684,7 +684,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
           {/* <UsedDetailsFooter
             productDetails={productDetails}
           ></UsedDetailsFooter> */}
-          <div className="hidden lg:flex flex-col gap-6 py-4 bg-dark p-4 lg:p-8 rounded-b-[40px]">
+          <div className="hidden lg:flex flex-col gap-6 py-4 bg-dark p-4 lg:p-8 rounded-b-[20px]">
             <div className="hidden lg:flex items-stretch gap-3">
               <div className="w-[31%]">
                 <TekzoCareCard careData={pd?.cares} selectedVariant={careVariant} selectedCare={selectedCare} onCareSelect={handleCareSelect} productDetail={productDetails} />

@@ -81,7 +81,7 @@ export default function SearchModalOverlay({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed lg:absolute top-0 left-0 right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 w-screen lg:w-[80%] h-screen lg:h-[calc(94vh-40px)] bg-dark lg:shadow-2xl lg:rounded-[50px] z-[2900] overflow-hidden flex flex-col overscroll-contain"
+            className="fixed lg:absolute top-0 left-0 right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 w-screen lg:w-[80%] h-screen lg:h-[calc(94vh-40px)] bg-dark lg:shadow-2xl lg:rounded-[20px] z-[2900] overflow-hidden flex flex-col overscroll-contain"
           >
             <div className="flex-1 overflow-y-auto overflow-x-hidden bg-dark mt-17 lg:mt-17 mb-[150px] lg:mb-6 overscroll-contain">
               <div className="px-4 lg:px-6">

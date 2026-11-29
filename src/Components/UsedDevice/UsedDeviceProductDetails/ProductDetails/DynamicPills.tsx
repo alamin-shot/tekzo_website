@@ -25,7 +25,7 @@ export default function DynamicPills({ productDetails }: ProductDetailsProp) {
   return (
     <div className="w-full ">
       {/* Header Section */}
-      <div className="bg-white lg:bg-[#E7E9EB] pt-4 lg:p-10 lg:pb-1 rounded-b-[16px] lg:rounded-b-[40px] lg:mb-4">
+      <div className="bg-white lg:bg-[#E7E9EB] pt-4 lg:p-10 lg:pb-1 rounded-b-[16px] lg:rounded-b-[20px] lg:mb-4">
         {nodeOf(pd?.videos && (
           <ProductVideo productDetails={productDetails}></ProductVideo>
         ))}

@@ -96,7 +96,7 @@ export default function AboutHeading() {
             />
 
             {/* CEO INFO OVERLAY */}
-            <div className="absolute bottom-0 right-0 left-0 p-3 lg:p-6 rounded-[2rem] rounded-t-none bg-black/40 backdrop-blur-md border border-white/20 text-center text-white">
+            <div className="absolute bottom-0 right-0 left-0 p-3 lg:p-6 rounded-[20px] rounded-t-none bg-black/40 backdrop-blur-md border border-white/20 text-center text-white">
               <h3 className="text-2xl font-bold tracking-tight">
                 Atick Hasan Sajib
               </h3>

@@ -43,7 +43,7 @@ export default function BrandAuthentication() {
         </div>
 
         {/* Right Certificates Column */}
-        <div className="bg-dark rounded-3xl lg:rounded-[40px] p-8 lg:p-12 max-w-xl">
+        <div className="bg-dark rounded-3xl lg:rounded-[20px] p-8 lg:p-12 max-w-xl">
           <div className="grid grid-cols-2 gap-4">
             {/* Top Left Certificate */}
             <div className="shadow-sm rounded-sm transform hover:scale-105 transition-transform duration-300">

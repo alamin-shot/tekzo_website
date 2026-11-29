@@ -15,7 +15,7 @@ export default function KeyFeatures({ productDetails }: ProductDetailsProp) {
           }}
         ></div>
       ) : (
-        <div className="bg-1 rounded-xl lg:rounded-[40px] py-15 text-center text-gray-600">
+        <div className="bg-1 rounded-xl lg:rounded-[20px] py-15 text-center text-gray-600">
           No Key Features available
         </div>
       )}

@@ -28,7 +28,7 @@ export default function TekzoCareAbout() {
         {/* ── LEFT SIDE: MODERN GEOMETRIC IMAGE COMPOSITION ── */}
         <div className="lg:col-span-5 relative flex justify-center aspect-3/4 lg:aspect-3/4 2xl:aspect-square">
           {/* Main Image Frame with sleek overlapping borders */}
-          <div className="relative z-10 w-full rounded-3xl lg:rounded-[40px] overflow-hidden shadow-xl group">
+          <div className="relative z-10 w-full rounded-3xl lg:rounded-[20px] overflow-hidden shadow-xl group">
             <Image
               src="/tekzo-care/mobile-repairing-technician.png" // Replace with your actual asset path
               alt="Tekzo Care professional technician repairing a smartphone"

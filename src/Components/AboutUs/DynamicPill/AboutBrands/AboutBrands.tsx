@@ -48,10 +48,10 @@ export default function AboutBrands() {
           </div>
 
           {/* Banner Image with Rounded Corners and Border Decor */}
-          <div className="relative w-full h-full rounded-[40px]">
+          <div className="relative w-full h-full rounded-[20px]">
             <Image src={brand.bannerSrc} alt={`${brand.title} banner`} width={4000} height={3000} className="w-full" />
             {/* Decorative white corner lines (Optional) */}
-            <div className="absolute inset-4 border border-white/20 rounded-[30px] pointer-events-none" />
+            <div className="absolute inset-4 border border-white/20 rounded-[20px] pointer-events-none" />
           </div>
 
           {/* Logo Alignment */}

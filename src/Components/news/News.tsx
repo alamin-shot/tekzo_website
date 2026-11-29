@@ -82,7 +82,7 @@ function Modal({ news: entry, index, onClose, totalCount }: NewsModalProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 40 }}
         transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
-        className="pb-20 lg:pb-0 bg-white w-full sm:max-w-2xl lg:max-w-4xl lg:rounded-[40px] flex flex-col shadow-2xl overflow-hidden relative h-screen sm:h-[80vh]  "
+        className="pb-20 lg:pb-0 bg-white w-full sm:max-w-2xl lg:max-w-4xl lg:rounded-[20px] flex flex-col shadow-2xl overflow-hidden relative h-screen sm:h-[80vh]  "
         onClick={(e) => e.stopPropagation()}
       >
         <button

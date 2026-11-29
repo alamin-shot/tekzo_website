@@ -38,12 +38,12 @@ const HomeBanner = ({ slidersData }: HomeBannerProps) => {
             <PreFetchLink
               prefetch={false}
               href={str(h?.url) ?? ""}
-              className="block w-full h-[150px] md:h-[300px] xl:h-[520px] rounded-2xl lg:rounded-[40px] overflow-hidden [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
+              className="block w-full h-[150px] md:h-[300px] xl:h-[520px] rounded-2xl lg:rounded-[20px] overflow-hidden [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
             >
               {isVideo(h?.image) ? (
                 <video
                   src={str(h?.image)}
-                  className="w-full h-full object-cover rounded-2xl lg:rounded-[40px]"
+                  className="w-full h-full object-cover rounded-2xl lg:rounded-[20px]"
                   autoPlay
                   muted
                   loop
@@ -54,7 +54,7 @@ const HomeBanner = ({ slidersData }: HomeBannerProps) => {
                 <Image
                   src={str(h?.image) || "/placeholder.jpg"}
                   alt={str(h?.heading) || "banner image"}
-                  className="w-full h-full object-cover rounded-2xl lg:rounded-[40px]"
+                  className="w-full h-full object-cover rounded-2xl lg:rounded-[20px]"
                   height={450}
                   width={1200}
                   sizes="(max-width: 768px) 100vw, 1200px"

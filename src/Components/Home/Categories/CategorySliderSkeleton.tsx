@@ -4,7 +4,7 @@ export default function CategorySliderSkeleton() {
       {[1, 2, 3].map((index) => (
         <div
           key={index}
-          className={`animate-pulse bg-gray-200 rounded-2xl lg:rounded-[40px] aspect-[3.8/2] w-full overflow-hidden ${index === 3 ? "hidden lg:block" : "block"}`}
+          className={`animate-pulse bg-gray-200 rounded-2xl lg:rounded-[20px] aspect-[3.8/2] w-full overflow-hidden ${index === 3 ? "hidden lg:block" : "block"}`}
         ></div>
       ))}
     </div>

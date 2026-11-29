@@ -107,10 +107,10 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 lg: dp">
           <div className="lg:col-span-4 flex flex-col gap-6">
             {/* Location Card */}
-            <div className="bg-white p-6 lg:p-10 h-full rounded-3xl lg:rounded-[40px] shadow-sm border border-gray-100 group hover:border-orange-200 transition-colors relative overflow-hidden">
+            <div className="bg-white p-6 lg:p-10 h-full rounded-3xl lg:rounded-[20px] shadow-sm border border-gray-100 group hover:border-orange-200 transition-colors relative overflow-hidden">
               <FiMapPin className="absolute -right-12 -top-12 text-black/4 text-[240px] transition-transform duration-1000 group-hover:rotate-30" />
               <div className="flex items-center gap-4 mb-10 text-orange-700">
-                <div className="p-4 bg-orange-50 rounded-3xl lg:rounded-[40px] group-hover:bg-orange-700 group-hover:text-white transition-all duration-500">
+                <div className="p-4 bg-orange-50 rounded-3xl lg:rounded-[20px] group-hover:bg-orange-700 group-hover:text-white transition-all duration-500">
                   <FiMapPin size={24} />
                 </div>
                 <span className="font-bold uppercase tracking-[0.2em] text-[10px]">
@@ -133,11 +133,11 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
             </div>
 
             {/* Hours Card */}
-            <div className="bg-[#1D1D1F] text-white p-6 lg:p-10  h-full rounded-3xl lg:rounded-[40px] relative overflow-hidden group">
+            <div className="bg-[#1D1D1F] text-white p-6 lg:p-10  h-full rounded-3xl lg:rounded-[20px] relative overflow-hidden group">
               <FiClock className="absolute -right-12 -top-12 text-white/4 text-[240px] transition-transform duration-1000 group-hover:rotate-30" />
               <div className="relative z-10">
                 <div className="flex items-center gap-4 mb-10 text-orange-400">
-                  <div className="p-4 bg-white/10 rounded-3xl lg:rounded-[40px]">
+                  <div className="p-4 bg-white/10 rounded-3xl lg:rounded-[20px]">
                     <FiClock size={24} />
                   </div>
                   <span className="font-bold uppercase tracking-[0.2em] text-[10px]">
@@ -155,7 +155,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
           </div>
 
           {/* Services + Contact Card */}
-          <div className="lg:col-span-8 p-6 lg:p-10 lg:p-16 bg-white rounded-3xl lg:rounded-[40px] border border-gray-100 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-8 p-6 lg:p-10 lg:p-16 bg-white rounded-3xl lg:rounded-[20px] border border-gray-100 shadow-sm flex flex-col justify-between relative overflow-hidden">
             <div className="relative z-10">
               <h3 className="text-3xl lg:text-4xl font-extrabold mb-14 tracking-tight">
                 Premium Experience
@@ -210,7 +210,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
           <section className="mb-10 lg:mb-15 space-y-4 lg:space-y-6">
             {/* Main image */}
             {nodeOf(mainImage && (
-              <div className="relative w-full h-[200px] md:h-[600px] overflow-hidden rounded-3xl lg:rounded-[40px] group bg-gray-200">
+              <div className="relative w-full h-[200px] md:h-[600px] overflow-hidden rounded-3xl lg:rounded-[20px] group bg-gray-200">
                 <Image
                   src={str(mainImage) ?? ""}
                   alt={str(outlet.name) ?? ""}
@@ -229,7 +229,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
                 {mapList(galleryImages, (img, i) => (
                   <div
                     key={keyFrom(fieldsOf(img).id ?? i)}
-                    className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl lg:rounded-[40px] group bg-gray-100 border border-gray-50 shadow-sm"
+                    className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl lg:rounded-[20px] group bg-gray-100 border border-gray-50 shadow-sm"
                   >
                     <Image
                       src={str(fieldsOf(img).image_url) ?? ""}
@@ -255,7 +255,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
         ))}
         {/* Map */}
         {nodeOf(outlet.google_map_url && (
-          <div className="mb-16 h-auto md:h-[650px] w-full rounded-3xl lg:rounded-[40px] overflow-hidden">
+          <div className="mb-16 h-auto md:h-[650px] w-full rounded-3xl lg:rounded-[20px] overflow-hidden">
             <iframe
               src={`https://maps.google.com/maps?q=${encodeURIComponent(String(outlet.address))}&output=embed`}
               className="w-full h-[400px] md:h-full"

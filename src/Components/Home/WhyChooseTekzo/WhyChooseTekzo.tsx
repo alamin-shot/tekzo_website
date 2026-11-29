@@ -107,13 +107,13 @@ export default function WhyChooseTekzo() {
               return (
                 <div
                   key={index}
-                  className={`flex-1 bg-gradient-to-br ${benefit.gradient} rounded-[40px] p-8 
+                  className={`flex-1 bg-gradient-to-br ${benefit.gradient} rounded-[20px] p-8 
                            flex flex-col items-center justify-center text-center
                            shadow-xs hover:shadow-md 
                            transition-all duration-300 group`}
                 >
                   <div
-                    className={`w-16 h-16 ${benefit.iconBg} ${benefit.iconColor} rounded-[40px] 
+                    className={`w-16 h-16 ${benefit.iconBg} ${benefit.iconColor} rounded-[20px] 
                              flex items-center justify-center mb-5 shrink-0 
                              group-hover:scale-110 transition-transform duration-300 shadow-sm bg-white/80`}
                   >

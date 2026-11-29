@@ -57,7 +57,7 @@ export default function OurJourney() {
               </div>
 
               {/* Description Box */}
-              <div className="bg-dark border border-gray-100 p-6 md:p-8 rounded-[2rem] shadow-xs">
+              <div className="bg-dark border border-gray-100 p-6 md:p-8 rounded-[20px] shadow-xs">
                 <p className="text-gray-800 text-sm lg:text-base leading-relaxed font-medium">
                   {item.description}
                 </p>

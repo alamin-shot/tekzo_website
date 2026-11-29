@@ -25,11 +25,11 @@ const Banner = ({ image, title, hideImageOnMobile = false, h1 }: BannerProps) =>
       <SearchBar />
 
       <div className={`${hideImageOnMobile ? "hidden lg:block " : ""}relative`}>
-        <div className="h-30 md:h-40 xl:h-65 rounded-2xl lg:rounded-[40px] overflow-hidden">
+        <div className="h-30 md:h-40 xl:h-65 rounded-2xl lg:rounded-[20px] overflow-hidden">
           <Image
             src={str(image) || "/placeholder.jpg"}
             alt={str(title) ?? ""}
-            className="w-full h-full object-cover rounded-2xl lg:rounded-[40px] "
+            className="w-full h-full object-cover rounded-2xl lg:rounded-[20px] "
             height={300}
             width={1600}
             sizes="100vw"

@@ -12,7 +12,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 
 export default function SwiperSliderHome({ children }: SliderProps) {
   return (
-    <div className="relative w-full rounded-2xl lg:rounded-[40px] overflow-hidden ">
+    <div className="relative w-full rounded-2xl lg:rounded-[20px] overflow-hidden ">
       <Swiper
         spaceBetween={15}
         speed={1000}

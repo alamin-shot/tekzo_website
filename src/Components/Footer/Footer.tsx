@@ -41,7 +41,7 @@ const Footer = ({ children, companySetting }: CompanySettingWithChildrenProps) =
         {showAnimations && <FooterAnimations />}
 
         {/* Footer Content Layer */}
-        <div className="relative z-10 w-full py-14 px-6 md:px-12 rounded-3xl lg:rounded-[40px]">{children}</div>
+        <div className="relative z-10 w-full py-14 px-6 md:px-12 rounded-3xl lg:rounded-[20px]">{children}</div>
       </div>
       <FooterBottom companySetting={companySetting} />
     </footer>

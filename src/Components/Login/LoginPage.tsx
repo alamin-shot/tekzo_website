@@ -88,13 +88,13 @@ const LoginPage = () => {
     <div>
       <Banner h1="Login" image={"/loginPage/contact-about-bg.webp"} title={isLogin ? "login account" : "register account"} />
 
-      <div className="lg:max-w-[1100px] mx-auto lg:mt-12 lg:flex justify-between lg:bg-white lg:rounded-[40px] lg:shadow-2xl overflow-hidden transition-all duration-500">
+      <div className="lg:max-w-[1100px] mx-auto lg:mt-12 lg:flex justify-between lg:bg-white lg:rounded-[20px] lg:shadow-2xl overflow-hidden transition-all duration-500">
         <LoginPageAnimation title={isLogin ? "login" : "register"}>
           <LoginToggle isLogin={isLogin} setIsLogin={setIsLogin} />
         </LoginPageAnimation>
 
         <div className="w-full lg:flex justify-center items-center pt-6 lg:py-0">
-          <div className="bg-[#f3f2f7] lg:bg-white p-6 rounded-3xl lg:rounded-[45px] lg:w-[400px]">
+          <div className="bg-[#f3f2f7] lg:bg-white p-6 rounded-3xl lg:rounded-[20px] lg:w-[400px]">
             {state?.message ? (
               <div
                 className={`mb-4 p-3 rounded-xl text-sm font-medium ${

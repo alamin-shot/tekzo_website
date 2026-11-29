@@ -255,7 +255,7 @@ function MobileTrack({
               playsInline
               muted={muted}
               preload="metadata"
-              className="w-full h-full object-cover rounded-[40px]"
+              className="w-full h-full object-cover rounded-[20px]"
               showMuteBtn={true}
               isMuted={muted}
               onMuteToggle={onMuteToggle}
@@ -409,7 +409,7 @@ function VideoTrack({
               {isCenter ? (
                 <div className="flex flex-col items-center">
                   <div
-                    className="relative flex rounded-[45px] overflow-hidden shadow-2xl bg-white p-2"
+                    className="relative flex rounded-[20px] overflow-hidden shadow-2xl bg-white p-2"
                     style={{ height: REDUCED_CENTER_H }}
                   >
                     <div className="relative">
@@ -433,7 +433,7 @@ function VideoTrack({
                         </button>
                       </div>
                       <div
-                        className="shrink-0 rounded-[40px] overflow-hidden"
+                        className="shrink-0 rounded-[20px] overflow-hidden"
                         style={{ width: videoW }}
                       >
                         <MediaPlayer
@@ -444,7 +444,7 @@ function VideoTrack({
                           playsInline
                           muted={muted}
                           preload="auto"
-                          className="absolute inset-0 rounded-[40px]   w-full h-full object-cover"
+                          className="absolute inset-0 rounded-[20px]   w-full h-full object-cover"
                           showMuteBtn={true}
                           isMuted={muted}
                           onMuteToggle={onMuteToggle}

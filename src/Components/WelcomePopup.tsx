@@ -124,7 +124,7 @@ export default function WelcomePopup() {
           </button>
 
           {/* Popup content */}
-          <div className="rounded-[30px] sm:rounded-[40px] lg:rounded-[50px] overflow-hidden bg-transparent select-none">
+          <div className="rounded-[20px] sm:rounded-[20px] lg:rounded-[20px] overflow-hidden bg-transparent select-none">
             {/* A missing/non-string url falls back to "#": handleLinkClick already
                 cancels navigation in that case (AUDIT_NOTES P4 narrowing). */}
             <PreFetchLink href={str(targetLink) ?? "#"} onClick={handleLinkClick} prefetch={false} className="block w-full cursor-pointer">

@@ -55,7 +55,7 @@ export default function EmiModal({ isOpen, onClose, children }: EmiModalProps) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
-            className="relative bg-white w-full max-w-[1000px] h-[65vh] lg:h-[70vh] rounded-2xl lg:rounded-[30px] shadow-xl z-10 modal-content "
+            className="relative bg-white w-full max-w-[1000px] h-[65vh] lg:h-[70vh] rounded-2xl lg:rounded-[20px] shadow-xl z-10 modal-content "
           >
             {/* Close Cross Button Top-Right */}
             <button
