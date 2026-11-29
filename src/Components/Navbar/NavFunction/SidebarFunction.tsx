@@ -123,7 +123,7 @@ const SidebarFunction = ({ children, categories, brands, companySetting }: Sideb
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className={` fixed top-0 left-0 h-screen w-screen bg-white shadow-2xl z-[9999] transform transition-transform duration-500 ease-in-out ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={` fixed top-0 left-0 h-screen w-screen bg-white z-[9999] transform transition-transform duration-500 ease-in-out ${isSidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}`}
       >
         <div className="flex flex-col h-full">
           {/* Header with TEKZO Logo and Close Button */}
