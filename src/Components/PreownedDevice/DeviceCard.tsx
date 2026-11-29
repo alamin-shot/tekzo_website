@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { DeviceCardProps } from "@/types/props/product";
 import { fieldsOf, filterList, findList, rec, requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { taka } from "@/lib/money";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
@@ -27,11 +29,34 @@ const attrsFind = (listing: unknown, fn: (a: unknown) => boolean): unknown =>
 const attrName = (a: unknown): unknown => fieldsOf(a).name;
 
 const QUALITY_STYLE: Record<string, string> = {
-  Excellent: "bg-teal-50 text-teal-700 border-teal-100",
-  Good: "bg-blue-50 text-blue-600 border-blue-100",
-  Fair: "bg-orange-50 text-secondary border-teal-100",
-  Low: "bg-red-50 text-red-500 border-red-100",
+  Excellent: "bg-emerald-50 text-emerald-700",
+  Good: "bg-sky-50 text-sky-700",
+  Fair: "bg-amber-50 text-amber-700",
+  Low: "bg-red-50 text-red-600",
 };
+
+// Same shape as the product card buttons (CardMain)
+const ACTION =
+  "flex-1 inline-flex items-center justify-center h-9 lg:h-10 rounded-xl text-xs lg:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer";
+
+/**
+ * Admin values often arrive in capitals ("CHINA"); show whole capitalised
+ * words of 4+ letters in title case ("China") but keep acronyms like "USA",
+ * "SIM" and mixed tokens like "E-SIM" or "128GB" as entered.
+ */
+const readableValue = (value: unknown): ReactNode => {
+  if (typeof value !== "string") return nodeOf(value);
+  return value.replace(/\b[A-Z]{4,}\b/g, (word) => word.charAt(0) + word.slice(1).toLowerCase());
+};
+
+function SpecRow({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <dt className="text-gray-500 shrink-0">{label}</dt>
+      <dd className="font-medium text-gray-900 text-right min-w-0 truncate">{children}</dd>
+    </div>
+  );
+}
 
 export default function DeviceCard({ listing, from, className }: DeviceCardProps) {
   const lst = rec(listing);
@@ -135,7 +160,7 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
     <>
       <div
         // onClick={handleCardClick}
-        className={`${className} ${from === "homePage" && "lg:rounded-4xl"} group flex flex-col overflow-hidden rounded-2xl border border-gray-100 shadow bg-white transition-all duration-300 hover:border-secondary/40 hover:shadow-[0_12px_32px_rgba(254,118,45,0.12)]`}
+        className={`${className ?? ""} ${from === "homePage" ? "lg:rounded-4xl" : ""} group flex flex-col overflow-hidden rounded-2xl border border-gray-100 shadow bg-white transition-all duration-300 hover:border-secondary/40 hover:shadow-[0_12px_32px_rgba(254,118,45,0.12)]`}
       >
         {/* stock:{listing?.is_stock ? "available" : "stock out"} */}
         {/* Image Section */}
@@ -164,128 +189,74 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
           ))}
         </PreFetchLink>
         {/* Body Section */}
-        <div className="p-2 md:p-4 flex flex-col flex-1 ">
-          <h3 className="mb-2 text-lg lg:text-2xl font-semibold">
+        <div className="p-2.5 md:p-4 flex flex-col flex-1">
+          <h3 className="mb-2 lg:mb-3 text-base lg:text-xl 2xl:text-2xl font-semibold tracking-tight text-gray-900">
             {nodeOf(lst?.product_name)}
           </h3>
-          {/* Specs Box Container (from image idea) */}
-          <div className="flex flex-col gap-2 pb-3 bg-dark p-2 lg:p-4  rounded-xl lg:rounded-2xl">
-            {/* Storage */}
+          {/* Specs: grey label on the left, value on the right */}
+          <dl className="flex flex-col gap-1.5 lg:gap-2 bg-dark p-2.5 lg:p-4 rounded-xl text-xs lg:text-sm">
             {nodeOf(attrsFind(listing, (a) => attrName(a) === "Storage") && (
-              <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900">
-                <span className="text-gray-700 font-semibold">Storage:</span>
-                <span className="text-secondary">
-                  {nodeOf(fieldsOf(attrsFind(listing, (a) => attrName(a) === "Storage")).value)}
-                </span>
-              </div>
+              <SpecRow label="Storage">{readableValue(fieldsOf(attrsFind(listing, (a) => attrName(a) === "Storage")).value)}</SpecRow>
             ))}
-            {/* Battery Health */}
             {nodeOf(lst?.battery_health && (
-              <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900">
-                <span className="text-gray-700 font-semibold">
-                  Battery Health:
-                </span>
-                <span
-                  className={
-                    Number(lst?.battery_health) >= 85
-                      ? "text-secondary"
-                      : "text-amber-600"
-                  }
-                >
+              <SpecRow label="Battery">
+                <span className={`rounded-md px-1.5 py-0.5 ${Number(lst?.battery_health) >= 85 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
                   {nodeOf(lst?.battery_health)}%
                 </span>
-              </div>
+              </SpecRow>
             ))}
-            {/* charging cycle count */}
-            {nodeOf(lst?.charging_time && (
-              <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900">
-                <span className="text-gray-700 font-semibold">
-                  Cycle Count:
-                </span>
-                <span>{nodeOf(lst?.charging_time)}</span>
-              </div>
-            ))}
-
-            {/* Condition / Quality Badge */}
+            {nodeOf(lst?.charging_time && <SpecRow label="Cycle count">{nodeOf(lst?.charging_time)}</SpecRow>)}
             {qualityLevel && (
-              <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900">
-                <span className="text-gray-700 font-semibold">Condition:</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded text-[11px] uppercase border ${QUALITY_STYLE[qualityLevel]}`}
-                >
-                  {qualityLevel}
-                </span>
-              </div>
+              <SpecRow label="Condition">
+                <span className={`rounded-md px-1.5 py-0.5 ${QUALITY_STYLE[qualityLevel] ?? "bg-gray-100 text-gray-700"}`}>{qualityLevel}</span>
+              </SpecRow>
             )}
-            {/* Remaining Attributes */}
             {(listing === null || listing === undefined ? undefined : filterList(rec(listing)?.attributes, (a) => attrName(a) !== "Storage" && attrName(a) !== "Condition")
               .map((a, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900"
-                >
-                  <span className="text-gray-700 font-semibold">
-                    {nodeOf(rec(a)?.name)}:
-                  </span>
-                  <span className="capitalize">{nodeOf(rec(a)?.value)}</span>
-                </div>
+                <SpecRow key={i} label={nodeOf(rec(a)?.name)}>{readableValue(rec(a)?.value)}</SpecRow>
               )))}
             {nodeOf(lst?.official_service_warranty && (
-              <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-900">
-                <span className="text-gray-700 font-semibold">
-                  Official Warranty:
-                </span>
-                <span>{nodeOf(lst?.official_service_warranty)}</span>
-              </div>
+              <SpecRow label="Official warranty">{nodeOf(lst?.official_service_warranty)}</SpecRow>
             ))}
-          </div>
+          </dl>
 
-          {/* Price & Stock Section */}
-          <div className=" pt-3 mb-3">
-            <div className="flex flex-col gap-1">
-              {/* Main Price */}
-              <p className="text-xl lg:text-2xl font-semibold text-gray-900 leading-none">
-                ৳{finalPrice.toLocaleString()}
-              </p>
-
-              {/* Discount row right below price */}
+          {/* Price + actions pinned to the bottom so every card in a row lines up */}
+          <div className="mt-auto pt-3 lg:pt-4">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-3">
+              <p className="text-lg lg:text-2xl font-semibold text-gray-900 leading-none">{taka(finalPrice)}</p>
               {hasDiscount && (
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-xs lg:text-sm text-gray-600 line-through font-semibold">
-                    ৳{regularPrice.toLocaleString()}
+                <>
+                  <span className="text-xs lg:text-sm text-gray-500 line-through">{taka(regularPrice)}</span>
+                  <span className="rounded bg-primary text-white text-[10px] lg:text-xs font-semibold px-1.5 py-0.5 uppercase tracking-wide">
+                    {nodeOf(fieldsOf(listing).discount_label)}
                   </span>
-                  <span className="rounded bg-teal-50 text-teal-600 text-[10px] lg:text-xs font-semibold px-2 py-0.5 uppercase tracking-wide">
-                    {nodeOf(fieldsOf(listing).discount_label || "-22%")}
-                  </span>
-                </div>
+                </>
               )}
             </div>
-          </div>
 
-          {/* Buttons with 50/50 width split */}
-
-          {isStock ? (
-            <div className="mt-auto flex gap-2">
-              <button
-                onClick={handleBuyNow}
-                disabled={buyingNow}
-                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"} flex-1 bg-primary text-white py-1.5 text-xs 2xl:text-sm whitespace-nowrap font-semibold cursor-pointer disabled:opacity-70 transition-all`}
-              >
-                {buyingNow ? "Processing..." : "Buy Now"}
+            {isStock ? (
+              <div className="flex gap-2">
+                <button
+                  onClick={handleBuyNow}
+                  disabled={buyingNow}
+                  className={`${ACTION} bg-secondary text-white hover:bg-[#0b666b] disabled:opacity-70`}
+                >
+                  {buyingNow ? "Processing..." : "Buy Now"}
+                </button>
+                <Link
+                  prefetch={false}
+                  href={`/used-device/product/${String(lst?.slug)}?preOwnedId=${String(lst?.id)}`}
+                  className={`${ACTION} border border-gray-300 bg-white text-gray-800 hover:border-secondary hover:text-secondary`}
+                >
+                  View Details
+                </Link>
+              </div>
+            ) : (
+              <button type="button" disabled className={`${ACTION} w-full bg-gray-100 text-gray-500 cursor-not-allowed`}>
+                Out of Stock
               </button>
-              <Link
-                prefetch={false}
-                href={`/used-device/product/${String(lst?.slug)}?preOwnedId=${String(lst?.id)}`}
-                className={`${from === "homePage" ? "rounded-full" : "rounded-lg"}  flex-1 bg-secondary text-white py-1.5 text-xs 2xl:text-sm whitespace-nowrap cursor-pointer inline-block text-center`}
-              >
-                View Details
-              </Link>
-            </div>
-          ) : (
-            <button className="mt-auto bg-gray-400 text-white rounded-lg py-1.5 text-xs lg:text-sm cursor-pointer">
-              Out of Stock
-            </button>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
