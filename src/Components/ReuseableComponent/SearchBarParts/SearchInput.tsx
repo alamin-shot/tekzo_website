@@ -11,7 +11,7 @@ export default function SearchInput({ value, onChange, onFocus, isModalOpen, isL
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onFocus={onFocus}
-        className={`${isModalOpen ? "bg-white" : "bg-dark"} lg:bg-transparent h-full rounded-xl pl-12 lg:pl-7 xl:pl-10 pr-10 lg:pr-22 text-base lg:text-sm xl:text-base py-2 w-full transition-all duration-200 outline-transparent focus:outline-secondary focus:outline-1 lg:focus:outline-none relative z-[111] placeholder:text-zinc-600`}
+        className={`bg-white border border-gray-200 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:border-0 lg:shadow-none lg:bg-transparent h-full rounded-xl pl-12 lg:pl-7 xl:pl-10 pr-10 lg:pr-22 text-base lg:text-sm xl:text-base py-2 w-full transition-all duration-200 outline-transparent focus:outline-secondary focus:outline-1 lg:focus:outline-none relative z-[111] placeholder:text-zinc-600`}
         placeholder={isListening ? "Listening..." : "Search for products..."}
       />
 

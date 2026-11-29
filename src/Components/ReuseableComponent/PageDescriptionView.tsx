@@ -63,7 +63,7 @@ export default function PageDescriptionView({ title = "Learn More", html = "", c
       <div style={{ height: contentHeight }} className="overflow-hidden transition-[height] duration-300 ease-in-out">
         <div ref={contentRef} className="pb-2 pt-1">
           {/* Description Content Box - bg-dark and text-slate-800 */}
-          <div className="p-5 md:p-10 bg-dark border border-gray-100 my-rounded shadow-sm">
+          <div className="p-5 md:p-8 bg-white border border-gray-200/80 rounded-2xl lg:rounded-3xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div
               className="
                 prose prose-slate max-w-none rendered-html text-slate-800 font-medium leading-relaxed
