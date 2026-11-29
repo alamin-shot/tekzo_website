@@ -6,10 +6,11 @@ import PurchaseTracker from "@/Components/Tracker/PurchaseTracker";
 import Link from "next/link";
 import type { OrderSuccessClientProps, TimerHandle } from "@/types/props/checkout";
 import { readOrderSummary } from "@/lib/orderSummary";
+import { orderAccessQuery } from "@/lib/orderAccess";
 import { rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 
-const OrderSuccessClient = ({ invoiceNumber }: OrderSuccessClientProps) => {
+const OrderSuccessClient = ({ invoiceNumber, accessToken }: OrderSuccessClientProps) => {
   const [order, setOrder] = useState<unknown>(null);
   const [loadingPdf, setLoadingPdf] = useState(false);
   const apiBase = process.env.NEXT_PUBLIC_API_URL;
@@ -25,7 +26,7 @@ const OrderSuccessClient = ({ invoiceNumber }: OrderSuccessClientProps) => {
     const fetchOrder = async () => {
       try {
         const res = await fetch(
-          `${apiBase}/customer/recent-order?invoice_number=${encodeURIComponent(String(invoiceNumber))}`,
+          `${apiBase}/customer/recent-order?${orderAccessQuery(invoiceNumber, accessToken)}`,
           {
             headers: {
               "Content-Type": "application/json",
@@ -51,16 +52,17 @@ const OrderSuccessClient = ({ invoiceNumber }: OrderSuccessClientProps) => {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [apiBase, invoiceNumber]);
+  }, [apiBase, invoiceNumber, accessToken]);
 
   const handleInvoiceAction = async (isPreview = true) => {
     try {
       setLoadingPdf(true);
       const url = isPreview
-        ? `${apiBase}/customer/invoice-download?invoice_number=${String(invoiceNumber)}&preview=true`
-        : `${apiBase}/customer/invoice-download?invoice_number=${String(invoiceNumber)}`;
+        ? `${apiBase}/customer/invoice-download?${orderAccessQuery(invoiceNumber, accessToken)}&preview=true`
+        : `${apiBase}/customer/invoice-download?${orderAccessQuery(invoiceNumber, accessToken)}`;
 
       const response = await fetch(url);
+      if (!response.ok) throw new Error(`Invoice download failed (${response.status})`);
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
 

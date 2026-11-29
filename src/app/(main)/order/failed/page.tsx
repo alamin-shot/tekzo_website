@@ -3,6 +3,7 @@ import {CircleX} from "lucide-react";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Link from "next/link";
 import InvoiceDownloadButton from "@/Components/OrderSuccess/InvoiceDownloadButton";
+import RetryPaymentButtons from "@/Components/OrderSuccess/RetryPaymentButtons";
 import type { SearchPageProps } from "@/types/route";
 import { str } from "@/lib/render";
 
@@ -10,6 +11,7 @@ const OrderFailed = async ({ searchParams }: SearchPageProps) => {
     // F1: gateways return here with ?invoice=<invoice_number> (older links: invoice_number)
     const params = await searchParams;
     const invoice = str(params?.invoice) || str(params?.invoice_number) || "";
+    const accessToken = str(params?.token) || "";
     const canceled = params?.cancel !== undefined;
     return (
         <div className="">
@@ -37,9 +39,15 @@ const OrderFailed = async ({ searchParams }: SearchPageProps) => {
                         {invoice ? (
                             <div className="pt-4">
                                 <p className="text-gray-500 mb-2">Order <span className="font-mono font-medium text-gray-800">#{invoice}</span></p>
+                                {accessToken && (
+                                    <div className="mb-8">
+                                        <p className="text-gray-500 mb-4">Your order is saved. You can try the payment again:</p>
+                                        <RetryPaymentButtons invoiceNumber={invoice} accessToken={accessToken}/>
+                                    </div>
+                                )}
                                 <p className="text-gray-500 mb-6">To download your invoice, simply click the button
                                     below:</p>
-                                <InvoiceDownloadButton invoiceNumber={invoice}/>
+                                <InvoiceDownloadButton invoiceNumber={invoice} accessToken={accessToken}/>
                             </div>
                         ) : (
                             <div className="pt-4 flex flex-wrap justify-center gap-3">

@@ -6,13 +6,13 @@ import {fieldsOf} from "@/lib/json";
 const BASE_API_URL = process.env.NEXT_PUBLIC_API_URL;
 const INTERNAL_API_TOKEN = process.env.INTERNAL_API_TOKEN;
 
-// these work for guests during checkout — no auth_token yet
-// KNOWN BUG #3 (preserved): /customer/gust-check-coupon and /order-tracking
-// are called by guests but are not listed here, so guests get 401.
+// Endpoints guests may call without an auth_token (checkout, payment retry,
+// order tracking and warranty claims).
 const GUEST_ENDPOINTS = [
     "/customer/gust-phone-verify-request",
     "/customer/gust-phone-verify",
     "/customer/gust-buy-now",
+    "/customer/gust-repay",
     "/customer/gust-check-coupon",
     "/order-tracking",
     "/customer/warranty-claims",

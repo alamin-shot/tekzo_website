@@ -25,6 +25,7 @@ import type { MouseEvent as ReactMouseEvent } from "react";
 import type { OrderHistoryRowProps, OrderPaginationProps, PayNowModalProps } from "@/types/props/dashboard";
 import { errMessage, fieldsOf, filterList, lowerOpt, rec, toDateInput } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
+import { orderAccessQuery } from "@/lib/orderAccess";
 
 const columns = [
   "Order#",
@@ -221,10 +222,12 @@ function PayNowModal({ order, onClose }: PayNowModalProps) {
 }
 
 // ─── Invoice Download ─────────────────────────────────────────────────────────
-async function downloadInvoice(invoiceNumber: unknown) {
+// The order list returns each of the customer's orders with its access token, which the API requires for the PDF.
+async function downloadInvoice(invoiceNumber: unknown, accessToken: unknown) {
   const apiBase = process.env.NEXT_PUBLIC_API_URL;
-  const url = `${apiBase}/customer/invoice-download?invoice_number=${encodeURIComponent(String(invoiceNumber))}`;
+  const url = `${apiBase}/customer/invoice-download?${orderAccessQuery(invoiceNumber, accessToken)}`;
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`Invoice download failed (${response.status})`);
   const blob = await response.blob();
   const blobUrl = window.URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -344,7 +347,7 @@ function OrderRow({ order, onPayNow }: OrderHistoryRowProps) {
     e.preventDefault();
     setDlLoading(true);
     try {
-      await downloadInvoice(o.invoice_number);
+      await downloadInvoice(o.invoice_number, o.access_token);
     } catch {
       alert("Failed to download invoice. Please try again.");
     } finally {

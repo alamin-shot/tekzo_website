@@ -3,7 +3,7 @@ import { rec } from "@/lib/json";
 
 // Browser → /api/client-fetch → backend (path B in docs/context/SYSTEM_MAP.md).
 // The route adds the httpOnly auth_token; guest access is limited to its
-// GUEST_ENDPOINTS allow-list (KNOWN BUG #3 — preserved).
+// GUEST_ENDPOINTS allow-list.
 
 const toError = (data: unknown, status: number): ClientFetchError => {
   const body = rec(data);

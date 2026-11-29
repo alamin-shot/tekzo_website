@@ -850,8 +850,11 @@ export default function CheckoutPage() {
       if (payload.payment_method === "online" || payload.payment_method === "bkash") {
         window.location.href = String(rec(response)?.url);
       } else {
-        const invoiceNumber = rec(rec(response)?.data)?.invoice_number;
-        router.push(`/order/successful?invoice=${encodeURIComponent(String(invoiceNumber))}`);
+        const orderData = rec(rec(response)?.data);
+        const resultQuery = new URLSearchParams({ invoice: String(orderData?.invoice_number ?? "") });
+        // The access token unlocks the order details and invoice PDF on the success page.
+        if (typeof orderData?.access_token === "string") resultQuery.set("token", orderData.access_token);
+        router.push(`/order/successful?${resultQuery.toString()}`);
       }
       // Keep the button locked while the browser leaves for the payment
       // gateway / success page, so it can't be tapped again meanwhile.

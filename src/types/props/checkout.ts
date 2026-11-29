@@ -10,6 +10,8 @@ export type LayoutChildrenProps = {
 /** Components/OrderSuccess/OrderSuccessClient (invoice from ?invoice_number=, passed through). */
 export type OrderSuccessClientProps = {
   invoiceNumber: unknown;
+  /** The order's access token from the result link; unlocks customer details and the invoice PDF. */
+  accessToken?: string | null;
 };
 
 /** Components/FeatureProductFor404Page (featured products for the 404 page). */
@@ -185,4 +187,6 @@ export type OrderSummaryView = {
 /** Invoice download / preview button on the order result pages. */
 export type InvoiceButtonsProps = {
   invoiceNumber: string;
+  /** The order's access token from the result link (required for the invoice PDF). */
+  accessToken?: string | null;
 };
