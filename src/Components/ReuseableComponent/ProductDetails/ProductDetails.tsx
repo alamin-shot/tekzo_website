@@ -33,7 +33,8 @@ import SearchBar from "../SearchBar";
 import { buildVariantSlides, resolveImageSrc } from "@/utils/variantImages";
 import useAutoSlide from "@/hooks/useAutoSlide";
 import type { CareSelection, PolicyLink, ProductDetailsProps, ProductTopNavProps } from "@/types/props/product";
-import { addJs, fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, localeOpt, mapList, mapOpt, rec, requireString } from "@/lib/json";
+import { addJs, fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, mapList, mapOpt, rec, requireString } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
 import { pushDataLayer } from "@/tracking/dataLayer";
 
@@ -634,7 +635,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                         key={idKey(item)}
                         data-id={fieldsOf(item).id}
                         onClick={() => handleVariantClick(item)}
-                        className={`flex items-center justify-center text-center p-3 text-xs font-medium rounded-lg transition-all cursor-pointer break-all whitespace-normal overflow-hidden border border-secondary shrink-0
+                        className={`flex items-center justify-center text-center p-3 text-xs font-medium rounded-lg transition-all cursor-pointer break-words whitespace-normal overflow-hidden border border-secondary shrink-0
                     ${isSelected ? "bg-secondary" : "bg-transparent text-gray-800"}`}
                       >
                         <div className="flex gap-1 w-full">
@@ -645,8 +646,18 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                           </div>
                           <div className="w-[80%] grid grid-cols-2 gap-1 content-center">
                             {mapList(rec(item)?.attribute_values, (i) => (
-                              <span key={idKey(i)} className="bg-[#D9D9D9] py-1 px-1.5 rounded-md break-all flex justify-center items-center">
-                                <span>{nodeOf(rec(i)?.value)}</span>
+                              <span key={idKey(i)} className="bg-[#D9D9D9] py-1 px-1.5 rounded-md break-words flex justify-center items-center">
+                                {/* Wraps between words only, so "e-SIM" never splits at its hyphen */}
+                                <span className="text-center">
+                                  {typeof rec(i)?.value === "string"
+                                    ? String(rec(i)?.value).split(" ").map((word, wordIndex) => (
+                                        <React.Fragment key={wordIndex}>
+                                          {wordIndex > 0 ? " " : ""}
+                                          <span className="whitespace-nowrap">{word}</span>
+                                        </React.Fragment>
+                                      ))
+                                    : nodeOf(rec(i)?.value)}
+                                </span>
                               </span>
                             ))}
                           </div>
@@ -673,7 +684,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                     disabled={buyingNow}
                     className="bg-secondary text-white py-2.5 lg:py-4 2xl:py-7 rounded-[20px] font-semibold lg:font-bold transition-all active:translate-y-0.5 cursor-pointer disabled:opacity-70"
                   >
-                    {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
+                    {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${taka(fieldsOf(productDetails).booking_amount || 0)})` : "Buy Now"}
                   </button>
 
                   <button
@@ -717,25 +728,25 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                     <>
                       <label className="text-[8.5px] sm:text-[9px] md:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] text-white/85 leading-none whitespace-nowrap">Pre-Book Price:</label>
                       <span className="text-xs sm:text-[13px] md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold text-white leading-tight whitespace-nowrap mt-0.5 tracking-tight">
-                        Tk. {localeOpt(pd?.booking_amount || 0)}
+                        {taka(pd?.booking_amount || 0)}
                       </span>
                     </>
                   ) : hasOffer ? (
                     <>
                       <div className="flex items-center gap-1 text-[8.5px] sm:text-[9px] md:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] text-white/80 leading-none whitespace-nowrap">
                         <span>Regular:</span>
-                        <span className="line-through text-white/65">Tk. {localeOpt(basePriceWithoutCare || 0)}</span>
+                        <span className="line-through text-white/65">{taka(basePriceWithoutCare || 0)}</span>
                       </div>
                       <div className="flex items-baseline gap-1 text-white leading-tight whitespace-nowrap mt-0.5">
                         <span className="text-[9px] sm:text-[10px] md:text-[11px] lg:text-[10px] xl:text-[11px] 2xl:text-xs font-semibold text-amber-200">Offer:</span>
-                        <span className="text-xs sm:text-[13px] md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold text-white tracking-tight">Tk. {localeOpt(baseFinalPrice || 0)}</span>
+                        <span className="text-xs sm:text-[13px] md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold text-white tracking-tight">{taka(baseFinalPrice || 0)}</span>
                       </div>
                     </>
                   ) : (
                     <>
                       <label className="text-[8.5px] sm:text-[9px] md:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] text-white/85 leading-none whitespace-nowrap">Regular Price:</label>
                       <span className="text-xs sm:text-[13px] md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold text-white leading-tight whitespace-nowrap mt-0.5 tracking-tight">
-                        Tk. {localeOpt(basePriceWithoutCare || 0)}
+                        {taka(basePriceWithoutCare || 0)}
                       </span>
                     </>
                   )}
@@ -859,7 +870,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
             </div>
 
             {/* RIGHT SIDE: VARIANTS */}
-            <div className="order-3 flex flex-col gap-3 pt-4 lg:pt-0 px-4 lg:px-8 lg:bg-dark rounded-br-[40px]">
+            <div className="order-3 flex flex-col gap-3 pt-4 lg:pt-0 px-4 lg:px-8 lg:bg-dark rounded-br-[20px]">
               {/* shipping and view count */}
               <div className="hidden relative lg:flex gap-2 lg:gap-3 w-full">
                 {/* Viewers Card - Took 50% width */}
@@ -867,7 +878,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                   <div className="w-6 lg:w-8 2xl:w-9 shrink-0 text-indigo-500">
                     <Image src={"/product-details/view-icon.svg"} alt="tuck image" width={400} height={400} className="w-full"></Image>
                   </div>
-                  <span className="text-[10px] 2xl:text-xs font-semibold text-gray-700">{nodeOf(pd?.total_visit)} peoples are viewing this product</span>
+                  <span className="text-[10px] 2xl:text-xs font-semibold text-gray-700">{nodeOf(pd?.total_visit)} people are viewing this product</span>
                 </div>
 
                 {/* Shipping Details Component - Took perfect 50% width */}
@@ -900,7 +911,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                       key={idKey(item)}
                       data-id={fieldsOf(item).id}
                       onClick={() => handleVariantClick(item)}
-                      className={`flex items-center justify-between text-center  text-[10px] font-medium p-1.5 rounded-lg  transition-all cursor-pointer break-all border border-secondary
+                      className={`flex items-center justify-between text-center  text-[10px] font-medium p-1.5 rounded-lg  transition-all cursor-pointer break-words border border-secondary
                         ${sv?.id === fieldsOf(item).id ? "bg-secondary " : "bg-transparent   text-gray-800 "}`}
                     >
                       {/* <span className="w-full px-1">{item?.attribute_value}</span> */}
@@ -953,7 +964,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                     <div className="w-6 lg:w-8 2xl:w-9 shrink-0 text-indigo-500">
                       <Image src={"/product-details/view-icon.svg"} alt="tuck image" width={400} height={400} className="w-full"></Image>
                     </div>
-                    <span className="text-[10px] 2xl:text-xs font-semibold text-gray-700">{nodeOf(pd?.total_visit)} peoples are viewing this product</span>
+                    <span className="text-[10px] 2xl:text-xs font-semibold text-gray-700">{nodeOf(pd?.total_visit)} people are viewing this product</span>
                   </div>
 
                   {/* Shipping Details Component - Took perfect 50% width */}
@@ -972,7 +983,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                       disabled={buyingNow}
                       className="bg-secondary text-white py-3 text-sm font-semibold transition-all active:translate-y-0.5 rounded-xl flex items-center justify-center disabled:opacity-70"
                     >
-                      {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
+                      {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${taka(fieldsOf(productDetails).booking_amount || 0)})` : "Buy Now"}
                     </button>
 
                     <button

@@ -9,7 +9,8 @@ import PreFetchLink from "../CustomUIComponent/PreFetchLink";
 import EmiModalContent from "./EMI/EmiModalContent";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import type { StickyBottomBarProps } from "@/types/props/product";
-import { addJs, fieldsOf, findList, itemAt, lengthStrict, localeOpt, mapList, rec } from "@/lib/json";
+import { addJs, fieldsOf, findList, itemAt, lengthStrict, mapList, rec } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { keyFrom, nodeOf, str } from "@/lib/render";
 
 // mouse targets are DOM nodes; `contains(null)` is false
@@ -331,12 +332,12 @@ export default function StickyBottomBar({
             {/* Price & EMI */}
             <div className="flex flex-col justify-center min-w-[125px] shrink-0">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[20px] xl:text-[22px] font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(displayPrice)} BDT</span>
-                {hasOffer && !isPreOrder && <span className="text-xs text-slate-400 line-through">{localeOpt(regularPrice)} BDT</span>}
+                <span className="text-[20px] xl:text-[22px] font-bold text-slate-950 tracking-tight leading-tight">{taka(displayPrice)}</span>
+                {hasOffer && !isPreOrder && <span className="text-xs text-slate-400 line-through">{taka(regularPrice)}</span>}
               </div>
               {isEmiDisabled ? (
                 <span
-                  title="EMI is only available for purchases of 5,000 BDT or more"
+                  title="EMI is only available for purchases of ৳ 5,000 or more"
                   className="text-[12px] font-medium text-slate-400 leading-tight mt-0.5 flex items-center gap-1 cursor-not-allowed select-none w-fit"
                 >
                   EMI Unavailable
@@ -472,11 +473,11 @@ export default function StickyBottomBar({
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex flex-col min-w-[95px] shrink-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(displayPrice)} BDT</span>
-                  {hasOffer && !isPreOrder && <span className="text-[11px] text-slate-400 line-through">{localeOpt(regularPrice)} BDT</span>}
+                  <span className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight">{taka(displayPrice)}</span>
+                  {hasOffer && !isPreOrder && <span className="text-[11px] text-slate-400 line-through">{taka(regularPrice)}</span>}
                 </div>
                 {isEmiDisabled ? (
-                  <span title="EMI is only available for purchases of 5,000 BDT or more" className="text-[11px] font-medium text-slate-400 cursor-not-allowed leading-none mt-1 select-none text-left">
+                  <span title="EMI is only available for purchases of ৳ 5,000 or more" className="text-[11px] font-medium text-slate-400 cursor-not-allowed leading-none mt-1 select-none text-left">
                     EMI Unavailable
                   </span>
                 ) : (

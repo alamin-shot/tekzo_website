@@ -4,7 +4,8 @@ import React, { useCallback, useEffect } from "react";
 import Image from "next/image";
 import { Check, X, ShieldOff } from "lucide-react";
 import type { CareAmountData, TekzoCareCardProps } from "@/types/props/product";
-import { fieldsOf, findList, isList, itemAt, localeOpt, rec } from "@/lib/json";
+import { fieldsOf, findList, isList, itemAt, rec } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { idKey, nodeOf } from "@/lib/render";
 
 export default function TekzoCareCard({ careData, selectedVariant, selectedCare: selectedCareRaw, onCareSelect }: TekzoCareCardProps) {
@@ -172,7 +173,7 @@ export default function TekzoCareCard({ careData, selectedVariant, selectedCare:
                     isSelected ? "bg-white/20 text-white" : "bg-gray-100 text-gray-900 group-hover:bg-secondary/10 group-hover:text-secondary"
                   }`}
                 >
-                  ৳ {localeOpt(amount)}
+                  {taka(amount)}
                 </span>
               </div>
             </div>

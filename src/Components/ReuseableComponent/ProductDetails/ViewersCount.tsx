@@ -23,5 +23,5 @@ export default function ViewersCount() {
     return () => clearInterval(interval);
   }, []);
 
-  return <span className="text-[10px] lg:text-xs font-semibold text-gray-700">{viewers.toLocaleString()} peoples are viewing this product</span>;
+  return <span className="text-[10px] lg:text-xs font-semibold text-gray-700">{viewers.toLocaleString()} {viewers === 1 ? "person is" : "people are"} viewing this product</span>;
 }

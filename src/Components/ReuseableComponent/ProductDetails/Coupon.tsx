@@ -5,6 +5,7 @@ import { Copy, Check } from "lucide-react";
 import Image from "next/image";
 import type { ProductDetailsProp } from "@/types/props/product";
 import { rec } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { nodeOf } from "@/lib/render";
 
 const Coupon = ({ productDetails }: ProductDetailsProp) => {
@@ -85,7 +86,7 @@ const Coupon = ({ productDetails }: ProductDetailsProp) => {
               <span className="font-semibold mr-1 text-gray-800">Code:</span>{" "}
               <span className="">{nodeOf(couponCode)}</span>
               <span className="block text-gray-500 text-xs mt-0.5">
-                Save:{nodeOf(couponData?.amount || 0)}৳
+                Save: {taka(couponData?.amount || 0)}
               </span>
             </div>
 

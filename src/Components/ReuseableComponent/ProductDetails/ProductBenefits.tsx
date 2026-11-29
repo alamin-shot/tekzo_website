@@ -3,6 +3,7 @@ import Image from "next/image";
 import EMI from "./EMI/EMI";
 import type { ProductBenefitsProps } from "@/types/props/product";
 import { rec } from "@/lib/json";
+import { taka } from "@/lib/money";
 import { nodeOf } from "@/lib/render";
 
 export default function ProductBenefits({ product, productDetails }: ProductBenefitsProps) {
@@ -55,7 +56,7 @@ export default function ProductBenefits({ product, productDetails }: ProductBene
               />
             </div>
             <span className="text-xs sm:text-sm lg:text-base font-bold text-blue-700 tracking-tight truncate">
-              {bookingMoney ? `${String(bookingMoney)}৳` : "N/A"}
+              {bookingMoney ? taka(bookingMoney) : "N/A"}
             </span>
           </div>
           <p className="text-[10px] sm:text-[11px] lg:text-xs font-semibold text-blue-900/80 text-center tracking-tight leading-tight truncate">

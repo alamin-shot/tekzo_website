@@ -1,8 +1,8 @@
 import React from "react";
 import { BadgePercent, CalendarClock, CircleSlash, Gem, Minus, Plus, ReceiptText, Tag } from "lucide-react";
 import type { PricingCardProps, PricingSelectorProps } from "@/types/props/product";
-import { addJs, localeOpt, rec } from "@/lib/json";
-import { nodeOf } from "@/lib/render";
+import { addJs, rec } from "@/lib/json";
+import { taka } from "@/lib/money";
 
 const CardWrapper = ({ children, active, disabled, className = "" }: PricingCardProps) => {
   const baseStyles =
@@ -63,7 +63,7 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
             <CalendarClock className="w-4 h-4 2xl:w-5 2xl:h-5 stroke-[2.2]" />
           </div>
           <div className="flex flex-col">
-            <span className="text-xs whitespace-nowrap 2xl:text-base font-semibold">Pre-Book Price: {nodeOf(bookingAmount)}৳</span>
+            <span className="text-xs whitespace-nowrap 2xl:text-base font-semibold">Pre-Book Price: {taka(bookingAmount)}</span>
             <span className="text-[10px] opacity-90 leading-tight">Advance Booking</span>
           </div>
         </CardWrapper>
@@ -80,12 +80,12 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
               </>
             ) : (
               <>
-                <span className="text-xs whitespace-nowrap 2xl:text-base font-semibold text-gray-700">Offer Price: {offerPrice}৳</span>
+                <span className="text-xs whitespace-nowrap 2xl:text-base font-semibold text-gray-700">Offer Price: {taka(offerPrice)}</span>
                 <span className="text-[10px] text-green-600 leading-tight truncate">
                   {hasCare
                     ? discountPercent > 0
-                      ? `Save ${discountPercent}% • Care: +${String(actualCareAmount)}৳`
-                      : `Includes Care: +${String(actualCareAmount)}৳`
+                      ? `Save ${discountPercent}% • Care: +${taka(actualCareAmount)}`
+                      : `Includes Care: +${taka(actualCareAmount)}`
                     : discountPercent > 0
                       ? `Save ${discountPercent}%`
                       : "Special Offer"}
@@ -105,11 +105,11 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
           <span className={`text-xs whitespace-nowrap 2xl:text-base font-semibold ${hasOffer && !isPreOrder ? "text-gray-700" : "text-gray-800"}`}>
             Regular Price:{" "}
             <span className={hasOffer && !isPreOrder ? "line-through text-gray-500 font-normal" : ""}>
-              {addJs(regularPrice, actualCareAmount)}৳
+              {taka(addJs(regularPrice, actualCareAmount))}
             </span>
           </span>
           {hasCare ? (
-            <span className="text-[10px] text-green-600 leading-tight truncate">Includes Care: +{nodeOf(actualCareAmount)}৳</span>
+            <span className="text-[10px] text-green-600 leading-tight truncate">Includes Care: +{taka(actualCareAmount)}</span>
           ) : (
             <span className="text-[10px] text-gray-500 leading-tight truncate">{isEmiAvailable ? "Cash/Card/EMI" : "Cash/Card"}</span>
           )}
@@ -128,7 +128,7 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
           </div>
           <div className="flex flex-col">
             <span className="text-xs whitespace-nowrap 2xl:text-base font-semibold text-gray-800">
-              Discount: {variant?.discount_amount ? `${String(localeOpt(variant.discount_amount))}৳` : "0৳"}
+              Discount: {taka(variant?.discount_amount || 0)}
             </span>
             <span className="text-[10px] text-gray-500 leading-tight">Discount Amount</span>
           </div>

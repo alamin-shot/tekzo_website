@@ -7,6 +7,12 @@ import type { OpenSectionMap, ProductSpecsProps } from "@/types/props/product";
 import { fieldsOf, lengthStrict, mapList, mapOpt } from "@/lib/json";
 import { idKey, keyFrom, nodeOf } from "@/lib/render";
 
+// Spec rows the admin left empty or filled with "-" are skipped, not shown as "-".
+const hasSpecValue = (value: unknown): boolean => {
+  const text = String(value ?? "").trim();
+  return text !== "" && text !== "-";
+};
+
 // `section.name` / `item.id` — throw for a null entry, as before.
 const nameKey = (section: unknown): string => String(fieldsOf(section).name);
 
@@ -32,7 +38,7 @@ const ProductSpecs = ({ productSpecs }: ProductSpecsProps) => {
   // Check if there are no specifications
   if (!data || lengthStrict(data) === 0) {
     return (
-      <div className="bg-[#E7E9EB] rounded-xl lg:rounded-[40px] py-15 text-center text-gray-600">
+      <div className="bg-[#E7E9EB] rounded-xl lg:rounded-[20px] py-15 text-center text-gray-600">
         No Specification available
       </div>
     );
@@ -81,7 +87,7 @@ const ProductSpecs = ({ productSpecs }: ProductSpecsProps) => {
                     <table className="w-full border-collapse">
                       <tbody>
                         {/* Map through group_values from your JSON structure */}
-                        {mapOpt(section.group_values, (item, idx) => (
+                        {mapOpt(section.group_values, (item, idx) => !hasSpecValue(fieldsOf(item).details) ? null : (
                           <tr
                             key={`${String(section.id)}-${String(fieldsOf(item).id || idx)}`}
                             className="border-b border-gray-300 last:border-0"
