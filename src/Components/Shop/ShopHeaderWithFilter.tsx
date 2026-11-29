@@ -21,10 +21,13 @@ export default function ShopHeaderWithFilter({ brands, currentBrand }: ShopHeade
   const searchParams = useSearchParams();
   // `setSearchQuery(brand.name)` stored the raw API value; kept.
   const [searchQuery, setSearchQuery] = useState<unknown>("");
-  const isInitialMount = useRef(true);
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Sync search query with current brand on mount and brand change
-  useEffect(() => {
+  // (adjusting state during render instead of in an effect).
+  const [syncedBrand, setSyncedBrand] = useState<{ currentBrand: unknown; brands: unknown } | null>(null);
+  if (syncedBrand === null || syncedBrand.currentBrand !== currentBrand || syncedBrand.brands !== brands) {
+    setSyncedBrand({ currentBrand, brands });
     if (currentBrand) {
       const selectedBrand = findList(brands, (b) => slugOf(b) === currentBrand);
       if (selectedBrand) {
@@ -33,54 +36,53 @@ export default function ShopHeaderWithFilter({ brands, currentBrand }: ShopHeade
     } else {
       setSearchQuery("");
     }
-  }, [currentBrand, brands]);
+  }
 
-  // Live search: Apply brand filter as user types
-  useEffect(() => {
-    // Skip the initial mount to avoid unnecessary navigation
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
+  // Cancel a pending live search when leaving the page.
+  useEffect(() => () => {
+    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+  }, []);
 
-    const timer = setTimeout(() => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("page", "1");
+  // Live search: apply the brand filter as the user types. Runs from the input
+  // handler, so syncing the box from the URL never triggers a navigation.
+  const applyBrandSearch = (query: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", "1");
 
-      // `searchQuery.trim()` / `.toLowerCase()` threw for a non-string; kept.
-      const query = requireString(searchQuery);
-      if (query.trim()) {
-        // Find brands that match the search query
-        const matchingBrands = filterList(brands, (brand) => nameLower(brand).includes(query.toLowerCase()));
+    if (query.trim()) {
+      // Find brands that match the search query
+      const matchingBrands = filterList(brands, (brand) => nameLower(brand).includes(query.toLowerCase()));
 
-        // If exactly one brand matches, apply that brand filter automatically
-        if (matchingBrands.length === 1) {
-          params.set("brand", String(slugOf(itemAt(matchingBrands, 0))));
-          router.push(`${pathname}?${params.toString()}`, { scroll: false });
-        }
-        // If multiple brands match or no match, clear the filter if a non-matching brand is selected
-        else {
-          const currentBrandObj = findList(brands, (b) => slugOf(b) === currentBrand);
-          if (currentBrandObj && !nameLower(currentBrandObj).includes(query.toLowerCase())) {
-            params.delete("brand");
-            router.push(`${pathname}?${params.toString()}`, { scroll: false });
-          }
-        }
-      } else {
-        // Clear brand filter when search is empty
-        params.delete("brand");
+      // If exactly one brand matches, apply that brand filter automatically
+      if (matchingBrands.length === 1) {
+        params.set("brand", String(slugOf(itemAt(matchingBrands, 0))));
         router.push(`${pathname}?${params.toString()}`, { scroll: false });
       }
-    }, 300); // 300ms debounce for instant feel
-
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+      // If multiple brands match or no match, clear the filter if a non-matching brand is selected
+      else {
+        const currentBrandObj = findList(brands, (b) => slugOf(b) === currentBrand);
+        if (currentBrandObj && !nameLower(currentBrandObj).includes(query.toLowerCase())) {
+          params.delete("brand");
+          router.push(`${pathname}?${params.toString()}`, { scroll: false });
+        }
+      }
+    } else {
+      // Clear brand filter when search is empty
+      params.delete("brand");
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+  };
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
+    const query = e.target.value;
+    setSearchQuery(query);
+    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+    searchDebounceRef.current = setTimeout(() => applyBrandSearch(query), 300); // 300ms debounce for instant feel
   };
 
   const handleBrandClick = (brandSlug: unknown) => {
+    // A click wins over a live search still waiting on its debounce.
+    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", "1");
 
