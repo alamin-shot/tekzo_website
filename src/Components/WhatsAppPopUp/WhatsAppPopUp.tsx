@@ -21,7 +21,7 @@ const WhatsAppPopUp = ({ companySetting }: CompanySettingProps) => {
   const whatsappUrl = `https://wa.me/${cleanPhoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="fixed bottom-20 right-6 lg:bottom-6 lg:right-6 z-500 flex flex-col items-end gap-3">
+    <div className="fixed bottom-20 right-6 lg:bottom-24 lg:right-6 z-500 flex flex-col items-end gap-3">
       {/* WhatsApp Button with Dheu (Ripple) Effect */}
       <div className="relative flex items-center justify-center">
         {/* Dheu / Ripple Effect Layer */}

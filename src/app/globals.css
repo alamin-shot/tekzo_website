@@ -359,8 +359,9 @@ table, th, td, blockquote,
   align-items: center;
   gap: 3px;
   font-size: 0.75rem;
-  font-weight: 200;
+  font-weight: 400;
   color: white;
+  transition: color 0.3s;
 }
 .nav-icon {
   font-size: 21px;
@@ -371,11 +372,23 @@ table, th, td, blockquote,
   align-items: center;
   color: white;
   font-size: 0.875rem;
-  font-weight: 200;
+  font-weight: 400;
+  transition: color 0.3s;
 }
 .nav-item-lg:hover {
-  transition: 0.3s;
   color: #ee8045;
+}
+/* Current section (NavActiveLink sets aria-current) */
+.nav-item[aria-current="page"],
+.nav-item-lg[aria-current="page"],
+.nav-item[aria-current="page"] .nav-icon {
+  color: #ee8045;
+}
+.nav-item:focus-visible,
+.nav-item-lg:focus-visible {
+  outline: 2px solid #ee8045;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 .flex-center {
   display: flex;

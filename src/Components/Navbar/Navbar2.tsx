@@ -6,6 +6,7 @@ import type { CompanySettingProps } from "@/types/props/layout";
 import SidebarFunction from "./NavFunction/SidebarFunction";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
 import NavAuthClient from "./NavAuthClient";
+import NavActiveLink from "./NavActiveLink";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { getCategories, getBrands } from "@/lib/api";
 import { rec } from "@/lib/json";
@@ -28,53 +29,37 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
                 <p>Menu</p>
               </span>
             </SidebarFunction>
-            <PreFetchLink prefetch={false} href={"/shop"} className="nav-item">
+            <NavActiveLink href="/shop" excludePaths={["/shop/offer"]} className="nav-item">
               <BsShopWindow className="nav-icon" />
               <p>Shop</p>
-            </PreFetchLink>
+            </NavActiveLink>
           </div>
           {/* item for lg screen */}
           <div className="hidden lg:flex justify-evenly ">
             <NavHoverEffect title={"categories"} categories={categories}>
-              <PreFetchLink
-                prefetch={false}
-                href={"/categories"}
-                className="nav-item-lg py-1"
-              >
+              <NavActiveLink href="/categories" className="nav-item-lg py-1">
                 Categories <MdKeyboardArrowUp className="text-2xl" />
-              </PreFetchLink>
+              </NavActiveLink>
             </NavHoverEffect>
 
             <NavHoverEffect title={"brand"} brands={brands}>
-              <PreFetchLink
-                prefetch={false}
-                href={"/brands"}
-                className="nav-item-lg py-1"
-              >
+              <NavActiveLink href="/brands" className="nav-item-lg py-1">
                 Brands
                 <MdKeyboardArrowUp className="text-2xl" />
-              </PreFetchLink>
+              </NavActiveLink>
             </NavHoverEffect>
 
             {ecommerceType && ecommerceType === "salamat" && (
               <NavHoverEffect title={"partners"}>
-                <PreFetchLink
-                  prefetch={false}
-                  href={"/partners"}
-                  className="nav-item-lg py-1"
-                >
+                <NavActiveLink href="/partners" className="nav-item-lg py-1">
                   Partners <MdKeyboardArrowUp className="text-2xl" />
-                </PreFetchLink>
+                </NavActiveLink>
               </NavHoverEffect>
             )}
 
-            <PreFetchLink
-              prefetch={false}
-              href={"/shop"}
-              className="nav-item-lg py-1"
-            >
+            <NavActiveLink href="/shop" excludePaths={["/shop/offer"]} className="nav-item-lg py-1">
               Shop
-            </PreFetchLink>
+            </NavActiveLink>
           </div>
         </div>
       </div>
@@ -101,9 +86,9 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
         </PreFetchLink>
 
         <div className="absolute left-1/2 -translate-x-1/2 top-[26px] lg:top-6 nav-item-lg text-white">
-          <PreFetchLink prefetch={false} href={"/"} className={``}>
+          <NavActiveLink href="/" className="nav-item-lg">
             Home
-          </PreFetchLink>
+          </NavActiveLink>
         </div>
       </div>
 

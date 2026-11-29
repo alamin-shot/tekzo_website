@@ -10,6 +10,10 @@ import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 
+// Hidden at 0; capped so large counts still fit the bubble
+const badgeText = (count: number): string => (count > 99 ? "99+" : String(count));
+const countOf = (count: unknown): number => Number(count) || 0;
+
 // Large screen: wishlist + cart + account icons with live badges
 export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {
   const { cartCount, wishlistCount } = useCounter();
@@ -31,12 +35,16 @@ export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {
         aria-label={`Wishlist, ${wishlistCount} items`}
       >
         <SlHeart className="nav-icon" />
-        <span className="absolute -bottom-1 -right-1.5 bg-white text-black w-4 h-4 rounded-full text-[10px] flex justify-center items-center">{wishlistCount}</span>
+        {countOf(wishlistCount) > 0 && (
+          <span className="absolute -top-1.5 -right-2 bg-[#ee8045] text-white min-w-4 h-4 px-1 rounded-full text-[10px] font-medium flex justify-center items-center">{badgeText(countOf(wishlistCount))}</span>
+        )}
       </PreFetchLink>
 
       <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/my-bag" : "/checkout"} className="relative nav-item" aria-label={`Shopping bag, ${cartCount} items`}>
         <BsBag className="nav-icon" />
-        <span className="absolute -bottom-1 -right-1.5 bg-white text-black w-4 h-4 rounded-full text-[10px] flex justify-center items-center">{cartCount}</span>
+        {countOf(cartCount) > 0 && (
+          <span className="absolute -top-1.5 -right-2 bg-[#ee8045] text-white min-w-4 h-4 px-1 rounded-full text-[10px] font-medium flex justify-center items-center">{badgeText(countOf(cartCount))}</span>
+        )}
       </PreFetchLink>
     </div>
   );
@@ -50,7 +58,9 @@ export function NavCartBadgeSm({ isLoggedIn }: NavBadgesProps) {
     <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/my-bag" : "/checkout"} className="relative nav-item" aria-label={`Shopping cart, ${cartCount} items`}>
       <BsBag className="nav-icon" />
       <p>Cart</p>
-      <span className="absolute bottom-4 -right-1.5 bg-primary text-white w-4 h-4 rounded-full text-[9px] flex justify-center items-center">{cartCount}</span>
+      {countOf(cartCount) > 0 && (
+        <span className="absolute bottom-4 -right-1.5 bg-primary text-white min-w-4 h-4 px-1 rounded-full text-[9px] flex justify-center items-center">{badgeText(countOf(cartCount))}</span>
+      )}
     </PreFetchLink>
   );
 }

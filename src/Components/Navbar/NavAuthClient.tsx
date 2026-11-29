@@ -14,6 +14,7 @@ import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
+import NavActiveLink from "./NavActiveLink";
 
 const CACHE_KEY = "cachedNavUser";
 
@@ -93,21 +94,21 @@ export default function NavAuthClient() {
 
       {/* Large screen: company profile + offers + user badges */}
       <div className="hidden lg:flex justify-around w-full">
-        <PreFetchLink prefetch={false} href={"/shop/offer"} className="nav-item group" style={{ flexDirection: "row" }}>
+        <NavActiveLink href="/shop/offer" className="nav-item group" style={{ flexDirection: "row" }}>
           <p className="text-sm mr-1 group-hover:text-[#ee8045] duration-300">Offers</p>
           <GoGift className="text-[21px] group-hover:text-[#ee8045] duration-300" />
-        </PreFetchLink>
+        </NavActiveLink>
         <NavHoverEffect title={"usedDevice"}>
-          <PreFetchLink prefetch={false} href={"/marketplace"} className="nav-item-lg py-1">
+          <NavActiveLink href="/marketplace" activePaths={["/marketplace", "/used-device"]} className="nav-item-lg py-1">
             Marketplace
             <MdKeyboardArrowUp className="text-2xl" />
-          </PreFetchLink>
+          </NavActiveLink>
         </NavHoverEffect>
         <NavHoverEffect title={"discovery"}>
-          <PreFetchLink className="nav-item-lg py-1 " prefetch={false} href={"/discovery"}>
+          <NavActiveLink href="/discovery" className="nav-item-lg py-1">
             Discovery
             <MdKeyboardArrowUp className="text-2xl" />
-          </PreFetchLink>
+          </NavActiveLink>
         </NavHoverEffect>
 
         <NavCountBadgesLg isLoggedIn={isLoggedIn} user={user} />
