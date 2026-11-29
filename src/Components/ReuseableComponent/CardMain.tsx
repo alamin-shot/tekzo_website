@@ -322,15 +322,18 @@ const CardMain = ({
                   ৳ {preOrderPrice?.toLocaleString()} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-600">(Booking Money) </span>
                 </span>
               ) : (
-                <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">৳ {currentPrice?.toLocaleString()}</span>
+                currentPrice > 0 ? (
+                  <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">৳ {currentPrice.toLocaleString()}</span>
+                ) : (
+                  // A product without a price yet showed "৳ 0"
+                  <span className="font-semibold text-xs lg:text-base text-gray-500 whitespace-nowrap">Price coming soon</span>
+                )
               )}
 
-              {/* AUDIT_NOTES N16 (preserved): renders a stray "0" when originalPrice is 0 */}
+              {/* AUDIT_NOTES N16 fixed: a 0 original price no longer renders a stray "0" */}
               {originalPriceCond ? (
                 <span className="text-gray-400 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {originalPrice?.toLocaleString()}</span>
-              ) : (
-                nodeOf(originalPriceCond)
-              )}
+              ) : null}
             </div>
             {discountCond ? (
               <span className="shrink-0 bg-primary/10 text-primary px-1.5 md:px-2.5 py-0.5 md:py-1 rounded-full text-[8px] md:text-xs font-semibold whitespace-nowrap">{discountPercentageCalc}% OFF</span>
