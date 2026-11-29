@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,15 +10,14 @@ import type { ShareDetailsProps } from "@/types/props/product";
 import { rec, requireString } from "@/lib/json";
 import { pushDataLayer } from "@/tracking/dataLayer";
 
+const subscribeToNothing = () => () => {};
+
 const ShareDetails = ({ selectedVariant, quantity = 1, supportPhone }: ShareDetailsProps) => {
-  const [currentUrl, setCurrentUrl] = useState("");
+  // "" on the server and during hydration, then the page's own URL.
+  const currentUrl = useSyncExternalStore(subscribeToNothing, () => window.location.href, () => "");
   const [wishlistAdding, setWishlistAdding] = useState(false);
   const [wishlistAdded, setWishlistAdded] = useState(false);
   const router = useRouter();
-
-  useEffect(() => {
-    setCurrentUrl(window.location.href);
-  }, []);
 
   const rawNumber = supportPhone || "";
   const cleanPhoneNumber = requireString(rawNumber).replace(/\D/g, "");

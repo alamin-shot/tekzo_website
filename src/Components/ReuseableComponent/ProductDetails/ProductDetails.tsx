@@ -270,7 +270,11 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
   const handleIncrement = () => {
     setQuantity((prev) => prev + 1);
   };
-  useEffect(() => {
+  // A new product (client navigation between products) resets the variant
+  // and image (adjusted during render, not in an effect).
+  const [syncedProduct, setSyncedProduct] = useState<unknown>(productDetails);
+  if (productDetails !== syncedProduct) {
+    setSyncedProduct(productDetails);
     if (Number(lengthOpt(pd?.variants)) > 0) {
       const inStockVariants = filterList(fieldsOf(productDetails).variants, isInStockVariant);
 
@@ -285,25 +289,30 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
         if (matchingImgIndex !== -1) setActiveIndex(matchingImgIndex);
       }
     }
-  }, [productDetails]);
+  }
 
-  useEffect(() => {
+  // Choosing an image of another colour selects that colour's variant
+  // (adjusted during render when activeIndex changes, not in an effect).
+  const [syncedActiveIndex, setSyncedActiveIndex] = useState(activeIndex);
+  if (activeIndex !== syncedActiveIndex) {
+    setSyncedActiveIndex(activeIndex);
     const activeImgColorId = rec(rec(itemOpt(pd?.images, activeIndex))?.attribute)?.id;
-    if (!activeImgColorId) return;
+    const colorVariants = activeImgColorId && rec(sv?.attribute)?.id !== activeImgColorId
+      ? filterOpt(pd?.variants, (v) => attrIdOf(v) === activeImgColorId)
+      : null;
 
-    if (rec(sv?.attribute)?.id === activeImgColorId) return;
-
-    const colorVariants = filterOpt(pd?.variants, (v) => attrIdOf(v) === activeImgColorId);
-
-    if (Number(lengthStrict(colorVariants)) > 0) {
+    if (colorVariants !== null && Number(lengthStrict(colorVariants)) > 0) {
       const inStock = findList(colorVariants, isInStockVariant);
       setSelectedVariant(inStock || itemAt(colorVariants, 0));
     }
-  }, [activeIndex]);
+  }
 
-  useEffect(() => {
+  // A different variant starts again from quantity 1
+  const [syncedVariantId, setSyncedVariantId] = useState<unknown>(sv?.id);
+  if (sv?.id !== syncedVariantId) {
+    setSyncedVariantId(sv?.id);
     if (selectedVariant) setQuantity(1);
-  }, [sv?.id]);
+  }
 
   useEffect(() => {
     const ref = variantContainerDesktopRef.current || variantContainerRef.current;
@@ -319,11 +328,12 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
     localStorage.removeItem("userGiftData");
   }, []);
 
-  useEffect(() => {
-    if (!selectedGiftId && Number(lengthOpt(pd?.gift_products)) > 0) {
-      setSelectedGiftId(rec(itemAt(fieldsOf(productDetails).gift_products, 0))?.gift_id || "");
-    }
-  }, [productDetails, selectedGiftId]);
+  // Default to the first gift whenever none is chosen (during render; only
+  // when that gift has an id, so this always settles).
+  if (!selectedGiftId && Number(lengthOpt(pd?.gift_products)) > 0) {
+    const firstGiftId = rec(itemAt(fieldsOf(productDetails).gift_products, 0))?.gift_id;
+    if (firstGiftId) setSelectedGiftId(firstGiftId);
+  }
 
   const saveToLocalCart = (quantity = 1) => {
     const cart = readGuestCartList("findIndex");

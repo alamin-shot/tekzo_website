@@ -105,24 +105,29 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
 
   const availableVariants = filterOpt(pd?.variants, isInStockVariant) || [];
 
-  useEffect(() => {
+  // Choosing an image of another colour selects that colour's variant
+  // (adjusted during render when activeIndex changes, not in an effect).
+  const [syncedActiveIndex, setSyncedActiveIndex] = useState(activeIndex);
+  if (activeIndex !== syncedActiveIndex) {
+    setSyncedActiveIndex(activeIndex);
     const activeImgColorId = rec(rec(itemOpt(pd?.images, activeIndex))?.attribute)?.id;
-    if (!activeImgColorId) return;
-
-    if (rec(sv?.attribute)?.id === activeImgColorId) return;
-
-    const colorVariants = filterOpt(pd?.variants, (v) => attrIdOf(v) === activeImgColorId);
+    const colorVariants = activeImgColorId && rec(sv?.attribute)?.id !== activeImgColorId
+      ? filterOpt(pd?.variants, (v) => attrIdOf(v) === activeImgColorId)
+      : null;
 
     // `colorVariants.length` threw when variants were missing; lengthStrict keeps that
-    if (Number(lengthStrict(colorVariants)) > 0) {
+    if (colorVariants !== null && Number(lengthStrict(colorVariants)) > 0) {
       const inStock = findList(colorVariants, isInStockVariant);
       setSelectedVariant(inStock || itemAt(colorVariants, 0));
     }
-  }, [activeIndex]);
+  }
 
-  useEffect(() => {
+  // A different variant starts again from quantity 1
+  const [syncedVariantId, setSyncedVariantId] = useState<unknown>(sv?.id);
+  if (sv?.id !== syncedVariantId) {
+    setSyncedVariantId(sv?.id);
     if (selectedVariant) setQuantity(1);
-  }, [sv?.id]);
+  }
 
   useEffect(() => {
     if (selectedVariant && variantContainerRef.current) {
