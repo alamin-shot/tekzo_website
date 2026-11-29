@@ -45,7 +45,7 @@ const Categories = ({ slidersData, categoriesData }: HomeSectionProps) => {
         </div>
 
         {Number(lengthOf(bannerImage)) > 0 && (
-          <div className="overflow-clip mt-6 lg:mt-8">
+          <div className="overflow-clip mt-6 md:mt-8 lg:mt-10">
             <SwiperSlider3>
               {mapList(bannerImage, (card) => (
                 <SwiperSlide key={idKey(card)}>

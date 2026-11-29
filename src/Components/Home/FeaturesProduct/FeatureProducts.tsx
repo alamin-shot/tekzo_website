@@ -21,7 +21,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   const banner = rec(homePageLargeBannerImage);
 
   return (
-    <div className="mt-4 lg:mt-6">
+    <div className="mt-6 md:mt-8 lg:mt-10">
       <TitleHeading className="flex items-center justify-between gap-2">
         <Title className="text-base sm:text-lg md:text-xl truncate">Today&apos;s Best Tech Deals</Title>
 
@@ -36,7 +36,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
           </PreFetchLink>
         </div>
       </TitleHeading>
-      <div className=" xl:mt-8 overflow-x-clip">
+      <div className="overflow-x-clip">
         <SwiperSlider4>
           {mapList(sliceOf(productList, 0, 4), (entry) => {
             const product = rec(entry);
@@ -65,7 +65,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
           <PreFetchLink
             prefetch={false}
             href={str(banner.url) || "/"}
-            className="relative block w-full h-25 xl:h-50 mt-4 lg:mt-6 xl:mt-8 mb-2 lg:mb-4 overflow-hidden rounded-2xl xl:rounded-4xl"
+            className="relative block w-full h-25 xl:h-50 mt-6 md:mt-8 lg:mt-10 mb-6 md:mb-8 lg:mb-10 overflow-hidden rounded-2xl xl:rounded-4xl"
           >
             <Image
               src={str(banner.image) ?? ""}
