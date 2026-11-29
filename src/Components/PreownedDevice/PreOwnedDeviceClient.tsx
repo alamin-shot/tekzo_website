@@ -246,7 +246,7 @@ export default function PreOwnedDeviceClient({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:items-stretch items-start">
               {/* Product Image & Info - Combined in Single Box */}
               <div className="lg:col-span-8 flex">
-                <div className="bg-gradient-to-br from-gray-50 to-gray-100/50 rounded-2xl p-4 border-2 border-gray-200 shadow-inner flex-1">
+                <div className="bg-white/60 rounded-2xl p-4 border border-gray-200 flex-1">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                     {/* Product Image */}
                     <div className="lg:col-span-4">
@@ -308,7 +308,7 @@ export default function PreOwnedDeviceClient({
                         {/* Learn More About Condition Button */}
                         <button
                           onClick={() => setShowConditionModal(true)}
-                          className="inline-flex items-center gap-2 px-4 py-2 mt-3 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white text-sm font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group"
+                          className="inline-flex items-center gap-2 px-4 py-2 mt-3 bg-secondary hover:bg-[#0b666b] text-white text-sm font-semibold rounded-lg transition-colors duration-300 group"
                         >
                           <svg
                             className="w-4 h-4 group-hover:scale-110 transition-transform"
@@ -335,14 +335,14 @@ export default function PreOwnedDeviceClient({
               <div className="lg:col-span-4 flex">
                 <div className="flex flex-col gap-3 flex-1 w-full">
                   {/* Boxed Action Buttons Group */}
-                  <div className="bg-gradient-to-br from-gray-50 to-gray-100/50 rounded-2xl p-4 border-2 border-gray-200 shadow-inner flex-1 flex flex-col">
+                  <div className="bg-white/60 rounded-2xl p-4 border border-gray-200 flex-1 flex flex-col">
                     <div className="flex flex-col gap-2.5">
                       {/* Technical Specifications */}
                       <button
                         onClick={() => setShowSpecsModal(true)}
                         className="flex items-center gap-3 p-3 bg-white rounded-xl hover:bg-blue-50 hover:shadow-md transition-all duration-300 group border border-gray-200 hover:border-blue-400"
                       >
-                        <div className="w-11 h-11 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <div className="w-11 h-11 bg-secondary rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                           <svg
                             className="w-5 h-5 text-white"
                             fill="none"
@@ -383,7 +383,7 @@ export default function PreOwnedDeviceClient({
                         onClick={() => setShowPerksModal(true)}
                         className="flex items-center gap-3 p-3 bg-white rounded-xl hover:bg-teal-50 hover:shadow-md transition-all duration-300 group border border-gray-200 hover:border-teal-400"
                       >
-                        <div className="w-11 h-11 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <div className="w-11 h-11 bg-secondary rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                           <svg
                             className="w-5 h-5 text-white"
                             fill="none"
@@ -424,7 +424,7 @@ export default function PreOwnedDeviceClient({
                         onClick={() => setShowFAQModal(true)}
                         className="flex items-center gap-3 p-3 bg-white rounded-xl hover:bg-purple-50 hover:shadow-md transition-all duration-300 group border border-gray-200 hover:border-purple-400"
                       >
-                        <div className="w-11 h-11 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <div className="w-11 h-11 bg-secondary rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                           <svg
                             className="w-5 h-5 text-white"
                             fill="none"
@@ -464,7 +464,7 @@ export default function PreOwnedDeviceClient({
                         onClick={() => setShowDeliveryModal(true)}
                         className="flex items-center gap-3 p-3 bg-white rounded-xl hover:bg-amber-50 hover:shadow-md transition-all duration-300 group border border-gray-200 hover:border-amber-400"
                       >
-                        <div className="w-11 h-11 bg-gradient-to-br from-amber-500 to-orange-700 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <div className="w-11 h-11 bg-secondary rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                           <svg
                             className="w-5 h-5 text-white"
                             fill="none"
@@ -500,8 +500,8 @@ export default function PreOwnedDeviceClient({
                         </svg>
                       </button>
                       {/* Live Viewers - Eye Icon Design */}
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-br from-red-50 to-pink-50 rounded-xl shadow-sm border border-red-200">
-                        <div className="w-11 h-11 bg-gradient-to-br from-red-500 to-pink-500 rounded-lg flex items-center justify-center shrink-0 shadow-md">
+                      <div className="flex items-center gap-3 p-3 bg-red-50 rounded-xl border border-red-100">
+                        <div className="w-11 h-11 bg-red-500 rounded-lg flex items-center justify-center shrink-0">
                           <svg
                             className="w-5 h-5 text-white"
                             fill="none"
@@ -566,7 +566,7 @@ export default function PreOwnedDeviceClient({
                   hover:scale-105 active:scale-95
                   ${
                     !selectedCondition
-                      ? "bg-gradient-to-r from-teal-500 to-teal-500 text-white shadow-teal-500/30"
+                      ? "bg-secondary text-white shadow-teal-500/30"
                       : "bg-white border-2 border-gray-200 text-gray-700 hover:border-teal-300 hover:bg-teal-50"
                   }
                 `}
@@ -584,7 +584,7 @@ export default function PreOwnedDeviceClient({
                       hover:scale-105 active:scale-95
                       ${
                         isActive
-                          ? "bg-gradient-to-r from-teal-500 to-teal-500 text-white shadow-lg shadow-teal-500/30"
+                          ? "bg-secondary text-white shadow-lg shadow-teal-500/30"
                           : "bg-white border-2 border-gray-200 text-gray-700 hover:border-teal-300 hover:bg-teal-50"
                       }
                     `}
