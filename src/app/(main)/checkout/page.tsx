@@ -5,7 +5,8 @@ import { getAuthUser } from "@/utils/getAuthUser";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { useCheckoutPreload } from "@/context/CheckoutPreloadContext";
 import AuthorizeUserAddress from "./AuthorizeUserAddress";
 import { Loader2, X, Phone, PhoneCall, CircleStar, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -115,7 +116,6 @@ function normalizeApiCartItem(item: unknown): JsonRecord {
 // The checkout layout's inline scripts set these globals before hydration;
 // read them as an external store so the server renders the defaults and the
 // client picks up the real values without a mismatch or an effect.
-const noopSubscribe = () => () => {};
 const DEFAULT_CHECKOUT_BANNER = "/loginPage/contact-about-bg.webp";
 
 export default function CheckoutPage() {
@@ -150,16 +150,10 @@ export default function CheckoutPage() {
   const [agreed, setAgreed] = useState(true);
   const [errors, setErrors] = useState<unknown[]>([]);
   const [emailError, setEmailError] = useState("");
-  const bannerImage = useSyncExternalStore(
-    noopSubscribe,
-    (): unknown => window.__CHECKOUT_BANNER__ || DEFAULT_CHECKOUT_BANNER,
-    (): unknown => DEFAULT_CHECKOUT_BANNER,
-  );
-  const preloadedCompanySetting = useSyncExternalStore(
-    noopSubscribe,
-    (): unknown => window.__COMPANY_SETTING__ || null,
-    (): unknown => null,
-  );
+  // Fetched by checkout/layout on the server; available on full loads and client-side navigation alike.
+  const preload = useCheckoutPreload();
+  const bannerImage = preload.banner || DEFAULT_CHECKOUT_BANNER;
+  const preloadedCompanySetting = preload.companySetting || null;
   const [fetchedCompanySetting, setFetchedCompanySetting] = useState<unknown>(null);
   // Fresh settings from the API win over the copy the layout preloaded.
   const companySetting = fetchedCompanySetting || preloadedCompanySetting;

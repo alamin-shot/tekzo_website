@@ -8,12 +8,7 @@ import { rec, requireString } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 
 export default function OrderReassurance({ supportPhone: propSupportPhone }: OrderReassuranceProps) {
-  const [companySetting, setCompanySetting] = useState<unknown>(() => {
-    if (typeof window !== "undefined" && window.__COMPANY_SETTING__) {
-      return window.__COMPANY_SETTING__;
-    }
-    return null;
-  });
+  const [companySetting, setCompanySetting] = useState<unknown>(null);
 
   useEffect(() => {
     if (!propSupportPhone && !companySetting) {

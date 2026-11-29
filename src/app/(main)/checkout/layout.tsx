@@ -2,7 +2,8 @@ import { getSeoPage, getSettings } from "@/lib/api";
 import type { Metadata } from "next";
 import type { LayoutChildrenProps } from "@/types/props/checkout";
 import { rec } from "@/lib/json";
-import { nodeOf, str } from "@/lib/render";
+import { str } from "@/lib/render";
+import { CheckoutPreloadProvider } from "@/context/CheckoutPreloadContext";
 import { tagsOr } from "@/lib/seo/metadata";
 
 // Checkout is a private, per-user step — keep it out of search results but
@@ -68,22 +69,8 @@ export default async function CheckoutLayout({ children }: LayoutChildrenProps) 
     getSettings(),
   ]);
   return (
-    <>
-      {nodeOf(rec(seoData)?.banner && (
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.__CHECKOUT_BANNER__=${JSON.stringify(rec(seoData)?.banner)}`,
-          }}
-        />
-      ))}
-      {nodeOf(companySetting && (
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.__COMPANY_SETTING__=${JSON.stringify(companySetting)}`,
-          }}
-        />
-      ))}
+    <CheckoutPreloadProvider banner={rec(seoData)?.banner || null} companySetting={companySetting || null}>
       {children}
-    </>
+    </CheckoutPreloadProvider>
   );
 }
