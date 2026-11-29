@@ -18,6 +18,7 @@ import type { AddToCartEvent } from "@/types/tracking";
 import { fieldsOf, filterList, findList, isList, itemAt, itemOpt, localeOpt, rec, requireString } from "@/lib/json";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
 import { pushDataLayer } from "@/tracking/dataLayer";
+import VariantSelect from "./VariantSelect";
 
 // `v.stock === true || v.stock === 1` / `v.attribute?.id` — throw for a null variant, as before.
 const isInStockVariant = (v: unknown): boolean => {
@@ -456,22 +457,13 @@ export default function CartModal({
                     <label className="text-sm font-semibold text-gray-700">
                       Choose Variant
                     </label>
-                    <div className="relative">
-                      <select
-                        value={String(sv?.id || "")}
-                        onChange={(e) => handleSelectVariant(e.target.value)}
-                        className="w-full appearance-none bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                      >
-                        {variantOptions.map((variant) => (
-                          <option key={idKey(variant)} value={String(fieldsOf(variant).id)}>
-                            {nodeOf(fieldsOf(variant).attribute_value)} — ৳{nodeOf(fieldsOf(variant).final_price)}{" "}
-                            {isInStockVariant(variant)
-                              ? ""
-                              : "(Out of Stock)"}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    <VariantSelect
+                      label="Choose Variant"
+                      variants={variantOptions}
+                      selectedId={String(sv?.id || "")}
+                      isInStock={isInStockVariant}
+                      onSelect={handleSelectVariant}
+                    />
                   </div>
 
                   {/* Quantity */}
@@ -535,32 +527,35 @@ export default function CartModal({
                     />
                   </div>
                 </div>
-                {/* action button for sm device */}
-                <div className="w-full space-y-3 lg:hidden">
-                  <button
-                    onClick={handleBuyNow}
-                    disabled={isOutOfStock}
-                    className={`block w-full text-center py-3 font-bold rounded-xl ${isOutOfStock ? "bg-gray-400 text-gray-600 cursor-not-allowed" : "bg-secondary text-white cursor-pointer"}`}
-                  >
-                    {isOutOfStock ? "Out of Stock" : "Buy Now"}
-                  </button>
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={isOutOfStock || addingToCart || isAdded}
-                    className={`block w-full text-center py-3 font-bold rounded-xl transition-all ${isOutOfStock ? "bg-gray-300 text-gray-600 cursor-not-allowed" : "bg-primary text-white cursor-pointer"}`}
-                  >
-                    {addingToCart
-                      ? "Adding..."
-                      : isAdded
-                        ? "Added Successfully!"
-                        : "Add To Cart"}
-                  </button>
-                  <button
-                    onClick={handleViewProduct}
-                    className="block w-full text-center py-3 bg-white rounded-xl cursor-pointer"
-                  >
-                    View Product
-                  </button>
+                {/* sm devices: View Product scrolls with the content; the two buy actions are pinned below it */}
+                <button
+                  onClick={handleViewProduct}
+                  className="lg:hidden block w-full text-center py-2.5 text-sm bg-white rounded-xl cursor-pointer"
+                >
+                  View Product
+                </button>
+                {/* action buttons for sm devices: pinned to the bottom of the scrolling popup so they never need scrolling to */}
+                <div className="lg:hidden sticky bottom-0 z-10 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 pt-3 pb-4 sm:pb-5 bg-[#f0f1f5]/95 backdrop-blur-sm border-t border-gray-200 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={handleBuyNow}
+                      disabled={isOutOfStock}
+                      className={`block w-full text-center py-3 text-sm sm:text-base font-bold rounded-xl ${isOutOfStock ? "bg-gray-400 text-gray-600 cursor-not-allowed" : "bg-secondary text-white cursor-pointer"}`}
+                    >
+                      {isOutOfStock ? "Out of Stock" : "Buy Now"}
+                    </button>
+                    <button
+                      onClick={handleAddToCart}
+                      disabled={isOutOfStock || addingToCart || isAdded}
+                      className={`block w-full text-center py-3 text-sm sm:text-base font-bold rounded-xl transition-all ${isOutOfStock ? "bg-gray-300 text-gray-600 cursor-not-allowed" : "bg-primary text-white cursor-pointer"}`}
+                    >
+                      {addingToCart
+                        ? "Adding..."
+                        : isAdded
+                          ? "Added Successfully!"
+                          : "Add To Cart"}
+                    </button>
+                  </div>
                 </div>
               </motion.div>
             )}
