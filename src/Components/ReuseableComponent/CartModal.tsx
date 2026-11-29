@@ -320,14 +320,14 @@ export default function CartModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[999] flex items-start md:items-center justify-center p-3 md:p-6 bg-black/40 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[3100] flex items-start md:items-center justify-center p-3 md:p-6 bg-black/40 backdrop-blur-sm overflow-y-auto"
           onClick={() => setIsModalOpen(false)}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[45px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[78vh] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide"
+            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[45px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[calc(100dvh-1.5rem)] md:max-h-[calc(100dvh-3rem)] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -534,8 +534,9 @@ export default function CartModal({
                 >
                   View Product
                 </button>
-                {/* action buttons for sm devices: pinned to the bottom of the scrolling popup so they never need scrolling to */}
-                <div className="lg:hidden sticky bottom-0 z-10 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 pt-3 pb-4 sm:pb-5 bg-[#f0f1f5]/95 backdrop-blur-sm border-t border-gray-200 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
+                {/* action buttons for sm devices: pinned to the bottom of the scrolling popup so they never need scrolling to.
+                    The negative bottom offset matches the popup's padding, so the bar sits flush with its bottom edge. */}
+                <div className="lg:hidden sticky -bottom-4 sm:-bottom-6 z-10 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 pt-3 pb-4 sm:pb-5 bg-[#f0f1f5]/95 backdrop-blur-sm border-t border-gray-200 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={handleBuyNow}
