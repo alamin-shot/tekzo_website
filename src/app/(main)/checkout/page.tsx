@@ -295,13 +295,6 @@ export default function CheckoutPage() {
     },
     { id: "online", label: "SSL COMMERZ", image: "/ssl-commarz-icon.png" },
     { id: "bkash", label: "bKash", image: "/ecommerce-brand-logo/bkash.svg" },
-    {
-      id: "emi",
-      label: "EMI",
-      image: "/emi.svg",
-      disabled: true,
-      hidden: bookingTotal > 0,
-    },
   ];
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -981,7 +974,6 @@ export default function CheckoutPage() {
                     ) : (
                       <div className="flex flex-wrap gap-2.5 ">
                         {payTabs
-                          .filter((tab) => !tab.hidden)
                           .map((tab) => (
                             <button
                               key={tab.id}
