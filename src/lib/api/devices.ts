@@ -102,6 +102,9 @@ export const getUsedDeviceProduct = cache(async (slug: unknown, preOwnedId?: unk
 });
 
 export const getPreOwnedRelatedProducts = cache(async (slug: unknown, preOwnedId?: unknown): Promise<unknown> => {
+  // The API needs the listing id (it answers 404 without one); a link without
+  // ?preOwnedId= simply has no related products instead of sending "undefined".
+  if (!preOwnedId) return [];
   try {
     const endpoint = `/pre-owned-related/${slug}/products?preOwnedId=${preOwnedId}`;
     const result = await fetchPublicAPI(endpoint, {
