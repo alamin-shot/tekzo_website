@@ -1,7 +1,6 @@
 "use client";
 
 import Title from "../../ReuseableComponent/Title";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import Image from "next/image";
 import TitleHeading from "../../ReuseableComponent/TitleHeading";
 import Section from "../../ReuseableComponent/Section";
@@ -12,6 +11,7 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, lengthOf, mapList, rec } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 const Categories = ({ slidersData, categoriesData }: HomeSectionProps) => {
   const bannerImage = rec(slidersData)?.banners || [];
@@ -26,18 +26,7 @@ const Categories = ({ slidersData, categoriesData }: HomeSectionProps) => {
               <span className="hidden md:inline-block">Shop By Popular</span> Categories
             </Title>
 
-            <div className="gradient rounded-full p-[1px] md:p-0.5 group">
-              <PreFetchLink
-                prefetch={false}
-                href={"/categories"}
-                className="text-xs md:text-sm font-medium rounded-full py-1 md:py-1.5 px-3 md:px-4 bg-white flex gap-1.5 md:gap-2 items-center group-hover:text-secondary transition-all duration-200 shadow-xs"
-              >
-                <span>See All</span>
-                <span className="w-5 h-5 rounded-full bg-black text-white flex items-center justify-center group-hover:bg-secondary group-hover:translate-x-0.5 transition-all duration-200">
-                  <MdOutlineKeyboardArrowRight className="text-base" />
-                </span>
-              </PreFetchLink>
-            </div>
+            <SeeAllLink href="/categories" />
           </TitleHeading>
 
           {/* display category card */}
@@ -57,7 +46,7 @@ const Categories = ({ slidersData, categoriesData }: HomeSectionProps) => {
                     <Image
                       src={str(rec(card)?.image) || "/placeholder.jpg"}
                       alt={str(rec(card)?.heading) || "banner image"}
-                      className="w-full h-auto rounded-2xl lg:rounded-[40px]"
+                      className="w-full h-auto rounded-2xl lg:rounded-[20px]"
                       width={800}
                       height={600}
                       sizes="(max-width: 1023px) 50vw, 33vw"

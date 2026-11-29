@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { SectionHeadingProps } from "@/types/props/catalog";
 import { requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
   // `banner.includes(…)` on a truthy non-string threw before; kept.
@@ -31,16 +30,7 @@ const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
           {nodeOf(title)}
         </h2>
       </div>
-      <div className="gradient rounded-full p-[1] md:p-0.5 group">
-        <Link
-          prefetch={false}
-          href={`${link}`}
-          className="text-sm rounded-full py-1 md:py-2 px-2 md:px-4 bg-white flex gap-2 items-center group-hover:text-secondary duration-200"
-        >
-          See All{" "}
-          <MdOutlineKeyboardArrowRight className="bg-black text-white text-lg rounded-full group-hover:bg-secondary duration-200" />
-        </Link>
-      </div>
+      <SeeAllLink href={`${link}`} variant="chip" />
     </div>
   );
 };

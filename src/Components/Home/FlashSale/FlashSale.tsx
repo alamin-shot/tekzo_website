@@ -3,11 +3,10 @@ import Image from "next/image";
 import Section from "../../ReuseableComponent/Section";
 import { getFlashSaleData } from "@/lib/api";
 import FlashSaleCountdown from "./FlashSaleCountdown";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import type { HomeSectionProps } from "@/types/props/home";
 import { lengthOf, rec, sliceOf } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 // swiper only ships to routes that actually render a slider — see
 // Banner.jsx for why this has to be a dynamic import at the call site
@@ -46,18 +45,10 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
 
             <div className="flex flex-col lg:flex-row justify-between items-center gap-2 w-full">
               <div className="flex justify-between w-full">
-                <h2 className="w-fit text-lg md:text-2xl xl:text-3xl font-medium capitalize bg-linear-to-r from-[#18ac8f] via-[#6baa0b] to-[#e96c27] bg-clip-text text-transparent">
+                <h2 className="w-fit text-lg md:text-2xl xl:text-3xl font-semibold tracking-tight capitalize text-gray-900">
                   {nodeOf(heading)}
                 </h2>
-                <div className="gradient rounded-full p-[1] md:p-0.5 group lg:hidden">
-                  <PreFetchLink
-                    prefetch={false}
-                    href={"/flash-sale"}
-                    className="text-sm rounded-full  py-1 md:py-2  px-2 md:px-4 bg-white flex gap-2 items-center group-hover:text-secondary duration-200"
-                  >
-                    See All <MdOutlineKeyboardArrowRight className=" bg-black text-white text-lg rounded-full group-hover:bg-secondary duration-200" />{" "}
-                  </PreFetchLink>
-                </div>
+                <SeeAllLink href="/flash-sale" variant="chip" className="lg:hidden" />
               </div>
 
               <div className="flex items-center gap-3 md:gap-6 shrink-0 pb-3">
@@ -70,15 +61,7 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
                 </div>
 
                 {/* SEE ALL Button */}
-                <div className="gradient rounded-full p-[1] md:p-0.5 group hidden lg:block">
-                  <PreFetchLink
-                    prefetch={false}
-                    href={"/flash-sale"}
-                    className="text-sm rounded-full  py-1 md:py-2  px-2 md:px-4 bg-white flex gap-2 items-center group-hover:text-secondary duration-200"
-                  >
-                    See All <MdOutlineKeyboardArrowRight className=" bg-black text-white text-lg rounded-full group-hover:bg-secondary duration-200" />{" "}
-                  </PreFetchLink>
-                </div>
+                <SeeAllLink href="/flash-sale" variant="chip" className="hidden lg:inline-flex" />
               </div>
             </div>
 

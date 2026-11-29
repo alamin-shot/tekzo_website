@@ -85,7 +85,7 @@ const PreOwnedCard2 = ({
               className="w-[calc(100%-34px)] lg:w-[calc(100%-52px)] xl:w-[calc(100%-64px)] inline-block gradient rounded-full overflow-hidden p-px xl:p-[1.5px] transition-transform active:scale-95"
             >
               <div className="bg-white rounded-full flex items-center justify-center text-xs lg:text-sm gap-1 py-[3px] lg:py-1.5 xl:py-2 font-semibold">
-                <span className="bg-linear-to-r from-[#18ac8f] to-[#f79904] bg-clip-text text-transparent">
+                <span className="text-secondary">
                   View Details
                 </span>
                 <MdArrowForwardIos className="text-primary" />

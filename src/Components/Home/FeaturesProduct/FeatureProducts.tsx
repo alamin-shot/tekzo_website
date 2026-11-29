@@ -8,10 +8,10 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 import SwiperSlider44 from "@/Components/ReuseableComponent/Swiper/SwiperSlider44";
 import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import Title from "@/Components/ReuseableComponent/Title";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { HomeSectionProps } from "@/types/props/home";
 import { isList, lowerOpt, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   // getSliders()/getFeaturedProducts() fall back to [] when the API is down,
@@ -25,16 +25,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
       <TitleHeading className="flex items-center justify-between gap-2">
         <Title className="text-base sm:text-lg md:text-xl truncate">Today&apos;s Best Tech Deals</Title>
 
-        <div className="gradient rounded-full p-[1px] md:p-0.5 group shrink-0">
-          <PreFetchLink
-            prefetch={false}
-            href="/featured-products"
-            className="text-xs sm:text-sm whitespace-nowrap rounded-full py-1.5 md:py-2 px-2.5 sm:px-3 md:px-4 bg-white flex gap-1 sm:gap-2 items-center group-hover:text-secondary duration-200"
-          >
-            See All
-            <MdOutlineKeyboardArrowRight className="bg-black text-white text-base sm:text-lg rounded-full group-hover:bg-secondary duration-200" />
-          </PreFetchLink>
-        </div>
+        <SeeAllLink href="/featured-products" className="shrink-0" />
       </TitleHeading>
       <div className=" xl:mt-8 overflow-x-clip">
         <SwiperSlider4>

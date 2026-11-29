@@ -2,8 +2,7 @@ import dynamic from "next/dynamic";
 import { getHomeNewArrivalProducts } from "@/lib/api";
 import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import Title from "@/Components/ReuseableComponent/Title";
-import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 const NewArrivalSliders = dynamic(() => import("./NewArrivalSliders"));
 
@@ -19,15 +18,7 @@ const NewArrival = async () => {
       <TitleHeading>
         <Title>New Arrival</Title>
 
-        <div className="gradient rounded-full p-[1px] md:p-0.5 group">
-          <PreFetchLink
-            prefetch={false}
-            href={"/new-arrival-products"}
-            className="text-sm rounded-full py-1 md:py-2 px-2 md:px-4 bg-white flex gap-2 items-center group-hover:text-secondary duration-200"
-          >
-            See All <MdOutlineKeyboardArrowRight className="bg-black text-white text-lg rounded-full group-hover:bg-secondary duration-200" />{" "}
-          </PreFetchLink>
-        </div>
+        <SeeAllLink href="/new-arrival-products" />
       </TitleHeading>
 
       <div>

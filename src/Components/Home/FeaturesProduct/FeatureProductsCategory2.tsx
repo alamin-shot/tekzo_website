@@ -5,11 +5,11 @@ import SwiperSliderAll from "@/Components/ReuseableComponent/Swiper/SwiperSlider
 import Title from "@/Components/ReuseableComponent/Title";
 import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import Image from "next/image";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { SwiperSlide } from "swiper/react";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, lowerOpt, mapList } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
+import SeeAllLink from "@/Components/ReuseableComponent/SeeAllLink";
 
 const FeatureProductsCategory2 = ({ brands }: HomeSectionProps) => {
   return (
@@ -17,16 +17,7 @@ const FeatureProductsCategory2 = ({ brands }: HomeSectionProps) => {
       <TitleHeading>
         <Title>Explore Brands</Title>
 
-        <div className="gradient rounded-full p-[1] md:p-0.5 group">
-          <PreFetchLink
-            prefetch={false}
-            href={"/brands"}
-            className="text-sm rounded-full  py-1 md:py-2  px-2 md:px-4 bg-white flex gap-2 items-center group-hover:text-secondary duration-200"
-          >
-            See All{" "}
-            <MdOutlineKeyboardArrowRight className=" bg-black text-white text-lg rounded-full group-hover:bg-secondary duration-200" />{" "}
-          </PreFetchLink>
-        </div>
+        <SeeAllLink href="/brands" />
       </TitleHeading>
       <SwiperSliderAll>
         {mapList(brands, (entry) => {

@@ -32,7 +32,7 @@ function FAQCard({ faq: entry, index, lang }: FAQCardProps) {
           >
             <HelpCircle className={`w-5 h-5 ${config.iconColor}`} />
           </div>
-          <p className="text-sm lg:text-base font-semibold bg-linear-to-r from-[#18ac8f] via-[#6baa0b] to-[#e96c27] bg-clip-text text-transparent leading-snug flex-1 min-w-0">
+          <p className="text-sm lg:text-base font-semibold text-gray-900 leading-snug flex-1 min-w-0">
             {nodeOf(faq.question)}
           </p>
         </div>
