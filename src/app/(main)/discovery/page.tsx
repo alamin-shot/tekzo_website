@@ -211,7 +211,7 @@ export default async function DiscoveryPage() {
                   Our Mission
                 </h3>
                 <p className="text-base lg:text-lg text-gray-700 leading-relaxed mb-4">
-                  At TEKZO, we're committed to delivering 100% authentic tech
+                  At TEKZO, we&apos;re committed to delivering 100% authentic tech
                   products from world-renowned brands. We combine competitive
                   pricing, official warranties, and exceptional customer service
                   to create a shopping experience you can trust.
@@ -484,7 +484,7 @@ export default async function DiscoveryPage() {
                   Get in <span className="text-secondary">Touch</span>
                 </h2>
                 <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-                  We're here to help with any questions, support needs, or
+                  We&apos;re here to help with any questions, support needs, or
                   feedback
                 </p>
               </div>
@@ -583,10 +583,10 @@ export default async function DiscoveryPage() {
                     <div className="mb-6">
                       <div className="text-5xl mb-4">💬</div>
                       <h4 className="text-xl font-bold text-gray-900 mb-2">
-                        Let's Talk
+                        Let&apos;s Talk
                       </h4>
                       <p className="text-sm text-gray-600">
-                        Fill out our contact form and we'll get back to you
+                        Fill out our contact form and we&apos;ll get back to you
                         promptly
                       </p>
                     </div>

@@ -241,7 +241,7 @@ export default function ForgotPassword() {
                 Forgot password?
               </h1>
               <p className="text-sm text-slate-500 text-center leading-relaxed mb-7">
-                Enter the email address linked to your account and we'll send
+                Enter the email address linked to your account and we&apos;ll send
                 you a verification code.
               </p>
 

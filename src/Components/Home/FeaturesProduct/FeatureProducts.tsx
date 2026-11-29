@@ -23,7 +23,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   return (
     <div className="mt-4 lg:mt-6">
       <TitleHeading className="flex items-center justify-between gap-2">
-        <Title className="text-base sm:text-lg md:text-xl truncate">Today's Best Tech Deals</Title>
+        <Title className="text-base sm:text-lg md:text-xl truncate">Today&apos;s Best Tech Deals</Title>
 
         <div className="gradient rounded-full p-[1px] md:p-0.5 group shrink-0">
           <PreFetchLink

@@ -366,7 +366,7 @@ export default function SellYourDeviceContent({ isLoggedIn }: SellYourDeviceCont
             </h3>
             <p className="text-gray-600 text-sm">
               You can still sell devices with minor issues. Just be honest about
-              the condition when listing, and you'll receive appropriate offers.
+              the condition when listing, and you&apos;ll receive appropriate offers.
             </p>
           </div>
         </div>

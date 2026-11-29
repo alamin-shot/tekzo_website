@@ -413,6 +413,7 @@ export default function OrderTracking({ seoData }: OrderTrackingProps) {
                       >
                         <div className="flex items-center gap-3">
                           {itemImage && (
+                            // eslint-disable-next-line @next/next/no-img-element -- 40px order thumbnail from any storage host; next/image only allows hosts in remotePatterns
                             <img
                               src={itemImage}
                               alt={String(itemName)}

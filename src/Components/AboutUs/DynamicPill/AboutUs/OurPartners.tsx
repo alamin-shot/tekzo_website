@@ -15,7 +15,7 @@ export default function OurPartners() {
     <section className="mt-12 lg:mt-16 ">
       <div className="max-w-5xl mx-auto px-4">
         {/* Title matches the light gray, quoted style in your photo */}
-        <h2 className="text-2xl md:text-3xl text-center text-gray-500 mb-10 font-light">"Brands we have collaborated with"</h2>
+        <h2 className="text-2xl md:text-3xl text-center text-gray-500 mb-10 font-light">&quot;Brands we have collaborated with&quot;</h2>
 
         {/* Flex container to handle the centering and wrapping */}
         <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">

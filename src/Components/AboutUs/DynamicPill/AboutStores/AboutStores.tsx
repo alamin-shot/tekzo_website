@@ -97,7 +97,7 @@ export default function AboutStores() {
                 </h3>
                 <p className="text-sm text-gray-900 font-medium">
                   The shop usually features a modern, clean, and well-lit
-                  "tech-hub" aesthetic, designed for customers to test and feel
+                  &quot;tech-hub&quot; aesthetic, designed for customers to test and feel
                   gadgets before purchasing.
                 </p>
               </div>
@@ -115,7 +115,7 @@ export default function AboutStores() {
           </div>
           <p className="text-gray-800 text-base leading-relaxed mb-8 font-medium">
             Tekzo is a go-to spot for tech enthusiasts looking for both official
-            and high-quality "lifestyle" tech. Their inventory generally
+            and high-quality &quot;lifestyle&quot; tech. Their inventory generally
             includes.
           </p>
 

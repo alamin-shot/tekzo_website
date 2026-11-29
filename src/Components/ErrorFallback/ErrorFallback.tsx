@@ -42,6 +42,7 @@ export default function ErrorFallback({ error, retry, reset }: ErrorBoundaryProp
           Try Again
         </button>
         {/* Plain <a>: a full reload is the most reliable recovery after an error. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full reload is intended here */}
         <a
           href="/"
           className="rounded-full px-6 py-2 text-sm font-medium border border-gray-300 text-gray-700 hover:border-gray-400 transition-colors"

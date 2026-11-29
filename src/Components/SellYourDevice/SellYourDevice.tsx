@@ -861,6 +861,7 @@ export default function SellYourDevice({
                           key={idKey(img)}
                           className="relative aspect-square rounded-xl overflow-hidden border border-gray-100 shadow-sm group"
                         >
+                          {/* eslint-disable-next-line @next/next/no-img-element -- uploaded photo from any storage host; next/image only allows hosts in remotePatterns */}
                           <img
                             src={str(fieldsOf(img).url)}
                             alt={`Photo ${i + 1}`}
@@ -888,6 +889,7 @@ export default function SellYourDevice({
                           key={img.localId}
                           className="relative aspect-square rounded-xl overflow-hidden border border-gray-100 shadow-sm group"
                         >
+                          {/* eslint-disable-next-line @next/next/no-img-element -- local blob: preview of a new upload; next/image cannot optimize it */}
                           <img
                             src={img.url}
                             alt={`Photo ${visibleExisting.length + i + 1}`}
