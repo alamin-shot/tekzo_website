@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useDashboardTheme } from "@/context/DashboardThemeContext";
 import {
   LayoutDashboard,
+  Gauge,
   User,
   MapPin,
   Crown,
@@ -43,6 +44,13 @@ export const DASHBOARD_MENU_GROUPS: DashboardMenuGroup[] = [
   {
     title: "Account",
     items: [
+      {
+        id: "dashboard",
+        name: "Dashboard",
+        href: "/dashboard/dashboard",
+        icon: Gauge,
+        gradient: "from-[#007AFF] to-[#5856D6]",
+      },
       {
         id: "manage-account",
         name: "Manage My Account",

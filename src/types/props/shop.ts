@@ -10,24 +10,6 @@ export type FilterOption = {
   value: string;
 };
 
-/** The filter fields Filter reads from `currentFilters` and writes to the URL. */
-export type FilterValues = {
-  min_price?: unknown;
-  max_price?: unknown;
-  sort_by?: unknown;
-  brand?: unknown;
-  category?: unknown;
-  stock?: unknown;
-};
-
-/** CategoryDetails/Filter: its filter state is always URL strings. */
-export type UrlFilterValues = {
-  min_price?: string;
-  max_price?: string;
-  sort_by?: string;
-  stock?: string;
-};
-
 /** SingleCategory / brand listing header. `product` is the raw listing payload. */
 export type SingleCategoryProps = {
   product: unknown;
@@ -47,8 +29,9 @@ export type CategoryProductsProps = {
   isSearching?: boolean;
 };
 
+/** Shop/Filter wrapper: callers still pass their URL values; the bar reads the URL itself. */
 export type FilterProps = {
-  currentFilters?: FilterValues;
+  currentFilters?: Record<string, unknown>;
 };
 
 export type CustomSelectProps = {
@@ -58,57 +41,15 @@ export type CustomSelectProps = {
   placeholder?: string;
 };
 
-/** Brand / category search combobox: `items` is the raw /brands or /categories list. */
-export type BrandComboboxProps = {
-  value: unknown;
-  onChange: (slug: unknown) => void;
-  brands: unknown;
-  inputCls: string;
-};
-
-export type CategoryComboboxProps = {
-  value: unknown;
-  onChange: (slug: unknown) => void;
-  categories: unknown;
-  inputCls: string;
-};
-
 export type FilterFieldProps = {
   label: string;
   children?: ReactNode;
-};
-
-export type ActivePillProps = {
-  hasActiveFilters: unknown;
 };
 
 /** Shop pagination (URL based). `shopProducts.pagination.last_page` gives the page count. */
 export type ShopPaginationProps = {
   shopProducts: unknown;
   currentPage: number;
-};
-
-export type BrandChipsProps = {
-  brands: unknown;
-  currentBrand: unknown;
-  className?: string;
-  searchQuery?: string;
-};
-
-export type ShopClientWrapperProps = {
-  brands: unknown;
-  currentBrand: unknown;
-  children?: ReactNode;
-};
-
-export type ShopSearchBarProps = {
-  onSearch: (query: string) => void;
-  className?: string;
-};
-
-export type ShopHeaderWithFilterProps = {
-  brands: unknown;
-  currentBrand: unknown;
 };
 
 export type ShopProductsProps = {

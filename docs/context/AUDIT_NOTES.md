@@ -239,3 +239,14 @@ The three stores stay as built. As decided, no placeholder stores are created fo
 - Address: "for someone else" toggle with `recipient_name` and `recipient_phone` (sent as null when off); `RecipientLine` appears in the address book, default address pages, checkout and the dashboard overview.
 - Dashboard overview uses `GET /customer/dashboard`, falling back to the four older calls when it fails.
 - `client-fetch` multipart requests now send `Accept: application/json`.
+
+## Centralized catalog filters (30 Nov 2026, uncommitted on `alamin`)
+- One system for shop, brand, category, flash-sale and new-arrival listings:
+  - Pure logic in `lib/catalogFilters.ts`: parsing, price cleaning, min/max swap, query building, chips.
+  - URL state in `hooks/useCatalogFilters.ts`. The URL is the only filter state; any change drops `page`.
+  - UI in `Components/Catalog/{CatalogFilterBar,FilterControls,CatalogEmptyState}.tsx`.
+- URL keys: `search`, `category`, `brand`, `stock`, `sort_by`, `min_price`, `max_price`.
+- Removed the shop brand pill wall and the brand-only "Search brands..." box, which only filtered when exactly one brand name matched. Also removed the brand/category tab walls in `SingleCategory`, and the deleted `BrandChips`, `ShopClientWrapper`, `ShopSearchBar` and `CategoryDetails/Filter` components.
+- Shop page now forwards `search` to `/shops` (same param name as `/brand/{slug}/products` and `/category/{slug}/products`). This is not yet confirmed against the backend, which was down at the time.
+- A brand page offers a category selector; a category page offers a brand selector (the only cross-filter each endpoint takes). Flash-sale and new-arrival hide search, because their endpoints don't forward it.
+- Also on the bar: `/used-device` (brand-logo and category pill rows removed; search now goes to the URL, so it is server-side; adds the Newest sort; deleted `UsedDeviceFilter`) and `/refurbished` (brand pill wall and its own toolbar removed; it still filters the loaded list in the browser). Left alone: the `/brands` and `/categories` directory pages, where the cards are the content, and the unused `RefurbishedSlugDetail`.

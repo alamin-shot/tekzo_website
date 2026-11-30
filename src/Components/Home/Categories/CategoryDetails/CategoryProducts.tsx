@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Card from "@/Components/ReuseableComponent/Card";
-import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
+import CatalogEmptyState from "@/Components/Catalog/CatalogEmptyState";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import Pagination from "@/Components/Shop/Pagination";
 import { useSearchParams } from "next/navigation";
@@ -201,7 +201,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
         <>
           <title>No Products Found - Tekzo</title>
 
-          <NoProductFound></NoProductFound>
+          <CatalogEmptyState />
         </>
       )}
     </div>

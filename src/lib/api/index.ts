@@ -18,6 +18,7 @@ export {
   getCategoryProducts,
   getCategoryInfo,
   getCategoryProductsBySlug,
+  getSearchProducts,
 } from "./catalog";
 export {
   getFeaturedProducts,
@@ -60,3 +61,4 @@ export {
   getTeamMembers,
   getJobDetails,
 } from "./content";
+export { getOrderStatuses } from "./orderStatuses";

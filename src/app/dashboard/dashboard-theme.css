@@ -223,3 +223,153 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
               color 0.3s ease-out,
               border-color 0.4s ease-out;
 }
+
+/* ==========================================================================
+   DASHBOARD OVERVIEW (/dashboard/dashboard)
+   Layout, textures and motion ported from the reference dashboard. Colours
+   come only from the existing dash tokens / Tailwind classes, plus the one
+   brand colour below.
+   ========================================================================== */
+
+/* Tekzo logo green, sampled from public/nav-logo.png (every green pixel is
+   #02a98e). Same value in light and dark mode: the logo has no dark variant.
+   Used for the Elite card background and its gauge fill. */
+:root,
+.dashboard-root {
+  --dash-brand-green: #02a98e;
+}
+
+/* Diagonal hatch in the element's text colour (set a text-* class). */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(-55deg, currentColor 0 1.5px, transparent 1.5px 7px);
+}
+
+/* Dot grain in the element's text colour (set a text-* class). */
+@utility bg-dots {
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+
+/* Notched card: cuts a 48x48 top-right notch (one 40px icon button + 8px
+   gap) with a rounded inner corner and two inverse curves. A mask instead of
+   a filled corner, so whatever is behind the card (the dashboard background
+   gradient) shows through in both themes. Mask colours are alpha only. */
+@utility notch-1 {
+  --nw: 48px;
+  --nh: 48px;
+  --nr: 16px;
+  --ni: 24px;
+  -webkit-mask-image:
+    linear-gradient(black, black),
+    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at 100% 0, transparent var(--ni), black calc(var(--ni) + 0.5px)),
+    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
+    linear-gradient(black, black);
+  mask-image:
+    linear-gradient(black, black),
+    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at 100% 0, transparent var(--ni), black calc(var(--ni) + 0.5px)),
+    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
+    linear-gradient(black, black);
+  -webkit-mask-size:
+    calc(100% - var(--nw) - var(--nr)) 100%,
+    var(--nr) var(--nr),
+    var(--nr) calc(100% - var(--nr)),
+    calc(var(--nw) - var(--nr)) calc(100% - var(--nh)),
+    var(--ni) var(--ni),
+    var(--nr) var(--nr),
+    var(--nr) calc(100% - var(--nh) - var(--nr));
+  mask-size:
+    calc(100% - var(--nw) - var(--nr)) 100%,
+    var(--nr) var(--nr),
+    var(--nr) calc(100% - var(--nr)),
+    calc(var(--nw) - var(--nr)) calc(100% - var(--nh)),
+    var(--ni) var(--ni),
+    var(--nr) var(--nr),
+    var(--nr) calc(100% - var(--nh) - var(--nr));
+  -webkit-mask-position:
+    left 0 top 0,
+    right var(--nw) top 0,
+    right var(--nw) bottom 0,
+    right var(--nr) bottom 0,
+    right calc(var(--nw) - var(--ni)) top calc(var(--nh) - var(--ni)),
+    right 0 top var(--nh),
+    right 0 bottom 0;
+  mask-position:
+    left 0 top 0,
+    right var(--nw) top 0,
+    right var(--nw) bottom 0,
+    right var(--nr) bottom 0,
+    right calc(var(--nw) - var(--ni)) top calc(var(--nh) - var(--ni)),
+    right 0 top var(--nh),
+    right 0 bottom 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@keyframes ov-grow-up {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ov-draw-line {
+  from { stroke-dashoffset: 1200; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ov-wheel-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ov-bob {
+  50% { transform: translateY(-0.5px); }
+}
+@keyframes ov-speed {
+  0% { opacity: 0; transform: translateX(6px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-6px); }
+}
+@keyframes ov-ping-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.ov-animate-grow-up {
+  transform-origin: bottom;
+  animation: ov-grow-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ov-animate-draw-line {
+  stroke-dasharray: 1200;
+  animation: ov-draw-line 1.6s ease-out both;
+}
+.ov-animate-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ov-wheel-spin 0.6s linear infinite;
+}
+.ov-animate-bob {
+  animation: ov-bob 0.45s ease-in-out infinite;
+}
+.ov-animate-speed {
+  animation: ov-speed 0.9s ease-out infinite;
+}
+.ov-animate-ping-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ov-ping-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-animate-grow-up,
+  .ov-animate-draw-line,
+  .ov-animate-wheel,
+  .ov-animate-bob,
+  .ov-animate-speed,
+  .ov-animate-ping-ring {
+    animation: none;
+  }
+  .ov-animate-draw-line {
+    stroke-dasharray: none;
+  }
+}

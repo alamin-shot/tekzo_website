@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getCategoryInfo, getCategoryProductsBySlug } from "@/lib/api";
+import { getCategoryInfo, getCategoryProductsBySlug, getSearchProducts } from "@/lib/api";
+import { refineProducts } from "@/lib/catalogFilters";
 import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildProductAnswers, buildListingAnswers } from "@/lib/seo/quickAnswers";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
@@ -118,7 +119,21 @@ export default async function CategoryPage({ params, searchParams }: SlugPagePro
   // Fetch both pieces of data immediately - no Suspense delay
   const categoryInfo = rec(await getCategoryInfo(slug));
   const currentPage = Number(page) || 1;
-  const product = await getCategoryProductsBySlug(slug, brand, currentPage, sort_by, stock, min_price, max_price, search);
+  const baseProduct = await getCategoryProductsBySlug(slug, brand, currentPage, sort_by, stock, min_price, max_price, search);
+
+  // The listing endpoint ignores `search`: with a term, show the matching
+  // products for this category (one page), narrowed by the other filters.
+  const searchTerm = str(search)?.trim() ?? "";
+  const product = searchTerm
+    ? { ...rec(baseProduct), pagination: null, products: refineProducts(await getSearchProducts(searchTerm), {
+        category: String(slug),
+        brand: str(brand),
+        stock: str(stock),
+        min_price: str(min_price),
+        max_price: str(max_price),
+        sort_by: str(sort_by),
+      }) }
+    : baseProduct;
   const listing = rec(product);
 
   return (

@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
-import Filter from "@/Components/Shop/Filter";
+import CatalogFilterBar from "@/Components/Catalog/CatalogFilterBar";
+import CatalogEmptyState from "@/Components/Catalog/CatalogEmptyState";
 import ShopProducts from "@/Components/Shop/ShopProducts";
-import { getShopProducts, getBrands } from "@/lib/api";
+import { getShopProducts, getBrands, getCategories, getSearchProducts } from "@/lib/api";
+import { refineProducts } from "@/lib/catalogFilters";
 import Pagination from "@/Components/Shop/Pagination";
-import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import ShopHeaderWithFilter from "@/Components/Shop/ShopHeaderWithFilter";
 import type { SearchPageProps, SearchParamsRecord } from "@/types/route";
@@ -26,6 +27,7 @@ function buildShopQuery(params: SearchParamsRecord) {
   setIf(query, "brand", params.brand);
   setIf(query, "category", params.category);
   setIf(query, "stock", params.stock);
+  setIf(query, "search", params.search);
   return query.toString();
 }
 
@@ -80,7 +82,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const Shop = async ({ searchParams }: SearchPageProps) => {
   const params = await searchParams;
 
-  const [shopProducts, brands] = await Promise.all([
+  const searchTerm = str(params?.search)?.trim() ?? "";
+  const [listingResult, brands, categories, searchResults] = await Promise.all([
     getShopProducts(
       buildShopQuery({
         page: params?.page || 1,
@@ -90,13 +93,31 @@ const Shop = async ({ searchParams }: SearchPageProps) => {
         brand: params?.brand || null,
         category: params?.category || null,
         stock: params?.stock || null,
+        search: params?.search || null,
       }),
     ),
     getBrands(),
+    getCategories(),
+    getSearchProducts(searchTerm),
   ]);
 
+  // /shops ignores `search`: with a term, list the matching products instead
+  // (one page), narrowed by the other filters.
+  const refined = searchTerm
+    ? refineProducts(searchResults, {
+        brand: str(params?.brand),
+        category: str(params?.category),
+        stock: str(params?.stock),
+        min_price: str(params?.min_price),
+        max_price: str(params?.max_price),
+        sort_by: str(params?.sort_by),
+      })
+    : [];
+  const shopProducts = searchTerm
+    ? { ...rec(listingResult), products: { data: refined, pagination: { current_page: 1, last_page: 1, total: refined.length } } }
+    : listingResult;
+
   const currentPage = Number(params?.page) || 1;
-  const currentBrand = params?.brand || "";
   const shop = rec(shopProducts);
   const seoData = rec(shop?.seoData);
 
@@ -114,27 +135,18 @@ const Shop = async ({ searchParams }: SearchPageProps) => {
       <main>
         <Breadcrumbs />
 
-        {/* Header with Logo, Title, Brand Chips & Search */}
-        <ShopHeaderWithFilter brands={brands} currentBrand={currentBrand} />
+        {/* Header: logo + title (the brand pill wall is gone; brands live in the filter bar) */}
+        <ShopHeaderWithFilter />
 
-        {/* Filter Section */}
-        <Filter
-          currentFilters={{
-            min_price: params.min_price || "",
-            max_price: params.max_price || "",
-            sort_by: params.sort_by || "",
-            brand: params.brand || "",
-            category: params.category || "",
-            stock: params.stock || "",
-          }}
-        />
+        {/* Centralized filters: search, category, brand, availability, price, sort */}
+        <CatalogFilterBar brands={brands} categories={categories} />
 
         {/* Products Grid */}
         {/* (`x?.length > 0` applies ToNumber to the length, as Number() does) */}
         {Number(lengthOpt(rec(shop?.products)?.data)) > 0 ? (
           <ShopProducts shopProducts={fieldsOf(shopProducts).products} />
         ) : (
-          <NoProductFound />
+          <CatalogEmptyState />
         )}
 
         {/* Pagination */}

@@ -2,6 +2,22 @@
 // orders, addresses, reviews, listings) stay `unknown` and are read through
 // src/lib/json.ts / src/lib/render.ts.
 import type { ComponentType, ReactElement, ReactNode } from "react";
+import type {
+  OverviewActivity,
+  OverviewCourier,
+  OverviewData,
+  OverviewDevice,
+  OverviewDevices,
+  OverviewElite,
+  OverviewMonth,
+  OverviewRecentOrder,
+  OverviewSpend,
+  OverviewStatus,
+  OverviewTimelineEntry,
+  OverviewTracking,
+  RoutePoint,
+  StatusTone,
+} from "@/types/dashboardView";
 
 export type ChildrenProps = {
   children: ReactNode;
@@ -407,4 +423,173 @@ export type PhoneVerifyInlineProps = {
 export type RecipientLineProps = {
   address: unknown;
   className?: string;
+};
+
+// ---------- Dashboard overview (/dashboard/dashboard) ----------
+// View models live in src/types/dashboardView.ts.
+
+export type OverviewIconButtonVariant = "surface" | "ink";
+
+export type OverviewIconButtonProps = {
+  label: string;
+  href: string;
+  variant?: OverviewIconButtonVariant;
+  children: ReactNode;
+};
+
+export type NotchedCardTone = "default" | "brand";
+
+export type NotchedCardProps = {
+  children: ReactNode;
+  /** Rendered in the cut-out top-right notch (one icon button). */
+  actions?: ReactNode;
+  tone?: NotchedCardTone;
+  className?: string;
+};
+
+export type OverviewStatusPillProps = {
+  tone: StatusTone;
+  label: string;
+  className?: string;
+};
+
+export type GrowthBadgeProps = {
+  percent: number | null;
+};
+
+export type CardActionsProps = {
+  href: string;
+  label: string;
+};
+
+export type DashboardOverviewProps = {
+  data: OverviewData;
+};
+
+export type OverviewSpendCardProps = {
+  spend: OverviewSpend;
+};
+
+export type SpendingOverviewCardProps = {
+  spend: OverviewSpend;
+  months: OverviewMonth[];
+  twelveMonthTotal: number;
+};
+
+export type EliteCardProps = {
+  elite: OverviewElite;
+};
+
+export type ActivityCardProps = {
+  activity: OverviewActivity;
+};
+
+export type RecentOrdersCardProps = {
+  orders: OverviewRecentOrder[];
+};
+
+export type SpendingBarsProps = {
+  months: OverviewMonth[];
+  symbol: string;
+};
+
+export type TrendBarProps = {
+  bar: OverviewMonth;
+  max: number;
+  symbol: string;
+};
+
+export type DevicesCardProps = {
+  devices: OverviewDevices;
+};
+
+export type DeviceTileProps = {
+  device: OverviewDevice;
+};
+
+export type DeviceImageProps = {
+  src: string | null;
+  name: string;
+};
+
+export type ClaimWarrantyModalProps = {
+  serial: string;
+  name: string;
+  onClose: () => void;
+  onSubmitted: () => void;
+};
+
+export type LiveTrackingCardProps = {
+  initial: OverviewTracking[];
+  flow: string[];
+};
+
+export type OrderSwitcherProps = {
+  orders: OverviewTracking[];
+  selectedId: number;
+  onSelect: (id: number) => void;
+};
+
+export type OffFlowNoticeProps = {
+  status: OverviewStatus;
+};
+
+export type CourierPanelProps = {
+  courier: OverviewCourier | null;
+  timeline: OverviewTimelineEntry[];
+  updatedAt: string;
+};
+
+export type CourierTimelineProps = {
+  entries: OverviewTimelineEntry[];
+};
+
+export type TrackingFooterProps = {
+  due: number;
+  total: number;
+  currency: string;
+  trackingUrl: string | null;
+};
+
+export type TrackingRouteProps = {
+  /** Step labels from GET /order-statuses. */
+  flow: string[];
+  /** 0-based, < flow.length. */
+  step: number;
+  label: string;
+  note: string | null;
+};
+
+export type RouteLabelsProps = {
+  x: number;
+  y: number;
+  step: number;
+  total: number;
+  note: string | null;
+};
+
+export type StepDotsProps = {
+  route: RoutePoint[];
+  step: number;
+};
+
+export type StepPillsProps = {
+  flow: string[];
+  step: number;
+};
+
+export type TruckProps = {
+  /** Gradient id prefix from <TruckDefs id>. */
+  id: string;
+  moving: boolean;
+};
+
+export type TruckDefsProps = {
+  id: string;
+};
+
+export type WheelProps = {
+  id: string;
+  cx: number;
+  spinning: boolean;
 };
