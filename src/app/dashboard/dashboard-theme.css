@@ -251,64 +251,21 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
 }
 
 /* Notched card: cuts a 48x48 top-right notch (one 40px icon button + 8px
-   gap) with a rounded inner corner and two inverse curves. A mask instead of
-   a filled corner, so whatever is behind the card (the dashboard background
-   gradient) shows through in both themes. Mask colours are alpha only. */
+   gap) with a rounded inner corner and two inverse curves. One SVG shape is
+   subtracted from a full layer (mask-composite), so there are no tile seams,
+   and whatever is behind the card (the dashboard background gradient) shows
+   through in both themes. Mask colours are alpha only. */
 @utility notch-1 {
-  --nw: 48px;
-  --nh: 48px;
-  --nr: 16px;
-  --ni: 24px;
-  -webkit-mask-image:
-    linear-gradient(black, black),
-    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
-    linear-gradient(black, black),
-    linear-gradient(black, black),
-    radial-gradient(circle at 100% 0, transparent var(--ni), black calc(var(--ni) + 0.5px)),
-    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
-    linear-gradient(black, black);
-  mask-image:
-    linear-gradient(black, black),
-    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
-    linear-gradient(black, black),
-    linear-gradient(black, black),
-    radial-gradient(circle at 100% 0, transparent var(--ni), black calc(var(--ni) + 0.5px)),
-    radial-gradient(circle at 0 100%, black var(--nr), transparent calc(var(--nr) + 0.5px)),
-    linear-gradient(black, black);
-  -webkit-mask-size:
-    calc(100% - var(--nw) - var(--nr)) 100%,
-    var(--nr) var(--nr),
-    var(--nr) calc(100% - var(--nr)),
-    calc(var(--nw) - var(--nr)) calc(100% - var(--nh)),
-    var(--ni) var(--ni),
-    var(--nr) var(--nr),
-    var(--nr) calc(100% - var(--nh) - var(--nr));
-  mask-size:
-    calc(100% - var(--nw) - var(--nr)) 100%,
-    var(--nr) var(--nr),
-    var(--nr) calc(100% - var(--nr)),
-    calc(var(--nw) - var(--nr)) calc(100% - var(--nh)),
-    var(--ni) var(--ni),
-    var(--nr) var(--nr),
-    var(--nr) calc(100% - var(--nh) - var(--nr));
-  -webkit-mask-position:
-    left 0 top 0,
-    right var(--nw) top 0,
-    right var(--nw) bottom 0,
-    right var(--nr) bottom 0,
-    right calc(var(--nw) - var(--ni)) top calc(var(--nh) - var(--ni)),
-    right 0 top var(--nh),
-    right 0 bottom 0;
-  mask-position:
-    left 0 top 0,
-    right var(--nw) top 0,
-    right var(--nw) bottom 0,
-    right var(--nr) bottom 0,
-    right calc(var(--nw) - var(--ni)) top calc(var(--nh) - var(--ni)),
-    right 0 top var(--nh),
-    right 0 bottom 0;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Cpath d=%27M0 0H64V64A16 16 0 0 0 48 48H40A24 24 0 0 1 16 24V16A16 16 0 0 0 0 0Z%27/%3E%3C/svg%3E"), linear-gradient(black, black);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Cpath d=%27M0 0H64V64A16 16 0 0 0 48 48H40A24 24 0 0 1 16 24V16A16 16 0 0 0 0 0Z%27/%3E%3C/svg%3E"), linear-gradient(black, black);
+  -webkit-mask-size: 64px 64px, 100% 100%;
+  mask-size: 64px 64px, 100% 100%;
+  -webkit-mask-position: right top, 0 0;
+  mask-position: right top, 0 0;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
 @keyframes ov-grow-up {

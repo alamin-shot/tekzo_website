@@ -4,27 +4,27 @@ import { useState, useEffect, useEffectEvent } from "react";
 import { Home, Briefcase, MapPin, Plus, Check, Loader2 } from "lucide-react";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import AddAddressPopup from "@/Components/Dashboard/AddressBook/AddAddressPopup";
-import RecipientLine from "@/Components/Dashboard/AddressBook/RecipientLine";
 import type { LucideIcon } from "lucide-react";
 import type { AuthorizeUserAddressProps } from "@/types/props/checkout";
 import type { AddressSavePayload } from "@/types/props/dashboard";
-import { fieldsOf, filterList, findList, itemAt, lengthStrict, mapList, rec, requireString } from "@/lib/json";
-import { idKey, keyFrom, nodeOf } from "@/lib/render";
+import type { AddressType } from "@/types/address";
+import { fieldsOf, filterList, findList, itemAt, lengthStrict, rec } from "@/lib/json";
+import { idKey, nodeOf } from "@/lib/render";
+import { addressContactOf, addressLabelOf, addressRecipientOf, addressTypeOf } from "@/lib/address";
 
-// ─── label → icon mapping ───────────────────────────────────────────────────
-const LABEL_ICONS: Record<string, LucideIcon> = {
+// ─── type → icon / tab name ─────────────────────────────────────────────────
+const TYPE_ICONS: Record<AddressType, LucideIcon> = {
   home: Home,
   office: Briefcase,
-  others: MapPin,
+  other: MapPin,
 };
-
-// Capitalise first letter for display
-const formatLabel = (label: unknown) => requireString(label).charAt(0).toUpperCase() + requireString(label).slice(1);
+const TYPE_NAMES: Record<AddressType, string> = { home: "Home", office: "Office", other: "Other" };
+const TYPE_ORDER: AddressType[] = ["home", "office", "other"];
 
 export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserAddressProps) {
   const [rawAddresses, setRawAddresses] = useState<unknown>([]); // full API array
   const [loading, setLoading] = useState(true);
-  const [selectedTab, setSelectedTab] = useState<unknown>(""); // active label tab
+  const [selectedTab, setSelectedTab] = useState<AddressType | "">(""); // active label tab
   const [selectedId, setSelectedId] = useState<unknown>(null); // selected address id
   const [isAddPopupOpen, setIsAddPopupOpen] = useState(false);
 
@@ -40,8 +40,8 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
         if (Number(lengthStrict(list)) > 0) {
           // prefer default_shipping address's label, else first
           const defaultAddr = findList(list, (a) => fieldsOf(a).is_default_shipping);
-          const initialTab = defaultAddr ? fieldsOf(defaultAddr).label : fieldsOf(itemAt(list, 0)).label;
-          setSelectedTab((prev: unknown) => prev || initialTab);
+          const initialTab = addressTypeOf(defaultAddr ?? itemAt(list, 0));
+          setSelectedTab((prev) => prev || initialTab);
           if (defaultAddr && !selectedId) {
             setSelectedId(fieldsOf(defaultAddr).id);
             onAddressSelect?.(defaultAddr);
@@ -88,12 +88,12 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
       if (!newlyAdded && Number(lengthStrict(list)) > 0) {
         newlyAdded =
           findList(list,
-            (a) => fieldsOf(a).label === formData.label && fieldsOf(a).street === formData.street,
+            (a) => addressTypeOf(a) === formData.type && fieldsOf(a).street === formData.street,
           ) || itemAt(list, Number(lengthStrict(list)) - 1);
       }
 
       if (newlyAdded) {
-        setSelectedTab(fieldsOf(newlyAdded).label);
+        setSelectedTab(addressTypeOf(newlyAdded));
         setSelectedId(fieldsOf(newlyAdded).id);
         onAddressSelect?.(newlyAdded);
       }
@@ -107,13 +107,16 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
 
   // ── Derived data ─────────────────────────────────────────────────────────
 
-  // Unique labels in order they appear
-  const tabs = [...new Set(mapList(rawAddresses, (a) => fieldsOf(a).label))];
+  // Tabs: Home, Office, Other (only the types the customer has saved)
+  const tabs = TYPE_ORDER.filter((t) => filterList(rawAddresses, (a) => addressTypeOf(a) === t).length > 0);
 
   // Addresses matching the active tab
-  const filteredAddresses = filterList(rawAddresses, (a) => fieldsOf(a).label === selectedTab);
+  const filteredAddresses = filterList(rawAddresses, (a) => addressTypeOf(a) === selectedTab);
 
-  const handleTabChange = (tab: unknown) => {
+  // Home / Office are one each, so the add modal disables those slots once saved.
+  const takenTypes = TYPE_ORDER.filter((t) => t !== "other" && tabs.includes(t));
+
+  const handleTabChange = (tab: AddressType) => {
     setSelectedTab(tab);
     setSelectedId(null); // clear selection when switching tab
   };
@@ -148,18 +151,18 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
       ) : (
         <>
           <div className="flex flex-wrap gap-2 mb-5">
-            {tabs.reverse().map((tab) => {
-              const Icon = LABEL_ICONS[String(tab)] ?? MapPin;
+            {tabs.map((tab) => {
+              const Icon = TYPE_ICONS[tab];
               return (
                 <button
-                  key={keyFrom(tab)}
+                  key={tab}
                   type="button"
                   onClick={() => handleTabChange(tab)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer
                     ${selectedTab === tab ? "bg-secondary border-secondary text-white shadow-md" : "bg-dark border-gray-200 text-gray-600 hover:border-secondary hover:text-secondary"}`}
                 >
                   <Icon size={14} />
-                  {formatLabel(tab)}
+                  {TYPE_NAMES[tab]}
                 </button>
               );
             })}
@@ -178,11 +181,13 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
           <div className="grid gap-3 min-h-[100px]">
             {filteredAddresses.length === 0 ? (
               <p className="text-sm text-gray-400 text-center py-6">
-                No addresses found for {formatLabel(selectedTab)}
+                No saved addresses here yet
               </p>
             ) : (
               filteredAddresses.map((addr) => {
                 const isSelected = selectedId === fieldsOf(addr).id;
+                // Who receives it: the address's saved recipient, else the customer.
+                const receiver = addressRecipientOf(addr) ?? addressContactOf(addr);
                 return (
                   <div
                     key={idKey(addr)}
@@ -206,20 +211,23 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
 
                     {/* Address info */}
                     <div className="flex flex-col gap-0.5 min-w-0 flex-1">
-                      {nodeOf(fieldsOf(addr).contact && (
-                        <p
-                          className={`text-[11px] font-bold uppercase tracking-tight ${isSelected ? "text-secondary" : "text-gray-400"}`}
-                        >
-                          {nodeOf(fieldsOf(fieldsOf(addr).contact).name)} • {nodeOf(fieldsOf(fieldsOf(addr).contact).phone)}
-                        </p>
-                      ))}
+                      <p
+                        className={`text-[11px] font-bold uppercase tracking-tight ${isSelected ? "text-secondary" : "text-gray-400"}`}
+                      >
+                        {addressLabelOf(addr)}
+                      </p>
 
                       <span
                         className={`text-sm leading-snug break-words ${isSelected ? "text-secondary font-medium" : "text-gray-700"}`}
                       >
                         {formatAddress(addr)}
                       </span>
-                      <RecipientLine address={addr} />
+                      {receiver && (
+                        <p className="text-xs text-gray-500">
+                          Receiver: <span className="font-semibold text-gray-700">{[receiver.name, receiver.phone].filter(Boolean).join(" • ")}</span>
+                          {addressRecipientOf(addr) ? <span className="ml-1 text-amber-600">(someone else)</span> : null}
+                        </p>
+                      )}
 
                       {/* Badges */}
                       <div className="flex gap-1.5 mt-2 flex-wrap">
@@ -245,6 +253,8 @@ export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserA
 
       {isAddPopupOpen && (
         <AddAddressPopup
+          takenTypes={takenTypes}
+          defaultType={selectedTab === "other" ? "other" : undefined}
           onClose={() => setIsAddPopupOpen(false)}
           onSave={handleSaveAddress}
         />

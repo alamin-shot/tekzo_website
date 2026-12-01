@@ -14,6 +14,7 @@ import { initialsOf, nodeOf, str } from "@/lib/render";
 const ROUTE_TITLES: Record<string, string> = {
   "/dashboard": "Manage My Account",
   "/dashboard/manage-account": "Manage My Account",
+  "/dashboard/dashboard": "Customer Hub",
   "/dashboard/profile": "My Profile",
   "/dashboard/edit-profile": "Edit Profile",
   "/dashboard/address-book": "Address Account Book",

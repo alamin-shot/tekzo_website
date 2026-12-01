@@ -2,6 +2,7 @@
 // orders, addresses, reviews, listings) stay `unknown` and are read through
 // src/lib/json.ts / src/lib/render.ts.
 import type { ComponentType, ReactElement, ReactNode } from "react";
+import type { AddressType, DeliveryRecipient } from "@/types/address";
 import type {
   OverviewActivity,
   OverviewCourier,
@@ -177,7 +178,10 @@ export type AddressForm = {
   thana: unknown;
   postcode: unknown;
   street: unknown;
-  label: unknown;
+  /** Slot: home / office (one each) or other (unlimited). */
+  type: AddressType;
+  /** Custom "Address Name" for an `other` address (max 50 chars). */
+  label: string;
   /** UPD-005: "This order is for someone else" toggle. */
   forSomeoneElse: boolean;
   recipient_name: unknown;
@@ -191,16 +195,22 @@ export type AddressSavePayload = {
   thana: unknown;
   postcode: unknown;
   street: unknown;
-  label: unknown;
-  /** UPD-005: null when the order is for the account holder. */
-  recipient_name: unknown;
-  recipient_phone: unknown;
+  type: AddressType;
+  /** "Home" / "Office", or the custom name of an `other` address. */
+  label: string;
+  /** UPD-005: null when the order is for the account holder (clears it on edit). */
+  recipient_name: string | null;
+  recipient_phone: string | null;
 };
 
 export type AddAddressPopupProps = {
   onClose: () => void;
   onSave: (payload: AddressSavePayload) => Promise<void>;
   initialData?: unknown;
+  /** Slot types the customer already has (Home / Office can't be added twice). */
+  takenTypes?: AddressType[];
+  /** Type to preselect for a new address (e.g. from an empty Home slot). */
+  defaultType?: AddressType;
 };
 
 /** all-orders Pay Now modal / rows (order from /customer/orders). */
@@ -267,6 +277,8 @@ export type OrderDetailView = {
   subtotal: unknown;
   shipping: unknown;
   timeline: OrderTimelineEntry[];
+  /** "Deliver to" receiver when the order goes to someone else. */
+  recipient: DeliveryRecipient | null;
 };
 
 export type OrderStepperProps = {

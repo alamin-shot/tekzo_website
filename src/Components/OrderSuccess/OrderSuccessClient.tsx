@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle, Download, Eye, Home, ShoppingBag } from "lucide-react";
 import PurchaseTracker from "@/Components/Tracker/PurchaseTracker";
+import DeliverTo from "@/Components/OrderSuccess/DeliverTo";
 import Link from "next/link";
 import type { OrderSuccessClientProps, TimerHandle } from "@/types/props/checkout";
 import { readOrderSummary } from "@/lib/orderSummary";
@@ -112,6 +113,13 @@ const OrderSuccessClient = ({ invoiceNumber, accessToken }: OrderSuccessClientPr
               </span>{" "}
               has been successfully processed.
             </p>
+
+            {summary && (summary.recipient || summary.deliveryAddress) && (
+              <div className="space-y-1">
+                <DeliverTo recipient={summary.recipient} />
+                {summary.deliveryAddress && <p className="text-sm text-gray-500">{summary.deliveryAddress}</p>}
+              </div>
+            )}
 
             {summary?.paymentPending && (
               <p className="text-amber-600 text-sm">Confirming your payment… this can take a few seconds.</p>

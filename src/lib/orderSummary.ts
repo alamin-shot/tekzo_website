@@ -1,8 +1,9 @@
 // Safe read of a GET /customer/recent-order payload for the order result pages
-// (F1). Only invoice, totals, payment method/status and item name / variant /
-// quantity / price are read; customer PII is never touched.
+// (F1). Reads invoice, totals, payment method/status, item name / variant /
+// quantity / price, the delivery address and the "Deliver to" recipient.
 import type { OrderSummaryLine, OrderSummaryView } from "@/types/props/checkout";
 import { mapOpt, rec } from "@/lib/json";
+import { orderRecipientOf } from "@/lib/address";
 
 // `payment_status` arrives either as a string or as `{ status, method }`.
 const paymentStatusOf = (order: unknown): unknown => {
@@ -37,5 +38,24 @@ export function readOrderSummary(order: unknown): OrderSummaryView {
     paymentStatus: status,
     paymentPending: typeof status === "string" && status.toLowerCase() === "initiated",
     lines,
+    recipient: orderRecipientOf(order),
+    deliveryAddress: deliveryAddressOf(order),
   };
+}
+
+const part = (v: unknown): string => {
+  if (typeof v === "string") return v.trim();
+  const name = rec(v)?.name;
+  return typeof name === "string" ? name.trim() : "";
+};
+
+// Frozen snapshot (address / area / district) first; shipping_address only for older orders.
+function deliveryAddressOf(order: unknown): string {
+  const o = rec(order);
+  const snapshot = [o?.address, o?.area, o?.district].map(part).filter(Boolean);
+  if (snapshot.length > 0) return snapshot.join(", ");
+  const sa = o?.shipping_address;
+  if (typeof sa === "string") return sa.trim();
+  const s = rec(sa);
+  return [s?.street ?? s?.address, s?.area_detail ?? s?.area, s?.district].map(part).filter(Boolean).join(", ");
 }

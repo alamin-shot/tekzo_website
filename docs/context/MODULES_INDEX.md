@@ -67,6 +67,15 @@ Planned type files, created in the batch that first needs them: `checkout.ts`, `
 
 Types: `OrderSummaryView`, `OrderSummaryLine`, `InvoiceButtonsProps` in `types/props/checkout.ts`.
 
+## Address book type + label, checkout recipient, Deliver to
+
+| Area | Files | Notes |
+|---|---|---|
+| Address helpers | `lib/address.ts`, types in `types/address.ts` | `addressTypeOf` (`type`, falls back to legacy `label`), `addressLabelOf` (Home / Office / custom), `orderRecipientOf` (`recipient{name,phone}` or flat `recipient_*`), `checkBdPhone` |
+| Address book | `app/dashboard/(address)/address-book/page.tsx`, `AddressBook/{AddressCard,AddressSlotCard,AddAddressPopup}.tsx` | Home + Office slots (one each), unlimited Other with custom `label` (max 50). Modal sends `type` + `label`; recipient `null` when unticked; 422 `errors.{type,label,recipient_*}` inline, else top-level `message` |
+| Checkout | `checkout/{AuthorizeUserAddress,CheckoutRecipient}.tsx`, `checkout/page.tsx` | Tabs by type; receiver shown per address; per-order recipient sent only when ticked |
+| Deliver to | `OrderSuccess/DeliverTo.tsx`, `OrderSuccessClient`, `dashboard/(orders)/order-status/[id]` | `lib/orderSummary` adds `recipient` and `deliveryAddress` (snapshot `address/area/district` first, then `shipping_address`). The PDF invoice is rendered by the backend |
+
 ## Guest cart (bug #1, Step 1)
 
 | Area | Files | Notes |

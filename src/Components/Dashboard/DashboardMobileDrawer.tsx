@@ -149,10 +149,10 @@ export default function DashboardMobileDrawer({
             {/* Top Apple ID-Style Profile Card (Non-sticky, naturally scrolls) */}
             <div>
               <Link
-                href="/dashboard/profile"
+                href="/dashboard/dashboard"
                 onClick={onClose}
                 className={`block rounded-[14px] p-3 transition-all duration-150 cursor-pointer group shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none border ${
-                  cleanPath === "/dashboard/profile"
+                  cleanPath === "/dashboard/dashboard"
                     ? isLight
                       ? "bg-white border-[#007AFF] ring-2 ring-[#007AFF]/20"
                       : "bg-[#0f182c] border-[#007AFF] ring-2 ring-[#007AFF]/30"

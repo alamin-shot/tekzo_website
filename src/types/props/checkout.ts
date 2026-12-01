@@ -2,6 +2,7 @@
 // the remaining public routes converted in P8 (compare, order tracking, 404
 // feature products). API payloads stay `unknown`.
 import type { ReactNode } from "react";
+import type { DeliveryRecipient } from "@/types/address";
 
 export type LayoutChildrenProps = {
   children: ReactNode;
@@ -77,6 +78,9 @@ export type CheckoutPayload = {
   booking_amount_only?: number;
   carts?: CheckoutCartLine[];
   shipping_address_id?: unknown;
+  /** Per-order "send to someone else"; omitted to use the address's saved recipient. */
+  recipient_name?: string;
+  recipient_phone?: string;
 };
 
 /** checkout/AuthorizeUserAddress: hands the chosen saved address up (API object as given). */
@@ -183,6 +187,10 @@ export type OrderSummaryView = {
   /** Payment still "Initiated" (gateway confirmation can lag a few seconds). */
   paymentPending: boolean;
   lines: OrderSummaryLine[];
+  /** "Delivering to …" when the order goes to someone else. */
+  recipient: DeliveryRecipient | null;
+  /** Frozen order snapshot (address, area, district), else shipping_address on older orders. */
+  deliveryAddress: string;
 };
 
 /** Invoice download / preview button on the order result pages. */

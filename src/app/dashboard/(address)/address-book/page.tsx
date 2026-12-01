@@ -1,19 +1,35 @@
 "use client";
 
-import RecipientLine from "@/Components/Dashboard/AddressBook/RecipientLine";
+import AddressCard from "@/Components/Dashboard/AddressBook/AddressCard";
+import AddressSlotCard from "@/Components/Dashboard/AddressBook/AddressSlotCard";
 import AddAddressPopup from "@/Components/Dashboard/AddressBook/AddAddressPopup";
 import Link from "next/link";
 import { useState, useEffect, useEffectEvent } from "react";
 import clientFetchAPI from "@/utils/clientFetchAPI";
-import { FiMapPin, FiPlus, FiEdit3, FiPhone, FiCheckCircle } from "react-icons/fi";
+import { FiPlus } from "react-icons/fi";
 import type { AddressSavePayload } from "@/types/props/dashboard";
-import { fieldsOf, lengthStrict, mapList, rec } from "@/lib/json";
+import type { AddressType } from "@/types/address";
+import { fieldsOf, lengthStrict, rec } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
+import { addressOfType, addressTypeOf } from "@/lib/address";
 
 export default function AddressBook() {
   const [addresses, setAddresses] = useState<unknown>([]);
   const [loading, setLoading] = useState(true);
   const [editData, setEditData] = useState<unknown>(null);
+  const [newType, setNewType] = useState<AddressType | undefined>(undefined);
+
+  // GET /customer/addresses is sorted: Home, Office, then Other (newest first).
+  const list = Array.isArray(addresses) ? addresses : [];
+  const home = addressOfType(list, "home");
+  const office = addressOfType(list, "office");
+  const others = list.filter((a) => addressTypeOf(a) === "other");
+  const takenTypes: AddressType[] = [...(home ? ["home" as const] : []), ...(office ? ["office" as const] : [])];
+
+  const openNew = (type?: AddressType) => {
+    setNewType(type);
+    setEditData({});
+  };
 
   // ✅ Addresses fetch
   // State is only set in promise callbacks, so this can run straight from mount.
@@ -92,7 +108,7 @@ export default function AddressBook() {
             Default Billing
           </Link>
           <button
-            onClick={() => setEditData({})}
+            onClick={() => openNew("other")}
             className="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 transition-all cursor-pointer"
           >
             <FiPlus size={16} />
@@ -119,112 +135,54 @@ export default function AddressBook() {
             </div>
           ))}
         </div>
-      ) : lengthStrict(addresses) === 0 ? (
-        <div className="bg-white dark:bg-[#0f182c] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm p-12 sm:p-16 text-center">
-          <div className="w-16 h-16 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mx-auto mb-4 shadow-sm">
-            <FiMapPin size={28} />
-          </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            No Addresses Saved Yet
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm mx-auto mb-6">
-            Add your home or office address to enable instant one-click checkouts and shipment tracking.
-          </p>
-          <button
-            onClick={() => setEditData({})}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-3.5 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
-          >
-            <FiPlus size={16} />
-            <span>Add First Address</span>
-          </button>
-        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {mapList(addresses, (addr) => (
-            <div
-              key={idKey(addr)}
-              className="group bg-white dark:bg-[#0f182c] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between p-6"
-            >
-              <div className="space-y-3.5">
-                {/* Top tags */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300">
-                    <FiMapPin size={11} className="text-slate-400" />
-                    {nodeOf(fieldsOf(addr).label || "Address")}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {nodeOf(fieldsOf(addr).is_default_shipping && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                        <FiCheckCircle size={10} /> Shipping
-                      </span>
-                    ))}
-                    {nodeOf(fieldsOf(addr).is_default_billing && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-                        <FiCheckCircle size={10} /> Billing
-                      </span>
-                    ))}
-                  </div>
-                </div>
+        <div className="space-y-8">
+          {/* Home + Office: one slot each */}
+          <section>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Home &amp; Office</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              <AddressSlotCard type="home" address={home} onAdd={openNew} onEdit={setEditData} />
+              <AddressSlotCard type="office" address={office} onAdd={openNew} onEdit={setEditData} />
+            </div>
+          </section>
 
-                {/* Street address */}
+          {/* Other addresses: unlimited, custom names */}
+          <section>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
+              Other Addresses{others.length > 0 ? ` (${others.length})` : ""}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {others.map((addr) => (
+                <AddressCard key={idKey(addr)} address={addr} onEdit={setEditData} />
+              ))}
+
+              {/* Add New Address Card */}
+              <button
+                onClick={() => openNew("other")}
+                className="group rounded-3xl border-2 border-dashed border-slate-200 dark:border-white/10 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 bg-slate-50/50 dark:bg-white/[0.01] hover:bg-emerald-500/[0.02] p-8 flex flex-col items-center justify-center text-center gap-3 transition-all cursor-pointer min-h-[200px]"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 flex items-center justify-center text-slate-400 dark:text-slate-400 group-hover:text-emerald-500 transition-colors shadow-sm">
+                  <FiPlus size={22} />
+                </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
-                    {nodeOf(fieldsOf(addr).street)}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    {nodeOf(fieldsOf(addr).area_detail || "—")}
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    Add new address
                   </p>
-                  <RecipientLine address={addr} className="mt-1" />
+                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                    Name it anything, like Mom&apos;s house or Gym
+                  </p>
                 </div>
-
-                {/* Phone */}
-                {nodeOf(rec(rec(addr)?.contact)?.phone && (
-                  <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-white/[0.02] px-3 py-2 rounded-xl border border-slate-100 dark:border-white/5">
-                    <FiPhone size={13} className="text-slate-400" />
-                    <span className="font-semibold">{nodeOf(fieldsOf(fieldsOf(addr).contact).phone)}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Card Footer */}
-              <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                  {fieldsOf(addr).thana ? `${String(fieldsOf(addr).thana)}, ` : ""}{nodeOf(fieldsOf(addr).postcode || "")}
-                </span>
-                <button
-                  onClick={() => setEditData(addr)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 py-1 px-2.5 rounded-lg hover:bg-emerald-500/10 transition-colors cursor-pointer"
-                >
-                  <FiEdit3 size={13} />
-                  <span>Edit</span>
-                </button>
-              </div>
+              </button>
             </div>
-          ))}
-
-          {/* Add New Address Card */}
-          <button
-            onClick={() => setEditData({})}
-            className="group rounded-3xl border-2 border-dashed border-slate-200 dark:border-white/10 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 bg-slate-50/50 dark:bg-white/[0.01] hover:bg-emerald-500/[0.02] p-8 flex flex-col items-center justify-center text-center gap-3 transition-all cursor-pointer min-h-[200px]"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 flex items-center justify-center text-slate-400 dark:text-slate-400 group-hover:text-emerald-500 transition-colors shadow-sm">
-              <FiPlus size={22} />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                Add New Address
-              </p>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-                Save another location for fast shipping
-              </p>
-            </div>
-          </button>
+          </section>
         </div>
       )}
 
       {editData !== null && (
         <AddAddressPopup
           initialData={editData}
+          takenTypes={takenTypes}
+          defaultType={newType}
           onClose={() => setEditData(null)}
           onSave={handleSaveAddress}
         />

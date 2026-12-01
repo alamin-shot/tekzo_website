@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useDashboardTheme } from "@/context/DashboardThemeContext";
 import {
   LayoutDashboard,
-  Gauge,
   User,
   MapPin,
   Crown,
@@ -44,13 +43,6 @@ export const DASHBOARD_MENU_GROUPS: DashboardMenuGroup[] = [
   {
     title: "Account",
     items: [
-      {
-        id: "dashboard",
-        name: "Dashboard",
-        href: "/dashboard/dashboard",
-        icon: Gauge,
-        gradient: "from-[#007AFF] to-[#5856D6]",
-      },
       {
         id: "manage-account",
         name: "Manage My Account",
@@ -409,12 +401,12 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
             {/* =============================================================== */}
             <div>
               <Link
-                href="/dashboard/profile"
+                href="/dashboard/dashboard"
                 onClick={() => {
                   if (onClose) onClose();
                 }}
                 className={`block rounded-[14px] p-2.5 transition-all duration-150 cursor-pointer group shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none border ${
-                  cleanPath === "/dashboard/profile"
+                  cleanPath === "/dashboard/dashboard"
                     ? isLight
                       ? "bg-white border-[#007AFF] ring-2 ring-[#007AFF]/20"
                       : "bg-[#0f182c] border-[#007AFF] ring-2 ring-[#007AFF]/30"

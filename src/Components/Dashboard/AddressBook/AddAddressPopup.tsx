@@ -8,12 +8,17 @@ import type { AddAddressPopupProps, AddressFieldProps, AddressForm } from "@/typ
 import { fieldsOf, findList, lengthStrict, mapList, rec } from "@/lib/json";
 import { idKey, inputValue, nodeOf } from "@/lib/render";
 import { apiErrorMessage, fieldErrorOf } from "@/lib/http/apiErrorMessage";
+import { addressTypeOf, checkBdPhone } from "@/lib/address";
+import type { AddressType } from "@/types/address";
 
-const LABELS = [
+const TYPES: { key: AddressType; icon: string; display: string }[] = [
   { key: "office", icon: "💼", display: "OFFICE" },
   { key: "home", icon: "🏠", display: "HOME" },
-  { key: "others", icon: "📍", display: "OTHERS" },
+  { key: "other", icon: "📍", display: "OTHERS" },
 ];
+const LABEL_MAX = 50;
+const strOf = (v: unknown): string => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
+const takenMessage = (key: AddressType): string => `You already have a${key === "office" ? "n Office" : " Home"} address`;
 
 const initialForm: AddressForm = {
   district_id: "",
@@ -23,7 +28,8 @@ const initialForm: AddressForm = {
   thana: "",
   postcode: "",
   street: "",
-  label: "office",
+  type: "office",
+  label: "",
   forSomeoneElse: false,
   recipient_name: "",
   recipient_phone: "",
@@ -51,12 +57,16 @@ export default function AddAddressPopup({
   onClose,
   onSave,
   initialData = null,
+  takenTypes = [],
+  defaultType,
 }: AddAddressPopupProps) {
   const [form, setForm] = useState<AddressForm>(initialForm);
   const [visible, setVisible] = useState(false);
   const [errors, setErrors] = useState<Record<string, unknown>>({});
   const [saveLoading, setSaveLoading] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
+  // Type the address had when the modal opened (an existing Home / Office keeps its slot).
+  const [originalType, setOriginalType] = useState<AddressType | null>(null);
 
   const [districts, setDistricts] = useState<unknown>([]);
   const [areas, setAreas] = useState<unknown>([]);
@@ -121,10 +131,16 @@ export default function AddAddressPopup({
   useEffect(() => {
     const ini = rec(initialData);
     if (!initialData || !ini?.id) {
-      setForm(initialForm);
+      // New address: the requested slot, else the first one still free (Other is always free).
+      const free = TYPES.map((t) => t.key).filter((k) => k === "other" || !takenTypes.includes(k));
+      const start = defaultType && free.includes(defaultType) ? defaultType : (free[0] ?? "other");
+      setForm({ ...initialForm, type: start });
+      setOriginalType(null);
       setIsEditMode(false);
       return;
     }
+    const type = addressTypeOf(ini);
+    setOriginalType(type);
     setIsEditMode(true);
     setForm({
       ...initialForm,
@@ -133,11 +149,14 @@ export default function AddAddressPopup({
       thana: rec(ini.area)?.thana || "",
       postcode: rec(ini.area)?.postcode || "",
       street: ini.street || "",
-      label: ini.label || "office",
+      type,
+      label: type === "other" && strOf(ini.label).toLowerCase() !== "others" ? strOf(ini.label) : "",
       forSomeoneElse: Boolean(ini.recipient_name),
       recipient_name: ini.recipient_name || "",
       recipient_phone: ini.recipient_phone || "",
     });
+    // takenTypes / defaultType are read once, when the modal opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialData]);
 
   const handleClose = () => {
@@ -174,6 +193,9 @@ export default function AddAddressPopup({
     setErrors((p) => ({ ...p, area_id: null }));
   };
 
+  // Home / Office are one each; the address being edited may keep its own slot.
+  const typeTaken = (key: AddressType): boolean => key !== "other" && takenTypes.includes(key) && originalType !== key;
+
   const validate = () => {
     const required = {
       district_id: "District",
@@ -184,13 +206,25 @@ export default function AddAddressPopup({
     const forOther = form.forSomeoneElse
       ? { recipient_name: "Recipient name", recipient_phone: "Recipient phone" }
       : {};
+    const named = form.type === "other" ? { label: "Address name" } : {};
     const next: Record<string, string> = {};
-    Object.entries({ ...required, ...forOther }).forEach(([k, label]) => {
+    Object.entries({ ...required, ...named, ...forOther }).forEach(([k, label]) => {
       const value = fieldsOf(form)[k];
       if (!(value === null || value === undefined ? undefined : String(value).trim())) next[k] = `${label} is required`;
     });
+    if (form.type === "other" && form.label.trim().length > LABEL_MAX) next.label = `Address name can be at most ${LABEL_MAX} characters`;
+    if (form.forSomeoneElse && !next.recipient_phone) {
+      const phone = checkBdPhone(strOf(form.recipient_phone));
+      if (!phone.ok) next.recipient_phone = phone.error;
+    }
+    if (typeTaken(form.type)) next.type = takenMessage(form.type);
     setErrors(next);
     return Object.keys(next).length === 0;
+  };
+
+  const phoneOf = (v: unknown): string => {
+    const phone = checkBdPhone(strOf(v));
+    return phone.ok ? phone.normalized : strOf(v).trim();
   };
 
   const handleSave = async () => {
@@ -203,14 +237,17 @@ export default function AddAddressPopup({
         thana: form.thana,
         postcode: form.postcode,
         street: form.street,
-        label: form.label,
-        recipient_name: form.forSomeoneElse ? form.recipient_name : null,
-        recipient_phone: form.forSomeoneElse ? form.recipient_phone : null,
+        type: form.type,
+        label: form.type === "home" ? "Home" : form.type === "office" ? "Office" : form.label.trim(),
+        // null clears a saved recipient on edit
+        recipient_name: form.forSomeoneElse ? strOf(form.recipient_name).trim() : null,
+        recipient_phone: form.forSomeoneElse ? phoneOf(form.recipient_phone) : null,
       });
     } catch (err) {
       // 422: show the backend's field messages next to their inputs
       const fieldMessages: Record<string, string> = {};
-      for (const key of ["recipient_name", "recipient_phone", "street", "area_id", "new_district_id"]) {
+      // 422 without `errors` (e.g. a duplicate Home / Office race) falls through to the top-level message.
+      for (const key of ["type", "label", "recipient_name", "recipient_phone", "street", "area_id", "new_district_id"]) {
         const message = fieldErrorOf(err, key);
         if (message) fieldMessages[key === "new_district_id" ? "district_id" : key] = message;
       }
@@ -406,15 +443,21 @@ export default function AddAddressPopup({
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
             Address Type Label
           </p>
-          <div className="flex gap-3 flex-wrap mb-8">
-            {LABELS.map(({ key, icon, display }) => {
-              const active = form.label === key;
+          <div className={`flex gap-3 flex-wrap ${form.type === "other" || errors.type ? "mb-4" : "mb-8"}`}>
+            {TYPES.map(({ key, icon, display }) => {
+              const active = form.type === key;
+              const taken = typeTaken(key);
               return (
                 <button
                   key={key}
                   type="button"
-                  onClick={() => set("label", key)}
-                  className={`flex items-center gap-2 border rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  disabled={taken}
+                  title={taken ? takenMessage(key) : undefined}
+                  onClick={() => {
+                    set("type", key);
+                    setErrors((p) => ({ ...p, type: null, label: null }));
+                  }}
+                  className={`flex items-center gap-2 border rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     active
                       ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 shadow-sm"
                       : "border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20 hover:bg-slate-50 dark:hover:bg-white/[0.02]"
@@ -426,6 +469,24 @@ export default function AddAddressPopup({
               );
             })}
           </div>
+          {nodeOf(errors.type && <p className="text-xs text-rose-500 mb-4">{nodeOf(errors.type)}</p>)}
+          {form.type === "other" && (
+            <div className="mb-8">
+              <Field label="Address Name" required>
+                <input
+                  className={`${inputCls} ${errors.label ? "border-rose-400 focus:ring-rose-100" : ""}`}
+                  placeholder="e.g. Mom's house, Gym"
+                  maxLength={LABEL_MAX}
+                  value={form.label}
+                  onChange={(e) => {
+                    set("label", e.target.value);
+                    setErrors((p) => ({ ...p, label: null }));
+                  }}
+                />
+                {nodeOf(errors.label && <p className="text-xs text-rose-500 mt-0.5">{nodeOf(errors.label)}</p>)}
+              </Field>
+            </div>
+          )}
 
           {/* Actions */}
           <div className="flex justify-end gap-3 pt-2">

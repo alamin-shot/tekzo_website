@@ -6,6 +6,7 @@ import Link from "next/link";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { FiCreditCard, FiChevronLeft, FiCheckCircle } from "react-icons/fi";
 import { errMessage, fieldsOf, findList, lengthStrict, mapList, rec } from "@/lib/json";
+import { addressLabelOf } from "@/lib/address";
 import { idKey, nodeOf } from "@/lib/render";
 
 export default function DefaultBillingAddress() {
@@ -157,7 +158,7 @@ export default function DefaultBillingAddress() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="inline-block bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 text-[10px] font-bold tracking-wider rounded-lg px-2.5 py-1 uppercase">
-                      {nodeOf(a.label || "Address")}
+                      {addressLabelOf(addr)}
                     </span>
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${

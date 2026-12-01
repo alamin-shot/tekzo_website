@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useCheckoutPreload } from "@/context/CheckoutPreloadContext";
 import AuthorizeUserAddress from "./AuthorizeUserAddress";
+import CheckoutRecipient from "./CheckoutRecipient";
 import { Loader2, X, Phone, PhoneCall, CircleStar, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CheckoutTracker from "@/Components/Tracker/CheckoutTracker";
@@ -19,6 +20,9 @@ import type { CheckoutCartLine, CheckoutForm, CheckoutPayload, GuestCouponCartEn
 import { clearGuestCart, readGuestCart, toStorageItem, writeGuestCart } from "@/lib/guestCart";
 import { errMessage, fieldsOf, filterList, findList, isList, itemOpt, lengthOpt, lengthStrict, mapList, mapOpt, rec, requireString } from "@/lib/json";
 import { idKey, inputValue, keyFrom, nodeOf, str } from "@/lib/render";
+import type { CheckoutRecipientProps, CheckoutRecipientState } from "@/types/address";
+import { addressRecipientOf, checkBdPhone } from "@/lib/address";
+import { fieldErrorOf } from "@/lib/http/apiErrorMessage";
 
 const inputClass =
   "w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm outline-none focus:border-secondary focus:bg-dark focus:ring-2 focus:ring-secondary focus:ring-opacity-20 transition-all";
@@ -162,6 +166,9 @@ export default function CheckoutPage() {
   const [deletingId, setDeletingId] = useState<unknown>(null);
   const [user, setUser] = useState<unknown>(null);
   const [selectedAddr, setSelectedAddr] = useState<unknown>("");
+  // Per-order "send to someone else" (signed-in checkout only).
+  const [recipient, setRecipient] = useState<CheckoutRecipientState>({ enabled: false, name: "", phone: "" });
+  const [recipientErrors, setRecipientErrors] = useState<CheckoutRecipientProps["errors"]>({});
   const [discount, setDiscount] = useState(0);
   const [couponCode, setCouponCode] = useState<unknown>("");
   const [couponApplied, setCouponApplied] = useState(false);
@@ -798,6 +805,14 @@ export default function CheckoutPage() {
       payload.shipping_address_id = fieldsOf(selectedAddr).id;
     }
 
+    // Off: omitted, so the backend uses the address's saved recipient (or the customer).
+    // Guests: full_name / phone stay the buyer's (OTP-verified) details; the recipient is sent alongside.
+    if (recipient.enabled) {
+      const phone = checkBdPhone(recipient.phone);
+      payload.recipient_name = recipient.name.trim();
+      payload.recipient_phone = phone.ok ? phone.normalized : recipient.phone.trim();
+    }
+
     return payload;
   };
 
@@ -822,6 +837,17 @@ export default function CheckoutPage() {
       if (!district) validationErrors.push("Please select a district.");
       if (!area) validationErrors.push("Please select an area.");
       if (!form.street.trim()) validationErrors.push("Street address is required.");
+    }
+
+    // "Send to someone else" (signed-in and guest)
+    if (recipient.enabled) {
+      const next: CheckoutRecipientProps["errors"] = {};
+      if (!recipient.name.trim()) next.recipient_name = "Recipient name is required";
+      const phone = checkBdPhone(recipient.phone);
+      if (!recipient.phone.trim()) next.recipient_phone = "Recipient phone is required";
+      else if (!phone.ok) next.recipient_phone = phone.error;
+      setRecipientErrors(next);
+      if (next.recipient_name || next.recipient_phone) validationErrors.push("Please check the recipient's name and phone number.");
     }
 
     // Validate pre_owned items - quantity must be 1
@@ -864,6 +890,10 @@ export default function CheckoutPage() {
       // gateway / success page, so it can't be tapped again meanwhile.
       redirecting = true;
     } catch (error) {
+      // 422 on recipient_name / recipient_phone: show them under the recipient inputs too.
+      const recipientName = fieldErrorOf(error, "recipient_name");
+      const recipientPhone = fieldErrorOf(error, "recipient_phone");
+      if (recipientName || recipientPhone) setRecipientErrors({ recipient_name: recipientName, recipient_phone: recipientPhone });
       setErrors([errMessage(error) || "Failed to place order."]);
     } finally {
       if (!redirecting) setPlacingOrder(false);
@@ -1029,12 +1059,28 @@ export default function CheckoutPage() {
 
                   {/* Address */}
                   {user ? (
-                    <AuthorizeUserAddress
-                      onAddressSelect={(addr: unknown) => {
-                        setSelectedAddr(addr);
-                        if (errors.length > 0) setErrors([]);
-                      }}
-                    />
+                    <>
+                      <AuthorizeUserAddress
+                        onAddressSelect={(addr: unknown) => {
+                          setSelectedAddr(addr);
+                          // Pre-fill the per-order recipient from the address's saved one.
+                          const saved = addressRecipientOf(addr);
+                          if (saved) setRecipient((r) => ({ ...r, name: saved.name, phone: saved.phone }));
+                          if (errors.length > 0) setErrors([]);
+                        }}
+                      />
+                      {nodeOf(rec(selectedAddr) && (
+                      <CheckoutRecipient
+                        address={selectedAddr}
+                        value={recipient}
+                        errors={recipientErrors}
+                        onChange={(next) => {
+                          setRecipient(next);
+                          setRecipientErrors({});
+                        }}
+                      />
+                      ))}
+                    </>
                   ) : (
                     <>
                       <div className="bg-dark rounded-2xl p-7 border border-gray-100 shadow-sm">
@@ -1167,6 +1213,18 @@ export default function CheckoutPage() {
                           <label className={labelClass}>Street Address *</label>
                           <input type="text" name="street" placeholder="Street Address" value={form.street} onChange={handleChange} className={inputClass} />
                         </div>
+
+                        {/* Send to someone else: the buyer stays in Full Name / Phone */}
+                        <CheckoutRecipient
+                          embedded
+                          self={form.fullName.trim() || form.phone.trim() ? { name: form.fullName.trim(), phone: form.phone.trim() } : null}
+                          value={recipient}
+                          errors={recipientErrors}
+                          onChange={(next) => {
+                            setRecipient(next);
+                            setRecipientErrors({});
+                          }}
+                        />
                       </div>
                       <div className="bg-dark rounded-2xl p-7 border border-gray-100 shadow-sm">
                         <div className="flex gap-1">

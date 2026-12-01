@@ -18,6 +18,8 @@ import {
 import type { OrderDetailView, OrderStepperProps, OrderSummaryProps, OrderTimelineEntry, OrderTimelineProps } from "@/types/props/dashboard";
 import { errMessage, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
+import { orderRecipientOf } from "@/lib/address";
+import DeliverTo from "@/Components/OrderSuccess/DeliverTo";
 
 // --- Status Steps (stepper bar) ---
 const STATUS_STEPS = ["Pending", "Approved", "Processing", "OnWay", "Complete", "Return"];
@@ -365,6 +367,7 @@ export default function OrderStatus() {
           subtotal: raw?.subTotal ?? 0,
           shipping: raw?.shippingCharge ?? 0,
           timeline,
+          recipient: orderRecipientOf(raw),
         });
       } catch (err) {
         setError(errMessage(err) || "Failed to load order.");
@@ -448,6 +451,11 @@ export default function OrderStatus() {
           </Link>
         </div>
 
+        <DeliverTo
+          recipient={order.recipient}
+          variant="row"
+          className="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.06]"
+        />
         <OrderStepper currentStatus={order.currentStatus} />
         <div className="h-px bg-slate-100 dark:bg-white/[0.06] my-4" />
         <OrderTimeline timeline={order.timeline} />

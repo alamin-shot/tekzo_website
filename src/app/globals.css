@@ -4,7 +4,8 @@
    AddAddressPopup is also used by checkout, so it stays in this sheet. */
 @source not "./dashboard";
 @source not "../Components/Dashboard";
-@source "../Components/Dashboard/AddressBook/AddAddressPopup.jsx";
+@source "../Components/Dashboard/AddressBook/AddAddressPopup.tsx";
+@source "../Components/Dashboard/AddressBook/RecipientLine.tsx";
 @import "swiper/css";
 @import "swiper/css/pagination";
 @import "swiper/css/navigation";
