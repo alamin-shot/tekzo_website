@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import clientFetchAPI from "@/utils/clientFetchAPI";
-import { Search, ShoppingBag, ExternalLink, Calendar, CheckCircle2, Clock, Sparkles, XCircle, Truck } from "lucide-react";
+import { Search, ShoppingBag, ExternalLink, Calendar, CheckCircle2, Clock, Sparkles, XCircle, Truck, RotateCcw } from "lucide-react";
 import type { OrderStatusListProps } from "@/types/props/dashboard";
 import { errMessage, fieldsOf, filterList, lowerOpt, rec, toDateInput } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
@@ -15,6 +15,7 @@ function orderStatusBadge(status: unknown) {
   switch (name) {
     case "delivered":
     case "approved":
+    case "complete":
       return {
         style: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
         icon: CheckCircle2,
@@ -30,9 +31,25 @@ function orderStatusBadge(status: unknown) {
         icon: Sparkles,
       };
     case "shipped":
+    case "onway":
       return {
         style: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
         icon: Truck,
+      };
+    case "confirmed":
+      return {
+        style: "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/20",
+        icon: CheckCircle2,
+      };
+    case "hold":
+      return {
+        style: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20",
+        icon: Clock,
+      };
+    case "return":
+      return {
+        style: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20",
+        icon: RotateCcw,
       };
     case "cancelled":
     case "rejected":
