@@ -9,12 +9,12 @@ import {
   X,
   LogOut,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 import { ImSpinner2 } from "react-icons/im";
 import type { DashboardMobileDrawerProps } from "@/types/props/dashboard";
 import { rec } from "@/lib/json";
 import { initialsOf, nodeOf, str } from "@/lib/render";
+import DashboardLogo from "./DashboardLogo";
 
 export default function DashboardMobileDrawer({
   isOpen,
@@ -115,17 +115,8 @@ export default function DashboardMobileDrawer({
               : "border-white/10 bg-[#0c1424]"
           }`}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-7 h-7 rounded-[8px] bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white shadow-xs shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span
-              className={`font-bold text-[13px] tracking-tight truncate ${
-                isLight ? "text-slate-900" : "text-white"
-              }`}
-            >
-              TEKZO Dashboard
-            </span>
+          <div className="flex items-center min-w-0">
+            <DashboardLogo className="h-5" />
           </div>
 
           <button

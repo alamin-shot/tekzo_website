@@ -8,12 +8,12 @@ import {
   Eye,
   EyeOff,
   Coins,
-  Sparkles,
   Menu,
 } from "lucide-react";
 import type { DashboardMobileHeaderProps } from "@/types/props/dashboard";
 import { localeOpt, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
+import DashboardLogo from "./DashboardLogo";
 
 export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMobileHeaderProps) {
   const { isLight, toggleTheme, showPoints, toggleShowPoints } =
@@ -32,17 +32,8 @@ export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMob
     >
       {/* Brand Icon + Name */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white shadow-xs shrink-0">
-          <Sparkles className="w-4 h-4" />
-        </div>
         <div className="min-w-0">
-          <span
-            className={`font-extrabold text-xs block leading-tight truncate ${
-              isLight ? "text-slate-900" : "text-white"
-            }`}
-          >
-            TEKZO Dashboard
-          </span>
+          <DashboardLogo className="h-4" />
           <span
             className="text-[10px] font-semibold truncate block text-dash-accent-strong"
           >

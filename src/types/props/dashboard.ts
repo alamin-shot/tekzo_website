@@ -605,3 +605,8 @@ export type WheelProps = {
   cx: number;
   spinning: boolean;
 };
+
+export type DashboardLogoProps = {
+  /** Height utility for the wordmark, e.g. "h-5"; width follows the aspect ratio. */
+  className?: string;
+};
