@@ -5,7 +5,11 @@
      keep the same hue but land at ~5:1+ in both those cases. */
   --color-primary: #e55a40;
   --color-secondary: #0e7a80;
-  --color-dark: #f3f2f7;
+  /* Card surface on the storefront. Was lavender #f3f2f7 for the old grey
+     #D9D7D7 page; the page is now #EFF4F4 (main layout), so cards use a
+     near-white green-grey that sits lighter than the page and still parts
+     from the white elements nested inside them. */
+  --color-dark: #f8fafa;
   --font-sans: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-switzer: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-bornomala: var(--font-bornomala), var(--font-switzer), sans-serif;

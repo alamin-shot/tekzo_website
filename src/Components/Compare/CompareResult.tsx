@@ -119,7 +119,7 @@ const Row = ({ label, left, right }: CompareRowProps) => (
 const SectionBlock = ({ title, p1Name, p2Name, children }: CompareSectionBlockProps) => (
   <div className="rounded-2xl overflow-hidden border border-gray-100">
     {/* title bar */}
-    <div className="bg-[#fbfbfb] border-b-2 lg:border-b-3 border-dark  px-5 py-3.5 flex items-center *:w-[50%] md:*:w-[35%]">
+    <div className="bg-[#fbfbfb] border-b-2 lg:border-b-3 border-[#e1ecea]  px-5 py-3.5 flex items-center *:w-[50%] md:*:w-[35%]">
       <span className="font-semibold text-sm lg:text-base text-gray-700 flex-1 hidden md:block">
         {nodeOf(title)}
       </span>
@@ -173,7 +173,7 @@ const ProductCard = ({ product, index, onRemove }: CompareProductCardProps) => {
   return (
     <div className="relative bg-white flex flex-col  my-rounded border border-gray-100 overflow-hidden">
       {/* image */}
-      <div className="relative w-full  aspect-square border-b-2 lg:border-b-3 border-dark ">
+      <div className="relative w-full  aspect-square border-b-2 lg:border-b-3 border-[#e1ecea] ">
         <Image
           src={imgSrc}
           alt={str(rec(product)?.product_name || "Product") ?? ""}
