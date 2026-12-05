@@ -241,24 +241,6 @@ async function downloadInvoice(invoiceNumber: unknown, accessToken: unknown) {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-function paymentStatusClass(status: unknown) {
-  switch (lowerOpt(status)) {
-    case "successful":
-      return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
-    case "partially paid":
-      return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20";
-    case "initiated":
-    case "processing":
-      return "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20";
-    case "failed":
-    case "cancelled":
-    case "unsuccessful":
-      return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20";
-    default:
-      return "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10";
-  }
-}
-
 function orderStatusBadge(status: unknown) {
   const name = lowerOpt(rec(status)?.name);
   switch (name) {
@@ -454,13 +436,6 @@ function OrderRow({ order, onPayNow }: OrderHistoryRowProps) {
             <StatusIcon className="w-3 h-3" />
             <span>{nodeOf(rec(o.status)?.name || "N/A")}</span>
           </span>
-          {nodeOf(rec(o.payment_status)?.status && (
-            <span
-              className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider ${paymentStatusClass(fieldsOf(o.payment_status).status)}`}
-            >
-              {nodeOf(fieldsOf(o.payment_status).status)}
-            </span>
-          ))}
         </Link>
       </td>
 
