@@ -1,6 +1,6 @@
 import { Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 import type { GrowthBadgeProps } from "@/types/props/dashboard";
-import { TONE_CLASSES } from "./StatusPill";
+import { ACCENT_CLASSES, TONE_CLASSES } from "./StatusPill";
 
 const BASE = "inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold";
 
@@ -8,7 +8,7 @@ const BASE = "inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 text
 export default function GrowthBadge({ percent }: GrowthBadgeProps) {
   if (percent === null) {
     return (
-      <span className={`${BASE} ${TONE_CLASSES.info}`}>
+      <span className={`${BASE} ${ACCENT_CLASSES}`}>
         <Sparkles className="size-3" aria-hidden /> New
       </span>
     );

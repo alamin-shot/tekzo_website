@@ -25,19 +25,23 @@
   --dash-surface-glass-border: rgba(0, 0, 0, 0.08);
   --dash-border: rgba(0, 0, 0, 0.08);
   --dash-border-subtle: rgba(0, 0, 0, 0.04);
-  --dash-border-focus: rgba(2, 132, 199, 0.5);
+  --dash-border-focus: rgba(2, 169, 142, 0.5);
   --dash-text-primary: #0f172a;
   --dash-text-secondary: #475569;
-  --dash-text-muted: #94a3b8;
+  --dash-text-muted: #64748b;
   --dash-shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
   --dash-shadow-glass: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
   --dash-shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
   --dash-inner-stroke: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   --dash-pill-bg: #f1f5f9;
   --dash-pill-bg-hover: #e2e8f0;
-  --dash-bg-gradient: radial-gradient(ellipse 90% 55% at 50% -20%, rgba(14, 165, 233, 0.07), transparent 75%),
-                      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(59, 130, 246, 0.04), transparent 60%),
+  --dash-bg-gradient: radial-gradient(ellipse 90% 55% at 50% -20%, rgba(2, 169, 142, 0.07), transparent 75%),
+                      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(2, 169, 142, 0.04), transparent 60%),
                       #f8fafc;
+  /* Brand accent (Tekzo logo green). --dash-accent is for fills, dots and
+     borders; --dash-accent-strong is the text-safe shade (5.3:1 on white). */
+  --dash-accent: #02a98e;
+  --dash-accent-strong: #047a67;
 }
 
 /* Dark Theme */
@@ -53,19 +57,22 @@
   --dash-surface-glass-border: rgba(255, 255, 255, 0.08);
   --dash-border: rgba(255, 255, 255, 0.08);
   --dash-border-subtle: rgba(255, 255, 255, 0.04);
-  --dash-border-focus: rgba(59, 130, 246, 0.5);
+  --dash-border-focus: rgba(2, 169, 142, 0.5);
   --dash-text-primary: #f8fafc;
   --dash-text-secondary: #94a3b8;
-  --dash-text-muted: #64748b;
+  --dash-text-muted: #8391a7;
   --dash-shadow-card: 0 4px 24px -2px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
   --dash-shadow-glass: 0 12px 36px 0 rgba(0, 0, 0, 0.5);
   --dash-shadow-float: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
   --dash-inner-stroke: inset 0 1px 1px rgba(255, 255, 255, 0.12);
   --dash-pill-bg: rgba(255, 255, 255, 0.06);
   --dash-pill-bg-hover: rgba(255, 255, 255, 0.1);
-  --dash-bg-gradient: radial-gradient(ellipse 90% 55% at 50% -20%, rgba(29, 78, 216, 0.18), transparent 75%),
-                      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.1), transparent 60%),
+  --dash-bg-gradient: radial-gradient(ellipse 90% 55% at 50% -20%, rgba(2, 169, 142, 0.14), transparent 75%),
+                      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(2, 169, 142, 0.08), transparent 60%),
                       #070b14;
+  /* Text-safe accent on the dark cards: 9.4:1 on --dash-card. */
+  --dash-accent: #02a98e;
+  --dash-accent-strong: #2dd4b4;
 }
 
 /* Light Theme: Contrast & Readability Enhancements */
@@ -233,7 +240,7 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
 
 /* Tekzo logo green, sampled from public/nav-logo.png (every green pixel is
    #02a98e). Same value in light and dark mode: the logo has no dark variant.
-   Used for the Elite card background and its gauge fill. */
+   Kept for the NotchedCard "brand" tone; components use --dash-accent. */
 :root,
 .dashboard-root {
   --dash-brand-green: #02a98e;

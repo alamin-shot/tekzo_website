@@ -43,7 +43,7 @@ export default function LiveTrackingCard({ initial, flow }: LiveTrackingCardProp
       <OrderSwitcher orders={orders} selectedId={o?.id ?? 0} onSelect={setSelectedId} />
 
       {!o ? (
-        <div className="mt-4 grid h-56 place-items-center rounded-[22px] border border-dash-border bg-dash-bg-subtle text-center text-sm text-dash-text-secondary">
+        <div className="mt-4 grid h-56 place-items-center rounded-[22px] border border-dash-border bg-transparent text-center text-sm text-dash-text-secondary">
           <div>
             <PackageCheck className="mx-auto mb-2 size-8 text-dash-text-secondary" strokeWidth={1.4} aria-hidden />
             Nothing on its way right now

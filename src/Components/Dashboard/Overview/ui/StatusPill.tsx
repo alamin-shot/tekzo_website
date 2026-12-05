@@ -12,6 +12,10 @@ export const TONE_CLASSES: Record<StatusTone, string> = {
   neutral: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10",
 };
 
+// Brand accent (Tekzo green) for neutral highlights that aren't an order
+// status, e.g. the "New" growth badge and the cart count.
+export const ACCENT_CLASSES = "bg-dash-accent/10 text-dash-accent-strong border border-dash-accent/25";
+
 export default function StatusPill({ tone, label, className = "" }: OverviewStatusPillProps) {
   return (
     <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold ${TONE_CLASSES[tone]} ${className}`}>

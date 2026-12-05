@@ -116,7 +116,7 @@ export default function DashboardMobileDrawer({
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-7 h-7 rounded-[8px] bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] flex items-center justify-center text-white shadow-xs shrink-0">
+            <div className="w-7 h-7 rounded-[8px] bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white shadow-xs shrink-0">
               <Sparkles className="w-3.5 h-3.5 text-white" />
             </div>
             <span
@@ -154,8 +154,8 @@ export default function DashboardMobileDrawer({
                 className={`block rounded-[14px] p-3 transition-all duration-150 cursor-pointer group shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none border ${
                   cleanPath === "/dashboard/dashboard"
                     ? isLight
-                      ? "bg-white border-[#007AFF] ring-2 ring-[#007AFF]/20"
-                      : "bg-[#0f182c] border-[#007AFF] ring-2 ring-[#007AFF]/30"
+                      ? "bg-white border-dash-accent ring-2 ring-dash-accent/20"
+                      : "bg-[#0f182c] border-dash-accent ring-2 ring-dash-accent/30"
                     : isLight
                       ? "bg-white border-slate-200/80 hover:bg-slate-50/80"
                       : "bg-[#0f182c] border-white/[0.07] hover:bg-white/[0.03]"
@@ -164,7 +164,7 @@ export default function DashboardMobileDrawer({
               >
                 <div className="flex items-center gap-3">
                   {/* Circular Avatar */}
-                  <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] text-white">
+                  <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white">
                     {pu?.profile_picture ? (
                       <Image
                         src={str(pu.profile_picture) ?? ""}
@@ -193,7 +193,7 @@ export default function DashboardMobileDrawer({
                     <p className="text-[11px] text-slate-400 dark:text-slate-500 truncate leading-tight mt-0.5">
                       {nodeOf(rec(pu?.elite)?.status_name || "TEKZO Account")}
                     </p>
-                    <p className="text-[10px] text-[#007AFF] font-medium truncate leading-tight mt-0.5">
+                    <p className="text-[10px] text-dash-accent-strong font-medium truncate leading-tight mt-0.5">
                       {nodeOf(pu?.email || pu?.phone || "Account, Security & Orders")}
                     </p>
                   </div>
@@ -238,8 +238,8 @@ export default function DashboardMobileDrawer({
                             className={`flex items-center justify-between min-h-[44px] px-3.5 py-2.5 transition-colors cursor-pointer group ${
                               isActive
                                 ? isLight
-                                  ? "bg-[#007AFF]/8 text-[#007AFF]"
-                                  : "bg-[#007AFF]/18 text-sky-400"
+                                  ? "bg-dash-accent/8 text-dash-accent-strong"
+                                  : "bg-dash-accent/18 text-dash-accent-strong"
                                 : isLight
                                   ? "text-slate-700 hover:bg-slate-50/90"
                                   : "text-slate-300 hover:bg-white/[0.03]"
@@ -258,7 +258,7 @@ export default function DashboardMobileDrawer({
                                 className={`text-[13px] truncate ${
                                   isActive
                                     ? isLight
-                                      ? "font-semibold text-[#007AFF]"
+                                      ? "font-semibold text-dash-accent-strong"
                                       : "font-semibold text-white"
                                     : isLight
                                       ? "font-normal text-slate-700"
@@ -273,8 +273,8 @@ export default function DashboardMobileDrawer({
                               className={`w-4 h-4 stroke-[2] shrink-0 ${
                                 isActive
                                   ? isLight
-                                    ? "text-[#007AFF]"
-                                    : "text-sky-400"
+                                    ? "text-dash-accent-strong"
+                                    : "text-dash-accent-strong"
                                   : isLight
                                     ? "text-slate-300"
                                     : "text-slate-600"

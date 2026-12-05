@@ -173,8 +173,8 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
             className={`flex items-center gap-1.5 p-1 pr-2 rounded-xl border transition-all cursor-pointer active:scale-95 shadow-2xs ${
               dropdownOpen
                 ? isLight
-                  ? "bg-white border-[#007AFF]/60 ring-2 ring-[#007AFF]/20"
-                  : "bg-white/[0.08] border-[#007AFF]/60 ring-2 ring-[#007AFF]/30"
+                  ? "bg-white border-dash-accent/60 ring-2 ring-dash-accent/20"
+                  : "bg-white/[0.08] border-dash-accent/60 ring-2 ring-dash-accent/30"
                 : isLight
                   ? "bg-white hover:bg-slate-50 border-slate-200"
                   : "bg-white/[0.04] hover:bg-white/[0.08] border-white/10"
@@ -182,7 +182,7 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
             aria-expanded={dropdownOpen}
             aria-label="User Account Menu"
           >
-            <div className="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] flex items-center justify-center text-white text-xs font-bold shadow-xs">
+            <div className="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white text-xs font-bold shadow-xs">
               {rec(profileUser)?.profile_picture ? (
                 <Image src={str(fieldsOf(profileUser).profile_picture) ?? ""} alt={str(rec(profileUser)?.name || "Avatar") ?? ""} width={28} height={28} className="w-full h-full object-cover" />
               ) : (
@@ -193,7 +193,7 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
                 </span>
               )}
             </div>
-            <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${dropdownOpen ? "rotate-180 text-sky-500" : ""}`} />
+            <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${dropdownOpen ? "rotate-180 text-dash-accent-strong" : ""}`} />
           </button>
 
           {/* Dropdown Menu Container */}
@@ -220,7 +220,7 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
                     isLight ? "hover:bg-slate-100/80 text-slate-700 hover:text-slate-950" : "hover:bg-white/[0.06] text-slate-300 hover:text-white"
                   }`}
                 >
-                  <User className="w-4 h-4 text-sky-500" />
+                  <User className="w-4 h-4 text-dash-accent-strong" />
                   <span>Profile</span>
                 </Link>
 

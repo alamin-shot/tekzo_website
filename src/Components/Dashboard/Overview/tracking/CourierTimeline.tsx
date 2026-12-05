@@ -15,7 +15,7 @@ export default function CourierTimeline({ entries }: CourierTimelineProps) {
           {i < shown.length - 1 ? <span className="absolute left-[5px] top-3 h-full w-px bg-dash-border" aria-hidden /> : null}
           <span
             className={`relative mt-1 size-[11px] shrink-0 rounded-full border-2 ${
-              i === 0 ? "border-dash-text-primary bg-sky-500" : "border-dash-border bg-dash-card"
+              i === 0 ? "border-dash-text-primary bg-dash-accent" : "border-dash-border bg-dash-card"
             }`}
             aria-hidden
           />

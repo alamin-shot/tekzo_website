@@ -98,7 +98,7 @@ export default function ClaimWarrantyModal({ serial, name, onClose, onSubmitted 
               onChange={(e) => setReason(e.target.value)}
               placeholder="E.g. the screen flickers after charging"
               aria-invalid={error ? true : undefined}
-              className="resize-none rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] p-3 text-sm font-normal text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500"
+              className="resize-none rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] p-3 text-sm font-normal text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-dash-accent"
             />
           </label>
 

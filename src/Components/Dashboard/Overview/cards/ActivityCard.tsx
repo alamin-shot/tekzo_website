@@ -1,12 +1,12 @@
 import { Heart, MapPin, ShoppingCart } from "lucide-react";
 import type { ActivityCardProps } from "@/types/props/dashboard";
 import NotchedCard from "../ui/NotchedCard";
-import { TONE_CLASSES } from "../ui/StatusPill";
+import { ACCENT_CLASSES, TONE_CLASSES } from "../ui/StatusPill";
 import CardActions from "./CardActions";
 
 export default function ActivityCard({ activity }: ActivityCardProps) {
   const rows = [
-    { label: "In cart", value: activity.cart, Icon: ShoppingCart, cls: TONE_CLASSES.info },
+    { label: "In cart", value: activity.cart, Icon: ShoppingCart, cls: ACCENT_CLASSES },
     { label: "Wishlist", value: activity.wishlist, Icon: Heart, cls: TONE_CLASSES.danger },
   ];
 

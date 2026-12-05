@@ -3,7 +3,7 @@ import Wheel from "./Wheel";
 
 /**
  * Faux-3D delivery truck facing right, ground contact at y = 0, spanning
- * roughly x −32…32. Cargo box in the sky accent, cab in the h1 colour pair
+ * roughly x −32…32. Cargo box in the teal (brand) accent, cab in the h1 colour pair
  * (slate-900 / white); the remaining hex values are the confirmed greys.
  */
 export default function Truck({ id, moving }: TruckProps) {
@@ -19,13 +19,13 @@ export default function Truck({ id, moving }: TruckProps) {
 
       <g className={moving ? "ov-animate-bob" : undefined}>
         {/* cargo box: top face, side face, front face */}
-        <path d="M-30 -31L-26 -35H10L6 -31Z" className="text-sky-300" fill="currentColor" />
-        <path d="M6 -31L10 -35V-13L6 -9Z" className="text-sky-700" fill="currentColor" />
+        <path d="M-30 -31L-26 -35H10L6 -31Z" className="text-teal-300" fill="currentColor" />
+        <path d="M6 -31L10 -35V-13L6 -9Z" className="text-teal-700" fill="currentColor" />
         <rect x="-30" y="-31" width="36" height="22" rx="2.2" fill={`url(#${id}-box)`} />
-        <path d="M-30 -29.5H6" className="text-sky-200" stroke="currentColor" strokeOpacity="0.7" strokeWidth="0.8" />
-        <path d="M-18 -30V-10M-6 -30V-10" className="text-sky-800" stroke="currentColor" strokeOpacity="0.25" strokeWidth="0.7" />
+        <path d="M-30 -29.5H6" className="text-teal-200" stroke="currentColor" strokeOpacity="0.7" strokeWidth="0.8" />
+        <path d="M-18 -30V-10M-6 -30V-10" className="text-teal-800" stroke="currentColor" strokeOpacity="0.25" strokeWidth="0.7" />
         <rect x="-26" y="-23" width="20" height="4.2" rx="2.1" className="text-slate-900" fill="currentColor" />
-        <circle cx="-23.6" cy="-20.9" r="1.1" className="text-sky-300" fill="currentColor" />
+        <circle cx="-23.6" cy="-20.9" r="1.1" className="text-teal-300" fill="currentColor" />
 
         {/* cab */}
         <path d="M9 -26.5L12 -29.5H19.5L22.5 -26.5Z" fill="#5a5a5a" />

@@ -6,7 +6,7 @@ export const BAR_LABEL_H = 34; // month pill + gap under the bars
 const STUB = 10; // empty months still show a ghost stub
 const MIN = 6;
 
-/** Stacked month column: hatched = online, solid = in-store; the peak month is sky with dots. */
+/** Stacked month column: hatched = online, solid = in-store; the peak month is brand green with dots. */
 export default function TrendBar({ bar, max, symbol }: TrendBarProps) {
   const scale = max ? BAR_MAX_H / max : 0;
   const online = Math.round(bar.online * scale);
@@ -18,7 +18,7 @@ export default function TrendBar({ bar, max, symbol }: TrendBarProps) {
   const labelCls = bar.isPeak
     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
     : bar.isCurrent
-      ? "bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 font-semibold"
+      ? "bg-dash-accent/10 text-dash-accent-strong border border-dash-accent/25 font-semibold"
       : "bg-dash-pill-bg text-dash-text-secondary";
 
   return (
@@ -47,7 +47,7 @@ export default function TrendBar({ bar, max, symbol }: TrendBarProps) {
         {store > 0 ? (
           <div
             className={`ov-animate-grow-up rounded-[12px] transition-colors ${
-              bar.isPeak ? "bg-dots bg-sky-500 text-slate-900/30" : "bg-dash-pill-bg-hover group-hover:bg-dash-text-muted/40"
+              bar.isPeak ? "bg-dots bg-dash-accent text-slate-900/30" : "bg-dash-pill-bg-hover group-hover:bg-dash-text-muted/40"
             }`}
             style={{ height: Math.max(store, MIN) }}
           />

@@ -294,7 +294,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
         ) : (
           <>
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-[8px] bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] flex items-center justify-center text-white shadow-xs shrink-0">
+              <div className="w-7 h-7 rounded-[8px] bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white shadow-xs shrink-0">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
               <span className={`font-bold text-[13px] tracking-tight truncate ${isLight ? "text-slate-900" : "text-white"}`}>TEKZO</span>
@@ -333,7 +333,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
               onMouseEnter={(e) => handleTooltipEnter(pu?.name || "My Profile", e)}
               onMouseLeave={handleTooltipLeave}
               aria-label={str(pu?.name || "Profile")}
-              className="w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] text-white cursor-pointer hover:scale-105 transition-transform shrink-0"
+              className="w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white cursor-pointer hover:scale-105 transition-transform shrink-0"
             >
               {pu?.profile_picture ? (
                 <Image src={str(pu.profile_picture) ?? ""} alt={str(pu?.name || "Avatar") ?? ""} width={40} height={40} className="w-full h-full object-cover" />
@@ -365,7 +365,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                     onMouseLeave={handleTooltipLeave}
                     aria-label={item.name}
                     className={`w-9 h-9 rounded-[9px] flex items-center justify-center transition-all duration-150 cursor-pointer group ${
-                      isActive ? "ring-2 ring-[#007AFF] shadow-md scale-105" : "hover:scale-105"
+                      isActive ? "ring-2 ring-dash-accent shadow-md scale-105" : "hover:scale-105"
                     }`}
                   >
                     <div className={`w-7 h-7 rounded-[7px] bg-gradient-to-tr ${item.gradient} text-white flex items-center justify-center shrink-0 ${item.shadow}`}>
@@ -408,8 +408,8 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                 className={`block rounded-[14px] p-2.5 transition-all duration-150 cursor-pointer group shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none border ${
                   cleanPath === "/dashboard/dashboard"
                     ? isLight
-                      ? "bg-white border-[#007AFF] ring-2 ring-[#007AFF]/20"
-                      : "bg-[#0f182c] border-[#007AFF] ring-2 ring-[#007AFF]/30"
+                      ? "bg-white border-dash-accent ring-2 ring-dash-accent/20"
+                      : "bg-[#0f182c] border-dash-accent ring-2 ring-dash-accent/30"
                     : isLight
                       ? "bg-white border-slate-200/80 hover:bg-slate-50/80"
                       : "bg-[#0f182c] border-white/[0.07] hover:bg-white/[0.03]"
@@ -418,7 +418,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
               >
                 <div className="flex items-center gap-3">
                   {/* Circular Avatar */}
-                  <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] text-white">
+                  <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white">
                     {pu?.profile_picture ? (
                       <Image
                         src={str(pu.profile_picture) ?? ""}
@@ -439,13 +439,13 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                   <div className="min-w-0 flex-1">
                     <h2
                       className={`text-[13px] font-semibold tracking-tight truncate leading-tight transition-colors ${
-                        isLight ? "text-slate-900 group-hover:text-[#007AFF]" : "text-white group-hover:text-[#007AFF]"
+                        isLight ? "text-slate-900 group-hover:text-dash-accent-strong" : "text-white group-hover:text-dash-accent-strong"
                       }`}
                     >
                       {nodeOf(pu?.name || "Customer Hub")}
                     </h2>
                     <p className="text-[11px] text-slate-400 dark:text-slate-500 truncate leading-tight mt-0.5">{nodeOf(rec(pu?.elite)?.status_name || "TEKZO Account")}</p>
-                    <p className="text-[10px] text-[#007AFF] font-medium truncate leading-tight mt-0.5">{nodeOf(pu?.email || pu?.phone || "Account, Security & Orders")}</p>
+                    <p className="text-[10px] text-dash-accent-strong font-medium truncate leading-tight mt-0.5">{nodeOf(pu?.email || pu?.phone || "Account, Security & Orders")}</p>
                   </div>
 
                   {/* Right Chevron */}
@@ -484,8 +484,8 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                             className={`flex items-center justify-between min-h-[40px] px-3 py-2 transition-colors cursor-pointer group ${
                               isActive
                                 ? isLight
-                                  ? "bg-[#007AFF]/8 text-[#007AFF]"
-                                  : "bg-[#007AFF]/18 text-sky-400"
+                                  ? "bg-dash-accent/8 text-dash-accent-strong"
+                                  : "bg-dash-accent/18 text-dash-accent-strong"
                                 : isLight
                                   ? "text-slate-700 hover:bg-slate-50/90"
                                   : "text-slate-300 hover:bg-white/[0.03]"
@@ -506,7 +506,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                                 className={`text-[12.5px] truncate transition-colors ${
                                   isActive
                                     ? isLight
-                                      ? "font-semibold text-[#007AFF]"
+                                      ? "font-semibold text-dash-accent-strong"
                                       : "font-semibold text-white"
                                     : isLight
                                       ? "font-normal text-slate-700 group-hover:text-slate-950"
@@ -522,8 +522,8 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
                               className={`w-3.5 h-3.5 stroke-[2] transition-transform duration-150 flex-shrink-0 ${
                                 isActive
                                   ? isLight
-                                    ? "text-[#007AFF] translate-x-0.5"
-                                    : "text-sky-400 translate-x-0.5"
+                                    ? "text-dash-accent-strong translate-x-0.5"
+                                    : "text-dash-accent-strong translate-x-0.5"
                                   : isLight
                                     ? "text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5"
                                     : "text-slate-600 group-hover:text-slate-400 group-hover:translate-x-0.5"

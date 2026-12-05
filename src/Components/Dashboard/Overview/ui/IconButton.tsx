@@ -14,7 +14,7 @@ export default function IconButton({ label, href, variant = "surface", children 
       href={href}
       aria-label={label}
       title={label}
-      className={`grid size-10 shrink-0 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${VARIANTS[variant]}`}
+      className={`grid size-10 shrink-0 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-accent ${VARIANTS[variant]}`}
     >
       {children}
     </Link>

@@ -32,7 +32,7 @@ export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMob
     >
       {/* Brand Icon + Name */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#007AFF] via-[#5856D6] to-[#AF52DE] flex items-center justify-center text-white shadow-xs shrink-0">
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white shadow-xs shrink-0">
           <Sparkles className="w-4 h-4" />
         </div>
         <div className="min-w-0">
@@ -44,9 +44,7 @@ export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMob
             TEKZO Dashboard
           </span>
           <span
-            className={`text-[10px] font-semibold truncate block ${
-              isLight ? "text-sky-600" : "text-sky-400"
-            }`}
+            className="text-[10px] font-semibold truncate block text-dash-accent-strong"
           >
             {nodeOf(statusName)}
           </span>

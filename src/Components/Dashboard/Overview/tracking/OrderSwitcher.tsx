@@ -22,7 +22,7 @@ export default function OrderSwitcher({ orders, selectedId, onSelect }: OrderSwi
             }`}
           >
             {o.shortInvoice}
-            <span className={`size-1.5 rounded-full ${o.status.step !== null ? "bg-sky-500" : "bg-dash-text-muted"}`} aria-hidden />
+            <span className={`size-1.5 rounded-full ${o.status.step !== null ? "bg-dash-accent" : "bg-dash-text-muted"}`} aria-hidden />
           </button>
         );
       })}

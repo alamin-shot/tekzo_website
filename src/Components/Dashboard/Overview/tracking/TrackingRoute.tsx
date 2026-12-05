@@ -45,8 +45,8 @@ export default function TrackingRoute({ flow, step, label, note }: TrackingRoute
       <svg viewBox={`0 0 ${ROUTE_W} ${ROUTE_H}`} className="h-[214px] w-full overflow-visible" role="img" aria-label={`Order status: ${label}`}>
         <TruckDefs id={id} />
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" className="text-sky-500" stopColor="currentColor" stopOpacity="0.3" />
-          <stop offset="1" className="text-sky-500" stopColor="currentColor" stopOpacity="0" />
+          <stop offset="0" className="text-dash-accent" stopColor="currentColor" stopOpacity="0.3" />
+          <stop offset="1" className="text-dash-accent" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
 
         {gridY(flow.length).map((y) => (
@@ -56,7 +56,7 @@ export default function TrackingRoute({ flow, step, label, note }: TrackingRoute
         {step > 0 ? <path d={`${travelled} L${tx},${ROUTE_H} L${x0},${ROUTE_H} Z`} fill={`url(#${id}-fill)`} /> : null}
         <path d={road} fill="none" stroke="var(--dash-pill-bg-hover)" strokeWidth="13" strokeLinecap="round" />
         {step > 0 ? (
-          <path d={travelled} fill="none" className="ov-animate-draw-line text-sky-500" stroke="currentColor" strokeWidth="13" strokeLinecap="round" />
+          <path d={travelled} fill="none" className="ov-animate-draw-line text-dash-accent" stroke="currentColor" strokeWidth="13" strokeLinecap="round" />
         ) : null}
         <path d={road} fill="none" stroke="var(--dash-card)" strokeWidth="0.9" strokeDasharray="4 4" />
         <StepDots route={route} step={step} />

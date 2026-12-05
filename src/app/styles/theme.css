@@ -27,6 +27,8 @@
   --color-dash-text-muted: var(--dash-text-muted);
   --color-dash-pill-bg: var(--dash-pill-bg);
   --color-dash-pill-bg-hover: var(--dash-pill-bg-hover);
+  --color-dash-accent: var(--dash-accent);
+  --color-dash-accent-strong: var(--dash-accent-strong);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

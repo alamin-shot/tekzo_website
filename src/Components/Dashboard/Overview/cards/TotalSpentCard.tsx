@@ -22,14 +22,14 @@ export default function TotalSpentCard({ spend }: OverviewSpendCardProps) {
         aria-label={`${pct} of spending was online`}
       >
         {/* width is data-driven, hence the one style prop */}
-        <div className="relative h-full rounded-full bg-sky-500" style={{ width: pct }}>
+        <div className="relative h-full rounded-full bg-dash-accent" style={{ width: pct }}>
           <span className="bg-dots absolute -right-1 top-1/2 h-9 w-2.5 -translate-y-1/2 rounded-full border border-dash-border bg-dash-card text-dash-text-primary/30" />
         </div>
       </div>
 
       <dl className="mt-3 flex justify-between text-[11px]">
         <div className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-sky-500" aria-hidden />
+          <span className="size-2 rounded-full bg-dash-accent" aria-hidden />
           <dt className="text-dash-text-secondary">Online</dt>
           <dd className="font-semibold">
             {sym}
