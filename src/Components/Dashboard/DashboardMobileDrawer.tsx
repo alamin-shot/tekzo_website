@@ -21,6 +21,7 @@ export default function DashboardMobileDrawer({
   onClose,
   user,
   menuGroups,
+  logoSrc,
 }: DashboardMobileDrawerProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -116,7 +117,7 @@ export default function DashboardMobileDrawer({
           }`}
         >
           <div className="flex items-center min-w-0">
-            <DashboardLogo className="h-5" />
+            <DashboardLogo src={logoSrc} className="h-5" />
           </div>
 
           <button

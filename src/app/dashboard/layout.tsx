@@ -3,6 +3,9 @@ export const dynamic = "force-dynamic";
 import DashboardLayoutClient from "@/Components/Dashboard/DashboardLayoutClient";
 import { DashboardThemeProvider } from "@/context/DashboardThemeContext";
 import { getAuthUser } from "@/fetch-API/getAuthUser";
+import { getSettings } from "@/lib/api/settings";
+import { rec } from "@/lib/json";
+import { str } from "@/lib/render";
 import { switzer } from "@/lib/fonts";
 import "./dashboard-tailwind.css";
 import type { Metadata } from "next";
@@ -16,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardLayout({ children }: ChildrenProps) {
-  const user = await getAuthUser();
+  const [user, settings] = await Promise.all([getAuthUser(), getSettings()]);
+  const logoSrc = str(rec(settings)?.company_logo) || null;
 
   return (
     <div
@@ -47,7 +51,7 @@ export default async function DashboardLayout({ children }: ChildrenProps) {
         }
       `}</style>
       <DashboardThemeProvider>
-        <DashboardLayoutClient user={user}>
+        <DashboardLayoutClient user={user} logoSrc={logoSrc}>
           {children}
         </DashboardLayoutClient>
       </DashboardThemeProvider>

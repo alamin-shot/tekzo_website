@@ -9,7 +9,7 @@ import DashboardBottomNav from "./DashboardBottomNav";
 import DashboardMobileDrawer from "./DashboardMobileDrawer";
 import type { DashboardLayoutClientProps } from "@/types/props/dashboard";
 
-export default function DashboardLayoutClient({ children, user }: DashboardLayoutClientProps) {
+export default function DashboardLayoutClient({ children, user, logoSrc }: DashboardLayoutClientProps) {
   const { theme, isLight, isSidebarCollapsed } = useDashboardTheme();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
@@ -29,7 +29,7 @@ export default function DashboardLayoutClient({ children, user }: DashboardLayou
           isSidebarCollapsed ? "w-[72px]" : "lg:w-[270px] xl:w-[285px]"
         }`}
       >
-        <Sidebar user={user} onClose={() => setMobileDrawerOpen(false)} />
+        <Sidebar user={user} logoSrc={logoSrc} onClose={() => setMobileDrawerOpen(false)} />
       </aside>
 
       {/* 2. MAIN VIEWPORT (TOP NAVBAR + CONTENT) */}
@@ -50,6 +50,7 @@ export default function DashboardLayoutClient({ children, user }: DashboardLayou
         {/* Mobile Header (56px) */}
         <DashboardMobileHeader
           user={user}
+          logoSrc={logoSrc}
           onOpenMenu={() => setMobileDrawerOpen(true)}
         />
 
@@ -70,6 +71,7 @@ export default function DashboardLayoutClient({ children, user }: DashboardLayou
         isOpen={mobileDrawerOpen}
         onClose={() => setMobileDrawerOpen(false)}
         user={user}
+        logoSrc={logoSrc}
         menuGroups={DASHBOARD_MENU_GROUPS}
       />
     </div>

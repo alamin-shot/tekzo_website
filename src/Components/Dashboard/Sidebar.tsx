@@ -195,7 +195,7 @@ export const DASHBOARD_MENU_GROUPS: DashboardMenuGroup[] = [
   },
 ];
 
-export default function Sidebar({ user, onClose }: SidebarProps) {
+export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [profileUser, setProfileUser] = useState<unknown>(user);
@@ -294,7 +294,7 @@ export default function Sidebar({ user, onClose }: SidebarProps) {
         ) : (
           <>
             <div className="flex items-center min-w-0">
-              <DashboardLogo className="h-5" />
+              <DashboardLogo src={logoSrc} className="h-5" />
             </div>
 
             {/* Collapse Sidebar Button */}

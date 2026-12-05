@@ -15,7 +15,7 @@ import { localeOpt, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import DashboardLogo from "./DashboardLogo";
 
-export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMobileHeaderProps) {
+export default function DashboardMobileHeader({ user, onOpenMenu, logoSrc }: DashboardMobileHeaderProps) {
   const { isLight, toggleTheme, showPoints, toggleShowPoints } =
     useDashboardTheme();
 
@@ -33,7 +33,7 @@ export default function DashboardMobileHeader({ user, onOpenMenu }: DashboardMob
       {/* Brand Icon + Name */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="min-w-0">
-          <DashboardLogo className="h-4" />
+          <DashboardLogo src={logoSrc} className="h-4" />
           <span
             className="text-[10px] font-semibold truncate block text-dash-accent-strong"
           >

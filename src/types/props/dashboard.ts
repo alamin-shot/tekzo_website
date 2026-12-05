@@ -32,11 +32,14 @@ export type DashboardUserProps = {
 export type DashboardLayoutClientProps = {
   children: ReactNode;
   user?: unknown;
+  /** company_logo from /settings (same logo as the storefront). */
+  logoSrc?: string | null;
 };
 
 export type DashboardMobileHeaderProps = {
   user?: unknown;
   onOpenMenu: () => void;
+  logoSrc?: string | null;
 };
 
 export type DashboardBottomNavProps = {
@@ -75,6 +78,7 @@ export type DashboardMenuGroup = {
 export type SidebarProps = {
   user?: unknown;
   onClose?: () => void;
+  logoSrc?: string | null;
 };
 
 /** Collapsed-sidebar hover tooltip (name as passed by the caller). */
@@ -89,6 +93,7 @@ export type DashboardMobileDrawerProps = {
   onClose: () => void;
   user?: unknown;
   menuGroups: DashboardMenuGroup[];
+  logoSrc?: string | null;
 };
 
 /** Components/Dashboard/DashboardTable (no importers; its sample list is empty). */
@@ -607,6 +612,8 @@ export type WheelProps = {
 };
 
 export type DashboardLogoProps = {
+  /** company_logo from /settings; falls back to the bundled wordmark. */
+  src?: string | null;
   /** Height utility for the wordmark, e.g. "h-5"; width follows the aspect ratio. */
   className?: string;
 };
