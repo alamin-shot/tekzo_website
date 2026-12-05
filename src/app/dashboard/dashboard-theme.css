@@ -357,3 +357,70 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
     stroke-dasharray: none;
   }
 }
+
+/* ==========================================================================
+   DASHBOARD BUTTONS
+   One look for every action in the customer dashboard. Size, spacing and
+   layout stay in utilities on each button; these classes own colour,
+   rounding, weight and states only, so they never fight a utility.
+     .dash-btn-primary   brand green, the main action (Save, Pay now, Shop)
+     .dash-btn-secondary neutral, the alternative (Cancel, Invoice)
+     .dash-btn-danger    destructive confirmations (Delete)
+   ========================================================================== */
+.dash-btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.dash-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.dash-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.dash-btn:focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+}
+
+.dash-btn-primary {
+  background-color: #047a67;
+  color: #ffffff;
+}
+.dash-btn-primary:hover:not(:disabled) {
+  background-color: #03685a;
+}
+.dashboard-root.dark .dash-btn-primary {
+  background-color: #02a98e;
+  color: #032a24;
+}
+.dashboard-root.dark .dash-btn-primary:hover:not(:disabled) {
+  background-color: #2dd4b4;
+}
+
+.dash-btn-secondary {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+.dash-btn-secondary:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+.dashboard-root.dark .dash-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+}
+.dashboard-root.dark .dash-btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dash-btn-danger {
+  background-color: #e11d48;
+  color: #ffffff;
+}
+.dash-btn-danger:hover:not(:disabled) {
+  background-color: #be123c;
+}

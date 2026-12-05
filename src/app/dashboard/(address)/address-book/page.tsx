@@ -109,7 +109,7 @@ export default function AddressBook() {
           </Link>
           <button
             onClick={() => openNew("other")}
-            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary inline-flex items-center gap-1.5 text-xs px-4 py-2"
           >
             <FiPlus size={16} />
             <span>Add Address</span>

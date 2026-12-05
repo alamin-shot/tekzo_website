@@ -67,8 +67,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
           className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer relative ${
             isOrders
               ? isLight
-                ? "text-sky-600 font-bold"
-                : "text-sky-400 font-bold"
+                ? "text-dash-accent-strong font-bold"
+                : "text-[#2dd4b4] font-bold"
               : isLight
                 ? "text-slate-500 hover:text-slate-900"
                 : "text-slate-400 hover:text-white"
@@ -78,8 +78,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             className={`w-9 h-8 flex items-center justify-center rounded-xl transition-all duration-200 ${
               isOrders
                 ? isLight
-                  ? "bg-sky-50 text-sky-600 shadow-xs scale-105 border border-sky-200/60"
-                  : "bg-sky-500/15 text-sky-400 shadow-xs scale-105"
+                  ? "bg-[#ebf8f6] text-dash-accent-strong shadow-xs scale-105 border border-[#02a98e]/20"
+                  : "bg-[#02a98e]/15 text-[#2dd4b4] shadow-xs scale-105"
                 : ""
             }`}
           >
@@ -90,8 +90,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             <span
               className={`absolute -bottom-0.5 w-1.5 h-1.5 rounded-full ${
                 isLight
-                  ? "bg-sky-500 shadow-[0_0_6px_rgba(14,165,233,0.5)]"
-                  : "bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]"
+                  ? "bg-[#02a98e] shadow-[0_0_6px_rgba(2,169,142,0.5)]"
+                  : "bg-[#2dd4b4] shadow-[0_0_6px_rgba(45,212,180,0.8)]"
               }`}
             />
           )}
@@ -127,8 +127,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
           className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer relative ${
             isWishlist
               ? isLight
-                ? "text-sky-600 font-bold"
-                : "text-sky-400 font-bold"
+                ? "text-dash-accent-strong font-bold"
+                : "text-[#2dd4b4] font-bold"
               : isLight
                 ? "text-slate-500 hover:text-slate-900"
                 : "text-slate-400 hover:text-white"
@@ -138,8 +138,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             className={`w-9 h-8 flex items-center justify-center rounded-xl transition-all duration-200 ${
               isWishlist
                 ? isLight
-                  ? "bg-sky-50 text-sky-600 shadow-xs scale-105 border border-sky-200/60"
-                  : "bg-sky-500/15 text-sky-400 shadow-xs scale-105"
+                  ? "bg-[#ebf8f6] text-dash-accent-strong shadow-xs scale-105 border border-[#02a98e]/20"
+                  : "bg-[#02a98e]/15 text-[#2dd4b4] shadow-xs scale-105"
                 : ""
             }`}
           >
@@ -150,8 +150,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             <span
               className={`absolute -bottom-0.5 w-1.5 h-1.5 rounded-full ${
                 isLight
-                  ? "bg-sky-500 shadow-[0_0_6px_rgba(14,165,233,0.5)]"
-                  : "bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]"
+                  ? "bg-[#02a98e] shadow-[0_0_6px_rgba(2,169,142,0.5)]"
+                  : "bg-[#2dd4b4] shadow-[0_0_6px_rgba(45,212,180,0.8)]"
               }`}
             />
           )}
@@ -163,8 +163,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
           className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer relative ${
             isProfile
               ? isLight
-                ? "text-sky-600 font-bold"
-                : "text-sky-400 font-bold"
+                ? "text-dash-accent-strong font-bold"
+                : "text-[#2dd4b4] font-bold"
               : isLight
                 ? "text-slate-500 hover:text-slate-900"
                 : "text-slate-400 hover:text-white"
@@ -174,8 +174,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             className={`w-9 h-8 flex items-center justify-center rounded-xl transition-all duration-200 ${
               isProfile
                 ? isLight
-                  ? "bg-sky-50 text-sky-600 shadow-xs scale-105 border border-sky-200/60"
-                  : "bg-sky-500/15 text-sky-400 shadow-xs scale-105"
+                  ? "bg-[#ebf8f6] text-dash-accent-strong shadow-xs scale-105 border border-[#02a98e]/20"
+                  : "bg-[#02a98e]/15 text-[#2dd4b4] shadow-xs scale-105"
                 : ""
             }`}
           >
@@ -186,8 +186,8 @@ export default function DashboardBottomNav({ onOpenMenu }: DashboardBottomNavPro
             <span
               className={`absolute -bottom-0.5 w-1.5 h-1.5 rounded-full ${
                 isLight
-                  ? "bg-sky-500 shadow-[0_0_6px_rgba(14,165,233,0.5)]"
-                  : "bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]"
+                  ? "bg-[#02a98e] shadow-[0_0_6px_rgba(2,169,142,0.5)]"
+                  : "bg-[#2dd4b4] shadow-[0_0_6px_rgba(45,212,180,0.8)]"
               }`}
             />
           )}

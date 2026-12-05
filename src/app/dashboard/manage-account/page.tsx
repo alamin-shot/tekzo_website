@@ -40,7 +40,7 @@ const AccountDashboard = async () => {
         };
       case "processing":
         return {
-          style: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+          style: "bg-[#02a98e]/10 text-dash-accent-strong border-[#02a98e]/20",
           icon: Sparkles,
           label: rec(status)?.name || "Processing",
         };
@@ -110,7 +110,7 @@ const AccountDashboard = async () => {
           <div>
             <div className="flex justify-between items-center pb-5 border-b border-slate-100 dark:border-white/[0.06]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-xs shadow-sky-500/20 ring-4 ring-sky-500/10">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#02a98e] to-[#047a67] text-white flex items-center justify-center shadow-xs shadow-[#02a98e]/20 ring-4 ring-[#02a98e]/10">
                   <User className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -120,7 +120,7 @@ const AccountDashboard = async () => {
               </div>
               <Link
                 href="/dashboard/edit-profile"
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-sky-500/40 text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 flex items-center gap-1.5 text-xs font-bold transition-all bg-slate-50/60 dark:bg-white/[0.02]"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-[#02a98e]/40 text-dash-accent-strong hover:text-dash-accent-strong flex items-center gap-1.5 text-xs font-bold transition-all bg-slate-50/60 dark:bg-white/[0.02]"
               >
                 <Edit2 className="w-3.5 h-3.5" /> Edit
               </Link>
@@ -148,7 +148,7 @@ const AccountDashboard = async () => {
           <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
             <Link
               href="/dashboard/profile"
-              className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 flex items-center justify-between group transition-colors"
+              className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-dash-accent-strong flex items-center justify-between group transition-colors"
             >
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
@@ -193,7 +193,7 @@ const AccountDashboard = async () => {
               </div>
 
               <div className="p-3 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-slate-100 dark:border-white/[0.04]">
-                <span className="text-[10px] uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold block mb-1">Default Billing</span>
+                <span className="text-[10px] uppercase tracking-wider text-dash-accent-strong font-bold block mb-1">Default Billing</span>
                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{nodeOf(u?.name || "Recipient")}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5 leading-relaxed">
                   {rec(bill?.district)?.name
@@ -224,7 +224,7 @@ const AccountDashboard = async () => {
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Recent Orders</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Latest items purchased through your account</p>
           </div>
-          <Link href="/dashboard/all-orders" className="text-xs font-bold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 flex items-center gap-1.5 transition-colors group">
+          <Link href="/dashboard/all-orders" className="text-xs font-bold text-dash-accent-strong hover:text-dash-accent-strong flex items-center gap-1.5 transition-colors group">
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
@@ -252,7 +252,7 @@ const AccountDashboard = async () => {
                       </div>
                       <p className="text-sm font-bold text-slate-800 dark:text-slate-200">No recent orders on record</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">When you place an order, its real-time shipping status and delivery updates will appear right here.</p>
-                      <Link href="/" className="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-opacity">
+                      <Link href="/" className="dash-btn dash-btn-primary mt-4 px-4 py-2 text-xs">
                         Explore Store
                       </Link>
                     </div>
@@ -265,7 +265,7 @@ const AccountDashboard = async () => {
                   return (
                     <tr key={idKey(order)} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
                       <td className="px-6 py-4 text-xs font-bold">
-                        <Link href={`/dashboard/order-status/${String(fieldsOf(order).id)}`} className="font-mono text-sky-600 hover:text-sky-700 dark:text-sky-400 hover:underline font-bold">
+                        <Link href={`/dashboard/order-status/${String(fieldsOf(order).id)}`} className="font-mono text-dash-accent-strong hover:text-dash-accent-strong hover:underline font-bold">
                           {nodeOf(fieldsOf(order).invoice_number)}
                         </Link>
                       </td>
@@ -294,7 +294,7 @@ const AccountDashboard = async () => {
                       <td className="px-6 py-4 text-right">
                         <Link
                           href={`/dashboard/order-status/${String(fieldsOf(order).id)}`}
-                          className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center gap-1 transition-colors"
+                          className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-dash-accent-strong inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Details</span>
                           <ArrowRight className="w-3 h-3" />

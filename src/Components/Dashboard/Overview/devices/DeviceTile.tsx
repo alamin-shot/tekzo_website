@@ -43,7 +43,7 @@ export default function DeviceTile({ device }: DeviceTileProps) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-1.5 flex items-center justify-center gap-1 rounded-full bg-slate-900 py-1.5 text-[11px] font-bold text-white hover:opacity-90 dark:bg-white dark:text-slate-900 cursor-pointer"
+          className="dash-btn dash-btn-primary mt-1.5 flex items-center justify-center gap-1 py-1.5 text-[11px]"
         >
           <ShieldCheck className="size-3" aria-hidden /> Claim warranty
         </button>

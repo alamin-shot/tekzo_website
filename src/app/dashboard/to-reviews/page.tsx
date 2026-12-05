@@ -149,7 +149,7 @@ export default function ToReviews() {
                     ) : (
                       <Link
                         href={`/dashboard/to-reviews/${String(rec(item)?.id)}`}
-                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl uppercase tracking-widest shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+                        className="dash-btn dash-btn-primary inline-flex items-center justify-center gap-2 text-xs px-5 py-2.5"
                       >
                         <Star size={13} fill="currentColor" />
                         <span>Write Review</span>

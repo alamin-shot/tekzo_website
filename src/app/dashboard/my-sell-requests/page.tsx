@@ -19,7 +19,7 @@ import { idKey, nodeOf, str } from "@/lib/render";
 
 const STATUS_STYLES = {
   0: { label: "Inactive", className: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400" },
-  1: { label: "Active", className: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20" },
+  1: { label: "Active", className: "bg-[#02a98e]/10 text-dash-accent-strong border border-[#02a98e]/20" },
   2: { label: "Pending", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20" },
   3: { label: "Rejected", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20" },
   4: { label: "Approved", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" },
@@ -28,7 +28,7 @@ const STATUS_STYLES = {
 function StatusBadge({ status }: StatusBadgeProps) {
   const styles: Record<string, SellRequestStatusStyle> = {
     0: { label: "Inactive", dot: "bg-slate-400", pill: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400" },
-    1: { label: "Active", dot: "bg-sky-500", pill: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20" },
+    1: { label: "Active", dot: "bg-[#02a98e]", pill: "bg-[#02a98e]/10 text-dash-accent-strong border border-[#02a98e]/20" },
     2: { label: "Pending Review", dot: "bg-amber-500", pill: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20" },
     3: { label: "Rejected", dot: "bg-rose-500", pill: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20" },
     4: { label: "Approved", dot: "bg-emerald-500", pill: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" },
@@ -87,7 +87,7 @@ function DeleteConfirmModal({ request, onCancel, onConfirm, deleting }: DeleteCo
             type="button"
             onClick={onCancel}
             disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 transition-colors disabled:opacity-50 cursor-pointer"
+            className="dash-btn dash-btn-secondary flex-1 py-2.5 text-xs"
           >
             Cancel
           </button>
@@ -95,7 +95,7 @@ function DeleteConfirmModal({ request, onCancel, onConfirm, deleting }: DeleteCo
             type="button"
             onClick={onConfirm}
             disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-rose-600 hover:bg-rose-700 transition-colors disabled:opacity-50 shadow-md shadow-rose-500/20 cursor-pointer"
+            className="dash-btn dash-btn-danger flex-1 py-2.5 text-xs"
           >
             {deleting ? "Deleting..." : "Delete"}
           </button>
@@ -265,7 +265,7 @@ export default function MySellRequests() {
 
         <Link
           href="/dashboard/sell-your-device"
-          className="self-start sm:self-auto inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-5 py-2.5 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+          className="dash-btn dash-btn-primary self-start sm:self-auto inline-flex items-center gap-2 text-xs px-5 py-2.5"
         >
           <Smartphone size={15} />
           <span>+ Sell a Device</span>

@@ -87,7 +87,7 @@ export default function DefaultBillingAddress() {
         <button
           onClick={handleSave}
           disabled={saveLoading || loading || lengthStrict(addresses) === 0}
-          className="self-start sm:self-auto inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-xl shadow-md shadow-sky-500/20 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+          className="dash-btn dash-btn-primary self-start sm:self-auto inline-flex items-center gap-2 text-xs px-6 py-3"
         >
           {saveLoading ? "Saving..." : "Save Default"}
         </button>
@@ -100,7 +100,7 @@ export default function DefaultBillingAddress() {
         </div>
       ))}
       {saveSuccess && (
-        <div className="p-4 text-xs font-bold text-sky-600 dark:text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded-2xl flex items-center gap-2">
+        <div className="p-4 text-xs font-bold text-dash-accent-strong bg-[#02a98e]/10 border border-[#02a98e]/20 rounded-2xl flex items-center gap-2">
           <FiCheckCircle size={16} /> Default billing address updated successfully!
         </div>
       )}
@@ -124,7 +124,7 @@ export default function DefaultBillingAddress() {
         </div>
       ) : lengthStrict(addresses) === 0 ? (
         <div className="bg-white dark:bg-[#0f182c] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm p-12 sm:p-16 text-center">
-          <div className="w-16 h-16 rounded-3xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-500 mx-auto mb-4 shadow-sm">
+          <div className="w-16 h-16 rounded-3xl bg-[#02a98e]/10 border border-[#02a98e]/20 flex items-center justify-center text-dash-accent-strong mx-auto mb-4 shadow-sm">
             <FiCreditCard size={28} />
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -135,7 +135,7 @@ export default function DefaultBillingAddress() {
           </p>
           <Link
             href="/dashboard/address-book"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-3 rounded-xl shadow-md shadow-sky-500/20 active:scale-95 transition-all"
+            className="dash-btn dash-btn-primary inline-flex items-center gap-2 text-xs px-7 py-3"
           >
             Go to Address Book
           </Link>
@@ -151,7 +151,7 @@ export default function DefaultBillingAddress() {
                 onClick={() => setSelectedId(a.id)}
                 className={`relative group rounded-3xl border p-6 cursor-pointer transition-all duration-200 flex flex-col justify-between shadow-sm ${
                   isSelected
-                    ? "border-sky-500 ring-2 ring-sky-500/20 bg-sky-500/[0.04] dark:bg-sky-500/[0.08] shadow-sky-500/5"
+                    ? "border-[#02a98e] ring-2 ring-[#02a98e]/20 bg-[#02a98e]/[0.04] dark:bg-[#02a98e]/[0.08] shadow-[#02a98e]/5"
                     : "border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f182c] hover:border-slate-300 dark:hover:border-white/20 hover:shadow-md"
                 }`}
               >
@@ -163,8 +163,8 @@ export default function DefaultBillingAddress() {
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
                         isSelected
-                          ? "border-sky-500 bg-sky-500 text-white"
-                          : "border-slate-300 dark:border-white/20 group-hover:border-sky-400"
+                          ? "border-[#02a98e] bg-[#02a98e] text-white"
+                          : "border-slate-300 dark:border-white/20 group-hover:border-[#02a98e]"
                       }`}
                     >
                       {isSelected && <span className="w-2 h-2 rounded-full bg-white" />}
@@ -185,7 +185,7 @@ export default function DefaultBillingAddress() {
                 <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span>{nodeOf(rec(a.contact)?.phone || "No phone")}</span>
                   {isSelected && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-dash-accent-strong">
                       Selected
                     </span>
                   )}

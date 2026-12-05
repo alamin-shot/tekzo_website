@@ -110,7 +110,7 @@ function ProductCard({ product, onRemove, onQuantityChange, onSelect }: BagProdu
             <div
               className={`w-4 h-4 rounded-md border-2 flex items-center justify-center transition-all ${
                 product.selected
-                  ? "border-sky-500 bg-sky-500 text-white"
+                  ? "border-[#02a98e] bg-[#02a98e] text-white"
                   : "border-slate-300 dark:border-white/20 group-hover:border-slate-400"
               }`}
             >
@@ -303,13 +303,13 @@ function OrderSummary({ products }: BagOrderSummaryProps) {
               return (
                 <div
                   key={`care-${idx}`}
-                  className="px-6 py-2.5 border-t border-slate-100 dark:border-white/[0.06] bg-sky-500/5 text-xs flex justify-between items-center"
+                  className="px-6 py-2.5 border-t border-slate-100 dark:border-white/[0.06] bg-[#02a98e]/5 text-xs flex justify-between items-center"
                 >
-                  <span className="font-semibold text-sky-600 dark:text-sky-400 inline-flex items-center gap-1">
+                  <span className="font-semibold text-dash-accent-strong inline-flex items-center gap-1">
                     <FiShield className="w-3.5 h-3.5" />
                     {nodeOf(rec(item.productCare)?.name || "Care Plan")}
                   </span>
-                  <span className="font-bold text-sky-600 dark:text-sky-400">
+                  <span className="font-bold text-dash-accent-strong">
                     +{formatBDT(careCostForQuantity)}
                   </span>
                 </div>
@@ -323,7 +323,7 @@ function OrderSummary({ products }: BagOrderSummaryProps) {
           <span className="text-sm font-bold text-slate-900 dark:text-white">
             Grand Total
           </span>
-          <span className="text-base font-black text-sky-600 dark:text-sky-400">
+          <span className="text-base font-black text-dash-accent-strong">
             {formatBDT(computedGrandTotal)}
           </span>
         </div>
@@ -332,14 +332,14 @@ function OrderSummary({ products }: BagOrderSummaryProps) {
       <div className="flex flex-col gap-2.5">
         <Link
           href="/checkout"
-          className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white font-bold text-xs uppercase tracking-widest rounded-xl shadow-md active:scale-95 transition-all cursor-pointer"
+          className="dash-btn dash-btn-primary inline-flex items-center justify-center gap-2 w-full py-3.5 text-xs"
         >
           <span>Proceed to Checkout</span>
           <FiArrowRight size={14} />
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center justify-center w-full py-3 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-slate-200 dark:hover:bg-white/15 transition-colors"
+          className="dash-btn dash-btn-secondary inline-flex items-center justify-center w-full py-3 text-xs"
         >
           Continue Shopping
         </Link>
@@ -505,7 +505,7 @@ export default function ShoppingBag() {
               </p>
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-xl shadow-md active:scale-95 transition-all cursor-pointer"
+                className="dash-btn dash-btn-primary inline-flex items-center gap-2 text-xs px-6 py-3"
               >
                 Start Shopping
               </Link>

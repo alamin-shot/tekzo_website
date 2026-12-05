@@ -119,7 +119,7 @@ export default function ClaimWarrantyModal({ serial, name, onClose, onSubmitted 
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-slate-900 cursor-pointer"
+              className="dash-btn dash-btn-primary px-4 py-2 text-xs"
             >
               {submitting ? "Submitting…" : "Submit claim"}
             </button>

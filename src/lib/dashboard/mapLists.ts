@@ -4,6 +4,7 @@ import { isList, rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { currentMonthKey, monthLabel, shortDate, shortInvoice, toNumber, toNumberOrNull } from "./format";
 import { legacyStatus, toTone } from "./mapStatus";
+import { isOrderPayable } from "./orderStatus";
 
 /** Always 12 entries, oldest first (doc §1). A negative in-store month is drawn as 0. */
 export function mapMonths(raw: unknown): OverviewMonth[] {
@@ -57,7 +58,8 @@ export function mapRecentOrder(raw: unknown, statuses: unknown[]): OverviewRecen
     shortInvoice: shortInvoice(str(o.invoice_number) ?? String(o.id)),
     date: shortDate(str(o.created_at) ?? ""),
     total: toNumber(o.grand_total),
-    due: toNumber(o.due_amount),
+    // A rejected or returned order owes nothing, whatever its stored balance.
+    due: isOrderPayable(o) ? toNumber(o.due_amount) : 0,
     payment: payment || "—",
     status: legacyStatus(o.status, statuses),
   };

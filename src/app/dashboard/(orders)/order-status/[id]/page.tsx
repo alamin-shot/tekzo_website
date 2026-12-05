@@ -18,6 +18,7 @@ import {
 import type { OrderDetailView, OrderStepperProps, OrderSummaryProps, OrderTimelineEntry, OrderTimelineProps } from "@/types/props/dashboard";
 import { errMessage, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
+import { orderStatusBadge } from "@/lib/dashboard/orderStatus";
 import { orderRecipientOf } from "@/lib/address";
 import DeliverTo from "@/Components/OrderSuccess/DeliverTo";
 
@@ -111,7 +112,7 @@ function OrderStepper({ currentStatus }: OrderStepperProps) {
                     isRejectedStep
                       ? "bg-rose-500 text-white shadow-xs"
                       : isActive
-                        ? "bg-sky-500 text-white ring-4 ring-sky-500/20 shadow-xs"
+                        ? "bg-[#02a98e] text-white ring-4 ring-[#02a98e]/20 shadow-xs"
                         : isCompleted
                           ? "bg-emerald-500 text-white shadow-xs"
                           : "bg-slate-100 dark:bg-white/10 text-slate-400 border border-slate-200 dark:border-white/10"
@@ -141,7 +142,7 @@ function OrderStepper({ currentStatus }: OrderStepperProps) {
                     isRejectedStep
                       ? "text-rose-500 border-rose-200 bg-rose-50 dark:bg-rose-500/10 dark:border-rose-500/20"
                       : isActive
-                        ? "text-sky-600 dark:text-sky-400 border-sky-300 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10"
+                        ? "text-dash-accent-strong border-[#02a98e]/40 dark:border-[#02a98e]/30 bg-[#ebf8f6] dark:bg-[#02a98e]/10"
                         : isCompleted
                           ? "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10"
                           : "text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/10"
@@ -176,7 +177,7 @@ function OrderStepper({ currentStatus }: OrderStepperProps) {
                     isRejectedStep
                       ? "bg-rose-500 text-white shadow-xs"
                       : isActive
-                        ? "bg-sky-500 text-white ring-4 ring-sky-500/20 shadow-xs scale-105"
+                        ? "bg-[#02a98e] text-white ring-4 ring-[#02a98e]/20 shadow-xs scale-105"
                         : isCompleted
                           ? "bg-emerald-500 text-white shadow-xs"
                           : "bg-slate-100 dark:bg-white/10 text-slate-400 border border-slate-200 dark:border-white/10"
@@ -195,7 +196,7 @@ function OrderStepper({ currentStatus }: OrderStepperProps) {
                     isRejectedStep
                       ? "text-rose-500 border-rose-200 bg-rose-50 dark:bg-rose-500/10 dark:border-rose-500/20"
                       : isActive
-                        ? "text-sky-600 dark:text-sky-400 border-sky-300 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10"
+                        ? "text-dash-accent-strong border-[#02a98e]/40 dark:border-[#02a98e]/30 bg-[#ebf8f6] dark:bg-[#02a98e]/10"
                         : isCompleted
                           ? "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10"
                           : "text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/10"
@@ -306,7 +307,7 @@ function OrderSummary({ subtotal, shipping }: OrderSummaryProps) {
         <div className="h-px bg-slate-200/80 dark:border-white/10 my-1" />
         <div className="flex justify-between text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
           <span>Grand Total</span>
-          <span className="font-black text-sky-600 dark:text-sky-400">
+          <span className="font-black text-dash-accent-strong">
             ৳{Number(total || 0).toLocaleString()}
           </span>
         </div>
@@ -382,7 +383,7 @@ export default function OrderStatus() {
   if (loading) {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3">
-        <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#02a98e] border-t-transparent rounded-full animate-spin" />
         <p className="text-xs font-semibold text-slate-400">Loading order timeline...</p>
       </div>
     );
@@ -394,7 +395,7 @@ export default function OrderStatus() {
         <p className="text-rose-500 text-sm font-semibold">{nodeOf(error ?? "Order not found.")}</p>
         <Link
           href="/dashboard/all-orders"
-          className="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 hover:underline"
+          className="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-dash-accent-strong hover:underline"
         >
           ← Back to Orders
         </Link>
@@ -434,17 +435,24 @@ export default function OrderStatus() {
       <div className="bg-white dark:bg-[#0f182c] rounded-3xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 px-3 py-1 rounded-xl bg-sky-500/10 border border-sky-500/20">
+            <span className="text-xs font-mono font-bold text-dash-accent-strong px-3 py-1 rounded-full bg-[#02a98e]/10 border border-[#02a98e]/25">
               #{nodeOf(order.invoiceNumber)}
             </span>
-            <span className="px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">
-              {nodeOf(order.currentStatus)}
-            </span>
+            {(() => {
+              const badge = orderStatusBadge({ name: order.currentStatus });
+              const StatusIcon = badge.icon;
+              return (
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold capitalize ${badge.style}`}>
+                  <StatusIcon className="w-3.5 h-3.5" />
+                  {nodeOf(order.currentStatus)}
+                </span>
+              );
+            })()}
           </div>
 
           <Link
             href="/contact-us"
-            className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition cursor-pointer text-xs font-bold"
+            className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-dash-accent-strong transition cursor-pointer text-xs font-bold"
           >
             <FiMessageSquare size={15} />
             <span>Need Help?</span>

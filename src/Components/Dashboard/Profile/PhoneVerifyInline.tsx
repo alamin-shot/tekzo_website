@@ -71,7 +71,7 @@ export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerif
           type="button"
           onClick={requestCode}
           disabled={loading}
-          className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 hover:underline disabled:opacity-50 cursor-pointer whitespace-nowrap"
+          className="text-[11px] font-bold uppercase tracking-wider text-dash-accent-strong hover:underline disabled:opacity-50 cursor-pointer whitespace-nowrap"
         >
           {loading ? "Sending…" : "Verify"}
         </button>
@@ -84,13 +84,13 @@ export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerif
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
             placeholder="OTP"
-            className="w-20 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-lg px-2 py-1 text-xs font-bold text-center text-slate-900 dark:text-white outline-none focus:border-sky-500"
+            className="w-20 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-lg px-2 py-1 text-xs font-bold text-center text-slate-900 dark:text-white outline-none focus:border-[#02a98e]"
           />
           <button
             type="button"
             onClick={verify}
             disabled={loading}
-            className="text-[11px] font-bold uppercase tracking-wider text-white bg-slate-900 dark:bg-white dark:text-slate-900 rounded-lg px-2.5 py-1 disabled:opacity-50 cursor-pointer"
+            className="dash-btn dash-btn-primary text-[11px] px-2.5 py-1"
           >
             {loading ? "…" : "Confirm"}
           </button>

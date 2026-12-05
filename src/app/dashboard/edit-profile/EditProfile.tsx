@@ -175,7 +175,7 @@ export default function EditProfile({ user }: EditProfileProps) {
           <button
             onClick={handleSaveChanges}
             disabled={saveLoading}
-            className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-widest transition-all shadow-sm active:scale-95 disabled:opacity-60 cursor-pointer w-fit"
+            className="dash-btn dash-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs w-fit"
           >
             {saveLoading ? (
               <span className="inline-flex items-center gap-2">
@@ -238,7 +238,7 @@ export default function EditProfile({ user }: EditProfileProps) {
           </div>
           <div className="text-center sm:text-left flex-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-2">
-              <Sparkles className="w-3 h-3 text-sky-500" />
+              <Sparkles className="w-3 h-3 text-dash-accent-strong" />
               <span>Avatar Media</span>
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -265,7 +265,7 @@ export default function EditProfile({ user }: EditProfileProps) {
                 className={`flex items-center gap-3.5 px-4 py-3 bg-slate-50/70 dark:bg-white/[0.02] rounded-2xl border transition-all ${
                   rec(fieldErrors)?.name
                     ? "border-rose-400 bg-rose-50/20"
-                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20"
+                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-[#02a98e] focus-within:ring-2 focus-within:ring-[#02a98e]/20"
                 }`}
               >
                 <FiUser size={18} className="text-slate-400 dark:text-slate-500" />
@@ -292,7 +292,7 @@ export default function EditProfile({ user }: EditProfileProps) {
                 className={`flex items-center gap-3.5 px-4 py-3 bg-slate-50/70 dark:bg-white/[0.02] rounded-2xl border transition-all ${
                   rec(fieldErrors)?.secondary_phone
                     ? "border-rose-400 bg-rose-50/20"
-                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20"
+                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-[#02a98e] focus-within:ring-2 focus-within:ring-[#02a98e]/20"
                 }`}
               >
                 <FiPhone size={18} className="text-slate-400 dark:text-slate-500" />
@@ -319,7 +319,7 @@ export default function EditProfile({ user }: EditProfileProps) {
                 className={`flex items-center gap-3.5 px-4 py-3 bg-slate-50/70 dark:bg-white/[0.02] rounded-2xl border transition-all ${
                   rec(fieldErrors)?.address
                     ? "border-rose-400 bg-rose-50/20"
-                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20"
+                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-[#02a98e] focus-within:ring-2 focus-within:ring-[#02a98e]/20"
                 }`}
               >
                 <FiUser size={18} className="text-slate-400 dark:text-slate-500" />
@@ -395,7 +395,7 @@ export default function EditProfile({ user }: EditProfileProps) {
                 className={`flex items-center gap-3.5 px-4 py-3 bg-slate-50/70 dark:bg-white/[0.02] rounded-2xl border transition-all ${
                   rec(fieldErrors)?.date_of_birth
                     ? "border-rose-400 bg-rose-50/20"
-                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20"
+                    : "border-slate-200/80 dark:border-white/[0.06] focus-within:border-[#02a98e] focus-within:ring-2 focus-within:ring-[#02a98e]/20"
                 }`}
               >
                 <FiCalendar size={18} className="text-slate-400 dark:text-slate-500" />
@@ -492,7 +492,7 @@ export default function EditProfile({ user }: EditProfileProps) {
                         >
                           <span className="capitalize">{option}</span>
                           {formData.gender === option && (
-                            <FiCheckCircle size={14} className="text-sky-400 dark:text-sky-600" />
+                            <FiCheckCircle size={14} className="text-dash-accent" />
                           )}
                         </button>
                       ))}
@@ -522,7 +522,7 @@ function SecurityField({ label, value, icon, isExpanded, onToggle, children }: S
           className={`text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
             isExpanded
               ? "text-rose-500 hover:text-rose-600"
-              : "text-sky-600 dark:text-sky-400 hover:underline"
+              : "text-dash-accent-strong hover:underline"
           }`}
         >
           {isExpanded ? "Close" : "Change"}
@@ -665,12 +665,12 @@ function VerificationWorkflow({
             placeholder={placeholder}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <button
             onClick={handleSendCode}
             disabled={loading}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-60 transition-all cursor-pointer shadow-sm"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Sending..." : "Send Verification Code"}
           </button>
@@ -692,7 +692,7 @@ function VerificationWorkflow({
                 value={digit}
                 onChange={(e) => handleOtpChange(i, e.target.value)}
                 onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm text-slate-900 dark:text-white transition-all"
+                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold outline-none focus:border-[#02a98e] focus:ring-2 focus:ring-[#02a98e]/20 text-sm text-slate-900 dark:text-white transition-all"
               />
             ))}
           </div>
@@ -711,7 +711,7 @@ function VerificationWorkflow({
           <button
             onClick={handleVerify}
             disabled={loading}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-60 shadow-sm transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Verifying..." : "Verify & Update"}
           </button>
@@ -784,26 +784,26 @@ function PasswordWorkflow({ step, setStep }: PasswordWorkflowProps) {
             placeholder="Current Password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <input
             type="password"
             placeholder="New Password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <input
             type="password"
             placeholder="Confirm New Password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <button
             onClick={handleUpdatePassword}
             disabled={loading}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-60 shadow-sm transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Updating..." : "Update Password"}
           </button>

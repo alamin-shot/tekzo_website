@@ -114,7 +114,7 @@ export default function ProfileView({ user: initialUser }: ProfileViewProps) {
               </button>
               <div className="mx-auto mb-5 flex justify-center">
                 <AvatarDisplay
-                  sizeClass="w-44 h-44 rounded-2xl ring-4 ring-sky-500/20"
+                  sizeClass="w-44 h-44 rounded-2xl ring-4 ring-[#02a98e]/20"
                   iconSize={60}
                   {...sharedAvatarProps}
                 />
@@ -127,7 +127,7 @@ export default function ProfileView({ user: initialUser }: ProfileViewProps) {
               </p>
               <Link
                 href="/dashboard/edit-profile"
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition-all shadow-md flex items-center justify-center gap-2"
+                className="dash-btn dash-btn-primary w-full py-3 text-xs flex items-center justify-center gap-2"
               >
                 <FiEdit3 size={14} />
                 Edit Profile
@@ -155,7 +155,7 @@ export default function ProfileView({ user: initialUser }: ProfileViewProps) {
         </div>
         <Link
           href="/dashboard/edit-profile"
-          className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-widest transition-all shadow-sm active:scale-95 cursor-pointer w-fit"
+          className="dash-btn dash-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs w-fit"
         >
           <FiEdit3 size={14} />
           <span>Edit Profile</span>
@@ -165,7 +165,7 @@ export default function ProfileView({ user: initialUser }: ProfileViewProps) {
       <div className="space-y-6">
         {/* Top Profile Summary Card */}
         <section className="relative overflow-hidden bg-white dark:bg-[#0f182c] rounded-3xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs p-6 lg:p-8 flex flex-col sm:flex-row items-center gap-6">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/5 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none -mr-10 -mt-10" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#02a98e]/5 dark:bg-[#02a98e]/10 rounded-full blur-3xl pointer-events-none -mr-10 -mt-10" />
 
           <div
             className="shrink-0 cursor-pointer transition-transform hover:scale-105 active:scale-95 relative group"
@@ -193,7 +193,7 @@ export default function ProfileView({ user: initialUser }: ProfileViewProps) {
                   {nodeOf(rec(rec(user)?.elite)?.current_tier || "Elite Member")}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400">
+                <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#02a98e]/10 border border-[#02a98e]/20 text-dash-accent-strong">
                   <FiShield className="w-3 h-3" />
                   Member
                 </span>
@@ -333,7 +333,7 @@ function ProfileField({
             className={`text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               isExpanded
                 ? "text-rose-500 hover:text-rose-600"
-                : "text-sky-600 dark:text-sky-400 hover:underline"
+                : "text-dash-accent-strong hover:underline"
             }`}
           >
             {isExpanded ? "Close" : "Change"}
@@ -432,7 +432,7 @@ function EmailVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
             placeholder="Enter your new email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           {nodeOf(error && (
             <p className="text-xs text-rose-500 font-medium">{nodeOf(error)}</p>
@@ -440,7 +440,7 @@ function EmailVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
           <button
             onClick={handleSendCode}
             disabled={loading || !email}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-50 transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Sending…" : "Send Verification Code"}
           </button>
@@ -462,7 +462,7 @@ function EmailVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
                 value={digit}
                 onChange={(e) => handleOtpChange(i, e.target.value)}
                 onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 outline-none transition-all"
+                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] outline-none transition-all"
               />
             ))}
           </div>
@@ -472,7 +472,7 @@ function EmailVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
           <button
             onClick={handleVerify}
             disabled={loading || otp.join("").length < 6}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-50 shadow-md transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Verifying…" : "Verify & Update"}
           </button>
@@ -556,7 +556,7 @@ function PhoneVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
             placeholder="+880 1XXX-XXXXXX"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           {nodeOf(error && (
             <p className="text-xs text-rose-500 font-medium">{nodeOf(error)}</p>
@@ -564,7 +564,7 @@ function PhoneVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
           <button
             onClick={handleSendCode}
             disabled={loading || !phone}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-50 transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Sending…" : "Send Verification Code"}
           </button>
@@ -586,7 +586,7 @@ function PhoneVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
                 value={digit}
                 onChange={(e) => handleOtpChange(i, e.target.value)}
                 onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 outline-none transition-all"
+                className="w-10 h-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl font-bold text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] outline-none transition-all"
               />
             ))}
           </div>
@@ -596,7 +596,7 @@ function PhoneVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps
           <button
             onClick={handleVerify}
             disabled={loading || otp.join("").length < 6}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-50 shadow-md transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Verifying…" : "Verify & Update"}
           </button>
@@ -655,21 +655,21 @@ function PasswordWorkflow({ user, step, setStep }: ProfileWorkflowProps) {
             placeholder="Current Password"
             value={form.current_password}
             onChange={handleChange("current_password")}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <input
             type="password"
             placeholder="New Password"
             value={form.password}
             onChange={handleChange("password")}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <input
             type="password"
             placeholder="Confirm New Password"
             value={form.password_confirmation}
             onChange={handleChange("password_confirmation")}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           {nodeOf(error && (
             <p className="text-xs text-rose-500 font-medium">{nodeOf(error)}</p>
@@ -682,7 +682,7 @@ function PasswordWorkflow({ user, step, setStep }: ProfileWorkflowProps) {
               !form.password ||
               !form.password_confirmation
             }
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest disabled:opacity-50 shadow-md transition-all cursor-pointer"
+            className="dash-btn dash-btn-primary w-full py-3 text-xs"
           >
             {loading ? "Updating…" : "Update Password"}
           </button>

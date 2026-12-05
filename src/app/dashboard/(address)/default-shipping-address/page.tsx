@@ -87,7 +87,7 @@ export default function DefaultShippingAddress() {
         <button
           onClick={handleSave}
           disabled={saveLoading || loading || lengthStrict(addresses) === 0}
-          className="self-start sm:self-auto inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+          className="dash-btn dash-btn-primary self-start sm:self-auto inline-flex items-center gap-2 text-xs px-6 py-3"
         >
           {saveLoading ? "Saving..." : "Save Default"}
         </button>
@@ -135,7 +135,7 @@ export default function DefaultShippingAddress() {
           </p>
           <Link
             href="/dashboard/address-book"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-3 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+            className="dash-btn dash-btn-primary inline-flex items-center gap-2 text-xs px-7 py-3"
           >
             Go to Address Book
           </Link>

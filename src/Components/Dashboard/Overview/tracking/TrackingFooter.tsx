@@ -15,7 +15,7 @@ export default function TrackingFooter({ due, total, currency, trackingUrl }: Tr
           // Repay is handled by the existing Pay Now modal on the orders page.
           <Link
             href="/dashboard/all-orders"
-            className="flex items-center gap-1 rounded-full bg-rose-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-rose-700"
+            className="dash-btn dash-btn-primary flex items-center gap-1 px-3.5 py-2 text-xs"
           >
             <Wallet className="size-3.5" aria-hidden /> Pay now
           </Link>
@@ -25,7 +25,7 @@ export default function TrackingFooter({ due, total, currency, trackingUrl }: Tr
             href={trackingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 rounded-full bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:opacity-90 dark:bg-white dark:text-slate-900"
+            className="dash-btn dash-btn-primary flex items-center gap-1 px-3.5 py-2 text-xs"
           >
             Track <ArrowUpRight className="size-3.5" aria-hidden />
           </a>

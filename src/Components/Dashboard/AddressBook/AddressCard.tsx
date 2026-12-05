@@ -27,7 +27,7 @@ export default function AddressCard({ address, onEdit }: AddressCardProps) {
               </span>
             ))}
             {nodeOf(fieldsOf(addr).is_default_billing && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#02a98e]/10 text-dash-accent-strong border border-[#02a98e]/20">
                 <FiCheckCircle size={10} /> Billing
               </span>
             ))}

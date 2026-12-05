@@ -17,7 +17,7 @@ export default function DashboardStatCard({
   return (
     <div className="relative overflow-hidden bg-white dark:bg-[#0f182c] border border-slate-200/80 dark:border-white/[0.08] rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 group shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-white/20 hover:-translate-y-0.5">
       {/* Subtle background glow effect on hover */}
-      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-gradient-to-br from-sky-500/5 to-emerald-500/5 dark:from-sky-500/10 dark:to-indigo-500/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-gradient-to-br from-[#02a98e]/5 to-emerald-500/5 dark:from-[#02a98e]/10 dark:to-indigo-500/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-3.5">
@@ -49,7 +49,7 @@ export default function DashboardStatCard({
           {href && (
             <Link
               href={href}
-              className="font-bold inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 group/link transition-colors cursor-pointer"
+              className="font-bold inline-flex items-center gap-1 text-dash-accent-strong hover:text-dash-accent-strong group/link transition-colors cursor-pointer"
             >
               <span>{linkText}</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-200" />

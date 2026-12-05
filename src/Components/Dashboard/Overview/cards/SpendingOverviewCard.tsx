@@ -63,7 +63,7 @@ export default function SpendingOverviewCard({ months, spend, twelveMonthTotal }
               </div>
               <Link
                 href="/dashboard/all-orders"
-                className="flex items-center gap-1 rounded-full bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700"
+                className="dash-btn dash-btn-primary flex items-center gap-1 px-3 py-1.5 text-[11px]"
               >
                 <Wallet className="size-3" aria-hidden /> Pay now
               </Link>

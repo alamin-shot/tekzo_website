@@ -147,7 +147,7 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
           type="button"
           onClick={toggleTheme}
           className={`w-9 h-9 rounded-xl border flex items-center justify-center cursor-pointer shadow-2xs transition-all ${
-            isLight ? "bg-white hover:bg-slate-50 border-slate-200 text-amber-500 hover:text-amber-600" : "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-sky-400 hover:text-sky-300"
+            isLight ? "bg-white hover:bg-slate-50 border-slate-200 text-amber-500 hover:text-amber-600" : "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-[#2dd4b4] hover:text-sky-300"
           }`}
           title={isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}
           aria-label={isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}

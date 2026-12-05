@@ -3,67 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import clientFetchAPI from "@/utils/clientFetchAPI";
-import { Search, ShoppingBag, ExternalLink, Calendar, CheckCircle2, Clock, Sparkles, XCircle, Truck, RotateCcw } from "lucide-react";
+import { Search, ShoppingBag, ExternalLink, Calendar } from "lucide-react";
 import type { OrderStatusListProps } from "@/types/props/dashboard";
 import { errMessage, fieldsOf, filterList, lowerOpt, rec, toDateInput } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
+import { ORDER_STATUS_BADGE_CLASS, orderStatusBadge } from "@/lib/dashboard/orderStatus";
 
 const columns = ["Order#", "Placed On", "Qty", "Total", "Status", "Details"];
-
-function orderStatusBadge(status: unknown) {
-  const name = lowerOpt(rec(status)?.name);
-  switch (name) {
-    case "delivered":
-    case "approved":
-    case "complete":
-      return {
-        style: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-        icon: CheckCircle2,
-      };
-    case "pending":
-      return {
-        style: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-        icon: Clock,
-      };
-    case "processing":
-      return {
-        style: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-        icon: Sparkles,
-      };
-    case "shipped":
-    case "onway":
-      return {
-        style: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-        icon: Truck,
-      };
-    case "confirmed":
-      return {
-        style: "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/20",
-        icon: CheckCircle2,
-      };
-    case "hold":
-      return {
-        style: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20",
-        icon: Clock,
-      };
-    case "return":
-      return {
-        style: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20",
-        icon: RotateCcw,
-      };
-    case "cancelled":
-    case "rejected":
-      return {
-        style: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-        icon: XCircle,
-      };
-    default:
-      return {
-        style: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/10",
-        icon: Clock,
-      };
-  }
-}
 
 function SkeletonRow() {
   return (
@@ -91,7 +37,7 @@ function EmptyState() {
       </p>
       <Link
         href="/dashboard/all-orders"
-        className="mt-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+        className="mt-2 text-xs font-bold text-dash-accent-strong hover:underline"
       >
         View All Orders →
       </Link>
@@ -163,7 +109,7 @@ export default function OrderStatusList({ statusCode, title }: OrderStatusListPr
             placeholder="Search by invoice number or payment method..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50/80 dark:bg-white/[0.03] rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200/80 dark:border-white/[0.06] focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+            className="w-full bg-slate-50/80 dark:bg-white/[0.03] rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200/80 dark:border-white/[0.06] focus:outline-none focus:ring-2 focus:ring-[#02a98e]/20 focus:border-[#02a98e] transition-all"
           />
         </div>
 
@@ -200,7 +146,7 @@ export default function OrderStatusList({ statusCode, title }: OrderStatusListPr
                       <td className="px-6 py-4 text-xs font-bold">
                         <Link
                           href={`/dashboard/order-status/${String(o.id)}`}
-                          className="text-sky-600 dark:text-sky-400 font-mono hover:underline font-bold"
+                          className="text-dash-accent-strong font-mono hover:underline font-bold"
                         >
                           {nodeOf(o.invoice_number || `#${String(o.id)}`)}
                         </Link>
@@ -232,7 +178,7 @@ export default function OrderStatusList({ statusCode, title }: OrderStatusListPr
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-0.8 rounded-full border font-bold capitalize ${badge.style}`}
+                            className={`${ORDER_STATUS_BADGE_CLASS} ${badge.style}`}
                           >
                             <StatusIcon className="w-3 h-3" />
                             <span>{nodeOf(rec(o.status)?.name || "N/A")}</span>
@@ -248,7 +194,7 @@ export default function OrderStatusList({ statusCode, title }: OrderStatusListPr
                       <td className="px-6 py-4 whitespace-nowrap">
                         <Link
                           href={`/dashboard/order-status/${String(o.id)}`}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-dash-accent-strong hover:text-dash-accent-strong transition-colors"
                         >
                           <span>Track</span>
                           <ExternalLink size={12} />

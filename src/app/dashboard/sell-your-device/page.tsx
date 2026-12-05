@@ -27,7 +27,7 @@ export default async function SellYourDevicePage() {
 
         <Link
           href="/dashboard/my-sell-requests"
-          className="self-start sm:self-auto inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all"
+          className="dash-btn dash-btn-secondary self-start sm:self-auto inline-flex items-center gap-2 text-xs px-4 py-2.5"
         >
           <List size={15} />
           <span>My Listings</span>

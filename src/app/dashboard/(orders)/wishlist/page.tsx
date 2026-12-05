@@ -161,7 +161,7 @@ function WishlistCard({ product, onRemove, onAddToCart }: WishlistCardProps) {
         <button
           onClick={handleAddToCart}
           disabled={addingToCart || cartAdded}
-          className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 active:scale-95 text-white font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 disabled:opacity-60 transition-all cursor-pointer"
+          className="dash-btn dash-btn-primary w-full inline-flex items-center justify-center gap-2 text-xs py-3.5"
         >
           <FiShoppingCart size={15} />
           <span>
@@ -305,7 +305,7 @@ export default function MyWishlistPage() {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-3.5 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+            className="dash-btn dash-btn-primary inline-flex items-center gap-2 text-xs px-7 py-3.5"
           >
             Explore Catalog
           </Link>

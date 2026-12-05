@@ -111,7 +111,7 @@ export default function ConnectedAccounts() {
                   {busy === row.provider ? "…" : "Disconnect"}
                 </button>
               ) : (
-                <button type="button" onClick={() => connect(row.provider)} disabled={busy !== null} className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 hover:underline disabled:opacity-50 cursor-pointer">
+                <button type="button" onClick={() => connect(row.provider)} disabled={busy !== null} className="text-[11px] font-bold uppercase tracking-wider text-dash-accent-strong hover:underline disabled:opacity-50 cursor-pointer">
                   {busy === row.provider ? "…" : "Connect"}
                 </button>
               )}

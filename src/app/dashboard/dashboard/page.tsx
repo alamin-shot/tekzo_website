@@ -24,7 +24,7 @@ export default async function DashboardPage() {
           <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">Please try again in a moment. Your account details are still on Manage My Account.</p>
           <Link
             href="/dashboard/manage-account"
-            className="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:opacity-90 dark:bg-white dark:text-slate-900"
+            className="dash-btn dash-btn-primary mt-4 px-4 py-2 text-xs"
           >
             Go to Manage My Account
           </Link>
