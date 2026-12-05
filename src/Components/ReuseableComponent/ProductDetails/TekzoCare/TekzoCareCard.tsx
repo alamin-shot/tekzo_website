@@ -59,7 +59,7 @@ export default function TekzoCareCard({ careData, selectedVariant, selectedCare:
 
   if (!isCareAvailable) {
     return (
-      <div className="w-full bg-white lg:bg-[#E7E9EB] rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 text-gray-700 transition-all flex flex-col h-auto lg:h-[210px] 2xl:h-[245px]">
+      <div className="w-full bg-white lg:bg-[#e4ecea] rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 text-gray-700 transition-all flex flex-col h-auto lg:h-[210px] 2xl:h-[245px]">
         {/* Header: Section Image on Left & Title on Right */}
         <div className="flex items-center justify-between gap-2.5 mb-2 lg:mb-1.5 2xl:mb-2.5 shrink-0">
           <div className="shrink-0 flex items-center">
@@ -108,7 +108,7 @@ export default function TekzoCareCard({ careData, selectedVariant, selectedCare:
 
   return (
     <div
-      className={`w-full bg-white lg:bg-[#E7E9EB] rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 text-gray-700 transition-all flex flex-col h-auto lg:h-[210px] 2xl:h-[245px] ${
+      className={`w-full bg-white lg:bg-[#e4ecea] rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 text-gray-700 transition-all flex flex-col h-auto lg:h-[210px] 2xl:h-[245px] ${
         hasActiveCare ? "shadow-xs" : ""
       }`}
     >

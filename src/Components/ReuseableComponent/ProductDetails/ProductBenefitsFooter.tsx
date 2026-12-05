@@ -42,7 +42,7 @@ export default function ProductBenefitsFooter({
         {benefits.map((item) => (
           <div
             key={item.id}
-            className={`${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-white lg:bg-[#E7E9EB] flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl transition-hover duration-300 hover:shadow-md`}
+            className={`${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-white lg:bg-[#e4ecea] flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl transition-hover duration-300 hover:shadow-md`}
           >
             {/* Top Row: Icon and Value */}
             <div className="flex items-center justify-center gap-1 2xl:gap-2 w-full flex-row">

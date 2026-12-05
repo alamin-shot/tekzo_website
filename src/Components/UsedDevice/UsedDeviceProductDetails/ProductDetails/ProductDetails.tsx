@@ -288,13 +288,13 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
               <ShareDetails selectedVariant={selectedVariant} quantity={quantity} supportPhone={supportPhone} />
             </div>
           </div>
-          <div className="bg-[#E7E9EB] my-rounded-b  pb-5 lg:pb-0 overflow-hidden grid grid-cols-1 lg:grid-cols-3  ">
+          <div className="bg-[#e4ecea] my-rounded-b  pb-5 lg:pb-0 overflow-hidden grid grid-cols-1 lg:grid-cols-3  ">
             {/* LEFT SIDE: Product Info */}
             <div className="  rounded-bl-[40px] bg-dark px-4 lg:px-8  space-y-3  order-2 lg:order-1 my-rounded-b">
               <h1 className="text-3xl text-gray-800">{nodeOf(pd?.product_name)}</h1>
               <p className="text-sm text-gray-500 leading-relaxed">{nodeOf(pd?.headline)}</p>
 
-              <div className="w-full mt-3 flex flex-wrap items-center justify-between gap-4 p-3 lg:p-4 rounded-xl lg:rounded-2xl bg-[#E7E9EB] text-sm font-medium text-slate-600">
+              <div className="w-full mt-3 flex flex-wrap items-center justify-between gap-4 p-3 lg:p-4 rounded-xl lg:rounded-2xl bg-[#e4ecea] text-sm font-medium text-slate-600">
                 {/* Brand Section */}
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-800">Brand</span>
@@ -533,7 +533,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
 
             {/* RIGHT SIDE: VARIANTS */}
             <div className="order-3 flex flex-col gap-3 pt-4 lg:pt-0 lg:pb-5 px-4 lg:px-8 lg:bg-dark rounded-br-[40px] lg:rounded-br-none">
-              <div className="bg-[#E7E9EB] h-[300px] 2xl:min-h-[360px] z-10 rounded-[20px] p-4 lg:p-3 2xl:p-6 hidden lg:flex flex-col gap-2.5">
+              <div className="bg-[#e4ecea] h-[300px] 2xl:min-h-[360px] z-10 rounded-[20px] p-4 lg:p-3 2xl:p-6 hidden lg:flex flex-col gap-2.5">
                 {/* Header: Label and Logo / Icon for Variants */}
                 <div className="flex items-center justify-between gap-2.5 shrink-0 pb-2 border-b border-slate-300/70">
                   <div className="flex items-center gap-2 min-w-0">

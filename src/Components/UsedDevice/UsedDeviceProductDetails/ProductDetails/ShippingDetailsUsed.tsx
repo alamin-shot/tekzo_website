@@ -27,7 +27,7 @@ export default function ShippingDetailsUsed() {
       {/* Main Card Trigger - Design completely untouched */}
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`bg-white lg:bg-[#E7E9EB] flex px-2 xl:px-4 py-1 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl cursor-pointer select-none h-full ${isOpen ? "border border-orange-400" : "border border-transparent"}`}
+        className={`bg-white lg:bg-[#e4ecea] flex px-2 xl:px-4 py-1 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl cursor-pointer select-none h-full ${isOpen ? "border border-orange-400" : "border border-transparent"}`}
       >
         <div className="w-8 lg:w-8 2xl:w-10 shrink-0 text-primary">
           <Image

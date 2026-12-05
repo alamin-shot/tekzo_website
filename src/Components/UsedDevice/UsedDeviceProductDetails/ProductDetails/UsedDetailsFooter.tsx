@@ -24,7 +24,7 @@ export default function UsedDetailsFooter({ productDetails }: ProductDetailsProp
   ];
 
   return (
-    <div className="bg-white lg:bg-[#E7E9EB] pt-4 lg:p-10  rounded-b-[16px] lg:rounded-b-[40px] lg:mb-4">
+    <div className="bg-white lg:bg-[#e4ecea] pt-4 lg:p-10  rounded-b-[16px] lg:rounded-b-[40px] lg:mb-4">
       <div className="space-y-6">
         {/* Warranty Section */}
         {nodeOf(pd?.official_service_warranty && (

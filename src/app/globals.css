@@ -109,11 +109,13 @@ table, th, td, blockquote,
     );
   }
 
+  /* Product-detail panels, matched to the #EFF4F4 page: bg-1 is the
+     green-grey panel (same as bg-[#e4ecea]), bg-2 the card surface (bg-dark). */
   .bg-1 {
-    background-color: #e7e9eb;
+    background-color: #e4ecea;
   }
   .bg-2 {
-    background-color: #f3f2f6;
+    background-color: #f8fafa;
   }
 }
 

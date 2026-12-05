@@ -68,7 +68,7 @@ const ProductSpecs = ({ productSpecs }: ProductSpecsProps) => {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <div className="bg-[#E7E9EB] px-4 lg:px-8 pb-4">
+                  <div className="bg-[#e4ecea] px-4 lg:px-8 pb-4">
                     <table className="w-full border-collapse">
                       <tbody>
                         {/* Map through group_values from your JSON structure */}

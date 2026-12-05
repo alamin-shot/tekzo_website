@@ -82,7 +82,7 @@ export default function TekzoCareCard({
     /* Added ref={cardRef} to trace position and handle click outside */
     <div
       ref={cardRef}
-      className={`relative w-full bg-white lg:bg-[#E7E9EB] rounded-xl xl:rounded-2xl p-2 xl:p-3 text-gray-700 ${activeCare ? "border border-orange-400" : isOpen ? "border border-orange-400" : "border border-transparent"}`}
+      className={`relative w-full bg-white lg:bg-[#e4ecea] rounded-xl xl:rounded-2xl p-2 xl:p-3 text-gray-700 ${activeCare ? "border border-orange-400" : isOpen ? "border border-orange-400" : "border border-transparent"}`}
     >
       {/* Clickable Card Header Wrapper */}
       <div

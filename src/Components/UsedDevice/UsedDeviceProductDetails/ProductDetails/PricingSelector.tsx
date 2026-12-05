@@ -11,7 +11,7 @@ const CardWrapper = ({ children, active, disabled, className = "" }: PricingCard
   const stateStyles =
     active && !disabled
       ? "bg-secondary border-transparent text-white [&_*]:text-white shadow-md"
-      : "bg-[#E7E9EB] border-slate-300 text-slate-700";
+      : "bg-[#e4ecea] border-slate-300 text-slate-700";
 
   const disabledStyles = disabled
     ? "cursor-not-allowed opacity-60"
@@ -150,7 +150,7 @@ const PricingSelector = ({
       </CardWrapper>
 
       {/* Discount Amount Card */}
-      <div className="hidden lg:flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#E7E9EB] text-slate-700">
+      <div className="hidden lg:flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700">
         <div className="flex items-center gap-2 z-10">
           <div className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 flex items-center justify-center text-secondary">
             <BadgePercent className="w-4 h-4 2xl:w-5 2xl:h-5 text-secondary stroke-[2.2]" />

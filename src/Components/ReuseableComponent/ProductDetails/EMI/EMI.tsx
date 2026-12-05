@@ -40,8 +40,8 @@ export default function EMI({ product, productDetails, from, className, disabled
   };
 
   const defaultClasses = isEmiDisabled
-    ? `${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-slate-100 lg:bg-[#E7E9EB]/70 flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl cursor-not-allowed opacity-60 border border-slate-200/60`
-    : `${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-white lg:bg-[#E7E9EB] flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl transition-hover duration-300 hover:shadow-md cursor-pointer`;
+    ? `${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-slate-100 lg:bg-[#e4ecea]/70 flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl cursor-not-allowed opacity-60 border border-slate-200/60`
+    : `${from === "bottom" ? "aspect-auto" : "aspect-4/3"} flex-1 bg-white lg:bg-[#e4ecea] flex flex-col justify-center items-center gap-1 2xl:gap-3 rounded-2xl 2xl:rounded-2xl transition-hover duration-300 hover:shadow-md cursor-pointer`;
 
   return (
     <div className="w-full h-full">

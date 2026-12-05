@@ -112,7 +112,7 @@ export default function DynamicPills({
   return (
     <div className="w-full">
       {/* Header Section */}
-      <div className="lg:bg-[#E7E9EB] lg:p-8 lg:pb-1 rounded-b-[16px] lg:rounded-b-[40px] mb-6 ">
+      <div className="lg:bg-[#e4ecea] lg:p-8 lg:pb-1 rounded-b-[16px] lg:rounded-b-[40px] mb-6 ">
         {nodeOf(pd?.videos && <ProductVideo productDetails={productDetails}></ProductVideo>)}
         <OrderReassurance supportPhone={supportPhone} />
         <div className="grid grid-cols-1 lg:grid-cols-3 mb-6 lg:mb-10">

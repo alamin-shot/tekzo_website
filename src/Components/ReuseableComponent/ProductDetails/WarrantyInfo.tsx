@@ -13,7 +13,7 @@ export default function WarrantyInfo({ productDetails, supportPhone }: WarrantyI
   if (!hasWarranty) return null;
 
   return (
-    <div className="bg-[#E7E9EB] rounded-xl lg:rounded-[20px] p-4 lg:p-0 space-y-3">
+    <div className="bg-[#e4ecea] rounded-xl lg:rounded-[20px] p-4 lg:p-0 space-y-3">
       <h2 className="text-sm lg:text-base 2xl:text-lg font-bold text-gray-700 tracking-tight">Warranty Information</h2>
 
       {/* Brand Warranty Row */}

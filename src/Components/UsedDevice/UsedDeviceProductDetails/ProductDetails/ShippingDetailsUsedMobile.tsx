@@ -27,7 +27,7 @@ export default function ShippingDetailsUsedMobile() {
       {/* Main Card Trigger - Design completely untouched */}
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full lg:w-auto bg-white lg:bg-[#E7E9EB] flex px-4 lg:px-2 xl:px-4 py-2 lg:py-1 gap-3 items-center rounded-xl lg:rounded-2xl cursor-pointer select-none h-full ${
+        className={`w-full lg:w-auto bg-white lg:bg-[#e4ecea] flex px-4 lg:px-2 xl:px-4 py-2 lg:py-1 gap-3 items-center rounded-xl lg:rounded-2xl cursor-pointer select-none h-full ${
           isOpen ? "border border-orange-400" : "border border-transparent"
         }`}
       >

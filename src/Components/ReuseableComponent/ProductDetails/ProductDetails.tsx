@@ -571,8 +571,8 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
       <Banner image={rec(pd?.brand)?.shop_banner || "/all-product-banner.webp"} title={rec(pd?.brand)?.name} logo={rec(pd?.brand)?.primary_logo} hideImageOnMobile={true} />
       </div>
 
-      <div className="my-rounded-t   lg:bg-[#E7E9EB] mt-3 lg:mt-5">
-        <div className="my-rounded  bg-[#E7E9EB] lg:bg-dark pb-4 lg:pb-0">
+      <div className="my-rounded-t   lg:bg-[#e4ecea] mt-3 lg:mt-5">
+        <div className="my-rounded  bg-[#e4ecea] lg:bg-dark pb-4 lg:pb-0">
           <div className="bg-dark my-rounded-t p-4 lg:p-8">
             <Breadcrumbs product={productDetails} from={"productDetails"} />
           </div>
@@ -581,7 +581,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
             <div className=" bg-dark px-4 lg:px-8  space-y-3 lg:space-y-4 order-2 lg:order-1 my-rounded-b">
               <h1 className="text-3xl text-gray-800">{nodeOf(pd?.product_name)}</h1>
               <p className="text-sm text-gray-500 leading-relaxed">{nodeOf(pd?.headline)}</p>
-              <div className="w-full mt-3 flex items-center justify-between gap-2 sm:gap-4 p-3 lg:p-4 rounded-xl lg:rounded-2xl bg-[#E7E9EB] text-xs sm:text-sm font-medium text-slate-600">
+              <div className="w-full mt-3 flex items-center justify-between gap-2 sm:gap-4 p-3 lg:p-4 rounded-xl lg:rounded-2xl bg-[#e4ecea] text-xs sm:text-sm font-medium text-slate-600">
                 <button onClick={handleAddToCompare} className="flex gap-1 items-center px-2 sm:px-3 py-1 rounded-xl cursor-pointer">
                   <span className="font-semibold text-gray-700">{compareAdded ? "Added!" : "Compare"}</span>
                   <Image src={"/sidebar-icons/compare.png"} alt="compare icon" width={72} height={72} className="w-7 sm:w-8 2xl:w-9 h-auto" />
@@ -863,7 +863,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
               {/* shipping and view count */}
               <div className="hidden relative lg:flex gap-2 lg:gap-3 w-full">
                 {/* Viewers Card - Took 50% width */}
-                <div className="w-[50%] bg-white lg:bg-[#E7E9EB] flex px-2 2xl:px-4 py-2 2xl:py-3 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl">
+                <div className="w-[50%] bg-white lg:bg-[#e4ecea] flex px-2 2xl:px-4 py-2 2xl:py-3 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl">
                   <div className="w-6 lg:w-8 2xl:w-9 shrink-0 text-indigo-500">
                     <Image src={"/product-details/view-icon.svg"} alt="tuck image" width={400} height={400} className="w-full"></Image>
                   </div>
@@ -876,7 +876,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                 </div>
               </div>
               {/* variants for desktop */}
-              <div className="w-full bg-[#E7E9EB] z-10 rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 hidden lg:flex flex-col text-gray-700 lg:h-[210px] 2xl:h-[245px]">
+              <div className="w-full bg-[#e4ecea] z-10 rounded-xl lg:rounded-2xl p-2.5 sm:p-3 lg:p-2.5 2xl:p-3 hidden lg:flex flex-col text-gray-700 lg:h-[210px] 2xl:h-[245px]">
                 {/* Header: Label and Logo / Icon for Variants */}
                 <div className="flex items-center justify-between gap-2.5 mb-2 lg:mb-1.5 2xl:mb-2 shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
@@ -949,7 +949,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                 {/* shipping and view count */}
                 <div className="lg:hidden relative flex gap-2 lg:gap-3 w-full">
                   {/* Viewers Card - Took 50% width */}
-                  <div className="w-[50%] bg-white lg:bg-[#E7E9EB] flex px-2 2xl:px-4 py-2 2xl:py-3 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl">
+                  <div className="w-[50%] bg-white lg:bg-[#e4ecea] flex px-2 2xl:px-4 py-2 2xl:py-3 gap-2 lg:gap-3 items-center rounded-xl lg:rounded-2xl">
                     <div className="w-6 lg:w-8 2xl:w-9 shrink-0 text-indigo-500">
                       <Image src={"/product-details/view-icon.svg"} alt="tuck image" width={400} height={400} className="w-full"></Image>
                     </div>

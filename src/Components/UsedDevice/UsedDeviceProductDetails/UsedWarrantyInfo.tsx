@@ -11,7 +11,7 @@ export default function UsedWarrantyInfo() {
   return (
     <div>
       {/* Warranty Information Section */}
-      <div className="bg-white lg:bg-[#E7E9EB] rounded-xl lg:rounded-[20px] p-4 2xl:p-6 ">
+      <div className="bg-white lg:bg-[#e4ecea] rounded-xl lg:rounded-[20px] p-4 2xl:p-6 ">
         <h2 className="text-base 2xl:text-lg font-bold text-gray-800 mb-4">
           Warranty Information
         </h2>

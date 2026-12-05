@@ -7,7 +7,7 @@ import { nodeOf } from "@/lib/render";
 const CardWrapper = ({ children, active, disabled, className = "" }: PricingCardProps) => {
   const baseStyles =
     "relative flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6";
-  const stateStyles = active && !disabled ? "bg-secondary border-transparent text-white [&_*]:text-white shadow-md" : "bg-[#E7E9EB] border-slate-300 text-slate-700";
+  const stateStyles = active && !disabled ? "bg-secondary border-transparent text-white [&_*]:text-white shadow-md" : "bg-[#e4ecea] border-slate-300 text-slate-700";
   const disabledStyles = disabled ? "cursor-not-allowed opacity-50" : "cursor-default opacity-100";
 
   return (
@@ -118,7 +118,7 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
 
       {/* Card 3: Discount Amount Card */}
       <div
-        className={`flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#E7E9EB] text-slate-700 ${
+        className={`flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700 ${
           isPreOrder ? "blur-[3px] opacity-60 select-none pointer-events-none" : ""
         }`}
       >
@@ -136,7 +136,7 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
       </div>
 
       {/* Card 4: Quantity Selector Card */}
-      <div className="flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#E7E9EB] text-slate-700">
+      <div className="flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700">
         <div className="flex flex-col items-center justify-center z-10">
           <div className="flex items-center gap-3 2xl:gap-4">
             <button
