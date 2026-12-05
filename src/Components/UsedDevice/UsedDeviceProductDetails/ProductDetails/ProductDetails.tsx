@@ -35,6 +35,7 @@ import type { CareSelection, UsedProductDetailsProps } from "@/types/props/produ
 import type { JsonRecord } from "@/types/json";
 import { fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, lowerOpt, mapList, mapOpt, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
 
 // `v.stock === true || v.stock === 1` / `x.attribute?.id` — throw for a null item, as before.
 const isInStockVariant = (v: unknown): boolean => {
@@ -463,7 +464,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
                                 setLoadedImages((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
                               }
                             }}
-                            src={includesOpt(rec(item)?.image_path, "https://d2c2zgda4zwbg9.cloudfront.net/") ? str(rec(item)?.image_path) ?? "" : "/placeholder.jpg"}
+                            src={MEDIA_URL_PREFIXES.some((prefix) => includesOpt(rec(item)?.image_path, prefix)) ? str(rec(item)?.image_path) ?? "" : "/placeholder.jpg"}
                             alt={`${String(fieldsOf(productDetails).product_name)} ${String(rec(rec(item)?.attribute)?.name)}`}
                             fill
                             priority={i === 0}
@@ -770,7 +771,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
           const imagesArray = getImagesArray();
 
           return mapList(imagesArray, (img) => ({
-            image: includesOpt(rec(img)?.image_path, "https://d2c2zgda4zwbg9.cloudfront.net/") ? str(rec(img)?.image_path) ?? "" : "/placeholder.jpg",
+            image: MEDIA_URL_PREFIXES.some((prefix) => includesOpt(rec(img)?.image_path, prefix)) ? str(rec(img)?.image_path) ?? "" : "/placeholder.jpg",
           }));
         })()}
         initialIndex={activeIndex}

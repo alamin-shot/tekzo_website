@@ -30,7 +30,7 @@ import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import styles from "./ProductDetails.module.css";
 import { useCompareActions } from "@/context/CompareContext";
 import SearchBar from "../SearchBar";
-import { buildVariantSlides, resolveImageSrc } from "@/utils/variantImages";
+import { buildVariantSlides, MEDIA_URL_PREFIXES, resolveImageSrc } from "@/utils/variantImages";
 import useAutoSlide from "@/hooks/useAutoSlide";
 import type { CareSelection, PolicyLink, ProductDetailsProps, ProductTopNavProps } from "@/types/props/product";
 import { addJs, fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, localeOpt, mapList, mapOpt, rec, requireString } from "@/lib/json";
@@ -835,7 +835,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                           }`}
                         >
                           <Image
-                            src={includesOpt(imagePath, "https://d2c2zgda4zwbg9.cloudfront.net/") ? str(imagePath) ?? "" : "/placeholder.jpg"}
+                            src={MEDIA_URL_PREFIXES.some((prefix) => includesOpt(imagePath, prefix)) ? str(imagePath) ?? "" : "/placeholder.jpg"}
                             alt={str(colorName || pd?.product_name || "product") ?? ""}
                             width={64}
                             height={64}

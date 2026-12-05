@@ -24,6 +24,15 @@ export const ALLOWED_IMAGE_HOSTS = [
   "salamat-innovation.s3.ap-south-1.amazonaws.com",
 ];
 
+// URL prefixes of the hosts our uploaded media is served from. Components that
+// only render known media URLs (and fall back to /placeholder.jpg otherwise)
+// check against this list. CloudFront served the old AWS S3 bucket;
+// web-api.tekzo.com.bd/media serves the MinIO bucket that replaced it.
+export const MEDIA_URL_PREFIXES = [
+  "https://d2c2zgda4zwbg9.cloudfront.net/",
+  "https://web-api.tekzo.com.bd/",
+];
+
 // Returns a URL next/image can load, or null when the path can't be resolved.
 export function resolveImageSrc(path: unknown): string | null {
   if (typeof path !== "string") return null;

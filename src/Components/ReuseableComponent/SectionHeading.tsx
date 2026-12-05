@@ -8,7 +8,7 @@ import { nodeOf, str } from "@/lib/render";
 const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
   // `banner.includes(…)` on a truthy non-string threw before; kept.
   const backgroundImage =
-    banner && requireString(banner).includes("cloudfront.net")
+    banner && (requireString(banner).includes("cloudfront.net") || requireString(banner).includes("web-api.tekzo.com.bd/"))
       ? requireString(banner)
       : "/all-product-banner.webp";
 

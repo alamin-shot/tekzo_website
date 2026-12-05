@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CareerCardProps, JobCircularProps } from "@/types/props/content";
 import { fieldsOf, lengthStrict, lowerOpt, mapList, mapOpt, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
 
 
 // ─── Career Card ──────────────────────────────────────────────────────────────
@@ -15,7 +16,7 @@ const CareerCard = ({ job }: CareerCardProps) => {
     {/* Image */}
     <div className="aspect-5/3">
       <Image
-        src={str(j?.image)?.includes("https://d2c2zgda4zwbg9.cloudfront.net/") ? str(j?.image) ?? "" : "/placeholder.jpg"}
+        src={MEDIA_URL_PREFIXES.some((prefix) => str(j?.image)?.includes(prefix)) ? str(j?.image) ?? "" : "/placeholder.jpg"}
         alt={`${String(j?.heading)} vacancy`}
         width={3000}
         height={2000}

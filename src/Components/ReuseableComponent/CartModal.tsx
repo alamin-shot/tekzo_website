@@ -17,6 +17,7 @@ import type { CartColorOption, CartModalProps } from "@/types/props/product";
 import type { AddToCartEvent } from "@/types/tracking";
 import { fieldsOf, filterList, findList, isList, itemAt, itemOpt, localeOpt, rec, requireString } from "@/lib/json";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
+import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
 import { pushDataLayer } from "@/tracking/dataLayer";
 import VariantSelect from "./VariantSelect";
 
@@ -358,9 +359,7 @@ export default function CartModal({
                   <div className="relative w-full h-48 sm:h-56 md:h-72 mt-6 lg:mt-0">
                     <Image
                       src={
-                        includesStrict(selectedImage,
-                          "https://d2c2zgda4zwbg9.cloudfront.net/",
-                        )
+                        MEDIA_URL_PREFIXES.some((prefix) => includesStrict(selectedImage, prefix))
                           ? str(selectedImage) ?? ""
                           : "/placeholder.jpg"
                       }
@@ -436,9 +435,7 @@ export default function CartModal({
                             <Image
                               // src={color.image}
                               src={
-                                includesStrict(color?.image,
-                                  "https://d2c2zgda4zwbg9.cloudfront.net/",
-                                )
+                                MEDIA_URL_PREFIXES.some((prefix) => includesStrict(color?.image, prefix))
                                   ? str(color?.image) ?? ""
                                   : "/placeholder.jpg"
                               }
@@ -515,9 +512,7 @@ export default function CartModal({
                   <div className="relative w-16 h-20 ml-4">
                     <Image
                       src={
-                        includesStrict(selectedImage,
-                          "https://d2c2zgda4zwbg9.cloudfront.net/",
-                        )
+                        MEDIA_URL_PREFIXES.some((prefix) => includesStrict(selectedImage, prefix))
                           ? str(selectedImage) ?? ""
                           : "/placeholder.jpg"
                       }
