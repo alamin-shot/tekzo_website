@@ -246,6 +246,37 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
   --dash-brand-green: #02a98e;
 }
 
+/* Linked overview cards (the ones with a notch arrow): on hover the card turns
+   solid brand green, its text switches to slate-900 (6.0:1, secondary 4.9:1),
+   and the arrow button turns ink and rotates to point right. The dash colour
+   tokens are re-pointed inside the hovered card, so every child follows. */
+.ov-hover-card:hover > section {
+  --color-dash-card: var(--dash-accent);
+  --color-dash-card-hover: var(--dash-accent);
+  --color-dash-bg-subtle: rgb(255 255 255 / 0.2);
+  --color-dash-text-primary: #0f172a;
+  --color-dash-text-secondary: rgb(15 23 42 / 0.85);
+  --color-dash-text-muted: rgb(15 23 42 / 0.85);
+  --color-dash-pill-bg: rgb(15 23 42 / 0.08);
+  --color-dash-pill-bg-hover: rgb(15 23 42 / 0.14);
+  --color-dash-border: rgb(15 23 42 / 0.15);
+  --color-dash-accent: #0f172a;
+  --color-dash-accent-strong: #0f172a;
+}
+.ov-hover-card:hover > .ov-card-actions a {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ov-card-actions svg {
+    transition: transform 200ms ease;
+  }
+}
+.ov-hover-card:hover > .ov-card-actions svg {
+  transform: rotate(45deg);
+}
+
 /* Diagonal hatch in the element's text colour (set a text-* class). */
 @utility bg-hatch {
   background-image: repeating-linear-gradient(-55deg, currentColor 0 1.5px, transparent 1.5px 7px);
