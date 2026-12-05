@@ -41,7 +41,7 @@ export default function NavbarAuthSection() {
       {/* small screen */}
       <div className="flex w-full justify-around lg:hidden">
         <NavCartBadgeSm isLoggedIn={isLoggedIn} />
-        <PreFetchLink href={isLoggedIn ? "/dashboard/manage-account" : "/login"} className="nav-item">
+        <PreFetchLink href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item">
           {isLoggedIn && profilePicture ? (
             <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
           ) : (

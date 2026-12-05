@@ -91,18 +91,18 @@ export const DASHBOARD_MENU_GROUPS: DashboardMenuGroup[] = [
         gradient: "from-[#FF9500] to-[#FF5E3A]",
       },
       {
-        id: "all-orders",
-        name: "All Orders",
-        href: "/dashboard/all-orders",
-        icon: Package,
-        gradient: "from-[#007AFF] to-[#5856D6]",
-      },
-      {
         id: "wishlist",
         name: "My Wishlist",
         href: "/dashboard/wishlist",
         icon: Heart,
         gradient: "from-[#FF2D55] to-[#E11D48]",
+      },
+      {
+        id: "all-orders",
+        name: "All Orders",
+        href: "/dashboard/all-orders",
+        icon: Package,
+        gradient: "from-[#007AFF] to-[#5856D6]",
       },
       {
         id: "pending-order",

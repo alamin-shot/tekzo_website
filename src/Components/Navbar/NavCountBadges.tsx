@@ -17,7 +17,7 @@ export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {
 
   return (
     <div className="flex gap-6">
-      <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/manage-account" : "/login"} className="nav-item" aria-label="User account">
+      <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item" aria-label="User account">
         {isLoggedIn && profilePicture ? (
           <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-8 h-8 rounded-full object-cover" />
         ) : (

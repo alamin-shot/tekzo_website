@@ -81,7 +81,7 @@ export default function NavAuthClient() {
       {/* Small screen: cart + account */}
       <div className="flex w-full justify-evenly lg:hidden">
         <NavCartBadgeSm isLoggedIn={isLoggedIn} />
-        <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/manage-account" : "/login"} className="nav-item">
+        <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item">
           {isLoggedIn && profilePicture ? (
             <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
           ) : (
