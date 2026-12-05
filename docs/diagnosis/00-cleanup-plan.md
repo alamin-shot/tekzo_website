@@ -1,6 +1,8 @@
 # Module: Security Cleanup, Upgrade & Execution Protocol
 **Path:** `package.json`, `package-lock.json`, `next.config.mjs`, `.env`, `node_modules/`, `.next/`, plus the files listed per step
 
+> ⛔ **ON HOLD (2026-12-05): do not delete the image cache yet.** It is the only copy of product images while AWS is down. See the notice at the top of `AGENTS.md`.
+
 > Status: **PLAN ONLY. Nothing has been executed in the project.** Every command below is for Phase 3, after approval.
 > Evidence base: `00-architecture-map.md`, `99-traffic-spike.md`, `99-deep-forensic-audit.md`, and a **sandbox dry-run** (a clean `git archive HEAD` copy in a temp folder, never the project) that installed the target versions, compiled, linted and audited (§4).
 
@@ -51,7 +53,7 @@ The **upgrade is the actual fix**. The config change below is defense in depth, 
 3. Add `dangerouslyAllowSVG: false` explicitly. This is already the default; stating it documents intent and blocks accidental enabling.
 4. Optional: add `qualities: [75, 90]`. One component requests `quality={90}`, and Next 16 only honors qualities listed here (default `[75]`). It is already silently coerced today, so this is not a regression.
 5. Update the code comment above `formats`. The "94-96% CPU from AVIF" note should now read as a **suspected compromise indicator** (see `99-traffic-spike.md`).
-6. Delete the optimizer cache after deploy: **`.next/cache/images/`** (it holds AVIF variants encoded by the vulnerable build).
+6. ⛔ **ON HOLD, see top notice.** Delete the optimizer cache after deploy: **`.next/cache/images/`** (it holds AVIF variants encoded by the vulnerable build).
 7. Re-encode the two **AVIF files disguised as JPEG** to real JPEG or WebP, or rename them `.avif`: `public/blog.jpeg` and `public/flashsale/flashsale-cover.jpg`. Removing AVIF from `formats` only stops AVIF **output**; sharp still **decodes AVIF inputs**, and these two files are fed to the optimizer on `/blog/*`, `/flash-sale` and the blog cards.
 
 ### 2.2 Fallback behavior after the change
@@ -150,7 +152,7 @@ git switch -c security/next-16.4.6-upgrade               # all work happens here
 | Item | Action | Why |
 |---|---|---|
 | `node_modules/` | **Delete** (`rm -rf node_modules`), then reinstall | Holds the vulnerable versions and Windows-native binaries. Reinstall from the updated lockfile. |
-| `.next/` (all of it: `cache/`, `standalone/`, `server/`, `static/`) | **Delete** | `standalone/.env` contains the **live `REVALIDATION_SECRET`**. `cache/images` holds AVIF variants from the vulnerable build. Everything is regenerable. |
+| `.next/` (all of it: `cache/`, `standalone/`, `server/`, `static/`) | **Delete**. ⛔ **On hold: back up `cache/images` first, see top notice** | `standalone/.env` contains the **live `REVALIDATION_SECRET`**. `cache/images` holds AVIF variants from the vulnerable build. Everything is regenerable. |
 | `package-lock.json` | **Update in place, do not hand-delete.** The `npm install …@16.4.6` and `npm audit fix` steps rewrite it. | The forensic audit verified it is clean: 485/485 entries from `registry.npmjs.org` with sha512 integrity, and no hijacked versions. Deleting it would float **every** transitive dependency to new versions at once, which risks breakage without any security benefit. *(If you insist on full regeneration: delete it **after** the bump and run `npm install` once, then re-run `npm audit` and the full QA.)* |
 | `.env` | **Recreate** from a new `.env.example` with **new** secret values (§5.4). Uncomment the variables. | The current values are exposed: they were copied to the droplet via `standalone/.env`. |
 | `search-iph.txt`, `*.jsx.bak` | Delete (`git rm`) | Junk; not security-relevant |
@@ -220,7 +222,7 @@ Record pass/fail per item in the PR description, and compare against the same ch
 4. **3.4** Bump `next` and `eslint-config-next` to 16.4.6 (React stays 19.2.3) and run `npm audit fix` (§1.2).
 5. **3.5** `next.config.mjs` image hardening (§2.1) and the Server Actions origin config (§4.2).
 6. **3.6** Re-encode the two AVIF-as-JPEG assets.
-7. **3.7** Nuke local `node_modules/` and `.next/`, then `npm ci`.
+7. **3.7** Nuke local `node_modules/` and `.next/`, then `npm ci`. ⛔ **On hold for `.next/cache/images`, see top notice.**
 8. **3.8** Recreate `.env` with rotated secrets (§5.4).
 9. **3.9** Full `npm run build` plus the automated gates (§5.3 A), once the API is reachable.
 10. **3.10** Manual QA (§5.3 B), then PR to `main`.
