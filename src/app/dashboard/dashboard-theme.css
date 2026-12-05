@@ -246,42 +246,19 @@ html:has(.dashboard-root) *::-webkit-scrollbar {
   --dash-brand-green: #02a98e;
 }
 
-/* Linked overview cards (the ones with a notch arrow): on hover the card turns
-   solid ink with white text, the brand green stays as the highlight, and the
-   arrow button turns green and rotates to point right. The notch is filled in
-   on hover so its cut-out doesn't show as a light line around the button. The
-   dash colour tokens are re-pointed inside the hovered card, so every child
-   follows. Contrast on #0f172a: white 17:1, secondary 9.5:1, green text 10:1. */
+/* Linked overview cards (the ones with a notch arrow): on hover the card gets
+   a light brand-green tint and the arrow rotates to point right. Text and
+   inner colours stay as they are. The notch is filled in on hover so its
+   cut-out doesn't show as a light line around the button. */
 .ov-hover-card:hover > section {
   -webkit-mask-image: none;
   mask-image: none;
-  --color-dash-card: #0f172a;
-  --color-dash-card-hover: #0f172a;
-  --color-dash-bg-subtle: rgb(255 255 255 / 0.06);
-  --color-dash-text-primary: #ffffff;
-  --color-dash-text-secondary: rgb(255 255 255 / 0.72);
-  --color-dash-text-muted: rgb(255 255 255 / 0.6);
-  --color-dash-pill-bg: rgb(255 255 255 / 0.08);
-  --color-dash-pill-bg-hover: rgb(255 255 255 / 0.14);
-  --color-dash-border: rgb(255 255 255 / 0.12);
-  --color-dash-accent: #02a98e;
-  --color-dash-accent-strong: #2dd4b4;
+  /* brand green #02a98e at 8% over the white card */
+  background-color: #ebf8f6;
 }
-/* Dark theme: the cards are already navy, so hover lifts to the elevated navy. */
+/* Dark theme: the same green at 10% over the navy card. */
 .dashboard-root.dark .ov-hover-card:hover > section {
-  --color-dash-card: #172646;
-  --color-dash-card-hover: #172646;
-}
-/* Ink pills inside the card (Elite %, chart peak/tooltip, tracking) would
-   vanish on the ink background, so they flip to white with ink text. */
-.ov-hover-card:hover > section .bg-slate-900 {
-  background-color: #ffffff;
-  color: #0f172a;
-}
-.ov-hover-card:hover > .ov-card-actions a {
-  background-color: var(--dash-accent);
-  border-color: var(--dash-accent);
-  color: #0f172a;
+  background-color: #0e2736;
 }
 @media (prefers-reduced-motion: no-preference) {
   .ov-card-actions svg {
