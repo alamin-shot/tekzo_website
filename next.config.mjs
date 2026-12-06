@@ -1,3 +1,5 @@
+const isDev = process.env.NODE_ENV !== "production";
+
 const nextConfig = {
     output: "standalone",
     poweredByHeader: false,
@@ -111,7 +113,14 @@ const nextConfig = {
     // repeat requests for the same product image reuse the cached WebP file
     // instead of re-running sharp.
     minimumCacheTTL: 2678400,
+    // Local development: product images come from MinIO on the dev machine
+    // (192.168.68.63:9000). Next blocks optimizer fetches to private IPs, so
+    // both settings apply in dev only; production builds never include them.
+    ...(isDev ? { dangerouslyAllowLocalIP: true } : {}),
     remotePatterns: [
+      ...(isDev
+        ? [{ protocol: "http", hostname: "192.168.68.63", port: "9000", pathname: "/salamat-innovation/**" }]
+        : []),
       {
         protocol: "https",
         hostname: "d2c2zgda4zwbg9.cloudfront.net",
