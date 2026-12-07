@@ -17,7 +17,7 @@ export default function SearchResults({ searchQuery, searchResults, isLoading, s
           Search Results
           <span className="ml-2 text-xs font-normal text-gray-400 font-mono">({results.length})</span>
         </h2>
-        <Link href={`/search?query=${encodeURIComponent(searchQuery)}`} className="flex gap-2 text-primary items-center text-sm" onClick={onSelect}>
+        <Link href={`/search?search=${encodeURIComponent(searchQuery)}`} className="flex gap-2 text-primary items-center text-sm" onClick={onSelect}>
           View All <FaArrowRight size={12} />
         </Link>
       </div>

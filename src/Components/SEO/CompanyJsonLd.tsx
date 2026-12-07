@@ -28,7 +28,7 @@ const CompanyJsonLd = ({ companySetting, seo }: CompanyJsonLdProps) => {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${canonical}/search?query={search_term_string}`,
+            urlTemplate: `${canonical}/search?search={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },

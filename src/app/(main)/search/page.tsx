@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import { redirect } from "next/navigation";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import Filter from "@/Components/Shop/Filter";
@@ -7,7 +8,8 @@ import Pagination from "@/Components/Shop/Pagination";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import Loader from "@/Components/Loader/Loader";
 import type { SearchPageProps, SearchParamsRecord } from "@/types/route";
-import { lengthOpt, rec } from "@/lib/json";
+import { lengthOpt, rec, spreadList } from "@/lib/json";
+import { pricesOf, totalOf } from "@/lib/catalogFilters";
 import { nodeOf } from "@/lib/render";
 import { setIf } from "@/lib/api/shared";
 
@@ -21,6 +23,7 @@ async function getSearchProducts(params: SearchParamsRecord) {
     setIf(query, "max_price", params.max_price);
     setIf(query, "sort_by", params.sort_by);
     setIf(query, "brand", params.brand);
+    setIf(query, "category", params.category);
     setIf(query, "stock", params.stock);
 
     const res = await fetch(
@@ -54,7 +57,7 @@ async function getSearchProducts(params: SearchParamsRecord) {
 
 export async function generateMetadata({ searchParams }: SearchPageProps) {
   const params = await searchParams;
-  const query = params?.query || "";
+  const query = params?.search || params?.query || "";
   return {
     title: query ? `Search results for "${query}"` : "Search Products",
     description: `Browse search results for ${query}`,
@@ -67,9 +70,23 @@ export async function generateMetadata({ searchParams }: SearchPageProps) {
 
 const SearchPage = async ({ searchParams }: SearchPageProps) => {
   const params = await searchParams;
-  const searchQuery = params?.query || "";
+
+  // One URL key for the term: the catalog filter bar reads and writes `search`.
+  // Old links (header "view all", SEO search template, bookmarks) use `query`:
+  // move them to `search`, keeping every other filter.
+  if (params?.query && !params?.search) {
+    const next = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (key !== "query" && typeof value === "string" && value) next.set(key, value);
+    }
+    next.set("search", String(params.query));
+    redirect(`/search?${next.toString()}`);
+  }
+
+  const searchQuery = params?.search || "";
   const currentPage = Number(params?.page) || 1;
 
+  // The API's term parameter is still called `query`.
   const { products } = await getSearchProducts({
     query: searchQuery,
     page: currentPage,
@@ -77,6 +94,7 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
     max_price: params?.max_price || null,
     sort_by: params?.sort_by || null,
     brand: params?.brand || null,
+    category: params?.category || null,
     stock: params?.stock || null,
   });
 
@@ -108,34 +126,25 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
           )}
         </div>
 
-        <Suspense key={`${searchQuery}-${currentPage}`} fallback={<Loader />}>
-          {/* <Filter
-            currentFilters={{
-              min_price: params?.min_price || "",
-              max_price: params?.max_price || "",
-              sort_by: params?.sort_by || "",
-              brand: params?.brand || "",
-              stock: params?.stock || "",
-            }}
-          /> */}
-
-          {hasProducts ? (
-            <div className="@container">
+        <Filter
+          title="Search results"
+          total={totalOf(rec(normalisedProducts)?.pagination, rec(normalisedProducts)?.data)}
+          prices={pricesOf(spreadList(rec(normalisedProducts)?.data ?? []))}
+          searchPlaceholder="Search all products…"
+        >
+          <Suspense key={`${searchQuery}-${currentPage}`} fallback={<Loader />}>
+            {hasProducts ? (
               <ShopProducts shopProducts={normalisedProducts} />
-            </div>
-          ) : (
-            <>
-              <title>No Products Found - Tekzo</title>
+            ) : (
+              <>
+                <title>No Products Found - Tekzo</title>
+                <NoProductFound />
+              </>
+            )}
 
-              <NoProductFound />
-            </>
-          )}
-
-          <Pagination
-            shopProducts={normalisedProducts}
-            currentPage={currentPage}
-          />
-        </Suspense>
+            <Pagination shopProducts={normalisedProducts} currentPage={currentPage} />
+          </Suspense>
+        </Filter>
       </main>
     </div>
   );
