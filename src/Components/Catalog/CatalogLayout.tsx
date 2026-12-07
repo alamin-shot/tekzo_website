@@ -183,7 +183,7 @@ export default function CatalogLayout({
               </div>
             ) : null}
             {quickKey ? (
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_92%,transparent)] pr-4" aria-label={quickKey === "brand" ? "Brands" : "Categories"}>
+              <div className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_92%,transparent)] pr-4" aria-label={quickKey === "brand" ? "Brands" : "Categories"}>
                 {quick.map((o) => {
                   const active = o.slug === quickValue;
                   const logo = quickKey === "brand" ? logoOf(quickList, o.slug) : "";
@@ -307,13 +307,13 @@ export default function CatalogLayout({
       <div
         aria-hidden
         onClick={() => setDrawerOpen(false)}
-        className={`fixed inset-0 z-[9998] bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 ${drawerOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 z-[9998] bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 ${drawerOpen ? "opacity-100" : "hidden"}`}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="All filters"
-        className={`fixed top-0 right-0 bottom-0 z-[9999] w-[min(380px,90vw)] bg-white flex flex-col shadow-2xl transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] ${drawerOpen ? "translate-x-0" : "translate-x-full invisible"}`}
+        className={`fixed top-0 right-0 bottom-0 z-[9999] w-[min(380px,90vw)] bg-white flex flex-col shadow-2xl transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] ${drawerOpen ? "translate-x-0" : "hidden"}`}
       >
         {drawerOpen ? (
           <>
