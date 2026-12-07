@@ -98,26 +98,6 @@ export const getCategoryTree = cache(async (): Promise<unknown> => {
 
 // ---------- Categories ----------
 
-// The listing endpoints (/shops, /brand/{slug}/products, /category/{slug}/products)
-// ignore a search term, so catalog search uses the same endpoint as the
-// header search and narrows the result to the listing's brand / category.
-export const getSearchProducts = cache(async (term: unknown): Promise<unknown[]> => {
-  const query = String(term ?? "").trim();
-  if (!query) return [];
-  try {
-    const result = await fetchPublicAPI(`/search-products?query=${encodeURIComponent(query)}`, {
-      tags: ["search"],
-      revalidate: 60,
-    });
-    const data = dataOf(result);
-    const list = Array.isArray(data) ? data : rec(data)?.data;
-    return Array.isArray(list) ? list : [];
-  } catch (err) {
-    logFetchError("Search Products Fetch Error:", err);
-    return [];
-  }
-});
-
 export const getCategories = cache(async (): Promise<unknown> => {
   try {
     const result = await fetchPublicAPI("/categories", {

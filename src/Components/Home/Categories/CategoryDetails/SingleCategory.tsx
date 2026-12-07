@@ -4,21 +4,25 @@ import Image from "next/image";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import CategoryProducts from "./CategoryProducts";
 import { MdVerified } from "react-icons/md";
-import CatalogFilterBar from "@/Components/Catalog/CatalogFilterBar";
+import CatalogLayout from "@/Components/Catalog/CatalogLayout";
+import { pricesOf, totalOf } from "@/lib/catalogFilters";
 import type { SingleCategoryProps } from "@/types/props/shop";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 
 // Brand and category listing pages. The category / brand tab walls and the
 // separate search + Filter strip were replaced by the centralized
-// CatalogFilterBar: a brand page filters by category, a category page by brand
+// CatalogLayout sidebar: a brand page filters by category, a category page by brand
 // (the only cross-filter each endpoint accepts), plus search, stock, price, sort.
 const SingleCategory = ({ product, fromCategory, pagination, currentPage }: SingleCategoryProps) => {
   const info = rec(product);
+  const total = totalOf(pagination, info?.products);
 
   return (
     <div>
       <Breadcrumbs />
+      <CatalogLayout
+        hero={
       <header className="w-full">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="flex items-center gap-3 lg:gap-5">
@@ -63,17 +67,21 @@ const SingleCategory = ({ product, fromCategory, pagination, currentPage }: Sing
           </div>
         </div>
       </header>
-      <CatalogFilterBar
+        }
         brands={fromCategory ? info?.brands : undefined}
         categories={fromCategory ? undefined : info?.categories}
         searchPlaceholder={`Search ${str(info?.name) ?? "products"}…`}
-      />
-      <CategoryProducts
-        fromCategory={fromCategory}
-        product={product}
-        pagination={pagination}
-        currentPage={currentPage}
-      />
+        title={`${str(info?.name) ?? "All"} products`}
+        total={total}
+        prices={pricesOf(info?.products)}
+      >
+        <CategoryProducts
+          fromCategory={fromCategory}
+          product={product}
+          pagination={pagination}
+          currentPage={currentPage}
+        />
+      </CatalogLayout>
     </div>
   );
 };

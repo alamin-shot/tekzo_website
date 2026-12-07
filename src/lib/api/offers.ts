@@ -31,11 +31,12 @@ export const getFlashSaleData = cache(async (filterParams: FilterParams = {}): P
     setIf(query, "brand", filterParams.brand);
     setIf(query, "category", filterParams.category);
     setIf(query, "stock", filterParams.stock);
+    setIf(query, "search", filterParams.search);
     setIf(query, "limit", filterParams.limit);
     const qs = query.toString();
     const endpoint = qs ? `/flash-sales?${qs}` : "/flash-sales";
     const result = await fetchPublicAPI(endpoint, {
-      tags: ["offer"],
+      tags: ["offers"],
       revalidate: false,
     });
     const data = rec(dataOf(result));

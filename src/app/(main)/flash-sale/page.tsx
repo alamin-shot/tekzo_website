@@ -11,9 +11,9 @@ import CardMain from "@/Components/ReuseableComponent/CardMain";
 import Image from "next/image";
 import PageDescription from "@/Components/Description/PageDescription";
 import Filter from "@/Components/Shop/Filter";
-import { filterAndSortProducts } from "@/utils/filterProducts";
+import { pricesOf } from "@/lib/catalogFilters";
 import type { SearchPageProps } from "@/types/route";
-import { lengthStrict, lowerOpt, rec, requireString } from "@/lib/json";
+import { isList, lowerOpt, rec, requireString } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
 
@@ -105,10 +105,12 @@ export default async function FlashSalePage({ searchParams }: SearchPageProps) {
     brand: resolvedSearchParams?.brand || "",
     category: resolvedSearchParams?.category || "",
     stock: resolvedSearchParams?.stock || "",
+    search: resolvedSearchParams?.search || "",
   };
 
   const { products, endAt, description, seoData } = await getFlashSaleData(currentFilters);
-  const displayProducts = filterAndSortProducts(products, currentFilters);
+  // The API filters, searches and sorts (sold-out last on price sorts): shown as returned.
+  const displayProducts: unknown[] = isList(products) ? products : [];
 
   const seo = seoData || DEFAULT_FLASH_SALE_SEO;
   const pageDescription = description || seo?.page_description || "";
@@ -177,17 +179,12 @@ export default async function FlashSalePage({ searchParams }: SearchPageProps) {
             </div>
 
             {/* Filter Section */}
-            <Filter currentFilters={currentFilters} />
+            <Filter currentFilters={currentFilters} title="Flash sale deals" total={displayProducts.length} prices={pricesOf(products)} searchPlaceholder="Search flash sale deals…">
 
-            {/* Item count */}
-            <p className="text-xs lg:text-sm text-gray-500 my-3">
-              Showing <span className="font-semibold text-gray-900">{displayProducts.length}</span> of{" "}
-              <span className="font-semibold text-gray-900">{nodeOf(lengthStrict(products))}</span> deals
-            </p>
 
             {/* Product Grid */}
             {displayProducts.length > 0 ? (
-              <div className="grid grid-cols-2 lg:grid-cols-4 my-gap my-my">
+              <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap my-my">
                 {displayProducts.map((product) => (
                   <CardMain
                     key={idKey(product)}
@@ -212,6 +209,7 @@ export default async function FlashSalePage({ searchParams }: SearchPageProps) {
             ) : (
               <NoProductFound />
             )}
+            </Filter>
           </div>
         </Section>
         <PageDescription

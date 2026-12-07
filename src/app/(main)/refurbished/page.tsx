@@ -62,8 +62,16 @@ export default async function RefurbishedPage({ searchParams }: SearchPageProps)
   // Fetch refurbished brands, category SEO, and refurbished smartphone products in parallel
   const [brands, refurbishedResult] = await Promise.all([
     getRefurbishedBrands(),
+    // filters + paging go to the API (max 48 per page); the list comes back filtered and sorted
     getRefurbishedProducts({
-      per_page: 100,
+      per_page: 48,
+      page: params?.page || "",
+      brand: currentBrand,
+      search: searchQuery,
+      stock: params?.stock || "",
+      sort_by: params?.sort_by || "",
+      min_price: params?.min_price || "",
+      max_price: params?.max_price || "",
     }),
   ]);
 
@@ -80,7 +88,7 @@ export default async function RefurbishedPage({ searchParams }: SearchPageProps)
       </div>
       <main>
         <Breadcrumbs />
-        <RefurbishedProductGrid initialProducts={allProducts} brands={brands} initialBrand={currentBrand} initialSearch={searchQuery} />
+        <RefurbishedProductGrid initialProducts={allProducts} pagination={refurbishedResult?.pagination} currentPage={Number(params?.page) || 1} brands={brands} initialBrand={currentBrand} initialSearch={searchQuery} />
       </main>
       <PageDescription
         title="Learn More About Our Refurbished Smartphones"

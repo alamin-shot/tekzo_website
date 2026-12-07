@@ -6,7 +6,6 @@ import type {
   CatalogFilterChip,
   CatalogFilterKey,
   CatalogOptionItem,
-  CatalogRefineOptions,
   CatalogFilterPatch,
   CatalogFilters,
   PricePreset,
@@ -157,33 +156,17 @@ export function catalogChips(f: CatalogFilters, brands: unknown, categories: unk
   return chips;
 }
 
-const slugLower = (value: unknown): string => (typeof rec(value)?.slug === "string" ? String(rec(value)?.slug).toLowerCase() : "");
 const productPrice = (p: unknown): number => Number(rec(p)?.final_price || rec(p)?.regular_price || 0);
-const inStock = (p: unknown): boolean => rec(p)?.is_stock === true || rec(p)?.is_stock === 1;
 
-/**
- * Narrows a /search-products result to a listing (its brand / category) and
- * applies stock, price and sort the way the listing endpoints do. Used when a
- * search term is set, because the listing endpoints ignore `search`.
- */
-export function refineProducts(list: unknown, o: CatalogRefineOptions): unknown[] {
+/** Prices of a loaded product list, for the sidebar's price histogram. */
+export function pricesOf(list: unknown): number[] {
   if (!isList(list)) return [];
-  const brand = (o.brand ?? "").toLowerCase();
-  const category = (o.category ?? "").toLowerCase();
-  const min = o.min_price ? Number(o.min_price) : null;
-  const max = o.max_price ? Number(o.max_price) : null;
-  const out = list.filter((p) => {
-    if (!rec(p)) return false;
-    if (brand && slugLower(rec(p)?.brand) !== brand) return false;
-    if (category && slugLower(rec(p)?.category) !== category) return false;
-    if (o.stock === "in_stock" && !inStock(p)) return false;
-    if (o.stock === "out_of_stock" && inStock(p)) return false;
-    const price = productPrice(p);
-    if (min !== null && price < min) return false;
-    if (max !== null && price > max) return false;
-    return true;
-  });
-  if (o.sort_by === "price_asc") out.sort((a, b) => productPrice(a) - productPrice(b));
-  else if (o.sort_by === "price_desc") out.sort((a, b) => productPrice(b) - productPrice(a));
-  return out;
+  return list.map(productPrice).filter((n) => Number.isFinite(n) && n > 0);
+}
+
+/** A listing's total: the pagination total when it has one, else the list length. */
+export function totalOf(pagination: unknown, list: unknown): number {
+  const t = Number(rec(pagination)?.total);
+  if (Number.isFinite(t) && t >= 0 && rec(pagination)?.total !== undefined && rec(pagination)?.total !== null) return t;
+  return isList(list) ? list.length : 0;
 }

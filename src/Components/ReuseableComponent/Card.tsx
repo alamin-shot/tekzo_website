@@ -116,11 +116,14 @@ const Card = ({
             ) : (
               nodeOf(discountPercentage)
             )}
-            {from === "preOwned" && (
+            {from === "preOwned" && Number(quantity) > 0 && (
               <div className="ml-2 text-gray-600 text-[9px] md:text-xs lg:text-sm  ">
                 <label>Quantity: </label>
                 <span>{nodeOf(quantity)}</span>
               </div>
+            )}
+            {from === "preOwned" && !(Number(quantity) > 0) && quantity !== undefined && (
+              <span className="ml-2 text-[9px] md:text-xs font-semibold text-[#E06D53]">Sold out</span>
             )}
           </div>
         </Link>

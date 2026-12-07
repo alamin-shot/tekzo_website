@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
-import CatalogFilterBar from "@/Components/Catalog/CatalogFilterBar";
+import CatalogLayout from "@/Components/Catalog/CatalogLayout";
 import CatalogEmptyState from "@/Components/Catalog/CatalogEmptyState";
 import ShopProducts from "@/Components/Shop/ShopProducts";
-import { getShopProducts, getBrands, getCategories, getSearchProducts } from "@/lib/api";
-import { refineProducts } from "@/lib/catalogFilters";
+import { getShopProducts, getBrands, getCategories } from "@/lib/api";
+import { pricesOf, totalOf } from "@/lib/catalogFilters";
 import Pagination from "@/Components/Shop/Pagination";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import ShopHeaderWithFilter from "@/Components/Shop/ShopHeaderWithFilter";
@@ -82,8 +82,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const Shop = async ({ searchParams }: SearchPageProps) => {
   const params = await searchParams;
 
-  const searchTerm = str(params?.search)?.trim() ?? "";
-  const [listingResult, brands, categories, searchResults] = await Promise.all([
+  // /shops filters, sorts and searches server-side; the response is used as-is.
+  const [shopProducts, brands, categories] = await Promise.all([
     getShopProducts(
       buildShopQuery({
         page: params?.page || 1,
@@ -98,24 +98,7 @@ const Shop = async ({ searchParams }: SearchPageProps) => {
     ),
     getBrands(),
     getCategories(),
-    getSearchProducts(searchTerm),
   ]);
-
-  // /shops ignores `search`: with a term, list the matching products instead
-  // (one page), narrowed by the other filters.
-  const refined = searchTerm
-    ? refineProducts(searchResults, {
-        brand: str(params?.brand),
-        category: str(params?.category),
-        stock: str(params?.stock),
-        min_price: str(params?.min_price),
-        max_price: str(params?.max_price),
-        sort_by: str(params?.sort_by),
-      })
-    : [];
-  const shopProducts = searchTerm
-    ? { ...rec(listingResult), products: { data: refined, pagination: { current_page: 1, last_page: 1, total: refined.length } } }
-    : listingResult;
 
   const currentPage = Number(params?.page) || 1;
   const shop = rec(shopProducts);
@@ -135,26 +118,29 @@ const Shop = async ({ searchParams }: SearchPageProps) => {
       <main>
         <Breadcrumbs />
 
-        {/* Header: logo + title (the brand pill wall is gone; brands live in the filter bar) */}
-        <ShopHeaderWithFilter />
 
-        {/* Centralized filters: search, category, brand, availability, price, sort */}
-        <CatalogFilterBar brands={brands} categories={categories} />
+        {/* Catalog shell: filter sidebar (search, category, brand, availability, price) + sort, chips and grid */}
+        <CatalogLayout
+          hero={<ShopHeaderWithFilter />}
+          brands={brands}
+          categories={categories}
+          title="All products"
+          total={totalOf(rec(rec(shop?.products)?.pagination), rec(shop?.products)?.data)}
+          prices={pricesOf(rec(shop?.products)?.data)}
+        >
+          {/* (`x?.length > 0` applies ToNumber to the length, as Number() does) */}
+          {Number(lengthOpt(rec(shop?.products)?.data)) > 0 ? (
+            <ShopProducts shopProducts={fieldsOf(shopProducts).products} />
+          ) : (
+            <CatalogEmptyState />
+          )}
 
-        {/* Products Grid */}
-        {/* (`x?.length > 0` applies ToNumber to the length, as Number() does) */}
-        {Number(lengthOpt(rec(shop?.products)?.data)) > 0 ? (
-          <ShopProducts shopProducts={fieldsOf(shopProducts).products} />
-        ) : (
-          <CatalogEmptyState />
-        )}
-
-        {/* Pagination */}
-        {/* (`shopProducts.products` threw for a null result; fieldsOf keeps that) */}
-        <Pagination
-          shopProducts={fieldsOf(shopProducts).products}
-          currentPage={currentPage}
-        />
+          {/* (`shopProducts.products` threw for a null result; fieldsOf keeps that) */}
+          <Pagination
+            shopProducts={fieldsOf(shopProducts).products}
+            currentPage={currentPage}
+          />
+        </CatalogLayout>
 
         {/* Page Description */}
         <PageDescription

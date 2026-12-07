@@ -99,6 +99,7 @@ export const getNewArrivalProducts = cache(async (page: unknown = 1, filterParam
     setIf(query, "brand", filterParams.brand);
     setIf(query, "category", filterParams.category);
     setIf(query, "stock", filterParams.stock);
+    setIf(query, "search", filterParams.search);
     const qs = query.toString();
     const endpoint = qs ? `/new-arrival-products?${qs}` : "/new-arrival-products";
     const result = await fetchPublicAPI(endpoint, {

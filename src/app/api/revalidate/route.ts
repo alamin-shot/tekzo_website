@@ -60,6 +60,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           revalidatePath(`/product/${slug}`);
         }
         revalidateTag("products", "max");
+        revalidateTag("new-arrival-products", "max");
+        revalidateTag("refurbisheds", "max");
         break;
 
         case "review":

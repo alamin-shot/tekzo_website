@@ -18,7 +18,6 @@ export {
   getCategoryProducts,
   getCategoryInfo,
   getCategoryProductsBySlug,
-  getSearchProducts,
 } from "./catalog";
 export {
   getFeaturedProducts,

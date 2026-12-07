@@ -288,9 +288,14 @@ const CardMain = ({
               <PreFetchLink prefetch={false} href={`/used-device?brand=${brand?.slug}`} className="capitalize hover:text-primary cursor-pointer">
                 {nodeOf(brand?.name)}
               </PreFetchLink>
-              <div className="">
-                Quantity: <span className="font-semibold">{nodeOf(quantity)}</span>
-              </div>
+              {/* /pre-owneds counts available units only: 0 means sold out */}
+              {Number(quantity) > 0 ? (
+                <div className="">
+                  Quantity: <span className="font-semibold">{nodeOf(quantity)}</span>
+                </div>
+              ) : (
+                <span className="text-[10px] lg:text-xs font-semibold text-[#E06D53] bg-[#E06D53]/10 px-2 py-0.5 rounded-full">Sold out</span>
+              )}
             </div>
           )}
 

@@ -32,6 +32,13 @@ export type CategoryProductsProps = {
 /** Shop/Filter wrapper: callers still pass their URL values; the bar reads the URL itself. */
 export type FilterProps = {
   currentFilters?: Record<string, unknown>;
+  /** Heading, count and loaded prices for the catalog layout. */
+  title?: string;
+  total?: number;
+  prices?: number[];
+  searchPlaceholder?: string;
+  /** The listing grid rendered beside the filter sidebar. */
+  children?: ReactNode;
 };
 
 export type CustomSelectProps = {

@@ -488,6 +488,10 @@ export type UsedDeviceQueryInput = {
   brand?: unknown;
   category?: unknown;
   search?: unknown;
+  min_price?: unknown;
+  max_price?: unknown;
+  stock?: unknown;
+  sort_by?: unknown;
 };
 
 /** Refurbished/RefurbishedProductGrid (/refurbished; searchParams values pass through). */
@@ -496,6 +500,9 @@ export type RefurbishedProductGridProps = {
   brands?: unknown;
   initialBrand?: unknown;
   initialSearch?: unknown;
+  /** API pagination block (server paging, 48 per page). */
+  pagination?: unknown;
+  currentPage?: number;
 };
 
 /** RefurbishedProductGrid applyFilters overrides (select / input values). */

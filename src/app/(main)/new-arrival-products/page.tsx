@@ -11,7 +11,7 @@ import Image from "next/image";
 import PageDescription from "@/Components/Description/PageDescription";
 import Pagination from "@/Components/Shop/Pagination";
 import Filter from "@/Components/Shop/Filter";
-import { filterAndSortProducts } from "@/utils/filterProducts";
+import { pricesOf, totalOf } from "@/lib/catalogFilters";
 import type { SearchPageProps } from "@/types/route";
 import { lowerOpt, rec } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
@@ -61,6 +61,7 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
     brand: resolvedSearchParams?.brand || "",
     category: resolvedSearchParams?.category || "",
     stock: resolvedSearchParams?.stock || "",
+    search: resolvedSearchParams?.search || "",
   };
 
   const { products, pagination, description, seoData } = await getNewArrivalProducts(
@@ -68,7 +69,8 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
     currentFilters,
   );
 
-  const displayProducts = filterAndSortProducts(products, currentFilters);
+  // The API filters, searches and sorts (sold-out last on price sorts): shown as returned.
+  const displayProducts = products;
 
   const pageDescription =
     description ||
@@ -121,12 +123,12 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
             </div>
 
             {/* Filter Section */}
-            <Filter currentFilters={currentFilters} />
+            <Filter currentFilters={currentFilters} title="New arrivals" total={totalOf(pagination, products)} prices={pricesOf(products)} searchPlaceholder="Search new arrivals…">
 
             {/* Product Grid */}
             {displayProducts.length > 0 ? (
               <>
-                <div className="grid grid-cols-2 lg:grid-cols-4 my-gap my-my">
+                <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap my-my">
                   {displayProducts.map((product) => (
                     <CardMain
                       key={idKey(product)}
@@ -158,6 +160,7 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
                 <NoProductFound />
               </>
             )}
+            </Filter>
           </div>
         </Section>
         <PageDescription

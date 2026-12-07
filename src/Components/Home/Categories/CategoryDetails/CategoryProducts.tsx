@@ -12,11 +12,6 @@ import type { CategoryProductsProps } from "@/types/props/shop";
 import { fieldsOf, lowerOpt, rec, spreadList } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
 
-// `p.final_price || p.regular_price || 0` — throws for a null product, as before.
-const priceOf = (p: unknown): unknown => {
-  const { final_price, regular_price } = fieldsOf(p);
-  return final_price || regular_price || 0;
-};
 
 const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, currentPage, isSearching = false }: CategoryProductsProps) => {
   const searchParams = useSearchParams();
@@ -68,45 +63,9 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
   // `product.products` in the dependency list threw for a null product; kept.
   const products = fieldsOf(product).products;
 
-  // Apply filters and sorting to products
-  const filteredProducts = useMemo(() => {
-    let filtered = products ? spreadList(products) : [];
-
-    // Filter by price range
-    // (`price < parseFloat(x)` converts the price to a number, as Number() does)
-    if (minPrice || maxPrice) {
-      filtered = filtered.filter((p) => {
-        const price = Number(priceOf(p));
-        if (minPrice && price < parseFloat(minPrice)) return false;
-        if (maxPrice && price > parseFloat(maxPrice)) return false;
-        return true;
-      });
-    }
-
-    // Filter by stock
-    if (stock) {
-      filtered = filtered.filter((p) => {
-        const { is_stock } = fieldsOf(p);
-        if (stock === "in_stock") return is_stock === true || is_stock === 1;
-        if (stock === "out_of_stock") return is_stock === false || is_stock === 0;
-        return true;
-      });
-    }
-
-    // Sort products
-    if (sortBy) {
-      filtered.sort((a, b) => {
-        const priceA = Number(priceOf(a));
-        const priceB = Number(priceOf(b));
-
-        if (sortBy === "price_asc") return priceA - priceB;
-        if (sortBy === "price_desc") return priceB - priceA;
-        return 0;
-      });
-    }
-
-    return filtered;
-  }, [products, minPrice, maxPrice, sortBy, stock]);
+  // The API filters and orders the list (sold-out last on price sorts);
+  // it is shown as returned.
+  const filteredProducts = useMemo(() => (products ? spreadList(products) : []), [products]);
   const showSkeleton = isLoading || isSearching;
   const info = rec(product);
 
@@ -114,7 +73,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
     <div className="relative">
       {showSkeleton ? (
         <div className="mt-6 lg:mt-8 xl:mt-10 overflow-x-clip">
-          <div className="grid grid-cols-2 lg:grid-cols-4 my-gap">
+          <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap">
             {Array.from({ length: 8 }).map((_, i) => (
               <SkeletonCard key={i} />
             ))}
@@ -122,7 +81,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
         </div>
       ) : filteredProducts.length > 0 ? (
         <div className="mt-6 lg:mt-8 xl:mt-10 overflow-x-clip ">
-          <div className="grid grid-cols-2 lg:grid-cols-4 my-gap ">
+          <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap ">
             {filteredProducts.slice(0, 4).map((product) => (
               <CardMain
                 key={idKey(product)}
@@ -167,7 +126,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 my-gap">
+          <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap">
             {filteredProducts.slice(4).map((product) => (
               <CardMain
                 key={idKey(product)}

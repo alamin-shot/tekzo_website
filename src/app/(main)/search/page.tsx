@@ -120,7 +120,9 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
           /> */}
 
           {hasProducts ? (
-            <ShopProducts shopProducts={normalisedProducts} />
+            <div className="@container">
+              <ShopProducts shopProducts={normalisedProducts} />
+            </div>
           ) : (
             <>
               <title>No Products Found - Tekzo</title>

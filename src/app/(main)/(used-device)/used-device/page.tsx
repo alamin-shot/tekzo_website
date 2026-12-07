@@ -9,14 +9,14 @@ import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
 
-// Fetch products - API only supports brand, category, search pagination
-// Filtering (price, stock, sort) will be done client-side
+// /pre-owneds filters server-side on every catalog key (brand, category,
+// search, min_price, max_price, stock, sort_by incl. "newest"), so they are
+// all forwarded and pagination / totals cover the whole list, not one page.
 function buildUsedDeviceQuery(params: UsedDeviceQueryInput) {
   const query = new URLSearchParams();
-  if (params.page) query.set("page", String(params.page));
-  if (params.brand) query.set("brand", String(params.brand));
-  if (params.category) query.set("category", String(params.category));
-  if (params.search) query.set("search", String(params.search));
+  for (const key of ["page", "brand", "category", "search", "min_price", "max_price", "stock", "sort_by"] as const) {
+    if (params[key]) query.set(key, String(params[key]));
+  }
   return query.toString();
 }
 
@@ -80,19 +80,23 @@ export default async function Page({ searchParams }: SearchPageProps) {
   const sortBy = params?.sort_by || null;
   const stock = params?.stock || null;
 
-  // Fetch from API with only supported filters (brand, category, search)
   const result = rec(await getUsedDevices(
     buildUsedDeviceQuery({
       page: currentPage,
       brand: selectedBrand,
       category: selectedCategory,
       search: searchTerm,
+      min_price: minPrice,
+      max_price: maxPrice,
+      stock,
+      sort_by: sortBy,
     }),
   ));
 
   const products = result?.pre_owneds ?? [];
   const filterData = result?.brands ?? [];
-  const categories = result?.categoryes ?? []; // Backend typo: "categoryes"
+  // `categories` (fixed name); `categoryes` is the old misspelled key, still sent for now.
+  const categories = result?.categories ?? result?.categoryes ?? [];
   const seo = rec(result?.seoData);
   const pagination = result?.pagination;
 

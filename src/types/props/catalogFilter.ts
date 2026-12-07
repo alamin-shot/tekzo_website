@@ -148,16 +148,101 @@ export type PriceRange = {
 /** The drawer's contents (mounted fresh each time it opens). */
 export type CatalogFilterDrawerBodyProps = Omit<CatalogFilterDrawerProps, "open">;
 
-/** What a search result list is narrowed by (slugs compare case-insensitively). */
-export type CatalogRefineOptions = {
-  brand?: string;
-  category?: string;
-  stock?: string;
-  min_price?: string;
-  max_price?: string;
-  sort_by?: string;
+/**
+ * The catalog shell: filter sidebar (desktop) / drawer (mobile) on the left,
+ * the header, active-filter strip and the page's own grid (`children`) on
+ * the right. Filter props are the same as the old CatalogFilterBar's.
+ */
+export type CatalogLayoutProps = CatalogFilterBarProps & {
+  /** Page identity (logo + title) shown at the start of the filter row. */
+  hero?: ReactNode;
+  /** Heading above the grid (default "All products"). */
+  title?: string;
+  /** Matching product count for the header and the sidebar footer. */
+  total?: number;
+  /** Prices of the loaded products, for the price histogram (optional). */
+  prices?: number[];
+  children?: ReactNode;
+};
+
+export type FilterSectionId = "category" | "brand" | "stock" | "price";
+
+export type SidebarSectionProps = {
+  id: FilterSectionId;
+  title: string;
+  icon: ReactNode;
+  open: boolean;
+  onToggle: () => void;
+  badge?: string;
+  children?: ReactNode;
+};
+
+export type PriceModuleProps = {
+  min: string;
+  max: string;
+  ceiling: number;
+  prices?: number[];
+  onChange: (min: string, max: string) => void;
+  /** Live mode only: commits the drafted range. */
+  onApply?: () => void;
+  dirty?: boolean;
+};
+
+export type FilterSidebarPanelProps = {
+  value: CatalogFilters;
+  onChange: (patch: CatalogFilterPatch, options?: CatalogNavigateOptions) => void;
+  brands: unknown;
+  categories: unknown;
+  /** true: desktop sidebar writing straight to the URL; false: mobile draft. */
+  live: boolean;
+  priceCeiling: number;
+  prices?: number[];
+  showSearch: boolean;
+  searchPlaceholder: string;
+  /** Set by the collapsed rail to open and scroll to a section. */
+  focusSection?: { id: FilterSectionId; at: number } | null;
+  searchRef?: { current: HTMLInputElement | null };
 };
 
 export type ChevronProps = {
   open: boolean;
+};
+
+export type PriceCardProps = {
+  min: string;
+  max: string;
+  ceiling: number;
+  /** Commits a range to the URL. */
+  onApply: (min: string, max: string) => void;
+};
+
+/** The inline (desktop) "All filters" console under the top filter row. */
+export type FilterConsoleProps = {
+  open: boolean;
+  filters: CatalogFilters;
+  setFilters: (patch: CatalogFilterPatch, options?: CatalogNavigateOptions) => void;
+  brands: unknown;
+  categories: unknown;
+  prices?: number[];
+  ceiling: number;
+  total?: number;
+  pending: boolean;
+  onReset: () => void;
+  onClose: () => void;
+};
+
+/** Reusable "Price & Budget" histogram range picker. */
+export type PriceBudgetProps = {
+  min: string;
+  max: string;
+  /** Loaded product prices: drive the bars, the scale and the average. */
+  prices?: number[];
+  /** Scale end (৳) when there are no prices to measure. */
+  fallbackCeiling: number;
+  /** Called with a committed (normalized) range. */
+  onChange: (min: string, max: string) => void;
+  title?: string;
+  bars?: number;
+  compact?: boolean;
+  collapsible?: boolean;
 };

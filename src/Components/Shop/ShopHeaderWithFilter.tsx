@@ -2,7 +2,7 @@ import Image from "next/image";
 import { MdVerified } from "react-icons/md";
 
 // Shop header: logo + title. Brand selection moved into the centralized
-// catalog filter bar (Components/Catalog/CatalogFilterBar), which replaced the
+// catalog filter sidebar (Components/Catalog/CatalogLayout), which replaced the
 // brand pill wall and the brand-only "Search brands..." box that used to live here.
 export default function ShopHeaderWithFilter() {
   return (
