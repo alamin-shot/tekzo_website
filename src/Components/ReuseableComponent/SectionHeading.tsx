@@ -3,12 +3,13 @@ import Link from "next/link";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { SectionHeadingProps } from "@/types/props/catalog";
 import { requireString } from "@/lib/json";
+import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
 import { nodeOf, str } from "@/lib/render";
 
 const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
   // `banner.includes(…)` on a truthy non-string threw before; kept.
   const backgroundImage =
-    banner && (requireString(banner).includes("cloudfront.net") || requireString(banner).includes("web-api.tekzo.com.bd/"))
+    banner && (requireString(banner).includes("cloudfront.net") || MEDIA_URL_PREFIXES.some((prefix) => requireString(banner).includes(prefix)))
       ? requireString(banner)
       : "/all-product-banner.webp";
 

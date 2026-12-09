@@ -1,3 +1,5 @@
+import { LAN_API } from "@/utils/variantImages";
+
 export const PRODUCT_IMAGE_PLACEHOLDER = "/placeholder.jpg";
 
 // Must mirror `images.remotePatterns` in next.config.mjs: next/image throws
@@ -22,6 +24,8 @@ export function resolveProductImage(url: unknown): string {
 
   try {
     const { protocol, hostname, pathname, search } = new URL(url);
+    // A local-network dev backend serves its media over plain http.
+    if (LAN_API && hostname === LAN_API.hostname) return url;
     if (protocol !== "https:" || !ALLOWED_HOSTS.has(hostname)) {
       return PRODUCT_IMAGE_PLACEHOLDER;
     }

@@ -14,7 +14,7 @@ The dev API at `http://192.168.68.63:8000/api/v1` refuses every connection. The 
 | `GET :8000/api/v1/settings` | Connection refused |
 | `GET :8000/api/v1/search?query=iphone` | Connection refused |
 | Ports 80, 443, 8001, 8080 | Connection refused |
-| Port 9000 (MinIO, images) | Responds (403): only the image server is running |
+| Port 8000 (MinIO, images) | Responds (403): only the image server is running |
 
 Every endpoint fails, not just `/search`, so the Laravel API process is stopped.
 

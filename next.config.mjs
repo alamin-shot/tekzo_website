@@ -1,4 +1,9 @@
-const isDev = process.env.NODE_ENV !== "production";
+// A local-network API (the backend team's dev machine, e.g. 192.168.x.x).
+// This is decided by the API address, not by dev/build mode, so
+// `npm run build` + `npm start` against the local backend works like `npm run dev`.
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const isLanApi = /^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(API_URL);
+const lanHost = isLanApi ? new URL(API_URL).hostname : "";
 
 const nextConfig = {
     output: "standalone",
@@ -91,6 +96,10 @@ const nextConfig = {
     // inlining cost ~0.4 s of LCP and ~0.2 s of FCP versus one cached,
     // render-blocking 37 KB stylesheet.
     optimizePackageImports: ["lucide-react", "react-icons"],
+    // A local dev backend (php artisan serve) answers few requests at a time
+    // and limits each IP to 120 requests a minute. Build with fewer workers
+    // against it so pages don't time out; production builds keep full speed.
+    ...(isLanApi ? { cpus: 2, staticGenerationMaxConcurrency: 2, staticGenerationRetryCount: 3 } : {}),
     serverActions: {
       // Server Actions (login/register, contact form) reject requests whose
       // Origin doesn't match the Host. Behind Cloudflare/nginx the forwarded
@@ -114,12 +123,16 @@ const nextConfig = {
     // instead of re-running sharp.
     minimumCacheTTL: 2678400,
     // Local development: product images come from MinIO on the dev machine
-    // (192.168.68.63:9000). Next blocks optimizer fetches to private IPs, so
+    // (192.168.68.63:8000). Next blocks optimizer fetches to private IPs, so
     // both settings apply in dev only; production builds never include them.
-    ...(isDev ? { dangerouslyAllowLocalIP: true } : {}),
+    ...(isLanApi ? { dangerouslyAllowLocalIP: true } : {}),
     remotePatterns: [
-      ...(isDev
-        ? [{ protocol: "http", hostname: "192.168.68.63", port: "9000", pathname: "/salamat-innovation/**" }]
+      ...(isLanApi
+        ? [
+            // MinIO serves the images (port 9000); the API (port 8000) only serves data.
+            { protocol: "http", hostname: lanHost, port: "9000", pathname: "/salamat-innovation/**" },
+            { protocol: "http", hostname: lanHost, port: "8000", pathname: "/salamat-innovation/**" },
+          ]
         : []),
       {
         protocol: "https",
