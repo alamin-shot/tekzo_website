@@ -1,6 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { CLIENT_IP_HEADER, clientIpOf } from "@/lib/http/clientIp";
 import type { ApiHttpError } from "@/types/api";
 import { errMessage, isNextRedirect, rec } from "@/lib/json";
 
@@ -18,6 +19,7 @@ const fetchAPI = async (endpoint: string, options: RequestInit = {}): Promise<un
   const url = `${BASE_API_URL}${endpoint}`;
   const cookieStore = await cookies();
   const token = cookieStore.get("auth_token")?.value;
+  const clientIp = clientIpOf(await headers());
 
   try {
     // Order preserved: a caller's `options.headers` replaces the merged
@@ -27,6 +29,7 @@ const fetchAPI = async (endpoint: string, options: RequestInit = {}): Promise<un
         "Content-Type": "application/json",
         Accept: "application/json",
         ...(INTERNAL_API_TOKEN && { "X-Internal-Token": INTERNAL_API_TOKEN }),
+        ...(clientIp && { [CLIENT_IP_HEADER]: clientIp }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...options.headers,
       },
