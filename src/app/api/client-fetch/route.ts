@@ -10,6 +10,7 @@ const INTERNAL_API_TOKEN = process.env.INTERNAL_API_TOKEN;
 // Endpoints guests may call without an auth_token (checkout, payment retry,
 // order tracking and warranty claims).
 const GUEST_ENDPOINTS = [
+    "/customer/guest-checkout-config",
     "/customer/gust-phone-verify-request",
     "/customer/gust-phone-verify",
     "/customer/gust-buy-now",

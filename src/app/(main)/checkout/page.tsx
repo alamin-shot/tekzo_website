@@ -135,6 +135,10 @@ export default function CheckoutPage() {
   const [otpInput, setOtpInput] = useState("");
   const [otpError, setOtpError] = useState<unknown>("");
   const [otpCountdown, setOtpCountdown] = useState(0);
+  // Whether guests must verify their phone by SMS OTP (switched off on the API
+  // while SMS delivery is broken). Required until the API says otherwise.
+  const [otpRequired, setOtpRequired] = useState(true);
+  const phoneReady = otpVerified || !otpRequired;
   const [isSendingOtp, setIsSendingOtp] = useState(false);
 
   // Dynamic Location States
@@ -199,6 +203,16 @@ export default function CheckoutPage() {
     }
     return () => clearTimeout(timer);
   }, [otpCountdown]);
+
+  useEffect(() => {
+    clientFetchAPI("/customer/guest-checkout-config", "GET")
+      .then((res) => {
+        if (rec(rec(res)?.data)?.otp_required === false) setOtpRequired(false);
+      })
+      .catch(() => {
+        // Keep the OTP step if the setting cannot be read.
+      });
+  }, []);
 
   useEffect(() => {
     getSettings()
@@ -753,12 +767,13 @@ export default function CheckoutPage() {
   };
 
   const buildCheckoutPayload = () => {
+    const phoneCheck = checkBdPhone(form.phone);
     const payload: CheckoutPayload = {
       payment_method: paymentMethod,
       district_id: district,
       area_id: area,
       email: form.email,
-      phone: form.phone,
+      phone: phoneCheck.ok ? phoneCheck.normalized : form.phone,
       full_name: form.fullName,
       address: form.street,
       is_agree: agreed ? 1 : 0,
@@ -832,6 +847,10 @@ export default function CheckoutPage() {
       } else if (!validateEmail(form.email)) {
         validationErrors.push("Please enter a valid email address.");
         setEmailError("Please enter a valid email address.");
+      }
+      // With the OTP step on, the phone was checked when it was verified.
+      if (!otpRequired && !checkBdPhone(form.phone).ok) {
+        validationErrors.push("Please enter a valid Bangladeshi mobile number (01XXXXXXXXX).");
       }
       if (!form.fullName.trim()) validationErrors.push("Full name is required.");
       if (!district) validationErrors.push("Please select a district.");
@@ -1110,7 +1129,7 @@ export default function CheckoutPage() {
                                 disabled={otpVerified}
                                 className={inputClass + (otpVerified ? " opacity-60" : "")}
                               />
-                              {otpVerified ? (
+                              {!otpRequired ? null : otpVerified ? (
                                 <div className="px-4 py-2.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold flex items-center whitespace-nowrap">✓ Verified</div>
                               ) : (
                                 <button
@@ -1124,7 +1143,7 @@ export default function CheckoutPage() {
                               )}
                             </div>
                             {nodeOf(otpError && <p className="mt-2 text-sm text-red-500">{nodeOf(otpError)}</p>)}
-                            {otpSent && !otpVerified && (
+                            {otpRequired && otpSent && !otpVerified && (
                               <div className="mt-2 flex gap-2">
                                 <input type="text" placeholder="Ex. 123456" value={otpInput} onChange={(e) => setOtpInput(e.target.value)} className={inputClass} />
                                 <button type="button" onClick={handleVerifyOtp} className="px-4 py-2.5 rounded-xl bg-secondary text-white text-sm font-semibold">
@@ -1136,7 +1155,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
 
-                      <div className={`bg-dark rounded-2xl p-7 border border-gray-100 shadow-sm ${!otpVerified ? "opacity-50 pointer-events-none" : ""}`}>
+                      <div className={`bg-dark rounded-2xl p-7 border border-gray-100 shadow-sm ${!phoneReady ? "opacity-50 pointer-events-none" : ""}`}>
                         <p className={labelClass}>Delivery</p>
 
                         <div className="mb-4">
