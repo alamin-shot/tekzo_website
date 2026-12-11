@@ -13,6 +13,7 @@ import type { Transition } from "framer-motion";
 import type { LiveProductModalProps, MediaPlayerProps, ReelProductDetailProps, ReelTrackProps } from "@/types/props/home";
 import { itemAt, lengthOf, mapList, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // Returns true if the URL is a playable video file
 function isVideoUrl(url: unknown) {
@@ -58,7 +59,7 @@ function MediaPlayer({
   }
   return (
     <Image
-      src={str(src || "/placeholder.jpg") ?? ""}
+      src={mediaSrc(src || "/placeholder.jpg")}
       alt="product media"
       fill
       sizes="100vw"
@@ -91,7 +92,7 @@ function ProductDetail({ product, onClose, isMobile }: ReelProductDetailProps) {
         <div className="relative w-32 min-w-[40%] lg:w-full aspect-square lg:aspect-video flex items-center justify-center p-4 ">
           <div className="relative w-full h-full transform hover:scale-105 transition-transform duration-500 ease-out">
             <Image
-              src={str(productData?.product_image || "/placeholder.jpg") ?? ""}
+              src={mediaSrc(productData?.product_image || "/placeholder.jpg")}
               alt={str(productData?.product_name || "product") ?? ""}
               fill
               sizes="(max-width: 1024px) 40vw, 500px"
@@ -111,7 +112,7 @@ function ProductDetail({ product, onClose, isMobile }: ReelProductDetailProps) {
               <div className="pb-2 flex justify-start items-center">
                 <div className="relative">
                   <Image
-                    src={str(brand.logo) ?? ""}
+                    src={mediaSrc(brand.logo)}
                     alt={str(brand.name || "Brand") ?? ""}
                     width={128}
                     height={96}

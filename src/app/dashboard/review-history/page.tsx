@@ -8,6 +8,7 @@ import Link from "next/link";
 import type { RatingProps, ReviewRowProps, SkeletonRowProps } from "@/types/props/dashboard";
 import { errMessage, fieldsOf, lengthStrict, mapList, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 function StarRating({ rating }: RatingProps) {
   return (
@@ -40,7 +41,7 @@ function ReviewRow({ review, isLast }: ReviewRowProps) {
       <div className="flex-1 flex flex-col gap-3.5">
         <div className="flex items-center gap-4">
           <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 flex-shrink-0 shadow-sm group-hover:border-emerald-500/30 transition-colors">
-            <Image src={str(product().image) ?? ""} alt={str(product().name) ?? ""} fill className="object-contain p-2 group-hover:scale-105 transition-transform duration-300" sizes="64px" />
+            <Image src={mediaSrc(product().image)} alt={str(product().name) ?? ""} fill className="object-contain p-2 group-hover:scale-105 transition-transform duration-300" sizes="64px" />
           </div>
           <div className="flex flex-col gap-1 min-w-0">
             <span className="text-sm font-bold text-slate-900 dark:text-white leading-snug truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
@@ -75,7 +76,7 @@ function ReviewRow({ review, isLast }: ReviewRowProps) {
           <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Attached Media</p>
           {r.review_image ? (
             <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-sm group/img cursor-pointer">
-              <Image src={str(r.review_image) ?? ""} alt="Attached photo" fill className="object-cover group-hover/img:scale-105 transition-transform" sizes="64px" />
+              <Image src={mediaSrc(r.review_image)} alt="Attached photo" fill className="object-cover group-hover/img:scale-105 transition-transform" sizes="64px" />
             </div>
           ) : (
             <div className="w-16 h-16 rounded-2xl border border-dashed border-slate-200 dark:border-white/10 flex flex-col items-center justify-center bg-slate-50/50 dark:bg-white/[0.01]">

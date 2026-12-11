@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import type { BrandsWithFilterProps } from "@/types/props/brand";
 import { fieldsOf, filterList, lowerOpt, rec, requireString } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => {
   const router = useRouter();
@@ -108,7 +109,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
                 <PreFetchLink href={`/brands/${lowerOpt(brand?.slug)}`} className="relative h-[100px] lg:h-[200px] block w-full rounded-2xl lg:rounded-3xl overflow-hidden" prefetch={false}>
                   {/* Shop Banner */}
                   <Image
-                    src={str(brand.shop_banner || "/all-product-banner.webp") ?? ""}
+                    src={mediaSrc(brand.shop_banner || "/all-product-banner.webp")}
                     alt={str(brand.name) ?? ""}
                     width={800}
                     height={400}
@@ -119,7 +120,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
                   {/* Secondary Logo on Hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
                     <div className="relative w-24 h-12 lg:w-36 lg:h-16">
-                      <Image src={str(brand.secondary_logo || "/all-product-banner.webp") ?? ""} alt={str(brand.name) ?? ""} fill sizes="(max-width: 768px) 96px, 144px" className="object-contain brightness-0 invert" />
+                      <Image src={mediaSrc(brand.secondary_logo || "/all-product-banner.webp")} alt={str(brand.name) ?? ""} fill sizes="(max-width: 768px) 96px, 144px" className="object-contain brightness-0 invert" />
                     </div>
                   </div>
                 </PreFetchLink>
@@ -128,7 +129,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
               {/* Brand Info Below Banner */}
               <div className="flex gap-2 lg:gap-3 mt-1 lg:mt-3 items-center">
                 <div className="w-12 lg:w-18 shrink-0 bg-gray-100 p-2 rounded-lg">
-                  <Image src={str(brand?.primary_logo || "/placeholder-logo.png") ?? ""} alt={str(brand.name) ?? ""} width={72} height={54} className="w-full h-auto object-contain" />
+                  <Image src={mediaSrc(brand?.primary_logo || "/placeholder-logo.png")} alt={str(brand.name) ?? ""} width={72} height={54} className="w-full h-auto object-contain" />
                 </div>
                 <h4 className="text-sm lg:text-lg text-gray-700 line-clamp-2">{nodeOf(brand.name)}</h4>
               </div>
@@ -139,7 +140,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
           {/* Info Banner in the middle - Only show when not searching */}
           {nodeOf(showBanner && (
             <div className="w-full h-30 lg:h-50 xl:h-60 overflow-hidden col-span-2 lg:col-span-3 xl:col-span-4">
-              <Image src={str(seo?.info_banner) ?? ""} alt={str(seo?.title || "Brand Banner") ?? ""} width={1600} height={300} sizes="100vw" className="w-full h-full object-cover rounded-2xl lg:rounded-3xl" />
+              <Image src={mediaSrc(seo?.info_banner)} alt={str(seo?.title || "Brand Banner") ?? ""} width={1600} height={300} sizes="100vw" className="w-full h-full object-cover rounded-2xl lg:rounded-3xl" />
             </div>
           ))}
 
@@ -152,7 +153,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
                 <PreFetchLink href={`/brands/${lowerOpt(brand?.slug)}`} className="relative h-[100px] lg:h-[200px] block w-full rounded-2xl lg:rounded-3xl overflow-hidden" prefetch={false}>
                   {/* Shop Banner */}
                   <Image
-                    src={str(brand.shop_banner || "/all-product-banner.webp") ?? ""}
+                    src={mediaSrc(brand.shop_banner || "/all-product-banner.webp")}
                     alt={str(brand.name) ?? ""}
                     width={800}
                     height={400}
@@ -163,7 +164,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
                   {/* Secondary Logo on Hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
                     <div className="relative w-24 h-12 lg:w-36 lg:h-16">
-                      <Image src={str(brand.secondary_logo || "/all-product-banner.webp") ?? ""} alt={str(brand.name) ?? ""} fill sizes="(max-width: 768px) 96px, 144px" className="object-contain brightness-0 invert" />
+                      <Image src={mediaSrc(brand.secondary_logo || "/all-product-banner.webp")} alt={str(brand.name) ?? ""} fill sizes="(max-width: 768px) 96px, 144px" className="object-contain brightness-0 invert" />
                     </div>
                   </div>
                 </PreFetchLink>
@@ -172,7 +173,7 @@ const BrandsWithFilter = ({ initialBrands, seoData }: BrandsWithFilterProps) => 
               {/* Brand Info Below Banner */}
               <div className="flex gap-2 lg:gap-3 mt-1 lg:mt-3 items-center">
                 <div className="w-12 lg:w-18 shrink-0 bg-gray-100 p-2 rounded-lg">
-                  <Image src={str(brand?.primary_logo || "/placeholder-logo.png") ?? ""} alt={str(brand.name) ?? ""} width={72} height={54} className="w-full h-auto object-contain" />
+                  <Image src={mediaSrc(brand?.primary_logo || "/placeholder-logo.png")} alt={str(brand.name) ?? ""} width={72} height={54} className="w-full h-auto object-contain" />
                 </div>
                 <h4 className="text-sm lg:text-lg text-gray-700 line-clamp-2">{nodeOf(brand.name)}</h4>
               </div>

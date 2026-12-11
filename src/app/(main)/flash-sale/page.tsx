@@ -16,6 +16,7 @@ import type { SearchPageProps } from "@/types/route";
 import { isList, lowerOpt, rec, requireString } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
+import { mediaSrc } from "@/lib/media";
 
 export const revalidate = 3600;
 
@@ -149,7 +150,7 @@ export default async function FlashSalePage({ searchParams }: SearchPageProps) {
                 {/* Logo Icon */}
                 <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 p-2 shrink-0 rounded-full border-3 border-gray-200 flex items-center justify-center overflow-hidden bg-linear-to-br from-gray-50 to-gray-100 shadow-sm">
                   <Image
-                    src={str(seo?.logo || "/sidebar-icons/offers.png") ?? ""}
+                    src={mediaSrc(seo?.logo || "/sidebar-icons/offers.png")}
                     alt={str(seo?.title || "Flash Sale") ?? ""}
                     width={80}
                     height={80}

@@ -13,6 +13,7 @@ import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
+import { mediaSrc } from "@/lib/media";
 
 // Only used by the unused Navbar.tsx (AUDIT_NOTES N14). Converted as-is.
 export default function NavbarAuthSection() {
@@ -43,7 +44,7 @@ export default function NavbarAuthSection() {
         <NavCartBadgeSm isLoggedIn={isLoggedIn} />
         <PreFetchLink href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item">
           {isLoggedIn && profilePicture ? (
-            <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
+            <Image src={mediaSrc(profilePicture)} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
           ) : (
             <BiUser className="nav-icon" />
           )}

@@ -13,6 +13,7 @@ import { keyFrom, nodeOf, str } from "@/lib/render";
 /* ---------- helpers ---------- */
 
 import { formatHtml } from "@/lib/formatHtml";
+import { mediaSrc } from "@/lib/media";
 
 function formatDate(dateStr: unknown): string | null {
   if (!dateStr) return null;
@@ -101,7 +102,7 @@ function Modal({ news: entry, index, onClose, totalCount }: NewsModalProps) {
           {nodeOf(news.image && (
             <div className="relative w-full aspect-video shrink-0">
               <Image
-                src={str(news.image) ?? ""}
+                src={mediaSrc(news.image)}
                 alt={str(news.heading || news.name || "") ?? ""}
                 fill sizes="(max-width: 1023px) 100vw, 50vw"
                 className="object-cover"
@@ -191,7 +192,7 @@ function NewsCard({ news: entry, index, onClick, totalCount }: NewsCardProps) {
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#E4DFD3] border border-[#D9D3C7]/40 rounded-xl lg:rounded-2xl">
         {news.image ? (
           <Image
-            src={str(news.image) ?? ""}
+            src={mediaSrc(news.image)}
             alt={str(news.heading || news.name || "") ?? ""}
             fill sizes="(max-width: 1023px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

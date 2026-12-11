@@ -14,6 +14,7 @@ import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
+import { mediaSrc } from "@/lib/media";
 
 const CACHE_KEY = "cachedNavUser";
 
@@ -83,7 +84,7 @@ export default function NavAuthClient() {
         <NavCartBadgeSm isLoggedIn={isLoggedIn} />
         <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item">
           {isLoggedIn && profilePicture ? (
-            <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
+            <Image src={mediaSrc(profilePicture)} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
           ) : (
             <BiUser className="nav-icon" />
           )}

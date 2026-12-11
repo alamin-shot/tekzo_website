@@ -12,6 +12,7 @@ import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { HomeSectionProps } from "@/types/props/home";
 import { isList, lowerOpt, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   // getSliders()/getFeaturedProducts() fall back to [] when the API is down,
@@ -68,7 +69,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
             className="relative block w-full h-25 xl:h-50 mt-6 md:mt-8 lg:mt-10 mb-6 md:mb-8 lg:mb-10 overflow-hidden rounded-2xl xl:rounded-4xl"
           >
             <Image
-              src={str(banner.image) ?? ""}
+              src={mediaSrc(banner.image)}
               alt={str(banner.banner_feature) || "home page banner"}
               className="object-cover"
               fill

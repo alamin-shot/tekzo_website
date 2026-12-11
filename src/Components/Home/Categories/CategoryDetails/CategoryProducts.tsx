@@ -11,6 +11,7 @@ import { useMemo, useState, useEffect } from "react";
 import type { CategoryProductsProps } from "@/types/props/shop";
 import { fieldsOf, lowerOpt, rec, spreadList } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 
 const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, currentPage, isSearching = false }: CategoryProductsProps) => {
@@ -112,7 +113,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
             {nodeOf(isValidImage(info?.info_banner) && (
               <div className="w-full h-30 lg:h-50 xl:h-60 my-4 lg:my-6 xl:my-8 overflow-hidden">
                 <Image
-                  src={str(info?.info_banner) ?? ""}
+                  src={mediaSrc(info?.info_banner)}
                   alt={`${String(info?.name)} banner`}
                   // Reduce these to reasonable desktop-max sizes
                   width={1600}

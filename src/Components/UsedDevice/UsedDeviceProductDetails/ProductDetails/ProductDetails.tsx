@@ -36,6 +36,7 @@ import type { JsonRecord } from "@/types/json";
 import { fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, lowerOpt, mapList, mapOpt, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
 import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
+import { mediaSrc } from "@/lib/media";
 
 // `v.stock === true || v.stock === 1` / `x.attribute?.id` — throw for a null item, as before.
 const isInStockVariant = (v: unknown): boolean => {
@@ -300,7 +301,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-800">Brand</span>
                   <Link prefetch={false} href="#" className="transition-opacity hover:opacity-80 inline-flex items-center">
                     {rec(pd?.brand)?.primary_logo ? (
-                      <Image src={str(rec(pd?.brand)?.primary_logo) ?? ""} alt="brand icon" width={120} height={40} className="h-6 w-auto object-contain max-w-[80px] lg:max-w-[100px]" />
+                      <Image src={mediaSrc(rec(pd?.brand)?.primary_logo)} alt="brand icon" width={120} height={40} className="h-6 w-auto object-contain max-w-[80px] lg:max-w-[100px]" />
                     ) : (
                       <span className="font-semibold text-slate-800 text-sm">Generic</span>
                     )}

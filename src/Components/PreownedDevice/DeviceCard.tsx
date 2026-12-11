@@ -13,6 +13,7 @@ import type { GuestCartItem } from "@/types/cart";
 import { hasPreOwnedItem, incrementOrAddGuestItem, readGuestCartList, writeGuestCart } from "@/lib/guestCart";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { getAuthUser } from "@/utils/getAuthUser";
+import { mediaSrc } from "@/lib/media";
 
 // only mounts after a user opens it, and swiper only ships to routes that
 // actually render this
@@ -149,7 +150,7 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
           )}
           <Image
             ref={imageRef}
-            src={str(lst?.product_image || "/placeholder.jpg") ?? ""}
+            src={mediaSrc(lst?.product_image || "/placeholder.jpg")}
             alt={str(lst?.product_name || "Product image") ?? ""}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 20vw"

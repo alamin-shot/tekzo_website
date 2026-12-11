@@ -7,6 +7,7 @@ import { Sparkles } from "lucide-react";
 import type { EliteContentProps } from "@/types/props/dashboard";
 import { fieldsOf, findIndexList, findList, itemAt, itemOpt, lengthStrict, localeOpt, mapList, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const TIER_STYLES = [
   {
@@ -188,7 +189,7 @@ export default function EliteContent({ user, tiers }: EliteContentProps) {
                 {nodeOf(t.banner && (
                   <>
                     <Image
-                      src={str(t.banner) ?? ""}
+                      src={mediaSrc(t.banner)}
                       alt={str(t.status_name) ?? ""}
                       fill sizes="(max-width: 1023px) 100vw, 33vw"
                       className="object-cover"
@@ -223,7 +224,7 @@ export default function EliteContent({ user, tiers }: EliteContentProps) {
                 {nodeOf(t.logo && (
                   <div className="relative z-10 mb-2.5">
                     <Image
-                      src={str(t.logo) ?? ""}
+                      src={mediaSrc(t.logo)}
                       alt={str(t.status_name) ?? ""}
                       width={40}
                       height={40}

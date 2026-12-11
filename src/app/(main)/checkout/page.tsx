@@ -23,6 +23,7 @@ import { idKey, inputValue, keyFrom, nodeOf, str } from "@/lib/render";
 import type { CheckoutRecipientProps, CheckoutRecipientState } from "@/types/address";
 import { addressRecipientOf, checkBdPhone } from "@/lib/address";
 import { fieldErrorOf } from "@/lib/http/apiErrorMessage";
+import { mediaSrc } from "@/lib/media";
 
 const inputClass =
   "w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm outline-none focus:border-secondary focus:bg-dark focus:ring-2 focus:ring-secondary focus:ring-opacity-20 transition-all";
@@ -1343,7 +1344,7 @@ export default function CheckoutPage() {
                               {/* Product row */}
                               <div className="flex gap-4 pb-4 border-b border-gray-50 relative">
                                 <Image
-                                  src={str(rec(itemOpt(rec(item.product)?.images, 0))?.image_path || rec(item.product)?.product_image || "/placeholder.jpg") ?? ""}
+                                  src={mediaSrc(rec(itemOpt(rec(item.product)?.images, 0))?.image_path || rec(item.product)?.product_image || "/placeholder.jpg")}
                                   alt="p"
                                   width={55}
                                   height={55}
@@ -1395,7 +1396,7 @@ export default function CheckoutPage() {
                               {/* Gift for this item */}
                               {nodeOf(item.giftId && item.giftProductName && (
                                 <div className="flex gap-4 pb-4 border-b border-gray-50 relative">
-                                  <Image src={str(item.giftProductImage || "/placeholder.jpg") ?? ""} alt="gift" width={55} height={55} className="rounded-lg object-cover border border-gray-50" />
+                                  <Image src={mediaSrc(item.giftProductImage || "/placeholder.jpg")} alt="gift" width={55} height={55} className="rounded-lg object-cover border border-gray-50" />
                                   <div className="flex-1 min-w-0">
                                     <h4 className="text-sm font-semibold text-gray-800 line-clamp-1">{nodeOf(item.giftProductName)}</h4>
                                     <p className="text-[10px] text-white bg-secondary inline-block px-2 py-0.5 rounded-full font-medium uppercase mt-0.5">GIFT</p>

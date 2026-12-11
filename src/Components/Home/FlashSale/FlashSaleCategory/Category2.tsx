@@ -5,6 +5,7 @@ import React from "react";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, mapList } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const Category2 = ({ slidersData }: HomeSectionProps) => {
   const fourCardBannersImage = fieldsOf(slidersData).fourCardBanners;
@@ -15,7 +16,7 @@ const Category2 = ({ slidersData }: HomeSectionProps) => {
         const img = fieldsOf(entry);
         return (
         <Link prefetch={false} key={idKey(entry)} href={str(img.url) || "/"}>
-          <Image src={str(img.image) ?? ""} alt={str(img.banner_feature) ?? ""} width={1000} height={1000} className="my-rounded"></Image>
+          <Image src={mediaSrc(img.image)} alt={str(img.banner_feature) ?? ""} width={1000} height={1000} className="my-rounded"></Image>
         </Link>
         );
       })}

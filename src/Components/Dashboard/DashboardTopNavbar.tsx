@@ -10,6 +10,7 @@ import { ImSpinner2 } from "react-icons/im";
 import type { DashboardUserProps } from "@/types/props/dashboard";
 import { fieldsOf, localeOpt, rec } from "@/lib/json";
 import { initialsOf, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const ROUTE_TITLES: Record<string, string> = {
   "/dashboard": "Manage My Account",
@@ -186,7 +187,7 @@ export default function DashboardTopNavbar({ user }: DashboardUserProps) {
           >
             <div className="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-gradient-to-tr from-dash-accent to-dash-accent-strong flex items-center justify-center text-white text-xs font-bold shadow-xs">
               {rec(profileUser)?.profile_picture ? (
-                <Image src={str(fieldsOf(profileUser).profile_picture) ?? ""} alt={str(rec(profileUser)?.name || "Avatar") ?? ""} width={28} height={28} className="w-full h-full object-cover" />
+                <Image src={mediaSrc(fieldsOf(profileUser).profile_picture)} alt={str(rec(profileUser)?.name || "Avatar") ?? ""} width={28} height={28} className="w-full h-full object-cover" />
               ) : (
                 <span>
                   {rec(profileUser)?.name

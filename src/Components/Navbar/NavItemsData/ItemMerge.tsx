@@ -4,6 +4,7 @@ import React from "react";
 import type { ItemMergeProps } from "@/types/props/layout";
 import { fieldsOf, lowerOpt, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const ItemMerge = ({ item, name }: ItemMergeProps) => {
   const it = rec(item);

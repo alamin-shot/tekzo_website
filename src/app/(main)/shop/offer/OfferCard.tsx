@@ -7,6 +7,7 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 import type { CountdownParts, OfferCardItemProps, OfferCardProps, TimeUnitProps } from "@/types/props/offer";
 import { fieldsOf, mapList, toDateInput } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 function useCountdown(endAt: unknown): CountdownParts {
   // 0 until the first client render, as before (no server/client mismatch)
@@ -56,7 +57,7 @@ function OfferCardItem({ deal }: OfferCardItemProps) {
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col h-full shadow-sm hover:shadow-md transition-shadow duration-200">
       <div className="relative w-full aspect-4/3">
         <Image
-          src={str(banner) ?? ""}
+          src={mediaSrc(banner)}
           alt={str(title) ?? ""}
           fill
           className="object-cover"

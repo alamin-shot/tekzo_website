@@ -21,6 +21,7 @@ import DeviceConditionContent from "@/Components/PreownedDevice/ModalContents/De
 import type { PreOwnedDeviceClientProps } from "@/types/props/product";
 import { fieldsOf, filterList, findList, isList, itemAt, lengthStrict, mapList, rec, requireString, spreadList } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // `value.includes(x)` on an API string or array (String#includes stringifies its argument); anything else throws
 const includesAny = (value: unknown, needle: unknown): boolean => {
@@ -252,7 +253,7 @@ export default function PreOwnedDeviceClient({
                     <div className="lg:col-span-4">
                       <div className="relative bg-white rounded-xl aspect-3/4 lg:aspect-6/7 overflow-hidden group shadow-md border border-gray-200">
                         <Image
-                          src={str(product?.product_image || "/placeholder.jpg") ?? ""}
+                          src={mediaSrc(product?.product_image || "/placeholder.jpg")}
                           alt={str(product?.product_name || "Product") ?? ""}
                           fill
                           sizes="(max-width: 1024px) 100vw, 30vw"

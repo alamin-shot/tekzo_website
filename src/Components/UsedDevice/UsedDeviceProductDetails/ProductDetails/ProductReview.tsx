@@ -16,6 +16,7 @@ import { idKey, nodeOf, str } from "@/lib/render";
 // `new Date(x)` for a raw value; `a - b` on Dates subtracts their times.
 const timeOf = (value: unknown): number => new Date(toDateInput(value)).getTime();
 import { getProductReviews } from "@/lib/api";
+import { mediaSrc } from "@/lib/media";
 
 const StarRating = ({ rating, size = "text-sm" }: StarRatingProps) => (
   <div className={`flex text-primary ${size}`}>
@@ -258,7 +259,7 @@ const ProductReview = ({ slug }: ProductReviewProps) => {
                     <div className="flex items-center gap-4">
                       {customer?.profile_picture ? (
                         <Image
-                          src={str(customer.profile_picture) ?? ""}
+                          src={mediaSrc(customer.profile_picture)}
                           alt={str(customer.name) ?? ""}
                           width={48}
                           height={48}
@@ -317,7 +318,7 @@ const ProductReview = ({ slug }: ProductReviewProps) => {
                           className="w-24 h-24 rounded-2xl border border-gray-100 overflow-hidden"
                         >
                           <Image
-                            src={str(att) ?? ""}
+                            src={mediaSrc(att)}
                             alt="review attachment"
                             width={96}
                             height={96}

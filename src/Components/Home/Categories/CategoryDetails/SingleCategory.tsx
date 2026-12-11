@@ -9,6 +9,7 @@ import { pricesOf, totalOf } from "@/lib/catalogFilters";
 import type { SingleCategoryProps } from "@/types/props/shop";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // Brand and category listing pages. The category / brand tab walls and the
 // separate search + Filter strip were replaced by the centralized
@@ -30,7 +31,7 @@ const SingleCategory = ({ product, fromCategory, pagination, currentPage }: Sing
             <div className="w-17 h-17 lg:w-26 lg:h-26 p-2 shrink-0 rounded-full border-2 lg:border-4 border-gray-200 flex items-center justify-center overflow-hidden bg-gray-50">
               {nodeOf(info?.logo && (
                 <Image
-                  src={str(info.logo) ?? ""}
+                  src={mediaSrc(info.logo)}
                   alt={str(info.name || "Product Logo") ?? ""}
                   width={60}
                   height={60}

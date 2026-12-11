@@ -20,6 +20,7 @@ import clientFetchAPI from "@/utils/clientFetchAPI";
 import { getAuthUser } from "@/utils/getAuthUser";
 import { fireCartAdded } from "@/context/CounterContext";
 import ImageModal from "./ImageModal";
+import { mediaSrc } from "@/lib/media";
 
 export default function DeviceSidebar({
   isOpen,
@@ -260,7 +261,7 @@ export default function DeviceSidebar({
                         }}
                       >
                         <Image
-                          src={str(rec(img)?.image || "/placeholder.jpg") ?? ""}
+                          src={mediaSrc(rec(img)?.image || "/placeholder.jpg")}
                           alt={`Product image ${idx + 1}`}
                           width={300}
                           height={300}
@@ -280,7 +281,7 @@ export default function DeviceSidebar({
                 }}
               >
                 <Image
-                  src={str(lst?.product_image || "/placeholder.jpg") ?? ""}
+                  src={mediaSrc(lst?.product_image || "/placeholder.jpg")}
                   alt={str(lst?.product_name) ?? ""}
                   width={300}
                   height={300}
@@ -484,7 +485,7 @@ export default function DeviceSidebar({
                         }}
                       >
                         <Image
-                          src={str(rec(img)?.image || "/placeholder.jpg") ?? ""}
+                          src={mediaSrc(rec(img)?.image || "/placeholder.jpg")}
                           alt={`Product image ${idx + 1}`}
                           width={250}
                           height={250}
@@ -504,7 +505,7 @@ export default function DeviceSidebar({
                 }}
               >
                 <Image
-                  src={str(lst?.product_image || "/placeholder.jpg") ?? ""}
+                  src={mediaSrc(lst?.product_image || "/placeholder.jpg")}
                   alt={str(lst?.product_name) ?? ""}
                   width={200}
                   height={200}

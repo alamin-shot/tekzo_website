@@ -9,6 +9,7 @@ import type { ChangeEvent } from "react";
 import type { ParamsOnlyProps } from "@/types/route";
 import { errMessage, fieldsOf, isList, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const MISSING_ID_MESSAGE = "Product ID is missing in the route. Please check your URL or navigation.";
 
@@ -166,7 +167,7 @@ export default function ReviewProductPage({ params }: ParamsOnlyProps) {
             <div className="flex items-center gap-4">
               <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-900 flex-shrink-0 shadow-sm">
                 <Image
-                  src={str(p?.image) ?? ""}
+                  src={mediaSrc(p?.image)}
                   alt={str(p?.product_name) ?? ""}
                   fill
                   className="object-contain p-2"

@@ -20,6 +20,7 @@ import { capitalize, formatOutletTime } from "@/lib/outletFormat";
 import type { ParamsOnlyProps } from "@/types/route";
 import { fieldsOf, lengthStrict, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // Without this, Next has no way to know which outlet slugs exist at build
 // time, so the route falls back to fully on-demand rendering even though
@@ -212,7 +213,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
             {nodeOf(mainImage && (
               <div className="relative w-full h-[200px] md:h-[600px] overflow-hidden rounded-3xl lg:rounded-[40px] group bg-gray-200">
                 <Image
-                  src={str(mainImage) ?? ""}
+                  src={mediaSrc(mainImage)}
                   alt={str(outlet.name) ?? ""}
                   fill
                   priority
@@ -232,7 +233,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
                     className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl lg:rounded-[40px] group bg-gray-100 border border-gray-50 shadow-sm"
                   >
                     <Image
-                      src={str(fieldsOf(img).image_url) ?? ""}
+                      src={mediaSrc(fieldsOf(img).image_url)}
                       alt={str(fieldsOf(img).alt_text ?? outlet.name) ?? ""}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

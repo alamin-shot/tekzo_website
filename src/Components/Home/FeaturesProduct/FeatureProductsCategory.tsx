@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, firstOf, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const FeatureProductsCategory = ({ slidersData }: HomeSectionProps) => {
   const threeCardBannersImage = rec(slidersData)?.threeCardBanners || [];
@@ -17,7 +18,7 @@ const FeatureProductsCategory = ({ slidersData }: HomeSectionProps) => {
       {/* Left Large Banner (76% Width) */}
       <PreFetchLink prefetch={false} href={str(first.url) || "/"} className="w-full lg:w-[76%] block">
         <div className="w-full relative aspect-[16/9] lg:aspect-[2/1]">
-          <Image src={str(first.image) ?? ""} alt={str(first.heading) || "Main feature banner"} fill sizes="(max-width: 1023px) 100vw, 76vw" className="my-rounded object-cover" loading="lazy" />
+          <Image src={mediaSrc(first.image)} alt={str(first.heading) || "Main feature banner"} fill sizes="(max-width: 1023px) 100vw, 76vw" className="my-rounded object-cover" loading="lazy" />
         </div>
       </PreFetchLink>
 
@@ -28,7 +29,7 @@ const FeatureProductsCategory = ({ slidersData }: HomeSectionProps) => {
           return (
           <PreFetchLink prefetch={false} key={idKey(entry)} href={str(img.url) || "/"} className="flex-1 self-stretch min-w-0">
             <div className="w-full relative aspect-[4/3]">
-              <Image src={str(img.image) ?? ""} fill sizes="(max-width: 1023px) 50vw, 24vw" className="my-rounded object-cover" alt={str(img.heading) || "Side feature banner"} />
+              <Image src={mediaSrc(img.image)} fill sizes="(max-width: 1023px) 50vw, 24vw" className="my-rounded object-cover" alt={str(img.heading) || "Side feature banner"} />
             </div>
           </PreFetchLink>
           );

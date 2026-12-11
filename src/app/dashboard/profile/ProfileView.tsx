@@ -23,6 +23,7 @@ import { errMessage, fieldsOf, rec, requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import PhoneVerifyInline from "@/Components/Dashboard/Profile/PhoneVerifyInline";
 import ConnectedAccounts from "@/Components/Dashboard/Profile/ConnectedAccounts";
+import { mediaSrc } from "@/lib/media";
 
 function AvatarDisplay({
   sizeClass,
@@ -37,7 +38,7 @@ function AvatarDisplay({
     >
       {profilePicture && !imgError ? (
         <Image
-          src={str(profilePicture) ?? ""}
+          src={mediaSrc(profilePicture)}
           alt="User Avatar"
           width={200}
           height={200}

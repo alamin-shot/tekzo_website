@@ -7,6 +7,7 @@ import Link from "next/link";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { errMessage, fieldsOf, isList, lengthStrict, mapList, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 export default function ToReviews() {
   const [orders, setOrders] = useState<unknown>([]);
@@ -111,7 +112,7 @@ export default function ToReviews() {
                   <div className="flex items-center gap-4 w-full">
                     <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 flex-shrink-0 shadow-sm group-hover:border-emerald-500/30 transition-colors">
                       <Image
-                        src={str(fieldsOf(item).image) ?? ""}
+                        src={mediaSrc(fieldsOf(item).image)}
                         alt={str(fieldsOf(item).product_name) ?? ""}
                         fill
                         className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"

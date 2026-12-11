@@ -11,6 +11,7 @@ import type { MouseEvent as ReactMouseEvent } from "react";
 import type { StickyBottomBarProps } from "@/types/props/product";
 import { addJs, fieldsOf, findList, itemAt, lengthStrict, localeOpt, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // mouse targets are DOM nodes; `contains(null)` is false
 const asNode = (target: EventTarget | null): Node | null => (target instanceof Node ? target : null);
@@ -144,7 +145,7 @@ export default function StickyBottomBar({
             {/* 1st: TEKZO Logo */}
             <PreFetchLink prefetch={false} href="/" aria-label="TEKZO Home" className=" flex items-center shrink-0">
               <Image
-                src={str(setting?.company_logo || "/nav-logo.png") ?? ""}
+                src={mediaSrc(setting?.company_logo || "/nav-logo.png")}
                 alt={str(setting?.company_name || "TEKZO") ?? ""}
                 width={95}
                 height={26}
@@ -221,7 +222,7 @@ export default function StickyBottomBar({
                       >
                         <div className="relative w-6 h-6 rounded bg-slate-100 border border-slate-200 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
                           <Image
-                            src={str(activeGiftProduct?.product_image || "/placeholder.jpg") ?? ""}
+                            src={mediaSrc(activeGiftProduct?.product_image || "/placeholder.jpg")}
                             alt={str(activeGiftProduct?.product_name || "Gift") ?? ""}
                             width={24}
                             height={24}
@@ -238,7 +239,7 @@ export default function StickyBottomBar({
                       <div className="flex items-center gap-2 mt-0.5">
                         <div className="relative w-6 h-6 rounded bg-slate-100 border border-slate-200 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
                           <Image
-                            src={str(activeGiftProduct?.product_image || "/placeholder.jpg") ?? ""}
+                            src={mediaSrc(activeGiftProduct?.product_image || "/placeholder.jpg")}
                             alt={str(activeGiftProduct?.product_name || "Gift") ?? ""}
                             width={24}
                             height={24}
@@ -300,7 +301,7 @@ export default function StickyBottomBar({
                             {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                           </div>
                           <div className="relative w-8 h-8 rounded-md bg-slate-50 border border-slate-200 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
-                            <Image src={str(product?.product_image || "/placeholder.jpg") ?? ""} alt={str(product?.product_name || "Gift") ?? ""} width={32} height={32} className="object-contain w-full h-full" />
+                            <Image src={mediaSrc(product?.product_image || "/placeholder.jpg")} alt={str(product?.product_name || "Gift") ?? ""} width={32} height={32} className="object-contain w-full h-full" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-semibold text-slate-900 truncate leading-tight">{nodeOf(product?.product_name)}</p>
@@ -424,7 +425,7 @@ export default function StickyBottomBar({
             <div className=" flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/60 text-[11px]">
               <PreFetchLink prefetch={false} href="/" aria-label="TEKZO Home" className="hidden">
                 <Image
-                  src={str(setting?.company_logo || "/nav-logo.png") ?? ""}
+                  src={mediaSrc(setting?.company_logo || "/nav-logo.png")}
                   alt={str(setting?.company_name || "TEKZO") ?? ""}
                   width={65}
                   height={18}

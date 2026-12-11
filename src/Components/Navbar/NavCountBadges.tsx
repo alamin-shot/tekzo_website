@@ -9,6 +9,7 @@ import { useCounter } from "@/context/CounterContext";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
+import { mediaSrc } from "@/lib/media";
 
 // Large screen: wishlist + cart + account icons with live badges
 export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {
@@ -19,7 +20,7 @@ export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {
     <div className="flex gap-6">
       <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item" aria-label="User account">
         {isLoggedIn && profilePicture ? (
-          <Image src={str(profilePicture) ?? ""} alt="User profile" width={32} height={32} className="w-8 h-8 rounded-full object-cover" />
+          <Image src={mediaSrc(profilePicture)} alt="User profile" width={32} height={32} className="w-8 h-8 rounded-full object-cover" />
         ) : (
           <BiUser className="nav-icon" />
         )}

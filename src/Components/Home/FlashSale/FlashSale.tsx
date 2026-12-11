@@ -8,6 +8,7 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 import type { HomeSectionProps } from "@/types/props/home";
 import { lengthOf, rec, sliceOf } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // swiper only ships to routes that actually render a slider — see
 // Banner.jsx for why this has to be a dynamic import at the call site
@@ -39,7 +40,7 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
           {/* A lazy <Image> instead of an inline background-image: CSS backgrounds
               are fetched as soon as the element is laid out, so this full-size
               banner competed with the hero (LCP) image on first load. */}
-          {bgImage ? <Image src={str(bgImage) ?? ""} alt="" fill sizes="100vw" className="object-cover object-center -z-10" /> : nodeOf(bgImage)}
+          {bgImage ? <Image src={mediaSrc(bgImage)} alt="" fill sizes="100vw" className="object-cover object-center -z-10" /> : nodeOf(bgImage)}
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row items-center justify-between px-4 md:px-6 py-2 md:py-4  sm:gap-0">
             {/* Left: Flash Sale Title */}

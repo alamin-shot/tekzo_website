@@ -10,6 +10,7 @@ import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { getCategories, getBrands } from "@/lib/api";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
   const [categories, brands] = await Promise.all([getCategories(), getBrands()]);
@@ -91,7 +92,7 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
         />
         <PreFetchLink prefetch={false} href={"/"}>
           <Image
-            src={str(rec(companySetting)?.company_logo) ?? ""}
+            src={mediaSrc(rec(companySetting)?.company_logo)}
             alt="logo"
             width={40}
             height={40}

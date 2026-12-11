@@ -16,6 +16,7 @@ import clientFetchAPI from "@/utils/clientFetchAPI";
 import type { DeleteConfirmModalProps, SellRequestRowProps, SellRequestStatusStyle, SkeletonRowProps, StatusBadgeProps } from "@/types/props/dashboard";
 import { errMessage, fieldsOf, filterList, findList, itemOpt, lengthStrict, mapList, rec, toDateInput } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const STATUS_STYLES = {
   0: { label: "Inactive", className: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400" },
@@ -120,7 +121,7 @@ function RequestRow({ request, isLast, onDeleteClick, deleting }: SellRequestRow
       <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-900 flex-shrink-0 shadow-sm group-hover:border-emerald-500/30 transition-colors">
         {coverImage ? (
           <Image
-            src={str(coverImage) ?? ""}
+            src={mediaSrc(coverImage)}
             alt={str(r.ad_title) ?? ""}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-300"

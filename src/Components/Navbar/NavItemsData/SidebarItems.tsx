@@ -8,6 +8,7 @@ import Items from "../ReuseableDesign/Items";
 import AllPage from "../NavFunction/AllPage";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { Smartphone, BookOpen, HeartPulse, InfoIcon, MailIcon, Store, BadgeDollarSign, Earth, RefreshCw } from "lucide-react";
+import { mediaSrc } from "@/lib/media";
 
 // React key from `item?.id` (no throw for a null item here, as before).
 const keyOf = (item: unknown): string | undefined => {
@@ -73,7 +74,7 @@ const SidebarItems = ({ title, setIsSidebarOpen, categories, brands }: SidebarIt
               <div key={keyOf(item)}>
                 <PreFetchLink prefetch={false} href={`/brands/${lowerOpt(rec(item)?.slug)}` || "/"} onClick={() => setIsSidebarOpen(false)} className="inline-block flex-center ">
                   <div className="w-18 h-18  rounded-2xl flex flex-col items-center justify-center gap-1.5 md:gap-3 group">
-                    <Image src={str(rec(item)?.primary_logo) ?? ""} alt={str(rec(item)?.name) ?? ""} width={120} height={120} className="group-hover:scale-105 transition-transform duration-200" />
+                    <Image src={mediaSrc(rec(item)?.primary_logo)} alt={str(rec(item)?.name) ?? ""} width={120} height={120} className="group-hover:scale-105 transition-transform duration-200" />
                   </div>
                 </PreFetchLink>
               </div>

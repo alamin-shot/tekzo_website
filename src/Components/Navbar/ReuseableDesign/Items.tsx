@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { NavItemTileProps } from "@/types/props/layout";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const Items = ({ image, name, link, setIsHovered, setIsSidebarOpen }: NavItemTileProps) => {
   const handleClose = () => {

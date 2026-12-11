@@ -11,6 +11,7 @@ import { formatHtml } from "@/lib/formatHtml";
 import type { HomePageNewsProps, NewsCardProps, NewsModalProps } from "@/types/props/home";
 import { fieldsOf, lengthOf, mapList, toDateInput } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 function formatDate(dateStr: unknown) {
   if (!dateStr) return null;
@@ -106,7 +107,7 @@ function Modal({ news, onClose }: NewsModalProps) {
           {n.image ? (
             <div className="relative w-full aspect-video shrink-0">
               <Image
-                src={str(n.image) ?? ""}
+                src={mediaSrc(n.image)}
                 alt={str(n.heading || n.name || "") ?? ""}
                 fill sizes="(max-width: 1023px) 100vw, 50vw"
                 className="object-cover"
@@ -190,7 +191,7 @@ function NewsCard({ news, onClick }: NewsCardProps) {
       {/* Image Section */}
       <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
         <Image
-          src={str(n.image) ?? ""}
+          src={mediaSrc(n.image)}
           alt={str(n.heading || n.name || "News thumbnail") ?? ""}
           fill sizes="(max-width: 1023px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

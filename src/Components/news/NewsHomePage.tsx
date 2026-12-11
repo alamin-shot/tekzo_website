@@ -11,6 +11,7 @@ import { formatHtml } from "@/lib/formatHtml";
 import type { NewsHomeCardProps, NewsHomeModalProps, NewsProps } from "@/types/props/content";
 import { fieldsOf, mapList, requireString } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 function Modal({ news: entry, onClose }: NewsHomeModalProps) {
   // `news.x` throws for a null value, as before
@@ -75,7 +76,7 @@ function Modal({ news: entry, onClose }: NewsHomeModalProps) {
           {/* Header Image */}
           <div className="relative w-full aspect-video lg:h-[450px]">
             <Image
-              src={str(news.image) ?? ""}
+              src={mediaSrc(news.image)}
               alt={str(news.heading) ?? ""}
               fill sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover"
@@ -138,7 +139,7 @@ function NewsCard({ news: entry, onClick }: NewsHomeCardProps) {
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
-          src={str(news.image) ?? ""}
+          src={mediaSrc(news.image)}
           alt={str(news.heading) ?? ""}
           fill sizes="(max-width: 1023px) 50vw, 25vw"
           className="object-cover transition-transform duration-700 group-hover:scale-110"

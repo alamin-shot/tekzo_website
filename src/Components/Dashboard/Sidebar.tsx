@@ -38,6 +38,7 @@ import type { DashboardMenuGroup, SidebarProps, SidebarTooltip } from "@/types/p
 import { rec } from "@/lib/json";
 import { initialsOf, nodeOf, str } from "@/lib/render";
 import DashboardLogo from "./DashboardLogo";
+import { mediaSrc } from "@/lib/media";
 
 // ============================================================================
 // DASHBOARD MENU GROUPS
@@ -351,7 +352,7 @@ export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
               className="w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white cursor-pointer hover:scale-105 transition-transform shrink-0"
             >
               {pu?.profile_picture ? (
-                <Image src={str(pu.profile_picture) ?? ""} alt={str(pu?.name || "Avatar") ?? ""} width={40} height={40} className="w-full h-full object-cover" />
+                <Image src={mediaSrc(pu.profile_picture)} alt={str(pu?.name || "Avatar") ?? ""} width={40} height={40} className="w-full h-full object-cover" />
               ) : (
                 <span className="font-semibold text-xs">
                   {pu?.name ? initialsOf(pu.name)
@@ -436,7 +437,7 @@ export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
                   <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white">
                     {pu?.profile_picture ? (
                       <Image
-                        src={str(pu.profile_picture) ?? ""}
+                        src={mediaSrc(pu.profile_picture)}
                         alt={str(pu?.name || "Avatar") ?? ""}
                         width={44}
                         height={44}

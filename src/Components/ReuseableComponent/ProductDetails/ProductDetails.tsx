@@ -36,6 +36,7 @@ import type { CareSelection, PolicyLink, ProductDetailsProps, ProductTopNavProps
 import { addJs, fieldsOf, filterList, findIndexList, findList, isList, itemAt, itemOpt, lengthOpt, lengthStrict, localeOpt, mapList, mapOpt, rec, requireString } from "@/lib/json";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
 import { pushDataLayer } from "@/tracking/dataLayer";
+import { mediaSrc, mediaUrl } from "@/lib/media";
 
 // `v.stock === true || v.stock === 1` — throws for a null variant, as before.
 const isInStockVariant = (v: unknown): boolean => {
@@ -122,7 +123,7 @@ const ProductTopNav = ({ companySetting, policies }: ProductTopNavProps) => {
     <div className="lg:hidden flex items-center justify-between bg-dark rounded-xl px-3 sm:px-3.5 h-11 sm:h-12 border border-gray-200/80 mb-3 shadow-none w-full gap-2 sm:gap-4">
       {/* 1. Logo at top left */}
       <PreFetchLink prefetch={false} href="/" aria-label={`${String(companyName)} Home`} className="flex items-center shrink-0">
-        <Image src={str(logoSrc) ?? ""} alt={str(companyName) ?? ""} width={100} height={24} className="h-5 sm:h-5.5 w-auto max-w-[85px] sm:max-w-[95px] object-contain" priority />
+        <Image src={mediaSrc(logoSrc)} alt={str(companyName) ?? ""} width={100} height={24} className="h-5 sm:h-5.5 w-auto max-w-[85px] sm:max-w-[95px] object-contain" priority />
       </PreFetchLink>
 
       {/* 2. Policies - Desktop only with justify-between */}
@@ -597,7 +598,12 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                 <div className="flex gap-2 items-center">
                   <span className="font-semibold text-[#7B7BFF]">Brand:</span>{" "}
                   <PreFetchLink prefetch={false} href={`/brands/${String(rec(pd?.brand)?.slug)}`} className="inline-block">
-                    <Image src={str(rec(pd?.brand)?.primary_logo) ?? ""} alt="brand icon" width={128} height={96} className="w-12 sm:w-14 2xl:w-15 h-auto" />
+                    {mediaUrl(rec(pd?.brand)?.primary_logo) ? (
+                      <Image src={mediaSrc(rec(pd?.brand)?.primary_logo)} alt={str(rec(pd?.brand)?.name) || "brand icon"} width={128} height={96} className="w-12 sm:w-14 2xl:w-15 h-auto" />
+                    ) : (
+                      // no usable logo from the API: show the brand name instead of a broken image
+                      <span className="font-semibold text-gray-900">{nodeOf(rec(pd?.brand)?.name)}</span>
+                    )}
                   </PreFetchLink>
                 </div>
               </div>
@@ -641,7 +647,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                           {" "}
                           {/* Added w-full here to ensure inner content spreads correctly */}
                           <div className="w-[20%] p-0.5 flex bg-[#D9D9D9] rounded-md">
-                            <Image src={str(rec(rec(item)?.attribute)?.image) ?? ""} alt="variant image" width={150} height={150} className="object-cover" />
+                            <Image src={mediaSrc(rec(rec(item)?.attribute)?.image)} alt="variant image" width={150} height={150} className="object-cover" />
                           </div>
                           <div className="w-[80%] grid grid-cols-2 gap-1 content-center">
                             {mapList(rec(item)?.attribute_values, (i) => (
@@ -906,7 +912,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                       {/* <span className="w-full px-1">{item?.attribute_value}</span> */}
                       <div className="flex gap-1">
                         <div className="w-12 p-0.5 flex justify-center items-center bg-[#D9D9D9] rounded-md">
-                          <Image src={str(rec(rec(item)?.attribute)?.image) ?? ""} alt="variant image" width={150} height={150} className=""></Image>
+                          <Image src={mediaSrc(rec(rec(item)?.attribute)?.image)} alt="variant image" width={150} height={150} className=""></Image>
                         </div>
                         <div className="flex gap-1 flex-wrap ">
                           {mapList(rec(item)?.attribute_values, (i) => (

@@ -10,6 +10,7 @@ import { buildMetadata } from "@/utils/buildMetadata";
 import { capitalize, formatOutletTime } from "@/lib/outletFormat";
 import { fieldsOf, lengthStrict, mapList, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 export async function generateMetadata() {
   const { seoData } = await getOutlets();
@@ -65,7 +66,7 @@ export default async function OutletsPage() {
                 <div className="relative h-72 w-full overflow-hidden rounded-3xl bg-zinc-100 mb-8 shadow-sm">
                   {outlet.image ? (
                     <Image
-                      src={str(outlet.image) ?? ""}
+                      src={mediaSrc(outlet.image)}
                       alt={str(outlet.name) ?? ""}
                       fill
                       className="object-cover transition-transform duration-1000 ease-in-out group-hover:scale-110"

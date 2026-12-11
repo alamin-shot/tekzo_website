@@ -12,6 +12,7 @@ import Pagination from "@/Components/Shop/Pagination";
 import type { RefurbishedFilterOverrides, RefurbishedSlugDetailProps } from "@/types/props/product";
 import { fieldsOf, lengthStrict, lowerOpt, mapList, rec, requireString, spreadList } from "@/lib/json";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // `(p.final_price || p.regular_price || 0)` in price filters / sorting (`>=` / `-` convert as Number() does)
 const priceOf = (p: unknown): number => Number(fieldsOf(p).final_price || fieldsOf(p).regular_price || 0);
@@ -164,7 +165,7 @@ export default function RefurbishedSlugDetail({
         <div className="w-16 h-16 lg:w-20 lg:h-20 p-2 shrink-0 rounded-full border-3 border-gray-200 flex items-center justify-center overflow-hidden bg-linear-to-br from-gray-50 to-gray-100 shadow-sm">
           {logo ? (
             <Image
-              src={str(logo) ?? ""}
+              src={mediaSrc(logo)}
               alt={str(title) ?? ""}
               width={60}
               height={60}

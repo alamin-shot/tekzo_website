@@ -12,6 +12,7 @@ import Image from "next/image";
 import type { ProductReviewProps, StarRatingProps } from "@/types/props/product";
 import { fieldsOf, filterList, firstOf, itemAt, lengthOpt, mapList, rec, spreadList, toDateInput, valuesOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // `new Date(x)` for a raw value; `a - b` on Dates subtracts their times.
 const timeOf = (value: unknown): number => new Date(toDateInput(value)).getTime();
@@ -233,7 +234,7 @@ const ProductReview = ({ initialData }: ProductReviewProps) => {
                     <div className="flex items-center gap-4">
                       {customer?.profile_picture ? (
                         <Image
-                          src={str(customer.profile_picture) ?? ""}
+                          src={mediaSrc(customer.profile_picture)}
                           alt={str(customer.name) ?? ""}
                           width={48}
                           height={48}
@@ -292,7 +293,7 @@ const ProductReview = ({ initialData }: ProductReviewProps) => {
                           className="w-24 h-24 rounded-2xl border border-gray-100 overflow-hidden"
                         >
                           <Image
-                            src={str(att) ?? ""}
+                            src={mediaSrc(att)}
                             alt="review attachment"
                             width={96}
                             height={96}

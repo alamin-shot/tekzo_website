@@ -9,6 +9,7 @@ import dynamic from "next/dynamic";
 import type { CardProps } from "@/types/props/catalog";
 import { lengthOf, requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 // framer-motion + the modal UI only ship once the user actually opens it,
 // instead of bloating every listing page's initial JS bundle.
@@ -75,7 +76,7 @@ const Card = ({
       >
         <div className="flex justify-center items-center  ">
           <Image
-            src={str(image) ?? ""}
+            src={mediaSrc(image)}
             alt={str(name) ?? ""}
             className="w-[60%] h-auto"
             width={4000}

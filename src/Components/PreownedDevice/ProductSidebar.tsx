@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { getAuthUser } from "@/utils/getAuthUser";
 import { fireCartAdded } from "@/context/CounterContext";
+import { mediaSrc } from "@/lib/media";
 
 // Icons
 const IconSearch = () => (
@@ -143,7 +144,7 @@ export default function ProductSidebar({ products }: ProductSidebarProps) {
             Pre-Owned
           </span>
           <Image
-            src={str(product?.product_image || "/placeholder.jpg") ?? ""}
+            src={mediaSrc(product?.product_image || "/placeholder.jpg")}
             alt={str(product?.product_name || "Product") ?? ""}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

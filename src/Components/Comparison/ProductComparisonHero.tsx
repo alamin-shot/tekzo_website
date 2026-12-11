@@ -13,6 +13,7 @@ import CompareResult from "@/Components/Compare/CompareResult";
 import type { ProductComparisonHeroProps } from "@/types/props/checkout";
 import { errMessage, isList, lengthStrict, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const ProductComparisonHero = ({ seoData }: ProductComparisonHeroProps) => {
   const [selectedProducts, setSelectedProducts] = useState<unknown[]>([null, null]);
@@ -206,7 +207,7 @@ const ProductComparisonHero = ({ seoData }: ProductComparisonHeroProps) => {
                       {/* Image Box */}
                       <div className="h-16 w-16 bg-white rounded-2xl border border-gray-100 overflow-hidden relative shadow-sm">
                         <Image
-                          src={str(rec(product)?.product_image || "/placeholder.jpg") ?? ""}
+                          src={mediaSrc(rec(product)?.product_image || "/placeholder.jpg")}
                           alt="product"
                           fill
                           sizes="(max-width: 768px) 50vw, 25vw"

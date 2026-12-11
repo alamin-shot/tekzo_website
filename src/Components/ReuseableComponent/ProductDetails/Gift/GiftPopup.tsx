@@ -7,6 +7,7 @@ import ProductSelectorPopup from "./ProductSelectorPopup";
 import type { GiftPopupProps } from "@/types/props/product";
 import { firstOf, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 export default function GiftPopup({ productDetails, onSelectGift }: GiftPopupProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -63,7 +64,7 @@ export default function GiftPopup({ productDetails, onSelectGift }: GiftPopupPro
           {/* Main Product Image */}
           <div className="relative w-8 h-8 lg:w-10 lg:h-10 2xl:w-12 2xl:h-12 shrink-0 flex items-center justify-center">
             <Image
-              src={str(activeGiftProduct?.product_image || "/placeholder.jpg") ?? ""}
+              src={mediaSrc(activeGiftProduct?.product_image || "/placeholder.jpg")}
               alt={str(activeGiftProduct?.product_name || "Gift Product") ?? ""}
               width={120}
               height={120}

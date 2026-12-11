@@ -12,6 +12,7 @@ import { useCompareActions } from "@/context/CompareContext";
 import { localeOpt, rec, requireString } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import PreFetchLink from "./CustomUIComponent/PreFetchLink";
+import { mediaSrc } from "@/lib/media";
 
 // framer-motion + the modal UI only ship once the user actually opens it,
 // instead of bloating every listing page's initial JS bundle.
@@ -195,7 +196,7 @@ const CardMain = ({
           <PreFetchLink prefetch={false} href={productHref} className={`relative w-full flex items-center justify-center ${from === "preOwned" ? "" : "p-4 pb-9 lg:p-6 lg:pb-14"}`}>
             <Image
               ref={imageRef}
-              src={str(image) ?? ""}
+              src={mediaSrc(image)}
               alt={str(name) ?? ""}
               width={800}
               height={600}

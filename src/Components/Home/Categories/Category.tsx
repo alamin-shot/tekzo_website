@@ -9,6 +9,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import type { HomeItemProps, CategorySliderProps } from "@/types/props/home";
 import { isList, lowerOpt, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const CategoryCard = ({ item }: HomeItemProps) => {
   const i = rec(item);
@@ -17,7 +18,7 @@ const CategoryCard = ({ item }: HomeItemProps) => {
     {/* White box with a subtle border; on hover only the border darkens and the name turns teal */}
     <div className="w-full aspect-square bg-white border border-gray-200/80 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 shadow-xs group-hover:border-gray-300 transition-colors duration-200">
       <Image
-        src={str(i?.logo || i?.image || i?.primary_logo || "/placeholder.jpg") ?? ""}
+        src={mediaSrc(i?.logo || i?.image || i?.primary_logo || "/placeholder.jpg")}
         alt={`${i?.name} category`}
         width={140}
         height={140}

@@ -8,6 +8,30 @@ const SECRET = process.env.REVALIDATION_SECRET;
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const INTERNAL_API_TOKEN = process.env.INTERNAL_API_TOKEN;
 
+// Catalog data is denormalized: every product payload embeds its brand
+// (logo, banners) and category, and every listing embeds product images and
+// prices. So a change to a brand, category or product is visible on pages
+// cached under other tags. These are all the fetch tags that hold catalog
+// data; brand / category / product changes clear all of them, so no page
+// keeps an old image or price (pages refetch on their next visit).
+const CATALOG_TAGS = [
+  "products", // every product detail page (getProduct)
+  "brands",
+  "categories",
+  "shops",
+  "featured-products",
+  "new-arrival-products",
+  "offers",
+  "refurbisheds",
+  "refurbished-brands",
+  "used-devices",
+];
+
+function revalidateCatalog(): void {
+  for (const tag of CATALOG_TAGS) revalidateTag(tag, "max");
+  revalidatePath("/");
+}
+
 async function flushApiResponseCache() {
   if (!INTERNAL_API_TOKEN) return;
 
@@ -39,29 +63,28 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     switch (type) {
       // ---------- Slug-based ----------
       case "brand":
-        revalidateTag("brands", "max");
+        // brand logo / banners are embedded in every product of the brand
+        revalidateCatalog();
         if (slug) revalidateTag(`brand-${slug}`, "max");
         revalidatePath("/brands");
-        revalidatePath("/");
         if (slug) revalidatePath(`/brands/${slug}`);
         break;
 
       case "category":
-        revalidateTag("categories", "max");
+        // category name / breadcrumbs are embedded in its products
+        revalidateCatalog();
         if (slug) revalidateTag(`category-${slug}`, "max");
         revalidatePath("/categories");
-        revalidatePath("/");
         if (slug) revalidatePath(`/categories/${slug}`);
         break;
 
       case "product":
+        // product images / price appear in every listing that shows the product
+        revalidateCatalog();
         if (slug) {
           revalidateTag(`product-${slug}`, "max");
           revalidatePath(`/product/${slug}`);
         }
-        revalidateTag("products", "max");
-        revalidateTag("new-arrival-products", "max");
-        revalidateTag("refurbisheds", "max");
         break;
 
         case "review":

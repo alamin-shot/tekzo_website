@@ -6,6 +6,7 @@ import { SwiperSlide } from "swiper/react";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf } from "@/lib/json";
 import { str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const Category1 = ({ slidersData }: HomeSectionProps) => {
   // `slidersData.x` / `card.url`: a missing value threw before; fieldsOf keeps that.
@@ -24,7 +25,7 @@ const Category1 = ({ slidersData }: HomeSectionProps) => {
           <SwiperSlide key={index} className="!h-auto flex">
             <Link prefetch={false} href={str(card.url) ?? ""} className="relative w-full h-full flex flex-col">
               <div className="relative w-full h-full grow">
-                <Image src={str(card.image) ?? ""} alt={str(card.heading) ?? ""} className="w-full h-full object-cover rounded-2xl md:rounded-[40px]" width={4000} height={3000} />
+                <Image src={mediaSrc(card.image)} alt={str(card.heading) ?? ""} className="w-full h-full object-cover rounded-2xl md:rounded-[40px]" width={4000} height={3000} />
               </div>
             </Link>
           </SwiperSlide>

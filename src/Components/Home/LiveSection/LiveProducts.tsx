@@ -6,6 +6,7 @@ import LiveProductModal from "./LiveProductModal";
 import type { LiveProductsProps, ReelCardItem, ReelCardProps } from "@/types/props/home";
 import { fieldsOf, localeOpt, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 function isVideoUrl(url: unknown) {
   if (!url) return false;
@@ -58,7 +59,7 @@ function ProductCard({ product, onClick }: ReelCardProps) {
           </video>
         ) : (
           <Image
-            src={str(product.videoLink || product.image || "/placeholder.jpg") ?? ""}
+            src={mediaSrc(product.videoLink || product.image || "/placeholder.jpg")}
             alt={str(product.name) ?? ""}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
@@ -83,7 +84,7 @@ function ProductCard({ product, onClick }: ReelCardProps) {
           <div className="absolute inset-0 px-3 md:px-4">
             <div className="absolute top-2 lg:top-2.5 2xl:top-4 left-[34px] lg:left-[36px] 2xl:left-13  w-8 h-8 lg:w-9 lg:h-9 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ">
               <Image
-                src={str(product.image) ?? ""}
+                src={mediaSrc(product.image)}
                 alt={str(product.name) ?? ""}
                 width={48}
                 height={48}

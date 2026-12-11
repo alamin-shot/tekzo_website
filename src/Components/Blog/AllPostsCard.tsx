@@ -6,6 +6,7 @@ import type { AllPostsCardProps } from "@/types/props/content";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import { formatPostDate } from "@/lib/formatPostDate";
+import { mediaSrc } from "@/lib/media";
 
 export default function AllPostsCard({ post }: AllPostsCardProps) {
   if (!post) return null;
@@ -18,7 +19,7 @@ export default function AllPostsCard({ post }: AllPostsCardProps) {
     <article className="group flex flex-col sm:flex-row gap-5 rounded-2xl lg:rounded-3xl bg-dark border border-stone-200/80 p-4 sm:p-5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
       <div className="relative aspect-[16/10] sm:aspect-square w-full sm:w-44 lg:w-48 shrink-0 overflow-hidden rounded-xl bg-stone-100">
         <Image
-          src={str(p?.image || "/blog.jpeg") ?? ""}
+          src={mediaSrc(p?.image || "/blog.jpeg")}
           alt={str(p?.title || "Blog Post") ?? ""}
           fill
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

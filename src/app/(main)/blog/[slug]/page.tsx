@@ -15,6 +15,7 @@ import type { TagPost } from "@/types/content";
 import { fieldsOf, filterList, lengthOpt, mapList, rec, requireString } from "@/lib/json";
 import { idKey, keyFrom, nodeOf, str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
+import { mediaSrc } from "@/lib/media";
 
 // User model has no avatar field yet — first + last letter of the name
 // stands in until one exists.
@@ -141,7 +142,7 @@ export default async function BlogDetailsPage({ params }: ParamsOnlyProps) {
             {nodeOf(author?.name && (
               <div className="flex items-center gap-2">
                 {author.avatar ? (
-                  <Image src={str(author.avatar) ?? ""} alt={str(author.name) ?? ""} width={32} height={32} className="h-8 w-8 rounded-full object-cover border border-stone-200" />
+                  <Image src={mediaSrc(author.avatar)} alt={str(author.name) ?? ""} width={32} height={32} className="h-8 w-8 rounded-full object-cover border border-stone-200" />
                 ) : (
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white shadow-xs">{getInitials(author.name)}</div>
                 )}
@@ -158,7 +159,7 @@ export default async function BlogDetailsPage({ params }: ParamsOnlyProps) {
         {/* Featured Main Image */}
         <div className="mx-auto max-w-6xl mb-12">
           <div className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-2xl sm:rounded-3xl border border-stone-200/80 shadow-lg">
-            <Image src={str(post.banner || post.thumbnail || "/blog.jpeg") ?? ""} alt={str(post.title) ?? ""} fill className="object-cover" priority fetchPriority="high" sizes="(max-width: 1280px) 100vw, 1280px" />
+            <Image src={mediaSrc(post.banner || post.thumbnail || "/blog.jpeg")} alt={str(post.title) ?? ""} fill className="object-cover" priority fetchPriority="high" sizes="(max-width: 1280px) 100vw, 1280px" />
           </div>
         </div>
 

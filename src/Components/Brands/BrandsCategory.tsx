@@ -3,6 +3,7 @@ import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { getAllBrands } from "@/lib/api";
 import { fieldsOf, isList, lengthOf, lowerOpt, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 async function getBrandsData() {
   try {
@@ -56,7 +57,7 @@ const BrandList = async () => {
             >
               {/* Shop Banner */}
               <Image
-                src={str(brand.shop_banner || "/all-product-banner.webp") ?? ""}
+                src={mediaSrc(brand.shop_banner || "/all-product-banner.webp")}
                 alt={str(brand.name) ?? ""}
                 width={8000}
                 height={5000}
@@ -67,7 +68,7 @@ const BrandList = async () => {
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
                 <div className="relative w-24 h-12 lg:w-36 lg:h-16">
                   <Image
-                    src={str(brand.secondary_logo || "/all-product-banner.webp") ?? ""}
+                    src={mediaSrc(brand.secondary_logo || "/all-product-banner.webp")}
                     alt={str(brand.name) ?? ""}
                     fill
                     sizes="(max-width: 768px) 96px, 144px"
@@ -82,7 +83,7 @@ const BrandList = async () => {
           <div className="flex gap-2 lg:gap-3 mt-1 lg:mt-3 items-center">
             <div className="w-12 lg:w-18 shrink-0 bg-gray-100 p-2 rounded-lg">
               <Image
-                src={str(brand?.primary_logo || "/all-product-banner.webp") ?? ""}
+                src={mediaSrc(brand?.primary_logo || "/all-product-banner.webp")}
                 alt={str(brand.name) ?? ""}
                 width={72}
                 height={54}
@@ -99,7 +100,7 @@ const BrandList = async () => {
       {nodeOf(seo?.info_banner && (
         <div className="w-full h-30 lg:h-50 xl:h-60  overflow-hidden col-span-2 lg:col-span-3 xl:col-span-4">
           <Image
-            src={str(seo.info_banner) ?? ""}
+            src={mediaSrc(seo.info_banner)}
             alt={str(seo?.title || "Brand Banner") ?? ""}
             width={4000}
             height={3000}
@@ -120,7 +121,7 @@ const BrandList = async () => {
             >
               {/* Shop Banner */}
               <Image
-                src={str(brand.shop_banner || "/all-product-banner.webp") ?? ""}
+                src={mediaSrc(brand.shop_banner || "/all-product-banner.webp")}
                 alt={str(brand.name) ?? ""}
                 width={8000}
                 height={5000}
@@ -131,7 +132,7 @@ const BrandList = async () => {
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
                 <div className="relative w-24 h-12 lg:w-36 lg:h-16">
                   <Image
-                    src={str(brand.secondary_logo || "/all-product-banner.webp") ?? ""}
+                    src={mediaSrc(brand.secondary_logo || "/all-product-banner.webp")}
                     alt={str(brand.name) ?? ""}
                     fill
                     sizes="(max-width: 768px) 96px, 144px"
@@ -146,7 +147,7 @@ const BrandList = async () => {
           <div className="flex gap-2 lg:gap-3 mt-1 lg:mt-3 items-center">
             <div className="w-12 lg:w-18 shrink-0 bg-gray-100 p-2 rounded-lg">
               <Image
-                src={str(brand?.primary_logo || "/all-product-banner.webp") ?? ""}
+                src={mediaSrc(brand?.primary_logo || "/all-product-banner.webp")}
                 alt={str(brand.name) ?? ""}
                 width={72}
                 height={54}

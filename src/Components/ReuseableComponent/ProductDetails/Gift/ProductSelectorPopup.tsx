@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 import type { ProductSelectorPopupProps } from "@/types/props/product";
 import { fieldsOf, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 export default function ProductSelectorPopup({
   isOpen,
@@ -50,7 +51,7 @@ export default function ProductSelectorPopup({
               {/* Product Tiny Row Thumbnail Image */}
               <div className="relative w-8 h-8 shrink-0 bg-gray-50 rounded-md p-0.5 flex items-center justify-center">
                 <Image
-                  src={str(product?.product_image || "/placeholder.jpg") ?? ""}
+                  src={mediaSrc(product?.product_image || "/placeholder.jpg")}
                   alt={str(product?.product_name || "Gift Product") ?? ""}
                   width={50}
                   height={50}

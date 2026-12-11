@@ -15,6 +15,7 @@ import type { DashboardMobileDrawerProps } from "@/types/props/dashboard";
 import { rec } from "@/lib/json";
 import { initialsOf, nodeOf, str } from "@/lib/render";
 import DashboardLogo from "./DashboardLogo";
+import { mediaSrc } from "@/lib/media";
 
 export default function DashboardMobileDrawer({
   isOpen,
@@ -159,7 +160,7 @@ export default function DashboardMobileDrawer({
                   <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-black/5 dark:border-white/10 shadow-xs flex items-center justify-center bg-gradient-to-tr from-dash-accent to-dash-accent-strong text-white">
                     {pu?.profile_picture ? (
                       <Image
-                        src={str(pu.profile_picture) ?? ""}
+                        src={mediaSrc(pu.profile_picture)}
                         alt={str(pu?.name || "Avatar") ?? ""}
                         width={48}
                         height={48}

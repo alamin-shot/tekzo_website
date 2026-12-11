@@ -5,6 +5,7 @@ import { getCategoryProducts } from "@/lib/api";
 import type { CategoryListProps } from "@/types/props/category";
 import { fieldsOf, filterList, isList, lengthOf, lowerOpt, mapList, rec, requireString, sliceOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 async function getCatProducts() {
   const result = await getCategoryProducts();
@@ -146,7 +147,7 @@ const CategoryList = async ({ categoryFilter = "", searchQuery = "" }: CategoryL
       {nodeOf(seo?.info_banner && (
         <div className="w-full h-30 lg:h-50 xl:h-60 my-4 lg:my-6 xl:my-8 overflow-hidden">
           <Image
-            src={str(seo.info_banner) ?? ""}
+            src={mediaSrc(seo.info_banner)}
             alt={str(seo?.title || "Brand Banner") ?? ""}
             width={4000}
             height={3000}

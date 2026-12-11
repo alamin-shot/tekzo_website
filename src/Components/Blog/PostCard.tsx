@@ -6,6 +6,7 @@ import type { PostCardProps } from "@/types/props/content";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import { formatPostDate } from "@/lib/formatPostDate";
+import { mediaSrc } from "@/lib/media";
 
 export default function PostCard({ post, variant = "grid" }: PostCardProps) {
   if (!post) return null;
@@ -21,7 +22,7 @@ export default function PostCard({ post, variant = "grid" }: PostCardProps) {
           {/* Image Container */}
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden rounded-2xl lg:rounded-3xl shadow-sm border border-stone-200/60 lg:order-2">
             <Image
-              src={str(p?.image || "/blog.jpeg") ?? ""}
+              src={mediaSrc(p?.image || "/blog.jpeg")}
               alt={str(p?.title || "Featured Blog") ?? ""}
               fill
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -90,7 +91,7 @@ export default function PostCard({ post, variant = "grid" }: PostCardProps) {
       <article className="group flex items-start gap-4 py-3 first:pt-0 last:pb-0 hover:bg-stone-200/40 rounded-xl p-2 transition-colors duration-200 cursor-pointer">
         <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border border-stone-200/60 shadow-xs">
           <Image
-            src={str(p?.image || "/blog.jpeg") ?? ""}
+            src={mediaSrc(p?.image || "/blog.jpeg")}
             alt={str(p?.title || "Blog Post") ?? ""}
             fill
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
@@ -120,7 +121,7 @@ export default function PostCard({ post, variant = "grid" }: PostCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-2xl lg:rounded-3xl bg-dark border border-stone-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer h-full">
       <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
         <Image
-          src={str(p?.image || "/blog.jpeg") ?? ""}
+          src={mediaSrc(p?.image || "/blog.jpeg")}
           alt={str(p?.title || "Blog Post") ?? ""}
           fill
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

@@ -5,6 +5,7 @@ import type { SectionHeadingProps } from "@/types/props/catalog";
 import { requireString } from "@/lib/json";
 import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
 import { nodeOf, str } from "@/lib/render";
+import { mediaSrc } from "@/lib/media";
 
 const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
   // `banner.includes(…)` on a truthy non-string threw before; kept.
@@ -22,7 +23,7 @@ const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
     >
       <div className="flex gap-3 lg:gap-5 items-center">
         <Image
-          src={str(logo) ?? ""}
+          src={mediaSrc(logo)}
           alt={str(title ?? "Heading logo") ?? ""}
           height={300}
           width={300}
