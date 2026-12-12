@@ -1,6 +1,7 @@
 // app/brands/page.jsx
 
 import type { Metadata } from "next";
+import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import BrandsWithFilter from "@/Components/Brands/BrandsWithFilter";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
@@ -63,6 +64,7 @@ const BrandsCategory = async () => {
 
   return (
     <div>
+      <Banner image={rec(seo)?.banner || "/all-product-banner.webp"} title={rec(seo)?.title || "Brands"} h1={undefined} hideImageOnMobile={undefined} />
       <main className="">
         <Breadcrumbs />
 

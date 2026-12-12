@@ -8,13 +8,7 @@ import LazySwiper from "./LazySwiper";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
 
-const DEFAULT_BREAKPOINTS: SliderProps["breakpoints"] = {
-  640: { slidesPerView: 2, spaceBetween: 20 },
-  768: { slidesPerView: 4, spaceBetween: 25 },
-  1024: { slidesPerView: 4, spaceBetween: 30 },
-};
-
-export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPOINTS }: SliderProps) {
+export default function SwiperSlider22({ children }: SliderProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
@@ -48,7 +42,20 @@ export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPO
           onInit={() => setIsLoaded(true)}
           className="mySwiper22 relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
           slidesPerView={2}
-          breakpoints={breakpoints}
+          breakpoints={{
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+            768: {
+              slidesPerView: 4,
+              spaceBetween: 25,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 30,
+            },
+          }}
         >
           {children}
         </LazySwiper>

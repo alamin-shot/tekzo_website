@@ -5,11 +5,10 @@
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev",
     "build": "node node_modules/next/dist/bin/next build",
-    "start": "node .next/standalone/server.js",
+    "start": "node node_modules/next/dist/bin/next start",
     "lint": "node node_modules/eslint/bin/eslint.js",
     "tailwind:init": "npx tailwindcss init",
-    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
-    "postbuild": "node scripts/prepare-standalone.mjs"
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
