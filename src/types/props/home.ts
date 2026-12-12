@@ -8,6 +8,8 @@ import type { HomeCustomerQuote } from "@/types/content";
 /** Swiper wrapper components that only take slides as children. */
 export type SliderProps = {
   children?: ReactNode;
+  /** Overrides the slider's default slidesPerView breakpoints. */
+  breakpoints?: SwiperProps["breakpoints"];
 };
 
 /** LazySwiper: every <Swiper> prop, plus the IntersectionObserver margin. */
