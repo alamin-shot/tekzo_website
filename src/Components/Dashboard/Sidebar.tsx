@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -255,6 +255,44 @@ export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
 
   const cleanPath = pathname?.split("?")[0]?.replace(/\/$/, "") || "/dashboard";
 
+  // Sliding highlight behind the active menu item (style only): measure the
+  // active link inside the nav and clip the pill to it; CSS animates clip-path.
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const place = () => {
+      const active = nav.querySelector<HTMLElement>('.dash-nav-item[data-active="true"]');
+      if (!active) {
+        pill.classList.remove("is-ready");
+        return;
+      }
+      const n = nav.getBoundingClientRect();
+      const a = active.getBoundingClientRect();
+      const top = a.top - n.top;
+      const left = a.left - n.left;
+      pill.style.clipPath = `inset(${top}px ${n.width - left - a.width}px ${n.height - top - a.height}px ${left}px round 12px)`;
+      // first placement appears without sliding in from the top
+      if (!pill.classList.contains("is-ready")) {
+        pill.style.transition = "none";
+        void pill.offsetWidth;
+        pill.style.transition = "";
+        pill.classList.add("is-ready");
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(nav);
+    // the groups slide in on first load; measure again once they settle
+    nav.addEventListener("animationend", place);
+    return () => {
+      ro.disconnect();
+      nav.removeEventListener("animationend", place);
+    };
+  }, [cleanPath]);
+
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
@@ -473,9 +511,10 @@ export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
             {/* =============================================================== */}
             {/* INSET GROUPED CARDS (Account, Orders, Reviews, Selling)          */}
             {/* =============================================================== */}
-            <nav className="space-y-3.5">
+            <nav ref={navRef} className="relative space-y-3.5">
+              <span ref={pillRef} aria-hidden className="dash-nav-pill" />
               {DASHBOARD_MENU_GROUPS.map((group, groupIdx) => (
-                <div key={groupIdx}>
+                <div key={groupIdx} className="dash-nav-group">
                   {/* iOS Section Title */}
                   <span className={`text-[10px] font-semibold uppercase tracking-[0.06em] px-2 block mb-1 leading-none ${isLight ? "text-slate-400" : "text-slate-500"}`}>{group.title}</span>
 
@@ -497,7 +536,8 @@ export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
                             onClick={() => {
                               if (onClose) onClose();
                             }}
-                            className={`flex items-center justify-between min-h-[40px] px-3 py-2 transition-colors cursor-pointer group ${
+                            data-active={isActive}
+                            className={`dash-nav-item flex items-center justify-between min-h-[40px] px-3 py-2 transition-colors cursor-pointer group ${
                               isActive
                                 ? isLight
                                   ? "bg-dash-accent/8 text-dash-accent-strong"

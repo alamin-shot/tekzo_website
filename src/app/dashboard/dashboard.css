@@ -30,3 +30,104 @@
 .dashboard-root.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* =====================================================================
+   Motion layer (reference: Ardena). Styles and animation only; no layout.
+   ===================================================================== */
+.dashboard-root {
+  --dash-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Page enter: content rises and fades in, children staggered.
+   fill-mode "backwards" leaves no transform behind once finished, so
+   fixed/sticky children (modals, drawers) are never trapped in a transformed box. */
+@keyframes dash-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.dash-page > *,
+.dash-page > :only-child > * {
+  animation: dash-rise 0.6s var(--dash-ease) backwards;
+}
+.dash-page > :only-child { animation: none; }
+.dash-page > :nth-child(2), .dash-page > :only-child > :nth-child(2) { animation-delay: 0.06s; }
+.dash-page > :nth-child(3), .dash-page > :only-child > :nth-child(3) { animation-delay: 0.12s; }
+.dash-page > :nth-child(4), .dash-page > :only-child > :nth-child(4) { animation-delay: 0.18s; }
+.dash-page > :nth-child(5), .dash-page > :only-child > :nth-child(5) { animation-delay: 0.24s; }
+.dash-page > :nth-child(n + 6), .dash-page > :only-child > :nth-child(n + 6) { animation-delay: 0.3s; }
+
+/* Cards: glass rim highlight + soft lift on hover (box-shadow only, no new positioning) */
+.dashboard-root main :is(.rounded-3xl, .rounded-2xl, .rounded-\[22px\], .rounded-\[20px\]).border:is(.bg-white, [class*="bg-[#0f182c]"]) {
+  transition: transform 0.35s var(--dash-ease), box-shadow 0.35s var(--dash-ease), border-color 0.35s var(--dash-ease);
+}
+.dashboard-root main :is(.rounded-3xl, .rounded-2xl, .rounded-\[22px\], .rounded-\[20px\]).border:is(.bg-white, [class*="bg-[#0f182c]"]):not(.animate-pulse):hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--dash-accent) 35%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px color-mix(in srgb, var(--dash-accent) 10%, transparent),
+    0 22px 44px -26px color-mix(in srgb, var(--dash-accent) 55%, rgba(15, 23, 42, 0.5));
+}
+.dashboard-root.dark main :is(.rounded-3xl, .rounded-2xl, .rounded-\[22px\], .rounded-\[20px\]).border[class*="bg-[#0f182c]"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px color-mix(in srgb, var(--dash-accent) 20%, transparent),
+    0 24px 48px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* Icon tiles inside cards pop slightly on card hover */
+.dashboard-root main .group:hover [class*="rounded-"][class*="shadow"] > svg,
+.dashboard-root main a:hover > svg.lucide-arrow-up-right,
+.dashboard-root main a:hover > svg.lucide-arrow-right {
+  transition: transform 0.3s var(--dash-ease);
+}
+.dashboard-root main a:hover > svg.lucide-arrow-up-right { transform: translate(2px, -2px); }
+.dashboard-root main a:hover > svg.lucide-arrow-right { transform: translateX(3px); }
+
+/* Sidebar sliding pill */
+.dash-nav-pill {
+  position: absolute;
+  inset: 0;
+  /* the nav uses space-y, which would add a margin here and shrink the box */
+  margin: 0 !important;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%), linear-gradient(135deg, var(--dash-accent), var(--dash-accent-strong));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 22px -12px var(--dash-accent);
+  transition: clip-path 0.55s var(--dash-ease), opacity 0.3s ease;
+}
+.dash-nav-pill.is-ready { opacity: 1; }
+.dash-nav-item { position: relative; z-index: 2; }
+/* Only once the pill sits under the active item; until then the item keeps its own tint */
+:has(> .dash-nav-pill.is-ready) .dash-nav-item[data-active="true"] { background: transparent !important; }
+:has(> .dash-nav-pill.is-ready) .dash-nav-item[data-active="true"] :is(span, svg.lucide-chevron-right) { color: #fff !important; transition: color 0.3s ease 0.15s; }
+:has(> .dash-nav-pill.is-ready) .dash-nav-item[data-active="true"] > div > div:first-child { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+
+/* Sidebar items: gentle nudge on hover */
+.dash-nav-item > div { transition: transform 0.3s var(--dash-ease); }
+.dash-nav-item:hover > div { transform: translateX(2px); }
+
+/* Sidebar enter: groups slide in once, staggered */
+@keyframes dash-side-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.dash-nav-group { animation: dash-side-in 0.55s var(--dash-ease) backwards; }
+.dash-nav-group:nth-child(2) { animation-delay: 0.07s; }
+.dash-nav-group:nth-child(3) { animation-delay: 0.14s; }
+.dash-nav-group:nth-child(4) { animation-delay: 0.21s; }
+.dash-nav-group:nth-child(n + 5) { animation-delay: 0.28s; }
+
+/* Status dots / "live" badges breathe */
+@keyframes dash-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.dashboard-root .animate-dash-breathe { animation: dash-breathe 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-page > *, .dash-page > :only-child > *, .dash-nav-group, .animate-dash-breathe { animation: none !important; }
+  .dash-nav-pill { transition: opacity 0.2s ease; }
+  .dashboard-root main *:hover { transform: none !important; }
+}

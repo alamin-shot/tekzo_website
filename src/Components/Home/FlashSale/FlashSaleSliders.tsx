@@ -1,7 +1,5 @@
 "use client";
 
-import SwiperSlider2 from "@/Components/ReuseableComponent/Swiper/SwiperSlider4";
-import Card from "../../ReuseableComponent/Card";
 import { SwiperSlide } from "swiper/react";
 import SwiperSlider22 from "@/Components/ReuseableComponent/Swiper/SwiperSlider22";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
@@ -9,21 +7,24 @@ import type { HomeSectionProps } from "@/types/props/home";
 import { lengthOf, lowerOpt, mapList, rec } from "@/lib/json";
 import { idKey } from "@/lib/render";
 
+// The hero card takes the left column from lg up, so three cards fit beside it.
+const BREAKPOINTS = {
+  640: { slidesPerView: 2, spaceBetween: 16 },
+  768: { slidesPerView: 3, spaceBetween: 18 },
+  1280: { slidesPerView: 3, spaceBetween: 20 },
+};
+
 const FlashSaleSliders = ({ products }: HomeSectionProps) => {
   if (!products || lengthOf(products) === 0) {
-    return (
-      <p className="text-center text-gray-500 py-8">
-        No flash sale products available.
-      </p>
-    );
+    return <p className="text-center text-gray-500 py-8">No flash sale products available.</p>;
   }
 
+  // Same product card as the rest of the site (CardMain), same props as before.
   return (
-    <div className="">
-      <SwiperSlider22>
-        {mapList(products, (entry) => {
-          const product = rec(entry);
-          return (
+    <SwiperSlider22 breakpoints={BREAKPOINTS}>
+      {mapList(products, (entry) => {
+        const product = rec(entry);
+        return (
           <SwiperSlide key={idKey(entry)}>
             <CardMain
               name={product?.product_name}
@@ -34,7 +35,6 @@ const FlashSaleSliders = ({ products }: HomeSectionProps) => {
               currentPrice={product?.final_price}
               originalPrice={product?.regular_price}
               discountPercentage={product?.discount_label}
-              discountAmount={product?.discount_amount}
               rating={product?.rating}
               image={product?.product_image}
               link={product?.slug}
@@ -43,10 +43,9 @@ const FlashSaleSliders = ({ products }: HomeSectionProps) => {
               from="flashSale"
             />
           </SwiperSlide>
-          );
-        })}
-      </SwiperSlider22>
-    </div>
+        );
+      })}
+    </SwiperSlider22>
   );
 };
 
