@@ -19,7 +19,8 @@ const About = () => {
     { title: "Track My Order", link: "/order-tracking" },
     { title: "FAQs", link: "/faq" },
     { title: "Compare", link: "/compare" },
-    { title: "Affiliate Programme", link: "/affiliate-program" },
+    // Hidden until the portal uses the real affiliate API (it still shows demo data).
+    // { title: "Affiliate Programme", link: "/affiliate-program" },
     // { title: "Investor", link: "/" },
   ];
   return (
