@@ -19,7 +19,7 @@ const About = () => {
     { title: "Track My Order", link: "/order-tracking" },
     { title: "FAQs", link: "/faq" },
     { title: "Compare", link: "/compare" },
-    // { title: "Affiliate Program", link: "/" },
+    { title: "Affiliate Programme", link: "/affiliate-program" },
     // { title: "Investor", link: "/" },
   ];
   return (
