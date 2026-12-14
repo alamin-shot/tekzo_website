@@ -17,12 +17,12 @@ export default function TotalSpentCard({ spend }: OverviewSpendCardProps) {
       </p>
 
       <div
-        className="bg-hatch relative mt-5 h-7 rounded-full bg-dash-pill-bg text-dash-text-primary/15"
+        className="ov-track-x bg-hatch relative mt-5 h-7 rounded-full bg-dash-pill-bg text-dash-text-primary/15"
         role="img"
         aria-label={`${pct} of spending was online`}
       >
         {/* width is data-driven, hence the one style prop */}
-        <div className="relative h-full rounded-full bg-dash-accent" style={{ width: pct }}>
+        <div className="ov-fill-x relative h-full rounded-full bg-dash-accent" style={{ width: pct }}>
           <span className="bg-dots absolute -right-1 top-1/2 h-9 w-2.5 -translate-y-1/2 rounded-full border border-dash-border bg-dash-card text-dash-text-primary/30" />
         </div>
       </div>

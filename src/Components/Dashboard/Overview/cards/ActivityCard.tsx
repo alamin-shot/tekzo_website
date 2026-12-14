@@ -22,7 +22,7 @@ export default function ActivityCard({ activity }: ActivityCardProps) {
         <ul className="space-y-2">
           {rows.map(({ label, value, Icon, cls }) => (
             <li key={label} className="flex items-center gap-2 rounded-full border border-dash-border bg-dash-bg-subtle py-1 pl-1 pr-3">
-              <span className={`grid size-7 place-items-center rounded-full ${cls}`}>
+              <span className={`grid size-7 place-items-center rounded-full ${cls} ${label === "In cart" ? "ov-cart" : label === "Wishlist" ? "ov-heart" : ""}`}>
                 <Icon className="size-3.5" strokeWidth={2} aria-hidden />
               </span>
               <span className="text-sm font-semibold">{value}</span>

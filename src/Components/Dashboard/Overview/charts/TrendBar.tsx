@@ -24,7 +24,7 @@ export default function TrendBar({ bar, max, symbol }: TrendBarProps) {
   return (
     <li className="group relative flex flex-1 flex-col items-center">
       {/* heights are data-driven, so style props are used only for them */}
-      <div className="relative flex w-full flex-col justify-end gap-1" style={{ height: BAR_MAX_H + 28 }}>
+      <div className="ov-wave relative flex w-full flex-col justify-end gap-1" style={{ height: BAR_MAX_H + 28 }}>
         {!empty ? (
           <div
             className={`absolute inset-x-0 z-10 flex flex-col items-center transition-opacity ${hot ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
@@ -37,7 +37,7 @@ export default function TrendBar({ bar, max, symbol }: TrendBarProps) {
             <span className="h-2.5 w-px bg-dash-text-secondary" />
           </div>
         ) : null}
-        {empty ? <div className="bg-hatch rounded-full bg-dash-pill-bg text-dash-text-primary/15" style={{ height: STUB }} /> : null}
+        {empty ? <div className="ov-wave-ghost bg-hatch rounded-full bg-dash-pill-bg text-dash-text-primary/15" style={{ height: STUB }} /> : null}
         {online > 0 ? (
           <div
             className="bg-hatch ov-animate-grow-up rounded-[12px] bg-dash-pill-bg text-dash-text-primary/15"

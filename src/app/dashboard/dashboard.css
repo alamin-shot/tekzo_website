@@ -131,3 +131,250 @@
   .dash-nav-pill { transition: opacity 0.2s ease; }
   .dashboard-root main *:hover { transform: none !important; }
 }
+
+/* ── Customer Hub: running multicolor borders (NotchedCard → .ov-flow) ── */
+@property --ov-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.ov-flow {
+  position: relative;
+  isolation: isolate;
+}
+/* the ring: a rotating conic gradient cut down to a 2px border */
+.ov-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  /* one soft brand-green light gliding around a quiet border */
+  background: conic-gradient(
+    from var(--ov-angle),
+    rgba(2, 169, 142, 0) 0deg,
+    rgba(2, 169, 142, 0) 150deg,
+    rgba(16, 185, 129, 0.12) 210deg,
+    rgba(20, 184, 166, 0.35) 265deg,
+    rgba(2, 169, 142, 0.7) 315deg,
+    rgba(45, 212, 191, 0.95) 345deg,
+    rgba(2, 169, 142, 0.4) 356deg,
+    rgba(2, 169, 142, 0) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.9;
+  animation: ov-spin 9s linear infinite;
+}
+/* soft light sweep passing across the card */
+.ov-flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  animation: ov-sweep 10s ease-in-out infinite;
+}
+.dashboard-root.dark .ov-flow::after { opacity: 0.15; }
+
+/* stagger so the cards don't run in lockstep */
+:nth-child(2) > .ov-flow, :nth-child(2).ov-flow { --ov-delay: -2.2s; }
+:nth-child(3) > .ov-flow, :nth-child(3).ov-flow { --ov-delay: -4.5s; }
+:nth-child(4) > .ov-flow, :nth-child(4).ov-flow { --ov-delay: -6.7s; }
+.ov-flow::before { animation-delay: var(--ov-delay, 0s); }
+.ov-flow::after { animation-delay: calc(var(--ov-delay, 0s) * 1.3); }
+
+/* hover: faster, brighter */
+.ov-hover-card:hover > .ov-flow::before,
+.ov-flow:hover::before {
+  opacity: 1;
+  animation-duration: 5s;
+}
+
+@keyframes ov-spin { to { --ov-angle: 360deg; } }
+@keyframes ov-sweep {
+  0% { background-position: 120% 0; }
+  60%, 100% { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-flow::before, .ov-flow::after { animation: none; }
+}
+
+/* ── Customer Hub: card micro-animations ── */
+/* Total Spent bar: green light flowing through the track + the fill re-growing */
+.ov-track-x::after, .ov-track-y::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(2,169,142,.10) 30%, rgba(2,169,142,.45) 50%, rgba(2,169,142,.10) 70%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: ov-flow-x 3.2s cubic-bezier(.45,0,.25,1) infinite;
+}
+.ov-track-y::after {
+  background: linear-gradient(0deg, transparent 0%, rgba(2,169,142,.10) 30%, rgba(2,169,142,.45) 50%, rgba(2,169,142,.10) 70%, transparent 100%);
+  background-size: 100% 50%;
+  animation-name: ov-flow-y;
+}
+.ov-fill-x { transform-origin: left center; animation: ov-grow-x 4s var(--dash-ease, ease) infinite; }
+.ov-fill-y { transform-origin: bottom center; animation: ov-grow-y 4s var(--dash-ease, ease) infinite; }
+@keyframes ov-flow-x { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+@keyframes ov-flow-y { from { background-position: 0 200%; } to { background-position: 0 -100%; } }
+@keyframes ov-grow-x { 0% { transform: scaleX(0); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+@keyframes ov-grow-y { 0% { transform: scaleY(0); } 45%, 100% { transform: scaleY(1); } }
+
+/* My Activity: cart dashes off with speed lines and returns */
+.ov-cart { position: relative; overflow: hidden; }
+.ov-cart svg { animation: ov-cart-run 3.6s ease-in-out infinite; }
+.ov-cart::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 9px;
+  height: 7px;
+  transform: translateY(-50%);
+  background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.5px no-repeat,
+              linear-gradient(currentColor, currentColor) 3px 50% / 70% 1.5px no-repeat,
+              linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  border-radius: 1px;
+  opacity: 0;
+  animation: ov-cart-lines 3.6s ease-in-out infinite;
+}
+@keyframes ov-cart-run {
+  0%, 20% { transform: translateX(0); opacity: 1; }
+  28% { transform: translateX(-2px); }
+  45% { transform: translateX(16px); opacity: 0; }
+  46% { transform: translateX(-16px); opacity: 0; }
+  62%, 100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes ov-cart-lines {
+  0%, 28% { opacity: 0; transform: translate(0, -50%) scaleX(.4); }
+  36% { opacity: .7; transform: translate(-1px, -50%) scaleX(1); }
+  46%, 100% { opacity: 0; transform: translate(6px, -50%) scaleX(.3); }
+}
+/* My Activity: wishlist heart glows like a heartbeat */
+.ov-heart { animation: ov-heart-glow 2.4s ease-in-out infinite; }
+.ov-heart svg { animation: ov-heart-beat 2.4s ease-in-out infinite; }
+@keyframes ov-heart-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+  20% { box-shadow: 0 0 0 4px rgba(244,63,94,.18), 0 0 14px 2px rgba(244,63,94,.45); }
+  50% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+}
+@keyframes ov-heart-beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.22); fill: rgba(244,63,94,.35); }
+  24% { transform: scale(.95); }
+  36% { transform: scale(1.12); fill: rgba(244,63,94,.35); }
+  50% { transform: scale(1); fill: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-track-x::after, .ov-track-y::after, .ov-fill-x, .ov-fill-y,
+  .ov-cart svg, .ov-cart::before, .ov-heart, .ov-heart svg { animation: none; }
+}
+
+/* ── Spending Overview: a soft light passes across the months ── */
+/* real bars keep their grow-in, then a gentle sheen glides up through them */
+.ov-wave > :not(.ov-wave-ghost):not(.absolute) {
+  position: relative;
+  overflow: hidden;
+}
+.ov-wave > :not(.ov-wave-ghost):not(.absolute)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  background-size: 100% 60%;
+  background-repeat: no-repeat;
+  background-position: 0 260%;
+  animation: ov-bar-sheen 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--ov-wd, 0s) + 4.8s);
+}
+.dashboard-root.dark .ov-wave > :not(.ov-wave-ghost):not(.absolute)::after {
+  background-image: linear-gradient(0deg, transparent 0%, rgba(45, 212, 191, 0.35) 50%, transparent 100%);
+}
+@keyframes ov-bar-sheen {
+  0% { background-position: 0 260%; }
+  40%, 100% { background-position: 0 -160%; }
+}
+/* empty months: the stubs softly light up in brand green, one after another */
+.ov-wave-ghost {
+  animation: ov-ghost-glow 4.8s ease-in-out infinite;
+  animation-delay: var(--ov-wd, 0s);
+}
+@keyframes ov-ghost-glow {
+  0%, 30%, 100% { background-color: var(--dash-pill-bg); box-shadow: none; }
+  15% { background-color: rgba(2, 169, 142, 0.22); box-shadow: 0 0 10px rgba(2, 169, 142, 0.25); }
+}
+li:nth-child(1) > .ov-wave { --ov-wd: -4.8s; }
+li:nth-child(2) > .ov-wave { --ov-wd: -4.56s; }
+li:nth-child(3) > .ov-wave { --ov-wd: -4.32s; }
+li:nth-child(4) > .ov-wave { --ov-wd: -4.08s; }
+li:nth-child(5) > .ov-wave { --ov-wd: -3.84s; }
+li:nth-child(6) > .ov-wave { --ov-wd: -3.6s; }
+li:nth-child(7) > .ov-wave { --ov-wd: -3.36s; }
+li:nth-child(8) > .ov-wave { --ov-wd: -3.12s; }
+li:nth-child(9) > .ov-wave { --ov-wd: -2.88s; }
+li:nth-child(10) > .ov-wave { --ov-wd: -2.64s; }
+li:nth-child(11) > .ov-wave { --ov-wd: -2.4s; }
+li:nth-child(12) > .ov-wave { --ov-wd: -2.16s; }
+@media (prefers-reduced-motion: reduce) {
+  .ov-wave > *, .ov-wave > *::after, .ov-wave-ghost { animation: none; }
+}
+
+/* ── Live Tracking empty state: the box grows, opens, sparkles rise, closes ── */
+.ov-box { overflow: visible; }
+.ov-box-body, .ov-flap, .ov-box-sparks { transform-box: view-box; }
+.ov-box > g, .ov-box > path { animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+.ov-box { animation: ov-box-grow 4s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 50% 90%; }
+.ov-flap-l { transform-origin: 30px 52px; animation-name: ov-flap-l; }
+.ov-flap-r { transform-origin: 90px 52px; animation-name: ov-flap-r; }
+.ov-box-shadow { transform-origin: 60px 100px; transform-box: view-box; animation: ov-box-shadow 4s cubic-bezier(.22,1,.36,1) infinite; }
+.ov-spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ov-spark 4s ease-out infinite; }
+.ov-spark.s2 { animation-delay: .12s; }
+.ov-spark.s3 { animation-delay: .24s; }
+.ov-spark.s4 { animation-delay: .06s; }
+@keyframes ov-box-grow {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.18) translateY(-3px); }
+  70% { transform: scale(1.18) translateY(-3px); }
+}
+@keyframes ov-box-shadow {
+  0%, 100% { transform: scale(1); opacity: .15; }
+  18%, 70% { transform: scale(1.25); opacity: .22; }
+}
+@keyframes ov-flap-l {
+  0%, 14% { transform: rotate(0deg); }
+  32%, 66% { transform: rotate(-125deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes ov-flap-r {
+  0%, 14% { transform: rotate(0deg); }
+  32%, 66% { transform: rotate(125deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes ov-spark {
+  0%, 28% { opacity: 0; transform: translateY(14px) scale(.4); }
+  40% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+  62% { opacity: 0; transform: translateY(-30px) scale(.6); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-box, .ov-box > *, .ov-spark, .ov-box-shadow { animation: none; }
+}

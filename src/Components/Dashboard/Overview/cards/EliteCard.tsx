@@ -50,9 +50,9 @@ export default function EliteCard({ elite }: EliteCardProps) {
         aria-label={`${elite.percent}% of the way to ${elite.nextTier ?? "the top tier"}`}
       >
         <span className="text-[10px] font-semibold text-dash-text-secondary">{elite.nextPoint !== null ? points(elite.nextPoint) : "Max"}</span>
-        <div className="bg-hatch relative flex h-[118px] w-12 flex-col justify-end overflow-hidden rounded-full bg-dash-pill-bg text-dash-text-primary/15">
+        <div className="ov-track-y bg-hatch relative flex h-[118px] w-12 flex-col justify-end overflow-hidden rounded-full bg-dash-pill-bg text-dash-text-primary/15">
           <div
-            className="bg-dots w-full rounded-full bg-dash-accent text-slate-900/30 ring-1 ring-inset ring-dash-accent-strong"
+            className="ov-fill-y bg-dots w-full rounded-full bg-dash-accent text-slate-900/30 ring-1 ring-inset ring-dash-accent-strong"
             style={{ height: `${Math.max(elite.percent, 16)}%` }}
           />
           <span className="absolute inset-x-0 top-3 text-center text-[10px] font-semibold text-dash-text-primary">

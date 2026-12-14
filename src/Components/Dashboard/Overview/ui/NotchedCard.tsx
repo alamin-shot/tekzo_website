@@ -15,7 +15,7 @@ const TONES: Record<NotchedCardTone, string> = {
 export default function NotchedCard({ children, actions, tone = "default", className = "" }: NotchedCardProps) {
   return (
     <div className={`relative h-full ${actions ? "ov-hover-card" : ""}`}>
-      <section className={`h-full rounded-[28px] p-5 transition-colors duration-200 ${TONES[tone]} ${actions ? "notch-1" : ""} ${className}`}>
+      <section className={`ov-flow h-full rounded-[28px] p-5 transition-colors duration-200 ${TONES[tone]} ${actions ? "notch-1" : ""} ${className}`}>
         {children}
       </section>
       {actions ? <div className="ov-card-actions absolute right-0 top-0 z-10 flex">{actions}</div> : null}
