@@ -6,10 +6,19 @@ import type { MouseEvent } from "react";
 import { X } from "lucide-react";
 import Image from "next/image";
 import type { WelcomePopupState } from "@/types/ui";
-import fetchPublicAPI from "@/utils/fetchPublicAPI";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
+
+// The popup is optional: if the API is down or unreachable it simply stays off,
+// so fetch it quietly instead of through fetchPublicAPI (which logs every failure).
+const fetchPopupQuietly = async (): Promise<unknown> => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/popup-dialogs`, {
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+};
 
 export default function WelcomePopup() {
   const LAST_PATHNAME_KEY = "lastPathname";
@@ -46,7 +55,7 @@ export default function WelcomePopup() {
     }
 
     // Fetch popup details from backend API
-    fetchPublicAPI("/popup-dialogs")
+    fetchPopupQuietly()
       .then((res) => {
         if (!isMounted) return;
 
