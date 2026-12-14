@@ -73,6 +73,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
               alt={str(banner.banner_feature) || "home page banner"}
               className="object-cover"
               fill
+              quality={90}
               sizes="100vw"
               loading="lazy"
             />

@@ -115,6 +115,11 @@ const nextConfig = {
     // near-100% CPU is a classic cryptominer signature. See
     // docs/diagnosis/99-traffic-spike.md. WebP-only also cuts encode CPU.
     formats: ["image/webp"],
+    // Only 90 is allowed, so every <Image> (including ones without a quality
+    // prop, which default to 75) is coerced to 90. The uploads are already
+    // WebP-compressed by the backend; re-encoding them at 75 a second time
+    // caused the visible blockiness on banners and product photos.
+    qualities: [90],
     // SVGs are never passed through the optimizer (explicit; this is also the
     // default). An SVG-path RCE (GHSA-2464-fhr4-w9xw) affected next <=16.4.0.
     dangerouslyAllowSVG: false,

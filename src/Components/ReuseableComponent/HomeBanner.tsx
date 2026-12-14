@@ -55,9 +55,10 @@ const HomeBanner = ({ slidersData }: HomeBannerProps) => {
                   src={str(h?.image) || "/placeholder.jpg"}
                   alt={str(h?.heading) || "banner image"}
                   className="w-full h-full object-cover rounded-2xl lg:rounded-[40px]"
-                  height={450}
-                  width={1200}
-                  sizes="(max-width: 768px) 100vw, 1200px"
+                  height={1050}
+                  width={2800}
+                  sizes="100vw"
+                  quality={90}
                   priority={index === 0}
                   fetchPriority={index === 0 ? "high" : "auto"}
                 />

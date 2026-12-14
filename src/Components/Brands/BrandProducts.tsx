@@ -45,6 +45,7 @@ const BrandProducts = ({ products }: BrandProductsProps) => {
           className="w-full h-25 xl:h-50 object-cover rounded-2xl xl:rounded-4xl"
           width={1200}
           height={3000}
+          quality={90}
           sizes="100vw"
           priority
           fetchPriority="high"

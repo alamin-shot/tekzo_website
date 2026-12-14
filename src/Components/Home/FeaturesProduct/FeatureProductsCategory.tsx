@@ -18,7 +18,8 @@ const FeatureProductsCategory = ({ slidersData }: HomeSectionProps) => {
       {/* Left Large Banner (76% Width) */}
       <PreFetchLink prefetch={false} href={str(first.url) || "/"} className="w-full lg:w-[76%] block">
         <div className="w-full relative aspect-[16/9] lg:aspect-[2/1]">
-          <Image src={mediaSrc(first.image)} alt={str(first.heading) || "Main feature banner"} fill sizes="(max-width: 1023px) 100vw, 76vw" className="my-rounded object-cover" loading="lazy" />
+          <Image src={mediaSrc(first.image)} alt={str(first.heading) || "Main feature banner"} fill quality={90}
+ sizes="(max-width: 1023px) 100vw, 76vw" className="my-rounded object-cover" loading="lazy" />
         </div>
       </PreFetchLink>
 

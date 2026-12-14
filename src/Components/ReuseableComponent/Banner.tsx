@@ -32,6 +32,7 @@ const Banner = ({ image, title, hideImageOnMobile = false, h1 }: BannerProps) =>
             className="w-full h-full object-cover rounded-2xl lg:rounded-[40px] "
             height={300}
             width={1600}
+            quality={90}
             sizes="100vw"
             priority
             fetchPriority="high"

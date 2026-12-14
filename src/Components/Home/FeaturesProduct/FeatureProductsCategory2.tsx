@@ -50,6 +50,7 @@ const FeatureProductsCategory2 = ({ brands }: HomeSectionProps) => {
                     alt={str(brand.name) ?? ""}
                     height={200}
                     width={800}
+                    quality={90}
                     sizes="100vw"
                     className="w-full h-full object-cover brightness-50 duration-400"
                   />

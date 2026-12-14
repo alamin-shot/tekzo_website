@@ -122,6 +122,7 @@ const CategoryProducts = ({ product, fromCategory, onFiltersChange, pagination, 
                   priority
                   fetchPriority="high"
                   // Add sizes to help Next.js serve smaller versions to mobile
+                  quality={90}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 1600px"
                 />
               </div>
