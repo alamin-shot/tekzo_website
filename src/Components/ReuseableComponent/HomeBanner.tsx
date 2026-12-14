@@ -38,12 +38,12 @@ const HomeBanner = ({ slidersData }: HomeBannerProps) => {
             <PreFetchLink
               prefetch={false}
               href={str(h?.url) ?? ""}
-              className="block w-full h-[150px] md:h-[300px] xl:h-[520px] rounded-2xl lg:rounded-[40px] overflow-hidden [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
+              className="block w-full rounded-2xl lg:rounded-[40px] overflow-hidden [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
             >
               {isVideo(h?.image) ? (
                 <video
                   src={str(h?.image)}
-                  className="w-full h-full object-cover rounded-2xl lg:rounded-[40px]"
+                  className="block w-full h-auto rounded-2xl lg:rounded-[40px]"
                   autoPlay
                   muted
                   loop
@@ -54,9 +54,12 @@ const HomeBanner = ({ slidersData }: HomeBannerProps) => {
                 <Image
                   src={str(h?.image) || "/placeholder.jpg"}
                   alt={str(h?.heading) || "banner image"}
-                  className="w-full h-full object-cover rounded-2xl lg:rounded-[40px]"
-                  height={1050}
-                  width={2800}
+                  // Height follows the picture, so text near the edges is
+                  // never cropped. 1920x450 (the size banners are made in)
+                  // only reserves the space until the file loads.
+                  className="block w-full h-auto rounded-2xl lg:rounded-[40px]"
+                  height={450}
+                  width={1920}
                   sizes="100vw"
                   quality={90}
                   priority={index === 0}
