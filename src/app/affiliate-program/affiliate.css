@@ -1,0 +1,107 @@
+/* Affiliate portal: same motion language as the Customer Hub (dashboard.css).
+   Pure CSS, scoped to .aff-page — no layout or logic changes. */
+
+/* Page enter: top-level blocks rise in, staggered */
+.aff-page > * > * { animation: dash-rise 0.6s var(--dash-ease) backwards; }
+.aff-page > * > :nth-child(2) { animation-delay: 0.06s; }
+.aff-page > * > :nth-child(3) { animation-delay: 0.12s; }
+.aff-page > * > :nth-child(4) { animation-delay: 0.18s; }
+.aff-page > * > :nth-child(n + 5) { animation-delay: 0.24s; }
+
+/* Cards: the running brand-green border + soft light sweep (same as .ov-flow) */
+.aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border {
+  position: relative;
+  isolation: isolate;
+  transition: box-shadow 0.35s var(--dash-ease), transform 0.35s var(--dash-ease);
+}
+.aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--ov-angle),
+    rgba(2, 169, 142, 0) 0deg,
+    rgba(2, 169, 142, 0) 150deg,
+    rgba(16, 185, 129, 0.12) 210deg,
+    rgba(20, 184, 166, 0.35) 265deg,
+    rgba(2, 169, 142, 0.7) 315deg,
+    rgba(45, 212, 191, 0.95) 345deg,
+    rgba(2, 169, 142, 0.4) 356deg,
+    rgba(2, 169, 142, 0) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.85;
+  animation: ov-spin 9s linear infinite;
+  animation-delay: var(--ov-delay, 0s);
+}
+.aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.3) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: ov-sweep 10s ease-in-out infinite;
+  animation-delay: calc(var(--ov-delay, 0s) * 1.3);
+}
+.dashboard-root.dark .aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border::after { opacity: 0.12; }
+
+/* stagger so cards don't run in lockstep */
+.aff-page :nth-child(2) > .rounded-3xl.border, .aff-page .rounded-3xl.border:nth-child(2) { --ov-delay: -2.2s; }
+.aff-page :nth-child(3) > .rounded-3xl.border, .aff-page .rounded-3xl.border:nth-child(3) { --ov-delay: -4.5s; }
+.aff-page :nth-child(4) > .rounded-3xl.border, .aff-page .rounded-3xl.border:nth-child(4) { --ov-delay: -6.7s; }
+
+/* hover: lift, faster and brighter ring */
+.aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -18px rgba(2, 169, 142, 0.45);
+}
+.aff-page :is(.rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]).border:hover::before { opacity: 1; animation-duration: 5s; }
+
+/* Icon tiles breathe gently, like the hub's heart glow */
+.aff-page .ios-squircle { animation: aff-tile-glow 3s ease-in-out infinite; }
+@keyframes aff-tile-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12) drop-shadow(0 0 8px rgba(2, 169, 142, 0.35)); }
+}
+
+/* Table rows: soft hover glide */
+.aff-page tbody tr { transition: background-color 0.25s ease, transform 0.25s var(--dash-ease); }
+.aff-page tbody tr:hover { transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aff-page *, .aff-page *::before, .aff-page *::after { animation: none !important; }
+  .aff-page *:hover { transform: none !important; }
+}
+
+/* ── Sidebar: same motion as the Customer Hub nav ── */
+.aff-nav-group { animation: dash-side-in 0.55s var(--dash-ease) backwards; }
+.aff-nav-group:nth-child(2) { animation-delay: 0.07s; }
+.aff-nav-group:nth-child(3) { animation-delay: 0.14s; }
+.aff-nav-group:nth-child(n + 4) { animation-delay: 0.21s; }
+
+.aff-nav-item > div:not(.absolute) { transition: transform 0.3s var(--dash-ease); }
+.aff-nav-item:hover > div:not(.absolute) { transform: translateX(2px); }
+
+/* active item: the sliding pill (dash-nav-pill) carries the highlight;
+   the icon glows while it rests there */
+.aff-nav-item[data-active="true"] { border-color: transparent !important; box-shadow: none !important; }
+:has(> .dash-nav-pill.is-ready) .aff-nav-item[data-active="true"] > .absolute { opacity: 0; }
+:has(> .dash-nav-pill.is-ready) .aff-nav-item[data-active="true"] span.rounded-full { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+.aff-nav-item[data-active="true"] .rounded-\[8px\] { animation: aff-tile-glow 2.4s ease-in-out infinite; }
+/* the pill itself: a soft light running across it */
+
+/* header logo + avatar shimmer */
+aside:has(.aff-nav-item) .rounded-\[10px\].bg-gradient-to-tr { animation: aff-tile-glow 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aff-nav-group, .aff-nav-item *, aside:has(.aff-nav-item) * { animation: none !important; }
+}
