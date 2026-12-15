@@ -102,6 +102,11 @@ export default function DeviceSidebar({
         variantId: item0.id,
         quantity,
         pre_owned_id: item0.id,
+        // same display fields DeviceCard saves, so cart previews can show the device
+        productName: item0.product_name || "",
+        productImage: item0.product_image || "",
+        variantPrice: item0.final_price ?? item0.regular_price ?? 0,
+        regularPrice: item0.regular_price ?? item0.final_price ?? 0,
       }));
     writeGuestCart(cart);
   };

@@ -67,3 +67,15 @@ export type GuestCartItem = {
 
 /** Which existing entry a new item updates (checked against the raw stored entry). */
 export type GuestCartMatch = (entry: unknown) => boolean;
+
+/** One row of the floating mini-cart preview (FloatingCart). */
+export type CartPreviewItem = {
+  key: string;
+  name: string;
+  image: string;
+  quantity: number;
+  /** unit price after discount, or null when unknown */
+  price: number | null;
+  /** signed-in cart row id (DELETE /customer/carts/{id}); undefined for guest rows */
+  serverId?: string;
+};

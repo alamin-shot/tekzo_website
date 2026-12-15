@@ -1,0 +1,222 @@
+/* Floating cart bubble above the WhatsApp button (FloatingCart.tsx).
+   Everything is namespaced fc-* so nothing leaks into the rest of the site. */
+
+@property --fc-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.fc-wrap { position: relative; width: 3rem; height: 3rem; }
+@media (min-width: 768px) { .fc-wrap { width: 4rem; height: 4rem; } }
+
+/* appear / disappear */
+.fc-wrap { transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.34,1.56,.64,1); }
+.fc-wrap[data-visible="false"] { opacity: 0; transform: scale(.3) translateY(20px); pointer-events: none; }
+
+/* the bubble stays put; only the cart icon inside it drives out and back (.fc-drive) */
+.fc-car { position: absolute; inset: 0; }
+.fc-drive {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  animation: fc-drive 14s cubic-bezier(.65,0,.35,1) infinite;
+  animation-delay: 5s;
+}
+/* while the panel is open or an item is landing, the cart stays home */
+.fc-wrap[data-hold="true"] .fc-drive { animation: none; }
+@keyframes fc-drive {
+  0%, 72%   { transform: translateX(0) rotate(0); }
+  75%       { transform: translateX(-4px) rotate(-8deg); }  /* wind up */
+  80%       { transform: translateX(150%) rotate(4deg); }   /* zooms out of the bubble (right) */
+  80.01%    { transform: translateX(-150%) rotate(0); }     /* reappears on the far side */
+  86%       { transform: translateX(-150%) rotate(0); }
+  93%       { transform: translateX(6%) rotate(-4deg); }     /* rolls back in, brakes */
+  96%, 100% { transform: translateX(0) rotate(0); }
+}
+
+/* running ring behind the bubble */
+.fc-ring {
+  position: absolute; inset: -4px; border-radius: 9999px; pointer-events: none;
+  background: conic-gradient(from var(--fc-angle),
+    transparent 0deg, transparent 170deg,
+    color-mix(in srgb, var(--color-primary) 30%, transparent) 250deg,
+    color-mix(in srgb, var(--color-primary) 85%, transparent) 330deg,
+    #fff 352deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation: fc-spin 2.8s linear infinite;
+}
+@keyframes fc-spin { to { --fc-angle: 360deg; } }
+
+/* soft breathing halo */
+.fc-halo {
+  position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
+  background: var(--color-primary);
+  animation: fc-halo 2.6s ease-out infinite;
+}
+@keyframes fc-halo {
+  0% { transform: scale(1); opacity: .35; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.fc-btn {
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  border-radius: 9999px; display: grid; place-items: center;
+  isolation: isolate; color: #fff; background: transparent;
+  overflow: hidden; /* the cart drives out of the circle, not across the page */
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  cursor: pointer;
+}
+/* the round background lives on its own layer so it can "fill out" on entrance */
+.fc-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--color-primary) 70%, #fff) 0%, var(--color-primary) 55%, color-mix(in srgb, var(--color-primary) 80%, #000) 100%);
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--color-primary) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.fc-btn:hover { transform: scale(1.08); }
+.fc-btn:active { transform: scale(.94); }
+.fc-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-primary) 45%, transparent); outline-offset: 3px; }
+
+/* the cart icon bobs like it's rolling; wheels spin */
+.fc-icon { width: 55%; height: 55%; overflow: visible; animation: fc-bob .9s ease-in-out infinite; }
+.fc-wheel { transform-box: fill-box; transform-origin: center; animation: fc-wheel .7s linear infinite; }
+@keyframes fc-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(-2deg); } }
+@keyframes fc-wheel { to { transform: rotate(360deg); } }
+
+/* speed lines trailing on the left */
+.fc-lines { position: absolute; left: -14px; top: 50%; width: 16px; height: 18px; transform: translateY(-50%); pointer-events: none; }
+.fc-lines i {
+  position: absolute; left: 0; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary));
+  animation: fc-line 1.1s ease-in-out infinite;
+}
+.fc-lines i:nth-child(1) { top: 2px; width: 12px; }
+.fc-lines i:nth-child(2) { top: 8px; width: 16px; animation-delay: .18s; }
+.fc-lines i:nth-child(3) { top: 14px; width: 10px; animation-delay: .36s; }
+@keyframes fc-line {
+  0% { transform: translateX(8px); opacity: 0; }
+  40% { opacity: .9; }
+  100% { transform: translateX(-10px); opacity: 0; }
+}
+
+/* count badge */
+.fc-badge {
+  position: absolute; z-index: 2; top: -4px; right: -4px;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 9999px;
+  display: grid; place-items: center;
+  background: #fff; color: var(--color-primary);
+  font-size: 11px; font-weight: 800; line-height: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18), 0 0 0 2px var(--color-primary);
+}
+.fc-badge.fc-pop { animation: fc-pop .6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes fc-pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+/* item lands: the bubble gulps */
+.fc-car.fc-bump .fc-btn { animation: fc-bump .65s cubic-bezier(.34,1.56,.64,1); }
+@keyframes fc-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.22) rotate(-8deg); }
+  60% { transform: scale(.94) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+
+/* ── entrance (first item): icon rolls in alone, then the background fills out from the centre ── */
+.fc-wrap[data-enter="true"] { opacity: 1; transform: none; transition: none; }
+.fc-wrap[data-enter="true"] .fc-icon {
+  animation: fc-enter-icon 1.5s cubic-bezier(.22,1,.36,1) both;
+}
+.fc-wrap[data-enter="true"] .fc-wheel { animation-duration: .35s; }
+.fc-wrap[data-enter="true"] .fc-btn { overflow: visible; } /* roll in from off-screen, not from the circle edge */
+.fc-wrap[data-enter="true"] .fc-btn::before {
+  animation: fc-enter-fill .6s cubic-bezier(.34,1.3,.64,1) .85s both;
+}
+.fc-wrap[data-enter="true"] :is(.fc-ring, .fc-halo, .fc-lines, .fc-badge) { opacity: 0; transition: none; }
+.fc-ring, .fc-halo, .fc-lines, .fc-badge { transition: opacity .5s ease; }
+@keyframes fc-enter-icon {
+  0%   { transform: translateX(110px) rotate(0); opacity: 0; color: var(--color-primary); }
+  12%  { opacity: 1; }
+  52%  { transform: translateX(-5px) rotate(-6deg); color: var(--color-primary); }  /* rolls in, brakes */
+  60%  { transform: translateX(0) rotate(3deg); color: var(--color-primary); }
+  68%  { transform: translateX(0) rotate(0); color: var(--color-primary); }
+  85%, 100% { transform: none; opacity: 1; color: #fff; }                          /* turns white as the fill arrives */
+}
+@keyframes fc-enter-fill {
+  0%   { clip-path: circle(0% at 50% 50%); transform: scale(.85); }
+  70%  { clip-path: circle(56% at 50% 50%); transform: scale(1.06); }
+  100% { clip-path: circle(71% at 50% 50%); transform: scale(1); }
+}
+
+/* ── catch: the cart tips back, mouth up, to receive the product ── */
+.fc-icon { transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.fc-wrap[data-catch="true"] .fc-icon { animation: none; transform: rotate(-22deg) translate(-1px, -2px) scale(1.16); }
+.fc-wrap[data-catch="true"] .fc-ring { animation-duration: .9s; }
+.fc-wrap[data-catch="true"] .fc-btn { transform: scale(1.1); }
+
+/* flight pieces (appended to <body> by flyToCart.ts) */
+.fc-spark {
+  position: fixed; z-index: 9998; pointer-events: none; border-radius: 9999px;
+  background: radial-gradient(circle, #fff 0%, color-mix(in srgb, var(--color-primary) 85%, #fff) 45%, var(--color-primary) 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+.fc-spark-star {
+  border-radius: 0; background: var(--color-primary); box-shadow: none;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-primary) 80%, #fff));
+}
+.fc-ripple {
+  position: fixed; z-index: 9997; pointer-events: none; border-radius: 9999px;
+  border: 2.5px solid var(--color-primary);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+/* ── delete ── */
+.fc-del-lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.fc-del:hover .fc-del-lid { transform: translate(-1px, -1.5px) rotate(-16deg); }
+.fc-row { overflow: hidden; max-height: 80px; transition: max-height .32s ease, padding .32s ease, opacity .25s ease, transform .32s cubic-bezier(.4,0,.2,1); }
+.fc-row-out { opacity: 0; transform: translateX(40px) scale(.96); max-height: 0; padding-top: 0; padding-bottom: 0; }
+
+/* "+1" floating up */
+.fc-plus {
+  position: absolute; z-index: 3; left: 50%; top: -6px; transform: translateX(-50%);
+  font-size: 13px; font-weight: 800; color: var(--color-primary);
+  text-shadow: 0 1px 0 #fff, 0 0 6px #fff;
+  pointer-events: none;
+  animation: fc-plus 1s ease-out forwards;
+}
+@keyframes fc-plus { 0% { opacity: 0; transform: translate(-50%, 6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -26px); } }
+
+/* mini cart panel */
+.fc-panel {
+  position: absolute; right: 0; bottom: calc(100% + 14px);
+  width: min(320px, calc(100vw - 32px));
+  border-radius: 20px; background: #fff; color: #0f172a;
+  box-shadow: 0 24px 60px -18px rgba(15,23,42,.35), 0 0 0 1px rgba(15,23,42,.06);
+  transform-origin: 90% 100%;
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1);
+}
+.fc-panel[data-open="false"] { opacity: 0; transform: translateY(10px) scale(.92); pointer-events: none; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; }
+.fc-panel::after {
+  content: ""; position: absolute; right: 22px; bottom: -7px; width: 14px; height: 14px;
+  background: #fff; transform: rotate(45deg); border-radius: 3px;
+  box-shadow: 3px 3px 6px -3px rgba(15,23,42,.18);
+}
+.fc-row { animation: fc-row .45s cubic-bezier(.22,1,.36,1) backwards; }
+.fc-row:nth-child(2) { animation-delay: .05s; }
+.fc-row:nth-child(3) { animation-delay: .1s; }
+.fc-row:nth-child(4) { animation-delay: .15s; }
+@keyframes fc-row { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.fc-added { animation: fc-added .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes fc-added { from { opacity: 0; transform: translateY(-4px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* the flying product (created in JS, appended to <body>) */
+.fc-flyer {
+  position: fixed; z-index: 9999; pointer-events: none;
+  object-fit: contain; background: #fff; border-radius: 16px; transform-origin: center;
+  box-shadow: 0 18px 40px -12px rgba(15,23,42,.45), 0 0 0 2px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  will-change: transform, opacity;
+}
+.fc-flyer-dot { background: radial-gradient(circle at 35% 30%, #fff 0%, var(--color-primary) 55%); border-radius: 9999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-drive, .fc-ring, .fc-halo, .fc-icon, .fc-wheel, .fc-lines i, .fc-row, .fc-btn::before { animation: none !important; }
+  .fc-lines { display: none; }
+}

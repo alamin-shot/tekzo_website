@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import type { CompanySettingProps } from "@/types/props/layout";
 import { rec, requireString } from "@/lib/json";
+import FloatingCart from "@/Components/FloatingCart/FloatingCart";
 
 const WhatsAppPopUp = ({ companySetting }: CompanySettingProps) => {
   // (showPopup is set but not read — unchanged from the original.)
@@ -22,6 +23,9 @@ const WhatsAppPopUp = ({ companySetting }: CompanySettingProps) => {
 
   return (
     <div className="fixed bottom-20 right-6 lg:bottom-6 lg:right-6 z-500 flex flex-col items-end gap-3">
+      {/* Floating cart: appears above WhatsApp once the cart has items */}
+      <FloatingCart />
+
       {/* WhatsApp Button with Dheu (Ripple) Effect */}
       <div className="relative flex items-center justify-center">
         {/* Dheu / Ripple Effect Layer */}
