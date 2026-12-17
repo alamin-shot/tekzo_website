@@ -18,6 +18,7 @@ export default function ContactForm() {
 
   const [fields, setFields] = useState<ContactFields>({
     name: "",
+    phone: "",
     email: "",
     subject: "",
     message: "",
@@ -33,7 +34,7 @@ export default function ContactForm() {
   useEffect(() => {
     if (state.success) {
       setTimeout(() => {
-        setFields({ name: "", email: "", subject: "", message: "" });
+        setFields({ name: "", phone: "", email: "", subject: "", message: "" });
       }, 0);
     }
   }, [state.success]);
@@ -96,12 +97,35 @@ export default function ContactForm() {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-gray-700">
-              Email Address <span className="text-primary">*</span>
+              Phone Number <span className="text-primary">*</span>
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              required
+              inputMode="tel"
+              autoComplete="tel"
+              value={fields.phone}
+              onChange={handleChange}
+              placeholder="e.g. 01711223344"
+              className="bg-white border border-gray-200/90 p-3.5 rounded-xl text-sm text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
+            />
+            {nodeOf(rec(state.errors)?.phone && (
+              <p className="text-xs font-semibold text-red-500 mt-0.5">
+                {nodeOf(itemAt(rec(state.errors)?.phone, 0))}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-gray-700">
+              Email Address <span className="text-gray-400 normal-case font-medium tracking-normal">(optional)</span>
             </label>
             <input
               type="email"
               name="email"
-              required
               value={fields.email}
               onChange={handleChange}
               placeholder="e.g. john@example.com"
@@ -113,21 +137,25 @@ export default function ContactForm() {
               </p>
             ))}
           </div>
-        </div>
 
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold uppercase tracking-wider text-gray-700">
-            Subject <span className="text-primary">*</span>
-          </label>
-          <input
-            type="text"
-            name="subject"
-            required
-            value={fields.subject}
-            onChange={handleChange}
-            placeholder="How can we help you?"
-            className="bg-white border border-gray-200/90 p-3.5 rounded-xl text-sm text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
-          />
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-gray-700">
+              Subject <span className="text-gray-400 normal-case font-medium tracking-normal">(optional)</span>
+            </label>
+            <input
+              type="text"
+              name="subject"
+              value={fields.subject}
+              onChange={handleChange}
+              placeholder="How can we help you?"
+              className="bg-white border border-gray-200/90 p-3.5 rounded-xl text-sm text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
+            />
+            {nodeOf(rec(state.errors)?.subject && (
+              <p className="text-xs font-semibold text-red-500 mt-0.5">
+                {nodeOf(itemAt(rec(state.errors)?.subject, 0))}
+              </p>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -143,6 +171,11 @@ export default function ContactForm() {
             placeholder="Write your detailed query or message here..."
             className="bg-white border border-gray-200/90 p-3.5 rounded-xl text-sm text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs resize-none"
           />
+          {nodeOf(rec(state.errors)?.message && (
+            <p className="text-xs font-semibold text-red-500 mt-0.5">
+              {nodeOf(itemAt(rec(state.errors)?.message, 0))}
+            </p>
+          ))}
         </div>
 
         <div className="pt-2">

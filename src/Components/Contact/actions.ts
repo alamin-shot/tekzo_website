@@ -7,6 +7,7 @@ import { rec } from "@/lib/json";
 export async function submitContactForm(prevState: ContactFormState, formData: FormData): Promise<ContactFormState> {
     const payload = {
         name: formData.get("name"),
+        phone: formData.get("phone"),
         email: formData.get("email"),
         subject: formData.get("subject"),
         message: formData.get("message"),
@@ -26,6 +27,13 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
             message: rec(data)?.message || "Message sent successfully!",
         };
     } catch (error) {
+        if (rec(error)?.status === 429) {
+            return {
+                success: false,
+                message: "You've sent several messages in a row. Please wait a minute and try again.",
+                errors: null,
+            };
+        }
         return {
             success: false,
             message: rec(error)?.message || "Something went wrong. Please try again.",

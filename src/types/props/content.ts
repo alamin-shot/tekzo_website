@@ -126,6 +126,7 @@ export type ContactFormState = {
 /** Contact/ContactForm controlled fields. */
 export type ContactFields = {
   name: string;
+  phone: string;
   email: string;
   subject: string;
   message: string;
