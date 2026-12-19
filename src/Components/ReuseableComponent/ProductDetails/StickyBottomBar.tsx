@@ -1,6 +1,6 @@
 "use client";
 
-import { isStockOut } from "@/utils/stock";
+import { isStockOut, isUpcomingFlag } from "@/utils/stock";
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -109,7 +109,9 @@ export default function StickyBottomBar({
   const careAmount = care?.care_id ? care?.amount || 0 : 0;
   const regularPrice = addJs(basePriceWithoutCare, careAmount);
   const offerPrice = addJs(baseFinalPrice, careAmount);
-  const hasOffer = Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
+  // Coming soon: the price is the expected price (no discount); labels never say "Stock Out".
+  const isUpcoming = isUpcomingFlag(pd?.is_upcoming);
+  const hasOffer = !isUpcoming && Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
   const bookingAmount = pd?.booking_amount || 0;
   const displayPrice = isPreOrder ? bookingAmount : hasOffer ? offerPrice : regularPrice;
 
@@ -332,7 +334,8 @@ export default function StickyBottomBar({
             {/* Price & EMI */}
             <div className="flex flex-col justify-center min-w-[125px] shrink-0">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[20px] xl:text-[22px] font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(displayPrice)} BDT</span>
+                <span className="text-[20px] xl:text-[22px] font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(isUpcoming ? regularPrice : displayPrice)} BDT</span>
+                {isUpcoming && <span className="expected-tag text-[11px]">Expected</span>}
                 {hasOffer && !isPreOrder && <span className="text-xs text-slate-400 line-through">{localeOpt(regularPrice)} BDT</span>}
               </div>
               {isEmiDisabled ? (
@@ -411,9 +414,9 @@ export default function StickyBottomBar({
                     <span>Processing...</span>
                   </>
                 ) : isOutOfStock ? (
-                  <span>Stock Out</span>
+                  <span>{isUpcoming ? "Coming Soon" : "Stock Out"}</span>
                 ) : isPreOrder ? (
-                  <span>Pre-Order Now</span>
+                  <span>{isUpcoming ? "Pre-book" : "Pre-Order Now"}</span>
                 ) : (
                   <span>Buy Now</span>
                 )}
@@ -473,7 +476,8 @@ export default function StickyBottomBar({
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex flex-col min-w-[95px] shrink-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(displayPrice)} BDT</span>
+                  <span className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight">{localeOpt(isUpcoming ? regularPrice : displayPrice)} BDT</span>
+                  {isUpcoming && <span className="expected-tag text-[10px]">Expected</span>}
                   {hasOffer && !isPreOrder && <span className="text-[11px] text-slate-400 line-through">{localeOpt(regularPrice)} BDT</span>}
                 </div>
                 {isEmiDisabled ? (
@@ -511,7 +515,7 @@ export default function StickyBottomBar({
                   className="flex-1 max-w-[150px] bg-secondary hover:bg-[#0b6b71] text-white font-semibold text-xs sm:text-sm py-2 px-3.5 rounded-full transition-all active:scale-[0.98] shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50 disabled:bg-slate-300 disabled:text-slate-500"
                 >
                   {buyingNow ? <Loader2 className="w-3.5 h-3.5 animate-spin text-white" /> : null}
-                  <span className="truncate">{isOutOfStock ? "Stock Out" : isPreOrder ? "Pre-Order" : "Buy Now"}</span>
+                  <span className="truncate">{isOutOfStock ? (isUpcoming ? "Coming Soon" : "Stock Out") : isPreOrder ? (isUpcoming ? "Pre-book" : "Pre-Order") : "Buy Now"}</span>
                 </button>
               </div>
             </div>

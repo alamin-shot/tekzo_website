@@ -1,6 +1,6 @@
 "use client";
 
-import { isStockOut } from "@/utils/stock";
+import { isStockOut, isUpcomingFlag } from "@/utils/stock";
 import Image from "next/image";
 import { MdArrowForwardIos } from "react-icons/md";
 import { ShoppingBag } from "lucide-react";
@@ -34,6 +34,7 @@ const CardMain = ({
   discountPercentage,
   preOrderPrice: preOrderPriceProp,
   isPreOrder: isPreOrderProp,
+  isUpcoming: isUpcomingProp,
   image,
   isStock,
   productData,
@@ -124,6 +125,9 @@ const CardMain = ({
 
   const showPreOrderPrice = isPreOrder === true && hasPreOrderPrice;
 
+  // Coming soon: price is the expected price (no discount); never "Stock Out".
+  const isUpcoming = isUpcomingFlag(isUpcomingProp !== undefined ? isUpcomingProp : (p?.is_upcoming ?? pd?.is_upcoming));
+
   // Same rule as the PDP (utils/stock). A card with no stock data at all keeps "Buy".
   const stockFlag = isStock ?? p?.is_stock ?? pd?.is_stock;
   const cardStockOut = stockFlag !== undefined && stockFlag !== null && isStockOut(stockFlag, isPreOrder);
@@ -144,8 +148,12 @@ const CardMain = ({
   const categoryPageCond = from === "categories" && categoryPageLink;
   const categoryCond = category && from !== "preOwned";
   const couponCond = showCoupon && p?.coupon;
-  const originalPriceCond = !showPreOrderPrice && originalPrice && discountPercentage;
-  const discountCond = !showPreOrderPrice && discountPercentage;
+  const originalPriceCond = !isUpcoming && !showPreOrderPrice && originalPrice && discountPercentage;
+  const discountCond = !isUpcoming && !showPreOrderPrice && discountPercentage;
+  // Upcoming products get a "Coming Soon" badge unless the listing already sent one.
+  const shownBadge = badge || (isUpcoming && from !== "preOwned" ? "Coming Soon" : null);
+  // Buy button label: an upcoming product reads "Coming Soon" (disabled) or "Pre-book".
+  const buyLabel = cardStockOut ? (isUpcoming ? "Coming Soon" : "Stock Out") : isUpcoming && isPreOrder ? "Pre-book" : "Buy";
   const brand = rec(p?.brand);
   // `disabled` on the pre-owned link renders `disabled=""` on the <a>, as
   // before. It isn't a typed <a> prop, so it is passed through a spread.
@@ -154,7 +162,7 @@ const CardMain = ({
   // The notch holds the card's label link; its left span is a concave corner (a quarter circle cut from the body colour) so it curves into the white panel.
   // The notch holds the card's label link; the row under the image only shows when it has something.
   const hasLabel = Boolean(fromCategory || from === "offer" || categoryPageCond || brandLink || categoryCond);
-  const hasStripContent = Boolean(badge || couponCond || (from === "preOwned" && quantity !== undefined));
+  const hasStripContent = Boolean(shownBadge || couponCond || (from === "preOwned" && quantity !== undefined));
   const warrantyBadge = "w-11 lg:w-[72px] 2xl:w-[88px] absolute top-2 right-2 lg:top-3 lg:right-3 z-10";
   const productHref = `/${from === "preOwned" ? "used-device" : "product"}/${link}`;
 
@@ -283,7 +291,7 @@ const CardMain = ({
       {/* Badge, pre-owned brand + quantity, coupon */}
       {hasStripContent ? (
         <div className="flex justify-between items-center gap-2 px-2 lg:px-4 pt-2 lg:pt-3 text-[10px] lg:text-xs xl:text-sm text-[#0b666b] min-w-0">
-          {badge ? <span className="bg-primary text-white text-[8px] lg:text-xs px-2 py-px rounded-full">{nodeOf(badge)}</span> : nodeOf(badge)}
+          {shownBadge ? <span className="bg-primary text-white text-[8px] lg:text-xs px-2 py-px rounded-full">{nodeOf(shownBadge)}</span> : nodeOf(shownBadge)}
 
           {from === "preOwned" && quantity !== undefined && (
             <div className="flex justify-between items-center w-full">
@@ -323,6 +331,15 @@ const CardMain = ({
               {from === "preOwned" ? (
                 <span className="font-bold text-gray-900 text-sm lg:text-lg xl:text-2xl whitespace-nowrap">
                   ৳ {localeOpt(rec(priceRange)?.min)} - ৳ {localeOpt(rec(priceRange)?.max)}
+                </span>
+              ) : isUpcoming && currentPrice > 0 ? (
+                <span className="flex flex-col min-w-0">
+                  <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">
+                    ৳ {currentPrice.toLocaleString()} <span className="expected-tag text-[9px] lg:text-xs 2xl:text-sm">Expected</span>
+                  </span>
+                  {showPreOrderPrice && (
+                    <span className="text-[10px] lg:text-sm 2xl:text-base font-medium text-primary whitespace-nowrap">Book for ৳ {preOrderPrice.toLocaleString()}</span>
+                  )}
                 </span>
               ) : showPreOrderPrice ? (
                 <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">
@@ -400,10 +417,10 @@ const CardMain = ({
             onClick={cardStockOut ? undefined : openCartModal}
             disabled={cardStockOut}
             aria-disabled={cardStockOut}
-            aria-label={cardStockOut ? `${name} is stock out` : `Buy ${name}`}
+            aria-label={cardStockOut ? `${String(name)} is ${isUpcoming ? "coming soon" : "stock out"}` : `${buyLabel} ${String(name)}`}
             className={`${ROW_HEIGHT} shrink-0 rounded-full flex items-center justify-center gap-1.5 lg:gap-2 text-xs lg:text-base 2xl:text-lg font-semibold whitespace-nowrap ${cardStockOut ? "px-3 lg:px-5 xl:px-6 bg-gray-300 text-gray-600 cursor-not-allowed" : "px-4 lg:px-7 xl:px-9 text-white gradient cursor-pointer shadow-sm hover:brightness-110 hover:shadow-md"}`}
           >
-            <span>{cardStockOut ? "Stock Out" : "Buy"}</span>
+            <span>{buyLabel}</span>
             {!cardStockOut && <ShoppingBag className="size-3.5 lg:size-5 2xl:size-6" strokeWidth={2.25} />}
           </button>
           )}

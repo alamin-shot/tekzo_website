@@ -627,3 +627,26 @@ table, th, td, blockquote,
   .fw-trail, .fw-flash, .fw-spark, .fw-glitter, .bolt-badge, .bolt-icon, .bolt-ring, .bolt-ring-late, .text-shine { animation: none; }
   .fw-burst { display: none; }
 }
+
+/* "(Expected)" price tag on coming soon products: amber pill with a soft, slow glow. */
+.expected-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05em 0.55em;
+  border-radius: 9999px;
+  border: 1px solid rgb(245 158 11 / 0.45);
+  background: rgb(254 243 199);
+  color: rgb(180 83 9) !important; /* stays amber inside the active (white-text) price card */
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  transition: color 300ms ease, background-color 300ms ease, box-shadow 300ms ease;
+  animation: expected-glow 2.4s ease-in-out infinite;
+}
+@keyframes expected-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0); }
+  50% { box-shadow: 0 0 8px 1px rgb(245 158 11 / 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expected-tag { animation: none; box-shadow: 0 0 4px rgb(245 158 11 / 0.4); }
+}

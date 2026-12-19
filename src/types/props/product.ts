@@ -26,6 +26,8 @@ export type PricingSelectorProps = {
   hasCare?: boolean;
   isPreOrder?: boolean;
   bookingAmount?: unknown;
+  /** Coming soon: the variant price is the expected price, with no discount. */
+  isUpcoming?: boolean;
 };
 
 /** DynamicPills: tab state can be controlled by the parent. */

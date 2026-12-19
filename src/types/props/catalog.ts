@@ -91,6 +91,8 @@ export type CardMainProps = {
   discountPercentage?: unknown;
   preOrderPrice?: unknown;
   isPreOrder?: unknown;
+  /** Coming soon product; falls back to product.is_upcoming / productData.is_upcoming. */
+  isUpcoming?: unknown;
   rating?: unknown;
   image?: unknown;
   isStock?: unknown;

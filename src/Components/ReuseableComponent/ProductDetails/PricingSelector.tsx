@@ -20,7 +20,7 @@ const CardWrapper = ({ children, active, disabled, className = "" }: PricingCard
   );
 };
 
-const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 0, hasCare = false, isPreOrder: isPreOrderProp = false, bookingAmount = 0 }: PricingSelectorProps) => {
+const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 0, hasCare = false, isPreOrder: isPreOrderProp = false, bookingAmount = 0, isUpcoming = false }: PricingSelectorProps) => {
   const variant = rec(selectedVariant);
   const isPreOrder = isPreOrderProp || Boolean(variant?.is_prebook);
 
@@ -43,7 +43,8 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
   const offerPrice = addJs(baseFinalPrice, actualCareAmount);
 
   // Determine if there's an offer available
-  const hasOffer = Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
+  // Coming soon products have no discount: the price is the expected price.
+  const hasOffer = !isUpcoming && Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
 
   const currentPrice = hasOffer ? offerPrice : regularPrice;
   const isEmiAvailable = Number(currentPrice) >= 5000;
@@ -97,16 +98,17 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
       )}
 
       {/* Regular Price Card - blurred & disabled for pre-orders */}
-      <CardWrapper active={!isPreOrder && selectedOption === "regular"} disabled={isPreOrder} className={isPreOrder ? "blur-[3px] opacity-60 select-none pointer-events-none" : ""}>
+      <CardWrapper active={!isPreOrder && selectedOption === "regular"} disabled={isPreOrder && !isUpcoming} className={isPreOrder && !isUpcoming ? "blur-[3px] opacity-60 select-none pointer-events-none" : ""}>
         <div className="w-5 h-5 2xl:w-6 2xl:h-6 shrink-0 flex items-center justify-center">
           <ReceiptText className="w-4 h-4 2xl:w-5 2xl:h-5 stroke-[2.2]" />
         </div>
-        <div className={`flex flex-col ${isPreOrder ? "blur-[3px] select-none" : ""}`}>
+        <div className={`flex flex-col ${isPreOrder && !isUpcoming ? "blur-[3px] select-none" : ""}`}>
           <span className={`text-xs whitespace-nowrap 2xl:text-base font-semibold ${hasOffer && !isPreOrder ? "text-gray-700" : "text-gray-800"}`}>
-            Regular Price:{" "}
+            {isUpcoming ? "Price:" : "Regular Price:"}{" "}
             <span className={hasOffer && !isPreOrder ? "line-through text-gray-500 font-normal" : ""}>
               {addJs(regularPrice, actualCareAmount)}৳
             </span>
+            {isUpcoming && <span className="expected-tag ml-1 text-[10px] 2xl:text-xs">Expected</span>}
           </span>
           {hasCare ? (
             <span className="text-[10px] text-green-600 leading-tight truncate">Includes Care: +{nodeOf(actualCareAmount)}৳</span>
@@ -116,7 +118,8 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
         </div>
       </CardWrapper>
 
-      {/* Card 3: Discount Amount Card */}
+      {/* Card 3: Discount Amount Card (hidden for coming soon products: no discount) */}
+      {!isUpcoming && (
       <div
         className={`flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700 ${
           isPreOrder ? "blur-[3px] opacity-60 select-none pointer-events-none" : ""
@@ -134,9 +137,10 @@ const PricingSelector = ({ selectedVariant, quantity, setQuantity, careAmount = 
           </div>
         </div>
       </div>
+      )}
 
       {/* Card 4: Quantity Selector Card */}
-      <div className="flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700">
+      <div className={`flex flex-col items-center justify-center rounded-xl lg:rounded-[20px] transition-all w-full min-h-[58px] sm:min-h-[64px] lg:min-h-[76px] 2xl:min-h-[96px] py-2 sm:py-2.5 lg:py-3.5 2xl:py-6 bg-[#e4ecea] text-slate-700 ${isUpcoming ? "col-span-2" : ""}`}>
         <div className="flex flex-col items-center justify-center z-10">
           <div className="flex items-center gap-3 2xl:gap-4">
             <button

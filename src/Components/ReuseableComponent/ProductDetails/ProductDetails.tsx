@@ -1,5 +1,5 @@
 "use client";
-import { isStockOut as isVariantStockOut } from "@/utils/stock";
+import { formatLaunchDate, isStockOut as isVariantStockOut, isUpcomingFlag } from "@/utils/stock";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { formatHtml } from "@/lib/formatHtml";
 import Image from "next/image";
@@ -538,12 +538,16 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
 
   // Pricing & offer calculation (following PricingSelector.jsx)
   const isPreOrder = Boolean(sv?.is_prebook || pd?.is_prebook);
+  // Coming soon: the variant price is the expected price, with no discount.
+  const isUpcoming = isUpcomingFlag(pd?.is_upcoming);
+  const launchDate = isUpcoming ? formatLaunchDate(pd?.expected_launch_date) : null;
+  const preOrderLabel = isUpcoming ? "Pre-book" : "Pre Order";
   const basePriceWithoutCare = sv?.regular_price || pd?.regular_price || 0;
   const baseFinalPrice = sv?.final_price || sv?.regular_price || pd?.final_price || pd?.regular_price || 0;
   const actualCareAmount = selectedTekzoCare?.care_id ? selectedTekzoCare?.amount || 0 : 0;
   const regularPrice = addJs(basePriceWithoutCare, actualCareAmount);
   const offerPrice = addJs(baseFinalPrice, actualCareAmount);
-  const hasOffer = Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
+  const hasOffer = !isUpcoming && Number(basePriceWithoutCare) > 0 && basePriceWithoutCare !== baseFinalPrice && Number(baseFinalPrice) > 0;
   const hasCoupon = Boolean(rec(pd?.coupon)?.code);
   const hasGifts = Boolean(pd?.gift_products && Number(lengthStrict(pd.gift_products)) > 0);
 
@@ -582,6 +586,11 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
             <div className=" bg-dark px-4 lg:px-8  space-y-3 lg:space-y-4 order-2 lg:order-1 my-rounded-b">
               <h1 className="text-3xl text-gray-800">{nodeOf(pd?.product_name)}</h1>
               <p className="text-sm text-gray-500 leading-relaxed">{nodeOf(pd?.headline)}</p>
+              {isUpcoming && (
+                <p className="text-sm font-semibold text-blue-600">
+                  Upcoming{launchDate ? ` · Expected launch: ${launchDate}` : ""}
+                </p>
+              )}
               <div className="w-full mt-3 flex items-center justify-between gap-2 sm:gap-4 p-3 lg:p-4 rounded-xl lg:rounded-2xl bg-[#e4ecea] text-xs sm:text-sm font-medium text-slate-600">
                 <button onClick={handleAddToCompare} className="flex gap-1 items-center px-2 sm:px-3 py-1 rounded-xl cursor-pointer">
                   <span className="font-semibold text-gray-700">{compareAdded ? "Added!" : "Compare"}</span>
@@ -590,8 +599,8 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
 
                 <p className="whitespace-nowrap">
                   <span className="font-semibold text-gray-700">Status:</span>{" "}
-                  <span className={`font-bold ${sv?.is_prebook || pd?.is_prebook ? "text-blue-600" : sv?.stock ? "text-green-600" : "text-red-500"}`}>
-                    {sv?.is_prebook || pd?.is_prebook ? "Pre-Book" : sv?.stock ? "Available" : "Out of Stock"}
+                  <span className={`font-bold ${isUpcoming || sv?.is_prebook || pd?.is_prebook ? "text-blue-600" : sv?.stock ? "text-green-600" : "text-red-500"}`}>
+                    {sv?.is_prebook || pd?.is_prebook ? "Pre-Book" : isUpcoming ? "Coming Soon" : sv?.stock ? "Available" : "Out of Stock"}
                   </span>
                 </p>
 
@@ -615,6 +624,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                 hasCare={Boolean(selectedTekzoCare?.care_id)}
                 isPreOrder={isPreOrder}
                 bookingAmount={pd?.booking_amount || 0}
+                isUpcoming={isUpcoming}
               />
 
               {/* Benefits Row (Purchase Points, Booking Money, EMI Details) - Moved to left side after PricingSelector */}
@@ -679,7 +689,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                     disabled={buyingNow}
                     className="bg-secondary text-white py-2.5 lg:py-4 2xl:py-7 rounded-[20px] font-semibold lg:font-bold transition-all active:translate-y-0.5 cursor-pointer disabled:opacity-70"
                   >
-                    {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
+                    {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `${preOrderLabel} (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
                   </button>
 
                   <button
@@ -695,7 +705,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
               ) : (
                 <div className="mb-4 hidden lg:block">
                   <button type="button" disabled aria-disabled="true" className="w-full bg-gray-300 text-gray-600 py-2.5 lg:py-4 2xl:py-7 rounded-xl lg:rounded-[20px] font-bold cursor-not-allowed">
-                    Stock Out
+                    {isUpcoming ? "Coming Soon" : "Stock Out"}
                   </button>
                 </div>
               )}
@@ -739,7 +749,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                     </>
                   ) : (
                     <>
-                      <label className="text-[8.5px] sm:text-[9px] md:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] text-white/85 leading-none whitespace-nowrap">Regular Price:</label>
+                      <label className="text-[8.5px] sm:text-[9px] md:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] text-white/85 leading-none whitespace-nowrap">{isUpcoming ? "Expected Price:" : "Regular Price:"}</label>
                       <span className="text-xs sm:text-[13px] md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold text-white leading-tight whitespace-nowrap mt-0.5 tracking-tight">
                         Tk. {localeOpt(basePriceWithoutCare || 0)}
                       </span>
@@ -978,7 +988,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                       disabled={buyingNow}
                       className="bg-secondary text-white py-3 text-sm font-semibold transition-all active:translate-y-0.5 rounded-xl flex items-center justify-center disabled:opacity-70"
                     >
-                      {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `Pre Order (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
+                      {buyingNow ? "Processing..." : sv?.is_prebook || pd?.is_prebook ? `${preOrderLabel} (${String(fieldsOf(productDetails).booking_amount || 0)}৳)` : "Buy Now"}
                     </button>
 
                     <button
@@ -994,7 +1004,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
                 ) : (
                   <div className="lg:hidden">
                     <button type="button" disabled aria-disabled="true" className="w-full bg-gray-300 text-gray-600 py-3 rounded-xl font-semibold text-sm cursor-not-allowed flex items-center justify-center">
-                      Stock Out
+                      {isUpcoming ? "Coming Soon" : "Stock Out"}
                     </button>
                   </div>
                 )}
