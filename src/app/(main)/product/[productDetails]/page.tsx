@@ -70,6 +70,16 @@ export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Met
 
     const siteName = str(seo?.siteName) || "Tekzo";
 
+    // Same sources as ProductJsonLd, so the price/stock tags Facebook reads
+    // never contradict the JSON-LD. Price and stock live on seoData and the
+    // variants; the API has no top-level `price`, `stock` or `brand_name`.
+    const variants = isList(data?.variants) ? data.variants : [];
+    const price = seo?.price || rec(variants[0])?.final_price || "";
+    const inStock = seo?.availability
+      ? seo.availability === "InStock"
+      : variants.some((variant) => Boolean(rec(variant)?.stock));
+    const brandName = rec(seo?.brand)?.name || rec(data?.brand)?.name || "";
+
     return {
       title,
       description,
@@ -105,10 +115,10 @@ export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Met
         "og:type": "product",
         "og:image:width": "1200",
         "og:image:height": "630",
-        "product:price:amount": metaValue(data?.price || ""),
+        "product:price:amount": metaValue(price),
         "product:price:currency": "BDT",
-        "product:availability": data?.stock ? "in stock" : "out of stock",
-        "product:brand": metaValue(data?.brand_name || ""),
+        "product:availability": inStock ? "in stock" : "out of stock",
+        "product:brand": metaValue(brandName),
       },
       robots: {
         index: true,

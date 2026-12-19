@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { fixContentHref } from "@/lib/fixContentLinks";
 
 /**
  * Formats rendered HTML strings for dangerouslySetInnerHTML:
@@ -6,7 +7,8 @@ import DOMPurify from "isomorphic-dompurify";
  * - Ensures all <a> tags have rel="noopener noreferrer"
  * - Ensures all <a> tags have blue color, underline, and clickability
  * - Downgrades any <h1> in the content to <h2>
- * - Preserves existing href, text content, and DOMPurify sanitization
+ * - Repairs Google-search links that wrap our own URLs (see fixContentLinks)
+ * - Preserves every other href, text content, and DOMPurify sanitization
  */
 export function formatHtml(html: unknown): string {
   if (!html || typeof html !== "string") return "";
@@ -28,7 +30,7 @@ export function formatHtml(html: unknown): string {
 
   // Transform <a> tags
   return withoutH1.replace(/<a\b([^>]*)>/gi, (_match: string, p1: string) => {
-    let attrs = p1;
+    let attrs = p1.replace(/(\shref=")([^"]*)(")/i, (_m: string, open: string, href: string, close: string) => `${open}${fixContentHref(href)}${close}`);
 
     // Set target="_blank"
     if (/target\s*=\s*["'][^"']*["']/i.test(attrs)) {
