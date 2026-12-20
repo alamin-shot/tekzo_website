@@ -66,13 +66,15 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
           <PreFetchLink
             prefetch={false}
             href={str(banner.url) || "/"}
-            className="relative block w-full h-25 xl:h-50 mt-6 md:mt-8 lg:mt-10 mb-6 md:mb-8 lg:mb-10 overflow-hidden rounded-2xl xl:rounded-4xl"
+            className="relative block w-full mt-6 md:mt-8 lg:mt-10 mb-6 md:mb-8 lg:mb-10 overflow-hidden rounded-2xl xl:rounded-4xl"
           >
+            {/* Natural aspect ratio (h-auto): a fixed-height box cropped the banner. */}
             <Image
               src={mediaSrc(banner.image)}
               alt={str(banner.banner_feature) || "home page banner"}
-              className="object-cover"
-              fill
+              className="block w-full h-auto"
+              width={1860}
+              height={300}
               quality={90}
               sizes="100vw"
               loading="lazy"
