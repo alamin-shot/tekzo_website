@@ -2,6 +2,7 @@ import Link from "next/link";
 import SafeProductImage from "./SafeProductImage";
 import ProductBadges from "./ProductBadges";
 import { formatBDT } from "@/utils/formatBDT";
+import { hasRealDiscount } from "@/lib/search/mapSearchProduct";
 import type { SearchProductCardProps } from "@/types/search";
 
 // Card for the modal's "Featured Products" grid (shown before typing).
@@ -11,6 +12,7 @@ export default function FeaturedProductCard({ product, onSelect }: SearchProduct
   const price = formatBDT(product.price);
   const regularPrice = formatBDT(product.regularPrice);
   const discount = formatBDT(product.discount);
+  const hasDiscount = hasRealDiscount(product);
 
   return (
     <Link
@@ -40,8 +42,8 @@ export default function FeaturedProductCard({ product, onSelect }: SearchProduct
           <p className="text-[17px] font-bold text-gray-900 tracking-tight">{price ? `৳ ${price}` : "See price →"}</p>
 
           <div className="flex items-center gap-3">
-            {regularPrice && <span className="text-[12px] text-gray-600 line-through">৳ {regularPrice}</span>}
-            {discount && (
+            {hasDiscount && <span className="text-[12px] text-gray-600 line-through">৳ {regularPrice}</span>}
+            {hasDiscount && (
               <div className="bg-[#E7FAED] px-2 py-1 rounded-full flex items-center">
                 <span className="text-[10px] font-bold text-[#14C94F] whitespace-nowrap">৳ {discount} OFF</span>
               </div>

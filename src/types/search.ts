@@ -68,6 +68,8 @@ export type SearchBarActionProps = {
 
 export type SearchInputProps = {
   value: string;
+  /** Enter / the keyboard's search key. */
+  onSubmit: () => void;
   /** Receives the input's new text (SearchBar passes its setSearchQuery). */
   onChange: (value: string) => void;
   onFocus: () => void;
