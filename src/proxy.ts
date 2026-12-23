@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { resolveLegacyImage } from "@/lib/proxy/legacyImages";
 import { resolveLegacyRedirect } from "@/lib/proxy/legacyRedirects";
 
 const INTERNAL_API_TOKEN = process.env.INTERNAL_API_TOKEN;
@@ -7,7 +8,13 @@ const PROTECTED_ROUTES = ['/dashboard'];
 const PUBLIC_ROUTES = ['/login', '/register'];
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
-    const { pathname, search } = request.nextUrl;
+    const { pathname, search, searchParams } = request.nextUrl;
+
+    // Image requests stop here: none of the page rules below apply to them.
+    if (pathname === '/_next/image') {
+        const image = resolveLegacyImage(pathname, searchParams);
+        return image ? NextResponse.redirect(new URL(image, request.url), 301) : NextResponse.next();
+    }
 
     const legacyRedirect = resolveLegacyRedirect(pathname, search);
     if (legacyRedirect) {
@@ -75,5 +82,7 @@ export const config = {
     // API routes, Next internals and static files.
     matcher: [
         '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|avif|ico|txt|xml|js|css|map|woff2?)$).*)',
+        // Only the old image links; every other image request skips the proxy.
+        { source: '/_next/image', has: [{ type: 'query', key: 'q', value: '75' }] },
     ],
 };
