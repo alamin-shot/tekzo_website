@@ -25,13 +25,15 @@ const Banner = ({ image, title, hideImageOnMobile = false, h1 }: BannerProps) =>
       <SearchBar />
 
       <div className={`${hideImageOnMobile ? "hidden lg:block " : ""}relative`}>
-        <div className="h-30 md:h-40 xl:h-65 rounded-2xl lg:rounded-[40px] overflow-hidden">
+        {/* Height follows the image's own shape (h-auto), so the whole banner
+            shows on every screen instead of being cropped to a fixed height. */}
+        <div className="rounded-2xl lg:rounded-[40px] overflow-hidden">
           <Image
             src={str(image) || "/placeholder.jpg"}
             alt={str(title) ?? ""}
-            className="w-full h-full object-cover rounded-2xl lg:rounded-[40px] "
-            height={300}
-            width={1600}
+            className="block w-full h-auto rounded-2xl lg:rounded-[40px]"
+            height={344}
+            width={1920}
             quality={90}
             sizes="100vw"
             priority

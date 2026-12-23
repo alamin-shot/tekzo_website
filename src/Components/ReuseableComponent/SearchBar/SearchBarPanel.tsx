@@ -11,7 +11,7 @@ interface SearchBarPanelProps {
 export default function SearchBarPanel({ searchBar, voiceError }: SearchBarPanelProps) {
   const {
     isModalOpen, setIsHovered, micProps, searchQuery, clearVoiceError, setSearchQuery,
-    setIsModalOpen, isListening, inputRef, clearBtnRef,
+    setIsModalOpen, isListening, inputRef, clearBtnRef, submitSearch,
   } = searchBar;
 
   return (
@@ -29,6 +29,7 @@ export default function SearchBarPanel({ searchBar, voiceError }: SearchBarPanel
 
           <SearchInput
             value={searchQuery}
+            onSubmit={submitSearch}
             onChange={(value) => {
               clearVoiceError();
               setSearchQuery(value);

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useProductSearch } from "@/hooks/useProductSearch";
 import { useVoiceSearch } from "@/hooks/useVoiceSearch";
 
@@ -19,11 +20,21 @@ export function useSearchBar() {
   const micRef = useRef<HTMLButtonElement>(null);
   const clearBtnRef = useRef<HTMLButtonElement>(null);
 
+  const router = useRouter();
   const { results, isLoading, error } = useProductSearch(searchQuery);
   const { isListening, liveTranscript, voiceError, clearVoiceError, stopListening, toggleListening } = useVoiceSearch((transcript: string) => {
     setSearchQuery(transcript);
     setIsModalOpen(true);
   });
+
+  // Enter opens the full results page, like "View All".
+  const submitSearch = () => {
+    const term = searchQuery.trim();
+    if (!term) return;
+    inputRef.current?.blur();
+    setIsModalOpen(false);
+    router.push(`/search?search=${encodeURIComponent(term)}`);
+  };
 
   const micProps = { isListening, onClick: toggleListening, micRef };
 
@@ -31,5 +42,6 @@ export function useSearchBar() {
     isListening, liveTranscript, stopListening, hasOpenedSearch, isModalOpen,
     setIsModalOpen, searchQuery, results, isLoading, error, micRef, clearBtnRef, inputRef,
     setIsHovered, micProps, clearVoiceError, setSearchQuery, voiceError,
+    submitSearch,
   };
 }
