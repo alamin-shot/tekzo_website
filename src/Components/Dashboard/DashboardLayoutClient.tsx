@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useState } from "react";
 import { useDashboardTheme } from "@/context/DashboardThemeContext";
 import Sidebar, { DASHBOARD_MENU_GROUPS } from "./Sidebar";
 import DashboardTopNavbar from "./DashboardTopNavbar";
@@ -8,10 +7,11 @@ import DashboardMobileHeader from "./DashboardMobileHeader";
 import DashboardBottomNav from "./DashboardBottomNav";
 import DashboardMobileDrawer from "./DashboardMobileDrawer";
 import type { DashboardLayoutClientProps } from "@/types/props/dashboard";
+import { useDashboardLayoutClient } from "@/Components/Dashboard/DashboardLayoutClient/hooks/useDashboardLayoutClient";
 
 export default function DashboardLayoutClient({ children, user, logoSrc }: DashboardLayoutClientProps) {
   const { theme, isLight, isSidebarCollapsed } = useDashboardTheme();
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const { setMobileDrawerOpen, mobileDrawerOpen } = useDashboardLayoutClient();
 
   return (
     <div

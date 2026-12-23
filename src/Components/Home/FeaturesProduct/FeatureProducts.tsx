@@ -1,18 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { SwiperSlide } from "swiper/react";
-import SwiperSlider4 from "../../ReuseableComponent/Swiper/SwiperSlider4";
-import CardMain from "@/Components/ReuseableComponent/CardMain";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import SwiperSlider44 from "@/Components/ReuseableComponent/Swiper/SwiperSlider44";
 import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import Title from "@/Components/ReuseableComponent/Title";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { HomeSectionProps } from "@/types/props/home";
-import { isList, lowerOpt, mapList, rec, sliceOf } from "@/lib/json";
-import { idKey, nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { isList, rec } from "@/lib/json";
+import FeatureProductsSection from "@/Components/Home/FeaturesProduct/FeatureProducts/FeatureProductsSection";
 
 const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
   // getSliders()/getFeaturedProducts() fall back to [] when the API is down,
@@ -37,78 +31,7 @@ const FeatureProducts = ({ slidersData, products }: HomeSectionProps) => {
           </PreFetchLink>
         </div>
       </TitleHeading>
-      <div className="overflow-x-clip">
-        <SwiperSlider4>
-          {mapList(sliceOf(productList, 0, 4), (entry) => {
-            const product = rec(entry);
-            return (
-            <SwiperSlide key={idKey(entry)}>
-              <CardMain
-                name={product?.product_name}
-                product={entry}
-                category={rec(product?.category)?.name}
-                categoryLink={lowerOpt(rec(product?.category)?.slug)}
-                currentPrice={product?.final_price}
-                originalPrice={product?.regular_price}
-                discountPercentage={product?.discount_label}
-                discountAmount={product?.discount_amount}
-                rating={product?.rating}
-                image={product?.product_image}
-                link={product?.slug}
-                isStock={product?.is_stock}
-              />
-            </SwiperSlide>
-            );
-          })}
-        </SwiperSlider4>
-
-        {banner?.image ? (
-          <PreFetchLink
-            prefetch={false}
-            href={str(banner.url) || "/"}
-            className="relative block w-full h-25 xl:h-50 mt-6 md:mt-8 lg:mt-10 mb-6 md:mb-8 lg:mb-10 overflow-hidden rounded-2xl xl:rounded-4xl"
-          >
-            <Image
-              src={mediaSrc(banner.image)}
-              alt={str(banner.banner_feature) || "home page banner"}
-              className="object-cover"
-              fill
-              quality={90}
-              sizes="100vw"
-              loading="lazy"
-            />
-          </PreFetchLink>
-        ) : (
-          nodeOf(banner?.image)
-        )}
-        <div className="mb-4 lg:mb-6">
-          <Title className="text-base sm:text-lg md:text-xl truncate">Best Selling Smartphones</Title>
-        </div>
-
-        <SwiperSlider44>
-          {mapList(sliceOf(productList, 4, 8), (entry) => {
-            const product = rec(entry);
-            return (
-            <SwiperSlide key={idKey(entry)}>
-              <CardMain
-                name={product?.product_name}
-                product={entry}
-                category={rec(product?.category)?.name}
-                categoryLink={lowerOpt(rec(product?.category)?.slug)}
-                currentPrice={product?.final_price}
-                originalPrice={product?.regular_price}
-                discountPercentage={product?.discount_label}
-                discountAmount={product?.discount_amount}
-                rating={product?.rating}
-                image={product?.product_image}
-                link={product?.slug}
-                isStock={product?.is_stock}
-              />
-            </SwiperSlide>
-            );
-          })}
-        </SwiperSlider44>
-      </div>
+      <FeatureProductsSection productList={productList} banner={banner} />
     </div>
   );
 };

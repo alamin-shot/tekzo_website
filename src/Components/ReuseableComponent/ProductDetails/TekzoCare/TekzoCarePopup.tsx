@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import type { CareAmountData, TekzoCarePopupProps } from "@/types/props/product";
-import { addJs, fieldsOf, findList, isList, localeOpt, mapOpt, rec } from "@/lib/json";
+import type { TekzoCarePopupProps } from "@/types/props/product";
+import { fieldsOf, mapOpt } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
-
-// `careData?.find(fn)`: undefined for nullish data, throws for a non-array.
-const findOpt = (list: unknown, fn: (item: unknown) => boolean): unknown =>
-  list === null || list === undefined ? undefined : findList(list, fn);
+import { useTekzoCarePopup } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import PriceSummary from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/PriceSummary";
 
 export default function TekzoCarePopup({
   isOpen,
@@ -16,57 +13,7 @@ export default function TekzoCarePopup({
   selectedVariant,
   onSelectCare,
 }: TekzoCarePopupProps) {
-  const [selectedPlanId, setSelectedPlanId] = useState<unknown>(null);
-  const variant = rec(selectedVariant);
-  const isFirstRender = useRef(true);
-
-  const getAmountData = useCallback(
-    (careRaw: unknown): CareAmountData => {
-      const care = rec(careRaw);
-      if (!careRaw) {
-        return { amount: 0, variant_id: null, care_id: null };
-      }
-
-      const amounts = care?.amounts;
-      if (isList(amounts)) {
-        const amountEntry = rec(amounts.find(
-          (a) => fieldsOf(a).variant_id === rec(selectedVariant)?.id,
-        ));
-        return {
-          amount: amountEntry?.amount ?? 0,
-          variant_id: amountEntry?.variant_id ?? null,
-          care_id: amountEntry?.care_id ?? null,
-        };
-      }
-
-      return {
-        amount: typeof amounts === "number" ? amounts : 0,
-        variant_id: rec(selectedVariant)?.id ?? null,
-        care_id: care?.care_id ?? null,
-      };
-    },
-    [selectedVariant],
-  );
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (selectedPlanId) {
-      const selectedPlan = findOpt(careData, (plan) => fieldsOf(plan).id === selectedPlanId);
-      const amountData = getAmountData(selectedPlan);
-      onSelectCare?.({
-        planId: rec(selectedPlan)?.id,
-        planName: rec(selectedPlan)?.name,
-        amount: amountData.amount,
-        care_id: amountData.care_id,
-      });
-    } else {
-      onSelectCare?.(null);
-    }
-  }, [selectedPlanId, careData, selectedVariant, getAmountData, onSelectCare]);
+  const { variant, selectedPlanId, getAmountData, setSelectedPlanId } = useTekzoCarePopup({ selectedVariant, careData, onSelectCare });
 
   return (
     <div
@@ -76,45 +23,12 @@ export default function TekzoCarePopup({
     >
       <div className="flex flex-col gap-2 overflow-y-auto pb-0.5">
         {/* Price summary (single-line): offer price + plan price = total */}
-        <div className="w-full mb-2">
-          <div className="w-full flex items-center justify-between text-xs font-medium gap-3 whitespace-nowrap">
-            <div className="text-gray-600">Price</div>
-            <div className="flex items-center gap-2">
-              <span>
-                ৳
-                {localeOpt(
-                  variant?.final_price ??
-                  variant?.regular_price ??
-                  0
-                )}
-              </span>
-              <span className="text-gray-400">+</span>
-              <span>
-                ৳
-                {localeOpt(selectedPlanId
-                  ? (getAmountData(
-                      findOpt(careData, (p) => fieldsOf(p).id === selectedPlanId),
-                    )?.amount ?? 0)
-                  : 0
-                )}
-              </span>
-              <span className="text-gray-400">=</span>
-              <span className="text-primary font-bold">
-                ৳
-                {localeOpt(addJs(
-                  (variant?.final_price ??
-                    variant?.regular_price ??
-                    0),
-                  (selectedPlanId
-                    ? (getAmountData(
-                        findOpt(careData, (p) => fieldsOf(p).id === selectedPlanId),
-                      )?.amount ?? 0)
-                    : 0)
-                ))}
-              </span>
-            </div>
-          </div>
-        </div>
+        <PriceSummary
+          variant={variant}
+          selectedPlanId={selectedPlanId}
+          getAmountData={getAmountData}
+          careData={careData}
+        />
         {/* Plan List */}
         {mapOpt(careData, (planRaw) => {
           // `plan.id` throws for a null plan, as before

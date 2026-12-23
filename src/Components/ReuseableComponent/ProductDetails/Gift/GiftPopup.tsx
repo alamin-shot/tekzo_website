@@ -1,39 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { IoIosArrowDown } from "react-icons/io";
 import ProductSelectorPopup from "./ProductSelectorPopup";
 import type { GiftPopupProps } from "@/types/props/product";
-import { firstOf, rec } from "@/lib/json";
+import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import { mediaSrc } from "@/lib/media";
+import { useGiftPopup } from "@/Components/ReuseableComponent/ProductDetails/Gift/GiftPopup/hooks/useGiftPopup";
 
 export default function GiftPopup({ productDetails, onSelectGift }: GiftPopupProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  // `productDetails?.[0]` (a string list gives its first character, as before)
-  const [selectedGift, setSelectedGift] = useState<unknown>(
-    (productDetails === null || productDetails === undefined ? undefined : firstOf(productDetails)) || null,
-  );
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (selectedGift) {
-      onSelectGift?.(rec(selectedGift)?.gift_id);
-    }
-  }, [selectedGift, onSelectGift]);
-
-  // Global click outside to dismiss the popup panel
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      // mouse targets are DOM nodes; `contains(null)` is false
-      if (cardRef.current && !cardRef.current.contains(event.target instanceof Node ? event.target : null)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const { selectedGift, cardRef, setIsOpen, isOpen, setSelectedGift } = useGiftPopup({ productDetails, onSelectGift });
 
   // Show fallback if no product is selected
   if (!selectedGift) {

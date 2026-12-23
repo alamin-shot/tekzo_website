@@ -1,12 +1,6 @@
 /* Floating cart bubble above the WhatsApp button (FloatingCart.tsx).
    Everything is namespaced fc-* so nothing leaks into the rest of the site. */
 
-@property --fc-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 .fc-wrap { position: relative; width: 3rem; height: 3rem; }
 @media (min-width: 768px) { .fc-wrap { width: 4rem; height: 4rem; } }
 
@@ -36,7 +30,7 @@
 /* running ring behind the bubble */
 .fc-ring {
   position: absolute; inset: -4px; border-radius: 9999px; pointer-events: none;
-  background: conic-gradient(from var(--fc-angle),
+  background: conic-gradient(from 0deg,
     transparent 0deg, transparent 170deg,
     color-mix(in srgb, var(--color-primary) 30%, transparent) 250deg,
     color-mix(in srgb, var(--color-primary) 85%, transparent) 330deg,
@@ -45,7 +39,9 @@
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
   animation: fc-spin 2.8s linear infinite;
 }
-@keyframes fc-spin { to { --fc-angle: 360deg; } }
+@keyframes fc-spin { to { transform: rotate(360deg); } } /* same look as turning the gradient, without a repaint per frame */
+/* hidden (empty cart): nothing should keep running */
+.fc-wrap[data-visible="false"] * { animation-play-state: paused; }
 
 /* soft breathing halo */
 .fc-halo {

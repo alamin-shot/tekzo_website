@@ -28,6 +28,7 @@ export async function GET(): Promise<Response> {
 - [Shop Sitemap](${baseUrl}/shop/sitemap.xml)
 - [Categories Sitemap](${baseUrl}/categories/sitemap.xml)
 - [Brands Sitemap](${baseUrl}/brands/sitemap.xml)
+- [Blog, Offers, Used Devices, Policies Sitemap](${baseUrl}/content-sitemap.xml)
 `;
 
     return new Response(content.trim(), {

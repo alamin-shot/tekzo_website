@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronRight } from "lucide-react";
 import type { PageDescriptionViewProps } from "@/types/props/catalog";
+import { usePageDescriptionView } from "@/Components/ReuseableComponent/PageDescriptionView/hooks/usePageDescriptionView";
 
 /**
  * Collapsible description UI. Takes HTML that has ALREADY been passed through
@@ -13,31 +13,7 @@ import type { PageDescriptionViewProps } from "@/types/props/catalog";
  * @param {string} html - Pre-formatted, sanitized HTML.
  */
 export default function PageDescriptionView({ title = "Learn More", html = "", className = "", defaultOpen = false }: PageDescriptionViewProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-  const [contentHeight, setContentHeight] = useState("0px");
-  const contentRef = useRef<HTMLDivElement>(null);
-  // Dynamically calculate height for a smooth Tailwind transition
-  const updateHeight = useCallback(() => {
-    if (contentRef.current) {
-      setContentHeight(isOpen ? `${contentRef.current.scrollHeight}px` : "0px");
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    updateHeight();
-  }, [isOpen, html, updateHeight]);
-
-  // Recalculate height on window resize when expanded
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleResize = () => {
-      if (contentRef.current) {
-        setContentHeight(`${contentRef.current.scrollHeight}px`);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isOpen]);
+  const { setIsOpen, isOpen, contentHeight, contentRef } = usePageDescriptionView({ defaultOpen, html });
 
   // Do not render anything if there is no description content
   if (!html) return null;

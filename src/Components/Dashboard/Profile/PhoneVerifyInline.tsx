@@ -1,19 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import type { PhoneVerifyInlineProps, PhoneVerifyStep } from "@/types/props/dashboard";
+import type { PhoneVerifyInlineProps } from "@/types/props/dashboard";
 import clientFetchAPI from "@/utils/clientFetchAPI";
 import { apiErrorMessage } from "@/lib/http/apiErrorMessage";
 import { toDateInput } from "@/lib/json";
+import { usePhoneVerifyInline } from "@/Components/Dashboard/Profile/PhoneVerifyInline/hooks/usePhoneVerifyInline";
+import PhoneOtpInput from "@/Components/Dashboard/Profile/PhoneVerifyInline/PhoneOtpInput";
 
 // Phone verification next to the profile phone (UPD-002):
 // verified → "Verified ✓" (+ date); otherwise "Verify" → OTP to the phone →
 // POST /customer/phone-verify → parent re-fetches GET /customer/profile.
 export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerified }: PhoneVerifyInlineProps) {
-  const [step, setStep] = useState<PhoneVerifyStep>("idle");
-  const [code, setCode] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const { setLoading, setError, setStep, code, setCode, step, loading, error } = usePhoneVerifyInline();
 
   if (verified) {
     const date = verifiedAt ? new Date(toDateInput(verifiedAt)) : null;
@@ -76,28 +74,13 @@ export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerif
           {loading ? "Sending…" : "Verify"}
         </button>
       ) : (
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-            placeholder="OTP"
-            className="w-20 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 rounded-lg px-2 py-1 text-xs font-bold text-center text-slate-900 dark:text-white outline-none focus:border-[#02a98e]"
-          />
-          <button
-            type="button"
-            onClick={verify}
-            disabled={loading}
-            className="dash-btn dash-btn-primary text-[11px] px-2.5 py-1"
-          >
-            {loading ? "…" : "Confirm"}
-          </button>
-          <button type="button" onClick={requestCode} disabled={loading} className="text-[10px] text-slate-400 underline cursor-pointer">
-            Resend
-          </button>
-        </div>
+        <PhoneOtpInput
+          code={code}
+          setCode={setCode}
+          verify={verify}
+          loading={loading}
+          requestCode={requestCode}
+        />
       )}
       {error && <p className="text-[11px] text-rose-500 font-medium text-right max-w-[220px]">{error}</p>}
     </div>

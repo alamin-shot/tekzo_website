@@ -6,6 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 import type { CounterContextValue } from "@/types/store";
 import type { CounterProviderProps } from "@/types/props/context";
 import { useCounterStore } from "@/stores/counter.store";
+export { fireCartAdded, fireCartRemoved, fireWishlistAdded, fireWishlistRemoved } from "@/context/counterEvents";
 
 // Compatibility layer over src/stores/counter.store.ts (P3). The public API
 // (CounterProvider, useCounter, fire* helpers) is unchanged; state now lives
@@ -87,16 +88,3 @@ export function useCounter(): CounterContextValue {
   return value;
 }
 
-// Helper to fire events from anywhere (no import of context needed)
-export function fireCartAdded(): void {
-  if (typeof window !== "undefined") window.dispatchEvent(new Event("cart:added"));
-}
-export function fireCartRemoved(): void {
-  if (typeof window !== "undefined") window.dispatchEvent(new Event("cart:removed"));
-}
-export function fireWishlistAdded(): void {
-  if (typeof window !== "undefined") window.dispatchEvent(new Event("wishlist:added"));
-}
-export function fireWishlistRemoved(): void {
-  if (typeof window !== "undefined") window.dispatchEvent(new Event("wishlist:removed"));
-}

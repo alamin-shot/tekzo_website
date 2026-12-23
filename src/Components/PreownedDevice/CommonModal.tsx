@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import type { CommonModalProps } from "@/types/props/product";
+import ModalContainerPanel from "@/Components/PreownedDevice/CommonModal/ModalContainerPanel";
+import { useModalScrollLock } from "@/Components/PreownedDevice/hooks/useModalScrollLock";
 
 /**
  * Common Modal Component
@@ -28,46 +29,7 @@ export default function CommonModal({
   children,
   maxWidth = "lg:w-[600px]",
 }: CommonModalProps) {
-  // Disable background scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      // Store original styles
-      const originalOverflow = document.body.style.overflow;
-      const originalPaddingRight = document.body.style.paddingRight;
-      const originalHtmlOverflow = document.documentElement.style.overflow;
-      const originalPosition = document.body.style.position;
-      const originalTop = document.body.style.top;
-      const originalWidth = document.body.style.width;
-
-      // Get current scroll position
-      const scrollY = window.scrollY;
-
-      // Calculate scrollbar width to prevent layout shift
-      const scrollbarWidth =
-        window.innerWidth - document.documentElement.clientWidth;
-
-      // Apply styles to prevent scrolling - aggressive approach
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = "100%";
-
-      // Cleanup function to restore original styles
-      return () => {
-        document.documentElement.style.overflow = originalHtmlOverflow;
-        document.body.style.overflow = originalOverflow;
-        document.body.style.paddingRight = originalPaddingRight;
-        document.body.style.position = originalPosition;
-        document.body.style.top = originalTop;
-        document.body.style.width = originalWidth;
-
-        // Restore scroll position
-        window.scrollTo(0, scrollY);
-      };
-    }
-  }, [isOpen]);
+  useModalScrollLock({ isOpen });
 
   if (!isOpen) return null;
 
@@ -87,69 +49,15 @@ export default function CommonModal({
       />
 
       {/* Modal Container */}
-      <div
-        className={`
-          relative w-full ${maxWidth} bg-white 
-          lg:rounded-2xl rounded-t-3xl
-          max-h-[85vh] lg:max-h-[80vh] overflow-hidden
-          shadow-2xl
-        `}
-        style={{
-          animation:
-            typeof window !== "undefined" && window.innerWidth >= 1024
-              ? "fadeUp 0.3s ease"
-              : "slideUp 0.3s ease",
-        }}
-      >
-        {/* Modal Header */}
-        <div
-          className={`sticky top-0 bg-gradient-to-r from-${gradientFrom} to-${gradientTo} px-6 py-4  flex items-center justify-between`}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur">
-              <svg
-                className="w-5 h-5 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d={icon}
-                />
-              </svg>
-            </div>
-            <h3 className="text-lg font-bold text-white">{title}</h3>
-          </div>
-
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur hover:bg-white/30 flex items-center justify-center transition-colors"
-          >
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
-
-        {/* Modal Body */}
-        <div className="overflow-y-auto max-h-[calc(85vh-80px)] lg:max-h-[calc(80vh-80px)] p-6">
-          {children}
-        </div>
-      </div>
+      <ModalContainerPanel
+        maxWidth={maxWidth}
+        gradientFrom={gradientFrom}
+        gradientTo={gradientTo}
+        icon={icon}
+        title={title}
+        onClose={onClose}>
+        {children}
+      </ModalContainerPanel>
     </div>
   );
 }

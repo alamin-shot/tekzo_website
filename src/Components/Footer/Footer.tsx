@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { CompanySettingWithChildrenProps } from "@/types/props/layout";
 import FooterBottom from "./FooterBottom";
+import { useFooter } from "@/Components/Footer/Footer/hooks/useFooter";
 
 // lottie-react (and its lottie-web runtime, ~240KB) only ships once the
 // footer actually scrolls into view, instead of being fetched immediately
@@ -15,24 +15,7 @@ const FooterAnimations = dynamic(() => import("./FooterAnimations"), {
 });
 
 const Footer = ({ children, companySetting }: CompanySettingWithChildrenProps) => {
-  const [showAnimations, setShowAnimations] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShowAnimations(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { containerRef, showAnimations } = useFooter();
 
   return (
     <footer className="relative p-3 md:px-5 lg:px-7 xl:px-10 pb-[84px] my-mt ">

@@ -1,56 +1,15 @@
 "use client";
 import type { SearchModalContentProps } from "@/types/search";
 
-import { useEffect, useState } from "react";
-import getFeature from "@/library/getFeatureProduct";
-import getHomeCategories from "@/library/getHomeCategories";
-import { normalizeSearchResponse } from "@/lib/search/mapSearchProduct";
 import SearchSidebar from "./SearchSidebar";
 import SearchResults from "./SearchResults";
 import FeaturedGrid from "./FeaturedGrid";
+import { usePremiumModalContent } from "@/Components/SearchModal/ModalContent/hooks/usePremiumModalContent";
 
 // Body of the search modal: sidebar on the left; search results (while
 // typing) or featured products (before typing) on the right.
 export default function PremiumModalContent({ searchQuery, searchResults, isLoading, searchError, setIsModalOpen }: SearchModalContentProps) {
-  const [products, setProducts] = useState<unknown>(null);
-  const [homeCat, setHomeCat] = useState<unknown>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getFeature();
-        setProducts(data);
-      } catch (error) {
-        console.error("Failed to fetch product:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  // get home cat
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getHomeCategories();
-        setHomeCat(data);
-      } catch (error) {
-        console.error("Failed to fetch product:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const closeModal = () => setIsModalOpen(false);
-  // Featured rows come from the API raw; map them like search results so
-  // both grids get the same null-safe prices and image handling.
-  const featuredProducts = normalizeSearchResponse(products);
+  const { homeCat, loading, closeModal, featuredProducts } = usePremiumModalContent({ setIsModalOpen });
 
   return (
     <div className="flex flex-col lg:flex-row h-full min-h-0 gap-4 lg:gap-0 ">

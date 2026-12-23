@@ -1,3 +1,4 @@
+import { matchesBrand, matchesCategory } from "@/utils/filterProducts/matchers";
 import type { FilterParams } from "@/types/json";
 import { isList, rec, requireString } from "@/lib/json";
 
@@ -45,65 +46,13 @@ export function filterAndSortProducts(products: unknown = [], filters: FilterPar
   // 4. Category filter
   if (filters.category) {
     const target = requireString(filters.category).toLowerCase().replace(/[-_]/g, "");
-    result = result.filter((p) => {
-      const item = rec(p);
-      const category = item?.category;
-      const slug = requireString(rec(category)?.slug || item?.category_slug || (typeof category === "string" ? category : ""))
-        .toLowerCase()
-        .replace(/[-_]/g, "");
-      const name = requireString(rec(category)?.name || "")
-        .toLowerCase()
-        .replace(/[-_]/g, "");
-      return slug === target || name === target || slug.includes(target);
-    });
+    result = result.filter((p) => matchesCategory(p, target));
   }
 
   // 5. Brand filter
   if (filters.brand) {
     const target = requireString(filters.brand).toLowerCase().trim();
-    result = result.filter((p) => {
-      const item = rec(p);
-      const bSlug = requireString(rec(item?.brand)?.slug || item?.brand_slug || "").toLowerCase();
-      const bName = requireString(rec(item?.brand)?.name || "").toLowerCase();
-      const pName = requireString(item?.product_name || "").toLowerCase();
-
-      if (bSlug && (bSlug === target || bName === target)) return true;
-
-      if (target === "samsung" && (pName.includes("samsung") || pName.includes("galaxy"))) {
-        return true;
-      }
-      if (target === "xiaomi" && (pName.includes("xiaomi") || pName.includes("redmi") || pName.includes("poco") || pName.includes("mi "))) {
-        return true;
-      }
-      if (
-        target === "apple" &&
-        (pName.includes("apple") ||
-          pName.includes("iphone") ||
-          pName.includes("ipad") ||
-          pName.includes("macbook") ||
-          pName.includes("airpods") ||
-          pName.includes("watch"))
-      ) {
-        return true;
-      }
-      if (target === "nothing" && (pName.includes("nothing") || pName.includes("cmf"))) {
-        return true;
-      }
-      if (target === "oneplus" && (pName.includes("oneplus") || pName.includes("one plus") || pName.includes("nord"))) {
-        return true;
-      }
-      if (target === "realme" && (pName.includes("realme") || pName.includes("narzo"))) {
-        return true;
-      }
-      if (target === "google" && (pName.includes("google") || pName.includes("pixel"))) {
-        return true;
-      }
-      if (target === "motorola" && (pName.includes("motorola") || pName.includes("moto"))) {
-        return true;
-      }
-
-      return pName.includes(target);
-    });
+    result = result.filter((p) => matchesBrand(p, target));
   }
 
   // 6. Sort By

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import Pagination from "@/Components/Shop/Pagination";
-import OfferCard from "./OfferCard";
+import OfferCard from "@/Components/Shop/Offer/OfferCard";
 import { getOffers } from "@/lib/api";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import type { SearchPageProps } from "@/types/route";

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
+import { useUsedDeviceSectionHomePageLazy } from "@/Components/Home/UsedDeviceHomePage/UsedDeviceSectionHomePageLazy/hooks/useUsedDeviceSectionHomePageLazy";
 
 // Swiper + product card images only ship once this slider actually scrolls
 // into view, instead of hydrating on initial load for a below-the-fold
@@ -13,24 +13,7 @@ const UsedDeviceSectionHomePage = dynamic(
 );
 
 export default function UsedDeviceSectionHomePageLazy({ products }: HomeSectionProps) {
-  const [show, setShow] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { containerRef, show } = useUsedDeviceSectionHomePageLazy();
 
   return (
     <div ref={containerRef}>

@@ -1,91 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import type { ConnectedAccountRow, SocialProvider } from "@/types/social";
-import clientFetchAPI from "@/utils/clientFetchAPI";
-import { SOCIAL_LABELS, apiErrorMessage, socialErrorMessage } from "@/lib/http/apiErrorMessage";
-import { SOCIAL_PROVIDERS, enabledSocialProviders, getSocialToken, isSocialProvider } from "@/lib/socialAuth";
-import { fieldsOf, isList, rec } from "@/lib/json";
-
-// "Connected accounts" on My Profile (UPD-003):
-// GET    /customer/social-accounts            → which providers are linked
-// POST   /customer/social-accounts/{provider} → link (provider token), 409 when taken
-// DELETE /customer/social-accounts/{provider} → unlink
-const linkedProviders = (res: unknown): SocialProvider[] => {
-  const data = rec(res)?.data ?? res;
-  const list = isList(data) ? data : rec(data)?.accounts ?? rec(data)?.social_accounts ?? [];
-  if (!isList(list)) return [];
-  return list.map((entry) => (typeof entry === "string" ? entry : fieldsOf(entry).provider)).filter(isSocialProvider);
-};
+import { useConnectedAccounts } from "@/Components/Dashboard/Profile/ConnectedAccounts/hooks/useConnectedAccounts";
 
 export default function ConnectedAccounts() {
-  const [linked, setLinked] = useState<SocialProvider[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const [busy, setBusy] = useState<SocialProvider | null>(null);
-  const [message, setMessage] = useState("");
-  const enabled = enabledSocialProviders();
-
-  const load = useCallback(async () => {
-    try {
-      const res = await clientFetchAPI("/customer/social-accounts", "GET");
-      setLinked(linkedProviders(res));
-    } catch (err) {
-      setMessage(apiErrorMessage(err, "Couldn't load connected accounts."));
-    } finally {
-      setLoaded(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    clientFetchAPI("/customer/social-accounts", "GET")
-      .then((res) => {
-        if (active) setLinked(linkedProviders(res));
-      })
-      .catch((err: unknown) => {
-        if (active) setMessage(apiErrorMessage(err, "Couldn't load connected accounts."));
-      })
-      .finally(() => {
-        if (active) setLoaded(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const rows: ConnectedAccountRow[] = SOCIAL_PROVIDERS.map((provider) => ({
-    provider,
-    label: SOCIAL_LABELS[provider],
-    connected: linked.includes(provider),
-    available: enabled.includes(provider),
-  })).filter((row) => row.connected || row.available);
-
-  const connect = async (provider: SocialProvider) => {
-    setBusy(provider);
-    setMessage("");
-    try {
-      const { token, name } = await getSocialToken(provider);
-      await clientFetchAPI(`/customer/social-accounts/${provider}`, "POST", name ? { token, name } : { token });
-      await load();
-    } catch (err) {
-      setMessage(rec(err)?.status !== undefined ? socialErrorMessage(err, provider) : err instanceof Error ? err.message : `${SOCIAL_LABELS[provider]} connection failed.`);
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const disconnect = async (provider: SocialProvider) => {
-    setBusy(provider);
-    setMessage("");
-    try {
-      await clientFetchAPI(`/customer/social-accounts/${provider}`, "DELETE", {});
-      await load();
-    } catch (err) {
-      setMessage(socialErrorMessage(err, provider));
-    } finally {
-      setBusy(null);
-    }
-  };
+  const { loaded, rows, message, disconnect, busy, connect } = useConnectedAccounts();
 
   if (loaded && rows.length === 0 && !message) return null;
 

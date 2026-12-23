@@ -1,25 +1,11 @@
 "use client";
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import type { CompanySettingProps } from "@/types/props/layout";
-import { rec, requireString } from "@/lib/json";
 import FloatingCart from "@/Components/FloatingCart/FloatingCart";
+import { useWhatsAppPopUp } from "@/Components/WhatsAppPopUp/WhatsAppPopUp/hooks/useWhatsAppPopUp";
 
 const WhatsAppPopUp = ({ companySetting }: CompanySettingProps) => {
-  // (showPopup is set but not read — unchanged from the original.)
-  const [, setShowPopup] = useState(false);
-  // 2 second por popup-ta show hobe
-  useEffect(() => {
-    const timer = setTimeout(() => setShowPopup(true), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Clean the phone number: Remove +, -, spaces, and parentheses
-  const rawNumber = requireString(rec(companySetting)?.primary_phone_number || "");
-  const cleanPhoneNumber = rawNumber.replace(/\D/g, ""); // This removes everything except numbers
-
-  const message = "Hello! I am interested in your products, can you help?";
-  const whatsappUrl = `https://wa.me/${cleanPhoneNumber}?text=${encodeURIComponent(message)}`;
+  const { whatsappUrl } = useWhatsAppPopUp({ companySetting });
 
   return (
     <div className="fixed bottom-20 right-6 lg:bottom-6 lg:right-6 z-500 flex flex-col items-end gap-3">

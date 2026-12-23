@@ -1,13 +1,9 @@
-"use client";
-
 import BusinessRegisterFormHeader from "@/Components/Partners/BusinessRegisterFormHeader";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
-import Form from "@/Components/ReuseableComponent/Form/BusinessForm";
-import React, { useState } from "react";
+import PartnerRegisterForm from "@/Components/Partners/PartnerRegisterForm";
 
 const BecomeADealer = () => {
-  const [formData, setFormData] = useState<unknown>(null);
   const title = "Dealer";
 
   return (
@@ -16,7 +12,7 @@ const BecomeADealer = () => {
       <main className="container">
         <Breadcrumbs></Breadcrumbs>
         <BusinessRegisterFormHeader title={title}></BusinessRegisterFormHeader>
-        <Form title={title} setData={setFormData}></Form>
+        <PartnerRegisterForm title={title}></PartnerRegisterForm>
       </main>
     </div>
   );

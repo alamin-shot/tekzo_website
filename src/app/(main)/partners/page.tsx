@@ -1,9 +1,6 @@
-"use client";
-
 import PartnerCard from "@/Components/Partners/PartnerCard";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
-import React from "react";
 
 const Partners = () => {
   return (

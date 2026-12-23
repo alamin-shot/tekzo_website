@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Bell } from "lucide-react";
 import type { LiveTrackingCardProps } from "@/types/props/dashboard";
-import { useLiveTracking } from "@/hooks/useLiveTracking";
 import { shortDate } from "@/lib/dashboard/format";
 import NotchedCard from "../ui/NotchedCard";
 import StatusPill from "../ui/StatusPill";
@@ -13,12 +11,10 @@ import OffFlowNotice from "./OffFlowNotice";
 import OrderSwitcher from "./OrderSwitcher";
 import TrackingFooter from "./TrackingFooter";
 import TrackingRoute from "./TrackingRoute";
+import { useLiveTrackingCard } from "@/Components/Dashboard/Overview/tracking/LiveTrackingCard/hooks/useLiveTrackingCard";
 
 export default function LiveTrackingCard({ initial, flow }: LiveTrackingCardProps) {
-  const [selectedId, setSelectedId] = useState<number | undefined>(initial[0]?.id);
-  const { orders, selected: o } = useLiveTracking(initial, selectedId);
-  // Road + truck only when the step is inside the flow loaded from GET /order-statuses.
-  const onRoad = o !== undefined && o.status.step !== null && o.status.step < flow.length;
+  const { o, orders, setSelectedId, onRoad } = useLiveTrackingCard({ initial, flow });
 
   return (
     <NotchedCard

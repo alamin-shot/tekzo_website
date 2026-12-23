@@ -1,6 +1,7 @@
 // src/Components/SEO/ProductJsonLd.tsx
 import type { ProductJsonLdProps } from "@/types/props/layout";
 import { SITE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo/jsonLd";
+import { RETURN_POLICY, SHIPPING_DETAILS } from "@/lib/seo/merchantPolicies";
 import { rec } from "@/lib/json";
 
 const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
@@ -22,6 +23,11 @@ const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
   const variant = rec(rec(p?.variants)?.[0]);
   const price = s?.price || variant?.final_price || p?.regular_price;
   const availability = s?.availability || (variant?.stock || p?.stock ? "InStock" : "OutOfStock");
+  const hasPrice = Number(price) > 0;
+  const hasRating = Number(s?.reviewCount) > 0;
+  const isUsed = Boolean(s?.isUsed || p?.is_refurbished);
+  // Google rejects a Product that has neither an offer nor a rating (unpriced, upcoming items).
+  if (!hasPrice && !hasRating) return null;
   const canonical = s?.canonical || (p?.slug ? `${baseUrl}/product/${p.slug}` : undefined);
   const seoBrand = rec(s?.brand);
   const productBrand = rec(p?.brand);
@@ -48,22 +54,23 @@ const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
       : {}),
 
     // ─── Price ─────────────────────────────────
-    offers: {
+    ...(hasPrice ? { offers: {
       "@type": "Offer",
       price: price,
       priceCurrency: s?.currency || "BDT",
-      itemCondition: s?.isUsed || p?.is_refurbished ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+      itemCondition: isUsed ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
       availability: `https://schema.org/${availability}`,
       url: canonical,
       seller: {
         "@type": "Organization",
         name: "TEKZO",
       },
-    },
+      // The published return terms cover new products.
+      ...(isUsed || !p ? {} : { shippingDetails: SHIPPING_DETAILS, hasMerchantReturnPolicy: RETURN_POLICY }),
+    } } : {}),
 
     // ─── Rating — reviewCount ─
-    // (`seo?.reviewCount > 0`: the comparison applies ToNumber, as Number() does)
-    ...(Number(s?.reviewCount) > 0
+    ...(hasRating
       ? {
           aggregateRating: {
             "@type": "AggregateRating",

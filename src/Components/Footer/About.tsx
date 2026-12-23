@@ -1,3 +1,4 @@
+import { AFFILIATE_ENABLED } from "@/config/features";
 import type { FooterLink } from "@/types/nav";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 
@@ -19,7 +20,7 @@ const About = () => {
     { title: "Track My Order", link: "/order-tracking" },
     { title: "FAQs", link: "/faq" },
     { title: "Compare", link: "/compare" },
-    { title: "Affiliate Programme", link: "/affiliate-program" },
+    ...(AFFILIATE_ENABLED ? [{ title: "Affiliate Programme", link: "/affiliate-program" }] : []),
     // { title: "Investor", link: "/" },
   ];
   return (

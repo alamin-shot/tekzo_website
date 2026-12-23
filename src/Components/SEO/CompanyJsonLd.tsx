@@ -1,8 +1,9 @@
 import type { CompanyJsonLdProps } from "@/types/props/layout";
 import { getSocialProfiles, serializeJsonLd } from "@/lib/seo/jsonLd";
+import { openingHours } from "@/lib/seo/openingHours";
 import { rec } from "@/lib/json";
 
-const CompanyJsonLd = ({ companySetting, seo }: CompanyJsonLdProps) => {
+const CompanyJsonLd = ({ companySetting, seo, outlets }: CompanyJsonLdProps) => {
   // ✅ destructure props
   const s = rec(seo);
   const cs = rec(companySetting);
@@ -56,14 +57,7 @@ const CompanyJsonLd = ({ companySetting, seo }: CompanyJsonLdProps) => {
         logo: s?.ogImage ?? "",
         image: { "@id": logoId },
         description: s?.description ?? "",
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            opens: "09:00",
-            closes: "20:00",
-          },
-        ],
+        ...openingHours(outlets),
         sameAs: getSocialProfiles(companySetting, s?.socialLink),
         contactPoint: [
           {
@@ -78,8 +72,6 @@ const CompanyJsonLd = ({ companySetting, seo }: CompanyJsonLdProps) => {
         "@type": "ImageObject",
         "@id": logoId,
         url: s?.ogImage ?? "",
-        width: 256,
-        height: 256,
       },
     ],
   };

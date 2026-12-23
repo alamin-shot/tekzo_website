@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { Cable, Headphones, Plug, Smartphone } from "lucide-react";
 import type { DeviceImageProps } from "@/types/props/dashboard";
+import { useDeviceImage } from "@/Components/Dashboard/Overview/devices/DeviceImage/hooks/useDeviceImage";
 
 const ICON_CLS = "size-11 text-dash-text-secondary";
 
@@ -21,7 +21,7 @@ function placeholderFor(name: string) {
  * the CDN host, so next.config stays unchanged.
  */
 export default function DeviceImage({ src, name }: DeviceImageProps) {
-  const [failed, setFailed] = useState(false);
+  const { failed, setFailed } = useDeviceImage();
 
   if (!src || failed) {
     return placeholderFor(name);

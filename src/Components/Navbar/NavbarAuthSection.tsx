@@ -1,41 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { BiUser } from "react-icons/bi";
 import { GoGift } from "react-icons/go";
 import Image from "next/image";
 import { MdKeyboardArrowUp } from "react-icons/md";
-import type { NavUser } from "@/types/auth";
-import clientFetchAPI from "@/utils/clientFetchAPI";
-import hasAuthCookie from "@/utils/hasAuthCookie";
-import { rec } from "@/lib/json";
-import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
 import { mediaSrc } from "@/lib/media";
+import { useNavbarAuthSection } from "@/Components/Navbar/NavbarAuthSection/hooks/useNavbarAuthSection";
 
 // Only used by the unused Navbar.tsx (AUDIT_NOTES N14). Converted as-is.
 export default function NavbarAuthSection() {
-  const [user, setUser] = useState<NavUser>(null);
-  const [checked, setChecked] = useState(false);
-
-  useEffect(() => {
-    // Signed-out visitors resolve to null without a request; state is only
-    // set once the answer is in.
-    const profile: Promise<NavUser> = hasAuthCookie()
-      ? clientFetchAPI("/customer/profile", "GET")
-          .then((res) => (rec(res)?.data || null) as NavUser)
-          .catch(() => null)
-      : Promise.resolve(null);
-    void profile.then((profileUser) => {
-      setUser(profileUser);
-      setChecked(true);
-    });
-  }, []);
-
-  const isLoggedIn = checked && !!user;
-  const profilePicture = rec(user)?.profile_picture;
+  const { isLoggedIn, profilePicture, user } = useNavbarAuthSection();
 
   return (
     <div className="w-full">

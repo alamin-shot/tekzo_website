@@ -1,65 +1,16 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
-import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import Image from "next/image";
 import { SwiperSlide } from "swiper/react";
 import LazySwiper from "@/Components/ReuseableComponent/Swiper/LazySwiper";
 import { Autoplay, Pagination } from "swiper/modules";
-import type { HomeItemProps, BrandSliderProps } from "@/types/props/home";
-import { isList, lowerOpt, rec } from "@/lib/json";
-import { keyFrom, nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
-
-const BrandCard = ({ item }: HomeItemProps) => {
-  const i = rec(item);
-  return (
-  <PreFetchLink prefetch={false} href={`/brands/${lowerOpt(i?.slug)}`} aria-label={`${i?.name} home brand`} className="flex flex-col items-center group w-full text-center">
-    {/* White box with a subtle border; on hover only the border darkens and the name turns teal */}
-    <div className="w-full aspect-square bg-white border border-gray-200/80 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 shadow-xs group-hover:border-gray-300 transition-colors duration-200">
-      <Image
-        src={mediaSrc(i?.primary_logo || i?.logo || i?.secondary_logo || "/placeholder.jpg")}
-        alt={`${i?.name} brand`}
-        width={140}
-        height={140}
-        // The box is 1/4 of the row on mobile and 1/8 from md up, and the logo
-        // fills 66% of it; without sizes the browser fetched a 384px file for
-        // a ~45px logo on mobile.
-        sizes="(max-width: 767px) 16vw, 9vw"
-        className="w-[66%] h-[66%] object-contain"
-      />
-    </div>
-
-    {/* Brand name: polished typography outside the box */}
-    <p className="mt-2 md:mt-2.5 text-[11px] sm:text-xs md:text-[14px] font-semibold text-gray-700 group-hover:text-secondary whitespace-nowrap truncate max-w-full tracking-tight transition-colors duration-200">
-      {nodeOf(i?.name)}
-    </p>
-  </PreFetchLink>
-  );
-};
+import type { BrandSliderProps } from "@/types/props/home";
+import { rec } from "@/lib/json";
+import { keyFrom } from "@/lib/render";
+import { BrandCard } from "@/Components/Home/Brands/Brand/BrandCard";
+import { useBrand } from "@/Components/Home/Brands/Brand/hooks/useBrand";
 
 const Brand = ({ brandsData = [] }: BrandSliderProps) => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Mount the rest of the slides during idle time after initial paint/hydration
-    if (typeof requestIdleCallback === "function") {
-      const id = requestIdleCallback(() => setMounted(true), { timeout: 2000 });
-      return () => cancelIdleCallback(id);
-    }
-    const timer = setTimeout(() => setMounted(true), 200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Group brands into chunks of 8 (8 items per slide on both mobile and desktop)
-  const slides = useMemo(() => {
-    const items: unknown[] = isList(brandsData) ? brandsData : [];
-    const chunks: unknown[][] = [];
-    for (let i = 0; i < items.length; i += 8) {
-      chunks.push(items.slice(i, i + 8));
-    }
-    return chunks;
-  }, [brandsData]);
+  const { slides, mounted } = useBrand({ brandsData });
 
   if (!slides.length) return null;
 

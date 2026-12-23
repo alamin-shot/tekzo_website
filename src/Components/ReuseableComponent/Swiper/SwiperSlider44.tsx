@@ -2,14 +2,14 @@
 
 import type { SliderProps } from "@/types/props/home";
 
-import React, { useState } from "react";
 import LazySwiper from "./LazySwiper";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
+import { useSwiperSlider44 } from "@/Components/ReuseableComponent/Swiper/SwiperSlider44/hooks/useSwiperSlider44";
 
 export default function SwiperSlider44({ children }: SliderProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { isLoaded, setIsLoaded } = useSwiperSlider44();
 
   return (
     <div className="relative w-full">

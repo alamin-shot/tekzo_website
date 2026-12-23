@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getCategoryInfo } from "@/lib/api";
 import type { ParamsOnlyProps } from "@/types/route";
 import { rec } from "@/lib/json";
-import { nodeOf } from "@/lib/render";
+import ShopPremiumTechSection from "@/app/(main)/categories/[slug]/opengraph-image/ShopPremiumTechSection";
 
 // Image metadata
 export const alt = "Category Image";
@@ -23,36 +23,7 @@ export default async function Image({ params }: ParamsOnlyProps) {
     if (categoryInfo?.banner) {
       // Return redirect or fetch the actual image
       return new ImageResponse(
-        <div
-          style={{
-            fontSize: 64,
-            background: "#f8f9fa",
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#1a1a1a",
-            fontFamily: "sans-serif",
-            flexDirection: "column",
-            padding: "40px",
-            textAlign: "center",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 72,
-              fontWeight: "bold",
-              marginBottom: 20,
-              color: "#2c3e50",
-            }}
-          >
-            {nodeOf(categoryInfo?.name || slug.replace(/-/g, " "))}
-          </div>
-          <div style={{ fontSize: 32, opacity: 0.7, color: "#5a6c7d" }}>
-            Shop Premium Tech Products at Tekzo
-          </div>
-        </div>,
+        <ShopPremiumTechSection categoryInfo={categoryInfo} slug={slug} />,
         {
           ...size,
         },

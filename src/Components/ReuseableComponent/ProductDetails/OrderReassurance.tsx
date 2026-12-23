@@ -1,33 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import { Smartphone, Phone } from "lucide-react";
-import { getSettings } from "@/lib/api";
 import type { OrderReassuranceProps } from "@/types/props/product";
-import { rec, requireString } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
+import { useOrderReassurance } from "@/Components/ReuseableComponent/ProductDetails/OrderReassurance/hooks/useOrderReassurance";
 
 export default function OrderReassurance({ supportPhone: propSupportPhone }: OrderReassuranceProps) {
-  const [companySetting, setCompanySetting] = useState<unknown>(null);
-
-  useEffect(() => {
-    if (!propSupportPhone && !companySetting) {
-      getSettings()
-        .then((data) => {
-          if (data) setCompanySetting(data);
-        })
-        .catch((err) => console.error("Error loading company settings:", err));
-    }
-  }, [propSupportPhone, companySetting]);
-
-  const phone =
-    propSupportPhone ||
-    rec(companySetting)?.primary_phone_number ||
-    rec(companySetting)?.phone ||
-    rec(companySetting)?.secondary_phone_number ||
-    "+8801897-715222";
-
-  const cleanPhone = phone ? requireString(phone).replace(/[^0-9+]/g, "") : "";
+  const { phone, cleanPhone } = useOrderReassurance({ propSupportPhone });
 
   return (
     <div className="flex items-start sm:items-center gap-3 lg:gap-4 mb-4 lg:mb-6 px-4 lg:px-0">

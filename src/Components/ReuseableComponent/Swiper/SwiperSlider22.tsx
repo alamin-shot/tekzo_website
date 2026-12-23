@@ -2,11 +2,11 @@
 
 import type { SliderProps } from "@/types/props/home";
 
-import React, { useState } from "react";
 import LazySwiper from "./LazySwiper";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
+import { useSwiperSlider22 } from "@/Components/ReuseableComponent/Swiper/SwiperSlider22/hooks/useSwiperSlider22";
 
 const DEFAULT_BREAKPOINTS: SliderProps["breakpoints"] = {
   640: { slidesPerView: 2, spaceBetween: 20 },
@@ -15,7 +15,7 @@ const DEFAULT_BREAKPOINTS: SliderProps["breakpoints"] = {
 };
 
 export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPOINTS }: SliderProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { isLoaded, setIsLoaded } = useSwiperSlider22();
 
   return (
     <div className="relative w-full">

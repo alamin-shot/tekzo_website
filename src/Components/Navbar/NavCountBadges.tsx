@@ -48,10 +48,10 @@ export function NavCartBadgeSm({ isLoggedIn }: NavBadgesProps) {
   const { cartCount } = useCounter();
 
   return (
-    <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/my-bag" : "/checkout"} className="relative nav-item" aria-label={`Shopping cart, ${cartCount} items`}>
+    <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/my-bag" : "/checkout"} className="relative nav-item" aria-label={`Cart, ${cartCount} items`}>
       <BsBag className="nav-icon" />
       <p>Cart</p>
-      <span className="absolute bottom-4 -right-1.5 bg-primary text-white w-4 h-4 rounded-full text-[9px] flex justify-center items-center">{cartCount}</span>
+      <span aria-hidden className="absolute bottom-4 -right-1.5 bg-primary text-white w-4 h-4 rounded-full text-[9px] flex justify-center items-center">{cartCount}</span>
     </PreFetchLink>
   );
 }

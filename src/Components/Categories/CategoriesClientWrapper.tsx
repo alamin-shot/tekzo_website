@@ -1,26 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import type { ChangeEvent } from "react";
 import { IoSearchOutline } from "react-icons/io5";
 import { MdVerified } from "react-icons/md";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import CategoryChips from "./CategoryChips";
 import CategoryList from "./CategoryList";
 import type { CategoriesClientWrapperProps } from "@/types/props/category";
+import { useCategoriesClientWrapper } from "@/Components/Categories/CategoriesClientWrapper/hooks/useCategoriesClientWrapper";
 
 export default function CategoriesClientWrapper({ categories, currentCategory: initialCategory }: CategoriesClientWrapperProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const searchParams = useSearchParams();
-
-  // Get current category from URL (this updates when URL changes)
-  const currentCategory = searchParams.get("category") || initialCategory || "";
-
-  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-  };
+  const { currentCategory, searchQuery, handleSearch } = useCategoriesClientWrapper({ initialCategory });
 
   return (
     <>

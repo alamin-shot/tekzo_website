@@ -278,3 +278,41 @@ Every fetcher returns `Promise<unknown>` (or a typed result object whose fields 
 | Cookies `auth_token`, `has_auth` | `Login/actions.ts`, `proxy.ts`, `api/logout` | proxy, client-fetch, counters, checkout |
 | `window.dataLayer` events | see [baseline/README.md §3](baseline/README.md#3-datalayer-event-inventory-static) | GTM container |
 | `useCounter()`, `useCompare()`, `fireCartAdded()` and the other `fire*` exports | `context/*` | ~12 call sites |
+
+## Structure after the split pass (23 Dec 2026)
+
+The folder table above is the pre-conversion inventory and is kept for history. The whole of `src` is now TypeScript apart from the unused files listed below, and every live file is at most 100 lines. The pass moved code only: markup, class names, effects, requests and storage shapes are unchanged.
+
+**How a feature folder is laid out**
+
+| Path | Holds |
+|---|---|
+| `Feature.tsx` | The component other files import. Its path did not change. Calls one hook and renders the parts |
+| `Feature/*.tsx` | The parts it renders. Private to the feature |
+| `Feature/hooks/use*.ts` | All state, effects and handlers. Components hold no `useState` or `useReducer` of their own |
+| `Feature/*.data.ts(x)` | Static lists and constants |
+| `Feature/*.helpers.ts` | Pure functions |
+
+When a hook needs several smaller hooks, a `useFeatureState` hook owns the state and the others take it as an argument. Keep their call order: it is the effect order.
+
+**Routes.** `page.tsx` files are server components without `"use client"`. Route-only parts live in a private `_components/` folder next to the page, and long `generateMetadata` functions in `_components/page.metadata.ts`, re-exported from the page. Only `src/app/error.tsx` and `src/app/(main)/error.tsx` keep `"use client"`; Next.js requires it for error boundaries. Dashboard, checkout and offer client code moved from `src/app` to `Components/Dashboard`, `Components/Checkout` and the matching feature folders.
+
+**Barrels.** These keep their old import path and re-export from a folder of the same name: `lib/json`, `lib/api/{devices,content,catalog,product,offers}`, `lib/seo/quickAnswers`, `lib/catalogFilters`, `lib/guestCart`, `lib/socialAuth`, `lib/affiliate/mockData`, and the larger files in `src/types`.
+
+**Things to know before editing**
+
+- `globals.css` excludes the dashboard folders from its Tailwind scan (`@source not`) and lists a few files back in with `@source`. If you split or move a component used on both sides, update those lines or its classes disappear.
+- `Login/actions/*.action.ts` are `"use server"` and may export only actions. `authCookies.ts` must stay without the directive, otherwise it becomes a public endpoint.
+- `api/revalidate/route.ts` looks handlers up in the maps under `api/revalidate/route/`.
+
+**Unused files left as they were (no importers):** `SEO/MetadataDebugger.jsx`, `ReuseableComponent/{Card2,PreOwnedCard,PreOwnedCard2}.jsx` and the smaller `.js`/`.jsx` files that remain in `src`. Four of them are over 100 lines. Delete them once confirmed unneeded.
+
+## SEO, sitemap and motion modules (23 Dec 2026)
+
+- `src/config/features.ts`: feature switches. `AFFILIATE_ENABLED` is off, so affiliate routes return 404 and nothing links to them.
+- `src/lib/api/pageFailure.ts`: an API 404 becomes a real 404 page; other API failures throw, so a cached page keeps its last good version.
+- `src/lib/seo/{sitemap,sitemapSources}.ts`: the only place sitemap XML is written, and the API lists behind it. Used by the five sitemap routes.
+- `src/lib/seo/{merchantPolicies,openingHours}.ts`: delivery and return terms, and outlet hours, for structured data.
+- `src/Components/SEO/ProductOpenGraph.tsx`: Meta product tags as `property=`.
+- `src/Components/Motion/`: decorative animations start after load, and in the flash-sale card run only while it is visible.
+- Backend requests and data flow: [SEO-TRACKING-AND-ARCHITECTURE.md](../backend-handoff/SEO-TRACKING-AND-ARCHITECTURE.md).

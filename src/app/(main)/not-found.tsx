@@ -1,6 +1,6 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import FeatureProductAPI from "@/Components/FeatureProductFor404Page/FeatureProductAPI";
-import ClientNotFoundContent from "../ClientNotFoundContent";
+import ClientNotFoundContent from "@/Components/ErrorFallback/ClientNotFoundContent";
 
 export default function NotFound() {
   return (

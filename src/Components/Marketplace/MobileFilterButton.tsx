@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2";
 import MobileFilterSidebar from "./MobileFilterSidebar";
 import type { MarketplaceBrandsProps } from "@/types/props/product";
+import { useMobileFilterButton } from "@/Components/Marketplace/MobileFilterButton/hooks/useMobileFilterButton";
 
 export default function MobileFilterButton({ brands }: MarketplaceBrandsProps) {
-  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const { setIsMobileFilterOpen, isMobileFilterOpen } = useMobileFilterButton();
 
   return (
     <>

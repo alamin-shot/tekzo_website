@@ -1,4 +1,4 @@
-import ProfileView from "./ProfileView";
+import ProfileView from "@/Components/Dashboard/Profile/ProfileView";
 import { getAuthUser } from "@/fetch-API/getAuthUser";
 import { redirect } from "next/navigation";
 

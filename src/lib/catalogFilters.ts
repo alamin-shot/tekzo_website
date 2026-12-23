@@ -4,66 +4,29 @@
 // `min_price`, `max_price`, `page`).
 import type {
   CatalogFilterChip,
-  CatalogFilterKey,
-  CatalogOptionItem,
-  CatalogFilterPatch,
-  CatalogFilters,
-  PricePreset,
-  PriceRange,
-  SearchParamReader,
+  CatalogFilterKey, CatalogFilterPatch,
+  CatalogFilters, SearchParamReader
 } from "@/types/props/catalogFilter";
 import type { FilterOption } from "@/types/props/shop";
-import { fieldsOf, findList, isList, rec } from "@/lib/json";
+import {
+  SORT_OPTIONS_WITH_NEWEST,
+  STOCK_OPTIONS
+} from "@/lib/catalogFilters/options";
+import {
+  cleanPrice,
+  normalizeRange, priceLabel
+} from "@/lib/catalogFilters/price";
+import { nameForSlug } from "@/lib/catalogFilters/entities";
+export { nameForSlug, optionItems, totalOf } from "@/lib/catalogFilters/entities";
+export { cleanPrice, normalizeRange, rangeIsInverted, priceLabel, pricesOf } from "@/lib/catalogFilters/price";
+export { SORT_OPTIONS, SORT_OPTIONS_WITH_NEWEST, STOCK_OPTIONS, PRICE_PRESETS } from "@/lib/catalogFilters/options";
 
 export const CATALOG_FILTER_KEYS: CatalogFilterKey[] = ["search", "category", "brand", "stock", "sort_by", "min_price", "max_price"];
 
 export const SEARCH_MAX_LENGTH = 100;
 export const SEARCH_DEBOUNCE_MS = 400;
 
-export const SORT_OPTIONS: FilterOption[] = [
-  { label: "Default", value: "" },
-  { label: "Price: Low → High", value: "price_asc" },
-  { label: "Price: High → Low", value: "price_desc" },
-];
-
-/** Used-device listings also sort by newest. */
-export const SORT_OPTIONS_WITH_NEWEST: FilterOption[] = [...SORT_OPTIONS, { label: "Newest first", value: "newest" }];
-
-export const STOCK_OPTIONS: FilterOption[] = [
-  { label: "All", value: "" },
-  { label: "In Stock", value: "in_stock" },
-  { label: "Out of Stock", value: "out_of_stock" },
-];
-
-export const PRICE_PRESETS: PricePreset[] = [
-  { label: "Under ৳1,000", min: "", max: "1000" },
-  { label: "৳1,000 – ৳5,000", min: "1000", max: "5000" },
-  { label: "৳5,000 – ৳20,000", min: "5000", max: "20000" },
-  { label: "৳20,000 – ৳50,000", min: "20000", max: "50000" },
-  { label: "Over ৳50,000", min: "50000", max: "" },
-];
-
 const EMPTY: CatalogFilters = { search: "", category: "", brand: "", stock: "", sort_by: "", min_price: "", max_price: "" };
-
-/** Whole taka only: drops everything but digits and leading zeros ("" when nothing is left). */
-export function cleanPrice(value: string): string {
-  const digits = value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
-  return digits.slice(0, 9);
-}
-
-/** min > max is treated as a typo: the two are swapped. */
-export function normalizeRange(min: string, max: string): PriceRange {
-  const lo = cleanPrice(min);
-  const hi = cleanPrice(max);
-  if (lo && hi && Number(lo) > Number(hi)) return { min: hi, max: lo };
-  return { min: lo, max: hi };
-}
-
-export const rangeIsInverted = (min: string, max: string): boolean => {
-  const lo = cleanPrice(min);
-  const hi = cleanPrice(max);
-  return Boolean(lo && hi && Number(lo) > Number(hi));
-};
 
 const ALLOWED: Partial<Record<CatalogFilterKey, FilterOption[]>> = { sort_by: SORT_OPTIONS_WITH_NEWEST, stock: STOCK_OPTIONS };
 
@@ -111,38 +74,6 @@ export function activeFilterCount(f: CatalogFilters): number {
   return [f.search, f.category, f.brand, f.stock, f.sort_by, f.min_price || f.max_price].filter(Boolean).length;
 }
 
-const taka = (value: string): string => `৳${Number(value).toLocaleString("en-US")}`;
-
-export function priceLabel(min: string, max: string): string {
-  if (min && max) return `${taka(min)} – ${taka(max)}`;
-  if (min) return `From ${taka(min)}`;
-  if (max) return `Up to ${taka(max)}`;
-  return "Any price";
-}
-
-/** Display name for a slug in a raw { slug, name } list (falls back to the slug). */
-export function nameForSlug(items: unknown, slug: string): string {
-  if (!slug || !isList(items)) return slug;
-  const hit = findList(items, (it) => rec(it)?.slug === slug);
-  const name = rec(hit)?.name;
-  return typeof name === "string" && name ? name : slug;
-}
-
-/** The { slug, name } entries of a raw list, skipping malformed rows and the "All Products" pseudo-entry. */
-export function optionItems(items: unknown): CatalogOptionItem[] {
-  if (!isList(items)) return [];
-  const out: CatalogOptionItem[] = [];
-  for (const it of items) {
-    const r = rec(it);
-    if (!r) continue;
-    const { slug, name } = fieldsOf(r);
-    if (typeof slug !== "string" || !slug || typeof name !== "string" || !name) continue;
-    if (name === "All Products" || slug === "all") continue;
-    out.push({ slug, name });
-  }
-  return out;
-}
-
 const optionLabel = (options: FilterOption[], value: string): string => options.find((o) => o.value === value)?.label ?? value;
 
 export function catalogChips(f: CatalogFilters, brands: unknown, categories: unknown): CatalogFilterChip[] {
@@ -156,17 +87,3 @@ export function catalogChips(f: CatalogFilters, brands: unknown, categories: unk
   return chips;
 }
 
-const productPrice = (p: unknown): number => Number(rec(p)?.final_price || rec(p)?.regular_price || 0);
-
-/** Prices of a loaded product list, for the sidebar's price histogram. */
-export function pricesOf(list: unknown): number[] {
-  if (!isList(list)) return [];
-  return list.map(productPrice).filter((n) => Number.isFinite(n) && n > 0);
-}
-
-/** A listing's total: the pagination total when it has one, else the list length. */
-export function totalOf(pagination: unknown, list: unknown): number {
-  const t = Number(rec(pagination)?.total);
-  if (Number.isFinite(t) && t >= 0 && rec(pagination)?.total !== undefined && rec(pagination)?.total !== null) return t;
-  return isList(list) ? list.length : 0;
-}

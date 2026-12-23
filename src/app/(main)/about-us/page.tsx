@@ -3,6 +3,7 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import AboutHeading from "@/Components/AboutUs/AboutHeading";
 import type { Metadata } from "next";
+import { pageCanonical } from "@/lib/seo/jsonLd";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: str(seoData?.title),
       description: str(seoData?.description),
-      url: `${String(seoData?.canonicalUrl)}/about-us`,
+      url: pageCanonical(seoData?.canonicalUrl, "/about-us"),
       siteName: str(seoData?.siteName),
       images: [{ 
         url: str(seoData?.ogImage) || "/loginPage/contact-about-bg.webp", 
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [{ url: str(seoData?.ogImage) ?? "", width: 1200, height: 630, alt: str(seoData?.title) }]
     },
     alternates: {
-      canonical: `${String(seoData?.canonicalUrl)}/about-us`,
+      canonical: pageCanonical(seoData?.canonicalUrl, "/about-us"),
     },
   };
 }

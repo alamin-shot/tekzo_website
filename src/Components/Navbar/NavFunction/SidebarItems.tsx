@@ -1,59 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import type { SidebarItemsProps } from "@/types/props/layout";
-import type { NavMenuTitle, SidebarButtonItem } from "@/types/nav";
+import type { SidebarButtonItem } from "@/types/nav";
 import ExpandableContent from "./ExpandableContent";
 import SidebarItemsData from "../NavItemsData/SidebarItems";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
+import { allItems } from "@/Components/Navbar/NavFunction/SidebarItems/sidebarItems.data";
+import { useSidebarItems } from "@/Components/Navbar/NavFunction/SidebarItems/hooks/useSidebarItems";
 
 const SidebarItems = ({ setIsSidebarOpen, categories, brands }: SidebarItemsProps) => {
-  const [openedItem, setOpenedItem] = useState<NavMenuTitle | null>(null);
-
-  const allItems: SidebarButtonItem[] = [
-    {
-      title: "categories",
-      image: "/sidebar-icons/shop.png",
-      isExpandable: true,
-    },
-    { title: "brand", image: "/sidebar-icons/brand.png", isExpandable: true },
-    {
-      title: "marketplace",
-      image: "/sidebar-icons/used-device.png",
-      isExpandable: true,
-    },
-    {
-      title: "offers",
-      image: "/sidebar-icons/offers.png",
-      link: "/shop/offer",
-    },
-    { title: "compare", image: "/sidebar-icons/compare.png", link: "/compare" },
-    {
-      title: "wishlist",
-      image: "/sidebar-icons/wishlist.png",
-      link: "/dashboard/wishlist",
-    },
-    {
-      title: "cart",
-      image: "/sidebar-icons/shop.png",
-      link: "/dashboard/my-bag",
-    },
-    // {
-    //   title: "gift cards",
-    //   image: "/sidebar-icons/wishlist.png",
-    //   link: "/gift-cards",
-    // },
-    {
-      title: "discovery",
-      image: "/sidebar-icons/company-profile.png",
-      isExpandable: true,
-    },
-  ];
-
-  const handleToggle = (title: NavMenuTitle) => {
-    setOpenedItem(openedItem === title ? null : title);
-  };
+  const { handleToggle, openedItem } = useSidebarItems();
 
   const renderButton = (item: SidebarButtonItem) => {
     const buttonContent = (

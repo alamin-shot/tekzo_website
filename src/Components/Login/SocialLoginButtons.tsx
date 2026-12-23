@@ -1,18 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import type { SocialLoginButtonsProps, SocialProvider } from "@/types/social";
 import { enabledSocialProviders, getSocialToken } from "@/lib/socialAuth";
 import { SOCIAL_LABELS } from "@/lib/http/apiErrorMessage";
-import { socialLoginAction } from "./actions";
+import { socialLoginAction } from "./actions/socialLogin.action";
+import { useSocialLoginButtons } from "@/Components/Login/SocialLoginButtons/hooks/useSocialLoginButtons";
 
 // "Continue with Google / Facebook / Apple" (UPD-003). Only providers whose
 // NEXT_PUBLIC_* client id is configured are shown; with none configured the
 // component renders nothing.
 export default function SocialLoginButtons({ redirectTo }: SocialLoginButtonsProps) {
   const providers = enabledSocialProviders();
-  const [busy, setBusy] = useState<SocialProvider | null>(null);
-  const [message, setMessage] = useState("");
+  const { busy, setBusy, setMessage, message } = useSocialLoginButtons();
 
   if (providers.length === 0) return null;
 

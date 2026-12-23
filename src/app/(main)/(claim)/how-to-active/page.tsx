@@ -1,5 +1,3 @@
-"use client";
-
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Image from "next/image";
 

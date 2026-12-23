@@ -7,14 +7,14 @@ const wrapperStyle: CssVarStyle = {
   "--swiper-wrapper-display": "flex",
 };
 
-import React, { useState } from "react";
 import { Swiper } from "swiper/react";
 
 import { Autoplay, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
+import { useNewsSlider } from "@/Components/ReuseableComponent/Swiper/NewsSlider/hooks/useNewsSlider";
 
 export default function NewsSlider({ children }: SliderProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { isLoaded, setIsLoaded } = useNewsSlider();
 
   return (
     <div className="relative w-full">

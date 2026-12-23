@@ -4,6 +4,9 @@ import PhotoGallarySkeletonLoader from "@/Components/ReuseableComponent/ProductD
 import Image from "next/image";
 import React from "react";
 
+// Development page: keep it out of search results.
+export const metadata = { robots: { index: false, follow: false } };
+
 const HonorProductCard = () => {
   return (
     <div className="">

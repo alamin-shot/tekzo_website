@@ -5,6 +5,7 @@ import TekzoFAQ from "./TekzoFAQ";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import { SITE_URL, serializeJsonLd } from "@/lib/seo/jsonLd";
 import type { Metadata } from "next";
+import { pageCanonical } from "@/lib/seo/jsonLd";
 import { isList, rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: str(seoData?.title) || "FAQ | TEKZO",
       description: str(seoData?.description) || "",
-      url: `${String(seoData?.canonicalUrl || "")}/faq`,
+      url: pageCanonical(seoData?.canonicalUrl, "/faq"),
       siteName: str(seoData?.siteName) || "Tekzo",
       images: [
         {
@@ -47,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [str(seoData?.ogImage) || "/all-product-banner.webp"],
     },
     alternates: {
-      canonical: `${String(seoData?.canonicalUrl || "")}/faq`,
+      canonical: pageCanonical(seoData?.canonicalUrl, "/faq"),
     },
   };
 }

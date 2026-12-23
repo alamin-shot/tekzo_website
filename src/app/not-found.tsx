@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import ClientNotFoundContent from "./ClientNotFoundContent";
+import ClientNotFoundContent from "@/Components/ErrorFallback/ClientNotFoundContent";
 
 // This is the ROOT-level 404 boundary (outside the (main) route group), so
 // Next.js keeps it resolved and inlined into every page's RSC payload as

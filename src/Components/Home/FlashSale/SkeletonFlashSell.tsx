@@ -1,6 +1,9 @@
+import MotionZone from "@/Components/Motion/MotionZone";
+
 export default function SkeletonFlashSell() {
   return (
-    <div className="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-[15px] md:gap-[25px] lg:gap-[30px]">
+    <div data-motion-zone className="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-[15px] md:gap-[25px] lg:gap-[30px]">
+      <MotionZone />
       {[1, 2, 3, 4].map((index) => (
         <div
           key={index}

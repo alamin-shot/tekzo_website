@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ShopPaginationProps } from "@/types/props/shop";
 import { rec } from "@/lib/json";
-import { keyFrom, nodeOf } from "@/lib/render";
+import PageNumbersList from "@/Components/Shop/Pagination/PageNumbersList";
+import PreviousPage from "@/Components/Shop/Pagination/PreviousPage";
+import NextPage from "@/Components/Shop/Pagination/NextPage";
 
 export default function Pagination({ shopProducts, currentPage }: ShopPaginationProps) {
   const pathname = usePathname();
@@ -59,70 +59,21 @@ export default function Pagination({ shopProducts, currentPage }: ShopPagination
   return (
     <nav className="flex items-center justify-center gap-1.5 pt-10 lg:pt-15">
       {/* Previous Button */}
-      {currentPage === 1 ? (
-        <span
-          aria-hidden="true"
-          className="w-10 h-10 flex items-center justify-center rounded-[10px] border border-gray-200 bg-white text-gray-300 opacity-30 cursor-not-allowed"
-        >
-          <ChevronLeft size={15} strokeWidth={2} />
-        </span>
-      ) : (
-        <Link
-          prefetch={false}
-          href={buildPageUrl(currentPage - 1)}
-          aria-label="Previous page"
-          className="w-10 h-10 flex items-center justify-center rounded-[10px] border border-gray-200 bg-white text-gray-400 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-600 transition-all"
-        >
-          <ChevronLeft size={15} strokeWidth={2} />
-        </Link>
-      )}
+      <PreviousPage currentPage={currentPage} buildPageUrl={buildPageUrl} />
 
       {/* Page Numbers */}
-      <div className="flex items-center gap-1.5">
-        {getPageNumbers().map((page, index) =>
-          page === "..." ? (
-            <span
-              key={`ellipsis-${index}`}
-              className="w-8 h-10 flex items-center justify-center text-gray-300 text-sm tracking-widest"
-            >
-              ···
-            </span>
-          ) : (
-            <Link
-              key={keyFrom(page)}
-              prefetch={false}
-              href={buildPageUrl(page)}
-              className={`w-10 h-10 flex items-center justify-center rounded-[10px] text-sm font-medium transition-all
-              ${
-                currentPage === page
-                  ? "bg-secondary  text-white"
-                  : "bg-white border border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700"
-              }`}
-            >
-              {nodeOf(page)}
-            </Link>
-          ),
-        )}
-      </div>
+      <PageNumbersList
+        getPageNumbers={getPageNumbers}
+        buildPageUrl={buildPageUrl}
+        currentPage={currentPage}
+      />
 
       {/* Next Button */}
-      {currentPage === totalPages ? (
-        <span
-          aria-hidden="true"
-          className="w-10 h-10 flex items-center justify-center rounded-[10px] border border-gray-200 bg-white text-gray-300 opacity-30 cursor-not-allowed"
-        >
-          <ChevronRight size={15} strokeWidth={2} />
-        </span>
-      ) : (
-        <Link
-          prefetch={false}
-          href={buildPageUrl(currentPage + 1)}
-          aria-label="Next page"
-          className="w-10 h-10 flex items-center justify-center rounded-[10px] border border-gray-200 bg-white text-gray-400 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-600 transition-all"
-        >
-          <ChevronRight size={15} strokeWidth={2} />
-        </Link>
-      )}
+      <NextPage
+        currentPage={currentPage}
+        totalPages={totalPages}
+        buildPageUrl={buildPageUrl}
+      />
     </nav>
   );
 }

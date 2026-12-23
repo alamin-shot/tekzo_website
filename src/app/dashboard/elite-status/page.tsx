@@ -1,6 +1,6 @@
 import fetchAPI from "@/utils/fetchAPI";
 import { getAuthUser } from "@/fetch-API/getAuthUser";
-import EliteContent from "./EliteContent";
+import EliteContent from "@/Components/Dashboard/EliteStatus/EliteContent";
 import { rec } from "@/lib/json";
 
 async function getEliteTiers() {

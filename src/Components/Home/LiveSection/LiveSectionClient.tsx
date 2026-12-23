@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
+import { useLiveSectionClient } from "@/Components/Home/LiveSection/LiveSectionClient/hooks/useLiveSectionClient";
 
 // Reels are autoplaying <video> tags plus a framer-motion modal (LiveProductModal).
 // ssr:false alone only skips server rendering — it still fetches/mounts (and starts
@@ -11,24 +11,7 @@ import type { HomeSectionProps } from "@/types/props/home";
 const LiveProducts = dynamic(() => import("./LiveProducts"), { ssr: false });
 
 export default function LiveSectionClient({ reels }: HomeSectionProps) {
-  const [show, setShow] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { containerRef, show } = useLiveSectionClient();
 
   return <div ref={containerRef}>{show && <LiveProducts reels={reels} />}</div>;
 }
