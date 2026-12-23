@@ -1,6 +1,6 @@
 import { Loader2, AlertCircle } from "lucide-react";
 import PromoterResultItem from "@/Components/Affiliate/Tracking/ProductSearchPromoter/PromoterResultItem";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 
 interface SearchResultsDropdownSectionProps {
   productSearchPromoter: ReturnType<typeof useProductSearchPromoter>;

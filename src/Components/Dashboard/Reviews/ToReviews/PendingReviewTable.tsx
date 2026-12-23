@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import PendingReviewList from "@/Components/Dashboard/Reviews/ToReviews/PendingReviewList";
-import type { useToReviews } from "@/Components/Dashboard/Reviews/ToReviews/hooks/useToReviews";
+import type { useToReviews } from "@/hooks/Dashboard/Reviews/ToReviews/useToReviews";
 
 type PendingReviewTableProps = Pick<
   ReturnType<typeof useToReviews>,

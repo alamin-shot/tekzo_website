@@ -6,7 +6,7 @@ import { lengthStrict, mapList, rec } from "@/lib/json";
 import RightSideSection from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/RightSideSection";
 import UsedDetailsFooterProductDetailsProductDetails from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/UsedDetailsFooterProductDetailsProductDetails";
 import UsedRelatedProducts from "@/Components/UsedDevice/UsedDeviceProductDetails/UsedRelatedProducts";
-import type { BrandGenericStatusSectionProps } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/BrandGenericStatusSection/brandGenericStatusSection.data";
+import type { BrandGenericStatusSectionProps } from "@/types/components/UsedDevice/UsedDeviceProductDetails/ProductDetails/BrandGenericStatusSection/brandGenericStatusSection.types";
 
 export default function BrandGenericStatusSection({
   productDetailsState,

@@ -1,9 +1,9 @@
 import { mapOpt, rec } from "@/lib/json";
 import { str, nodeOf } from "@/lib/render";
 import Image from "next/image";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
-import { includesOpt } from "@/Components/ReuseableComponent/ProductDetails/productDetails.helpers";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
+import { includesOpt } from "@/helpers/ReuseableComponent/ProductDetails/productDetails.helpers";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 type ColorThumbnailsProps = Pick<
   ReturnType<typeof useProductDetails>,

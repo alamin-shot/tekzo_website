@@ -1,6 +1,6 @@
 import { Home, Building, Phone } from "lucide-react";
 import BottomActions from "@/Components/Affiliate/Tabs/AddressTab/BottomActions";
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 
 interface SavedAddressGridProps {
   addressTab: ReturnType<typeof useAddressTab>;

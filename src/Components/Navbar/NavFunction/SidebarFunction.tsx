@@ -2,7 +2,7 @@
 
 import type { SidebarFunctionProps } from "@/types/props/layout";
 import { createPortal } from "react-dom";
-import { useSidebarFunction } from "@/Components/Navbar/NavFunction/SidebarFunction/hooks/useSidebarFunction";
+import { useSidebarFunction } from "@/hooks/Navbar/NavFunction/SidebarFunction/useSidebarFunction";
 
 const SidebarFunction = ({ children, categories, brands, companySetting }: SidebarFunctionProps) => {
   const { toggleSidebar, mounted, sidebarContent } = useSidebarFunction({ categories, brands, companySetting });

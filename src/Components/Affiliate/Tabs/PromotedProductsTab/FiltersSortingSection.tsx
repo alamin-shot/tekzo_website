@@ -1,5 +1,5 @@
 import { ArrowUpDown } from "lucide-react";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 
 interface FiltersSortingSectionProps {
   promotedProductsTab: ReturnType<typeof usePromotedProductsTab>;

@@ -11,20 +11,20 @@
 //   the badge pops and the mini cart opens for a few seconds.
 // - Hover (desktop) or tap (touch) shows the mini cart; each row can be removed.
 // Frontend only: it listens to the existing cart events and uses the existing
-// cart sources and delete calls (lib/cartPreview).
+// cart sources and delete calls (services/customer/cartPreview).
 import "./FloatingCart.css";
 import type { CartPreviewItem } from "@/types/cart";
 import { fireCartRemoved } from "@/context/CounterContext";
-import { removeCartPreviewItem } from "@/lib/cartPreview";
-import hasAuthCookie from "@/utils/hasAuthCookie";
+import { removeCartPreviewItem } from "@/services/customer/cartPreview";
+import hasAuthCookie from "@/helpers/hasAuthCookie";
 import {
   ROW_OUT_MS,
   MAX_ROWS
-} from "@/Components/FloatingCart/floatingCart.data";
-import { useFloatingCart } from "@/Components/FloatingCart/hooks/useFloatingCart";
+} from "@/data/FloatingCart/floatingCart.data";
+import { useFloatingCart } from "@/hooks/FloatingCart/useFloatingCart";
 import BubbleItem from "@/Components/FloatingCart/BubbleItem";
 import MiniCartPanel from "@/Components/FloatingCart/MiniCartPanel";
-import { miniCartHover } from "@/Components/FloatingCart/miniCartHover";
+import { miniCartHover } from "@/helpers/FloatingCart/miniCartHover";
 
  export default function FloatingCart() {
   const floatingCart = useFloatingCart();

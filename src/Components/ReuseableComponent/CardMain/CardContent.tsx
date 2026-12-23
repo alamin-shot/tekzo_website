@@ -2,7 +2,7 @@ import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreF
 import { nodeOf } from "@/lib/render";
 import { localeOpt, rec } from "@/lib/json";
 import ButtonRow from "@/Components/ReuseableComponent/CardMain/ButtonRow";
-import type { useCardMain } from "@/Components/ReuseableComponent/CardMain/hooks/useCardMain";
+import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 import type { ElementType } from "react";
 
 interface CardContentProps {

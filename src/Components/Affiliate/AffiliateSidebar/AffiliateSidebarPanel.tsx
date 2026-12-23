@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { LogOut } from "lucide-react";
 import AffiliateSidebarList from "@/Components/Affiliate/AffiliateSidebar/AffiliateSidebarList";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 interface AffiliateSidebarPanelProps {
   affiliateSidebar: ReturnType<typeof useAffiliateSidebar>;

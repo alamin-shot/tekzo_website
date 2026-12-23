@@ -1,5 +1,5 @@
 import type { CalendarPickerProps } from "@/types/props/affiliate";
-import { useCalendarPicker } from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/hooks/useCalendarPicker";
+import { useCalendarPicker } from "@/hooks/Affiliate/Tabs/DangerZoneTab/CalendarPicker/useCalendarPicker";
 import CalendarPickerPanel from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/CalendarPickerPanel";
 import TodaySection from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/TodaySection";
 import YearEndList from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/YearEndList";

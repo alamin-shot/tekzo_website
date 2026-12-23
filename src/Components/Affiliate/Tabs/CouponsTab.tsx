@@ -3,7 +3,7 @@
 import {
   Tag
 } from "lucide-react";
-import { useCouponsTab } from "@/Components/Affiliate/Tabs/CouponsTab/hooks/useCouponsTab";
+import { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
 import AffiliatePromoCouponsSection from "@/Components/Affiliate/Tabs/CouponsTab/AffiliatePromoCouponsSection";
 import DiscountSection from "@/Components/Affiliate/Tabs/CouponsTab/DiscountSection";
 

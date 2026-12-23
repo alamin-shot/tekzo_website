@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import { Check } from "lucide-react";
-import type { useTekzoCarePopup } from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import type { useTekzoCarePopup } from "@/hooks/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/useTekzoCarePopup";
 import type { JsonRecord } from "@/types/json";
 import type { CareAmountData } from "@/types/props/product";
 

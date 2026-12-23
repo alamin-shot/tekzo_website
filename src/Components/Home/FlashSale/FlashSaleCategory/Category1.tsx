@@ -6,7 +6,7 @@ import { SwiperSlide } from "swiper/react";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf } from "@/lib/json";
 import { str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const Category1 = ({ slidersData }: HomeSectionProps) => {
   // `slidersData.x` / `card.url`: a missing value threw before; fieldsOf keeps that.

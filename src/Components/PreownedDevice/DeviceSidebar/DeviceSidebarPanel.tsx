@@ -1,9 +1,9 @@
-import { hasImages } from "@/Components/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
+import { hasImages } from "@/helpers/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import ProductInfoPanel from "@/Components/PreownedDevice/DeviceSidebar/ProductInfoPanel";
-import type { DeviceSidebarPanelProps } from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarPanel/deviceSidebarPanel.data";
+import type { DeviceSidebarPanelProps } from "@/types/components/PreownedDevice/DeviceSidebar/DeviceSidebarPanel/deviceSidebarPanel.types";
 import MobileImageSliderList from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarPanel/MobileImageSliderList";
 
 export default function DeviceSidebarPanel({ deviceSidebar, listing, isOutOfStock }: DeviceSidebarPanelProps) {

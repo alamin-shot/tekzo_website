@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Cable, Headphones, Plug, Smartphone } from "lucide-react";
 import type { DeviceImageProps } from "@/types/props/dashboard";
-import { useDeviceImage } from "@/Components/Dashboard/Overview/devices/DeviceImage/hooks/useDeviceImage";
+import { useDeviceImage } from "@/hooks/Dashboard/Overview/devices/DeviceImage/useDeviceImage";
 
 const ICON_CLS = "size-11 text-dash-text-secondary";
 

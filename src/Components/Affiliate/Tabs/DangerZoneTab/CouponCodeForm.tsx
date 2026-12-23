@@ -4,7 +4,7 @@ import DiscountTypeValueField from "@/Components/Affiliate/Tabs/DangerZoneTab/Di
 import MinOrderMaxFields from "@/Components/Affiliate/Tabs/DangerZoneTab/MinOrderMaxFields";
 import ExpiryDateCalendarPicker from "@/Components/Affiliate/Tabs/DangerZoneTab/ExpiryDateCalendarPicker";
 import CancelSaveChangesSection from "@/Components/Affiliate/Tabs/DangerZoneTab/CancelSaveChangesSection";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type CouponCodeFormProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

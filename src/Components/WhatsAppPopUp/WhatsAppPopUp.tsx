@@ -2,7 +2,7 @@
 import Image from "next/image";
 import type { CompanySettingProps } from "@/types/props/layout";
 import FloatingCart from "@/Components/FloatingCart/FloatingCart";
-import { useWhatsAppPopUp } from "@/Components/WhatsAppPopUp/WhatsAppPopUp/hooks/useWhatsAppPopUp";
+import { useWhatsAppPopUp } from "@/hooks/WhatsAppPopUp/WhatsAppPopUp/useWhatsAppPopUp";
 
 const WhatsAppPopUp = ({ companySetting }: CompanySettingProps) => {
   const { whatsappUrl } = useWhatsAppPopUp({ companySetting });

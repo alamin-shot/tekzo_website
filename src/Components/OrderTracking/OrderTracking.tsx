@@ -2,7 +2,7 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import type { OrderTrackingProps } from "@/types/props/checkout";
 import { rec } from "@/lib/json";
-import { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 import TrackOrderPanel from "@/Components/OrderTracking/TrackOrderPanel";
 export default function OrderTracking({ seoData }: OrderTrackingProps) {
   const orderTracking = useOrderTracking();

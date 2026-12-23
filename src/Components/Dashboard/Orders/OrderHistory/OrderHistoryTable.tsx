@@ -1,11 +1,11 @@
 import { Search } from "lucide-react";
 import { nodeOf, idKey } from "@/lib/render";
-import { columns } from "@/Components/Dashboard/Orders/OrderHistory/orderHistory.data";
+import { columns } from "@/data/Dashboard/Orders/OrderHistory/orderHistory.data";
 import { SkeletonRow } from "@/Components/Dashboard/Orders/OrderHistory/SkeletonRow";
 import { OrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow";
 import { EmptyState } from "@/Components/Dashboard/Orders/OrderHistory/EmptyState";
 import { Pagination } from "@/Components/Dashboard/Orders/OrderHistory/Pagination";
-import type { useOrderHistory } from "@/Components/Dashboard/Orders/OrderHistory/hooks/useOrderHistory";
+import type { useOrderHistory } from "@/hooks/Dashboard/Orders/OrderHistory/useOrderHistory";
 
 interface OrderHistoryTableProps {
   orderHistory: ReturnType<typeof useOrderHistory>;

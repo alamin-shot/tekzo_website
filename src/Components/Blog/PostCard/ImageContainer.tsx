@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import { Sparkles } from "lucide-react";
 import type { JsonRecord } from "@/types/json";

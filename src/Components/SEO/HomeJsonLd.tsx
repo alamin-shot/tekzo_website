@@ -1,4 +1,4 @@
-import { getFlashSaleData } from "@/lib/api";
+import { getFlashSaleData } from "@/services/api";
 import { orList } from "@/lib/json";
 import ProductListJsonLd from "./ProductListJsonLd";
 

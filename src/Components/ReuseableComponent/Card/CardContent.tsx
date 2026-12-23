@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { nodeOf } from "@/lib/render";
-import { shortName } from "@/Components/ReuseableComponent/Card/card.helpers";
+import { shortName } from "@/helpers/ReuseableComponent/Card/card.helpers";
 import CardPanel from "@/Components/ReuseableComponent/Card/CardPanel";
-import type { useCard } from "@/Components/ReuseableComponent/Card/hooks/useCard";
+import type { useCard } from "@/hooks/ReuseableComponent/Card/useCard";
 
 type CardContentProps = Pick<
   ReturnType<typeof useCard>,

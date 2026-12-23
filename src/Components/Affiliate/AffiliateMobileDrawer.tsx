@@ -1,10 +1,10 @@
 "use client";
 import type { AffiliateDrawerProps } from "@/types/props/affiliate";
 
-import { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 import DangerZoneAccessSection from "@/Components/Affiliate/AffiliateMobileDrawer/DangerZoneAccessSection";
 import DrawerSheet from "@/Components/Affiliate/AffiliateMobileDrawer/DrawerSheet";
-import { buildNavSections } from "@/Components/Affiliate/AffiliateMobileDrawer/navSections";
+import { buildNavSections } from "@/data/Affiliate/AffiliateMobileDrawer/navSections";
 
 export default function AffiliateMobileDrawer({ isOpen, onClose }: AffiliateDrawerProps) {
   const affiliateMobileDrawer = useAffiliateMobileDrawer();

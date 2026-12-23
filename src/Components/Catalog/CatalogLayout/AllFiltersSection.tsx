@@ -1,8 +1,8 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { FilterSidebarPanel } from "@/Components/Catalog/FilterSidebar";
 import { StatusLine } from "@/Components/Catalog/CatalogLayout/StatusLine";
-import { clearAllPatch } from "@/lib/catalogFilters";
-import type { useCatalogLayout } from "@/Components/Catalog/CatalogLayout/hooks/useCatalogLayout";
+import { clearAllPatch } from "@/helpers/Catalog/catalogFilters";
+import type { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 
 interface AllFiltersSectionProps {
   catalogLayout: ReturnType<typeof useCatalogLayout>;

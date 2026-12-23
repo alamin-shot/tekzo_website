@@ -1,4 +1,4 @@
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 
 type OrderIDDateTableProps = Pick<
   ReturnType<typeof useLinkAnalytics>,

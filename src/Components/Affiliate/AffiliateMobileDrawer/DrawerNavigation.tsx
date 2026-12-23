@@ -2,7 +2,7 @@ import AffiliateMobileDrawerItem from "@/Components/Affiliate/AffiliateMobileDra
 import Link from "next/link";
 import { Home, LogOut, type LucideProps } from "lucide-react";
 import React from "react";
-import type { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 
 type DrawerNavigationProps = Pick<
   ReturnType<typeof useAffiliateMobileDrawer>,

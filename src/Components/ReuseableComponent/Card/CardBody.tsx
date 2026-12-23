@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 
 interface CardBodyProps {

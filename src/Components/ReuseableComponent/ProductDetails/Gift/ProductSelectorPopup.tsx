@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 import type { ProductSelectorPopupProps } from "@/types/props/product";
 import { fieldsOf, mapList, rec } from "@/lib/json";
 import { keyFrom, nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 export default function ProductSelectorPopup({
   isOpen,

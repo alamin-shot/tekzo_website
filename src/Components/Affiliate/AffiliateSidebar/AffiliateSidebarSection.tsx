@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 interface AffiliateSidebarSectionProps {
   affiliateSidebar: ReturnType<typeof useAffiliateSidebar>;

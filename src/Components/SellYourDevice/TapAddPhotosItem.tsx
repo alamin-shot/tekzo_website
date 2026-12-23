@@ -1,6 +1,6 @@
-import { PRIMARY, SECONDARY } from "@/Components/SellYourDevice/sellYourDevice.data";
+import { PRIMARY, SECONDARY } from "@/data/SellYourDevice/sellYourDevice.data";
 import UploadedImageTiles from "@/Components/SellYourDevice/UploadedImageTiles";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 interface TapAddPhotosItemProps {
   sellYourDevice: ReturnType<typeof useSellYourDevice>;

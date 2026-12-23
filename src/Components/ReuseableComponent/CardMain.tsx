@@ -1,7 +1,7 @@
 "use client";
 
 import type { CardMainProps } from "@/types/props/catalog";
-import { useCardMain } from "@/Components/ReuseableComponent/CardMain/hooks/useCardMain";
+import { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 import CardContent from "@/Components/ReuseableComponent/CardMain/CardContent";
 import ImagePanel from "@/Components/ReuseableComponent/CardMain/ImagePanel";
 import { CartModal } from "@/Components/ReuseableComponent/CardMain/cardMain.lazy";

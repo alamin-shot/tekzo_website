@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { ChevronUp, LayoutGrid, PackageCheck, RotateCcw, Tag } from "lucide-react";
 import type { FilterConsoleProps } from "@/types/props/catalogFilter";
-import { optionItems } from "@/lib/catalogFilters";
+import { optionItems } from "@/helpers/Catalog/catalogFilters";
 import { OptionGrid, StockCards } from "./FilterSidebar";
 import PriceBudget from "./PriceBudget";
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import React from "react";
 import type { MyImageSquireProps } from "@/types/props/catalog";
 import { str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const MyImageSquire = ({ src, alt }: MyImageSquireProps) => {
   return (

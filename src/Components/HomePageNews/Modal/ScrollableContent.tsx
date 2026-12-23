@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { Calendar } from "lucide-react";
-import { formatHtml } from "@/lib/formatHtml";
-import type { useModal } from "@/Components/HomePageNews/Modal/hooks/useModal";
+import { formatHtml } from "@/helpers/formatHtml";
+import type { useModal } from "@/hooks/HomePageNews/Modal/useModal";
 import type { JsonRecord } from "@/types/json";
 
 type ScrollableContentProps = Pick<

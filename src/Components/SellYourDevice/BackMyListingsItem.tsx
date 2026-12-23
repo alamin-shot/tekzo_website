@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRIMARY, SECONDARY } from "@/Components/SellYourDevice/sellYourDevice.data";
+import { PRIMARY, SECONDARY } from "@/data/SellYourDevice/sellYourDevice.data";
 
 export default function BackMyListingsItem() {
   return (

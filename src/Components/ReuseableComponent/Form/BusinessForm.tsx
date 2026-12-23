@@ -1,6 +1,6 @@
 import { businessFormStyles } from "@/Components/ReuseableComponent/Form/BusinessForm/styles";
 import type { BusinessFormProps } from "@/types/props/content";
-import { useBusinessForm } from "@/Components/ReuseableComponent/Form/BusinessForm/hooks/useBusinessForm";
+import { useBusinessForm } from "@/hooks/ReuseableComponent/Form/BusinessForm/useBusinessForm";
 import SuccessPopupSection from "@/Components/ReuseableComponent/Form/BusinessForm/SuccessPopupSection";
 import BusinessOwnerBody from "@/Components/ReuseableComponent/Form/BusinessForm/BusinessOwnerBody";
 

@@ -3,7 +3,7 @@
 import { IoSearchOutline } from "react-icons/io5";
 import { MdVerified } from "react-icons/md";
 import Image from "next/image";
-import { useCategorySearchFilter } from "@/Components/Categories/CategorySearchFilter/hooks/useCategorySearchFilter";
+import { useCategorySearchFilter } from "@/hooks/Categories/CategorySearchFilter/useCategorySearchFilter";
 
 export default function CategorySearchFilter() {
   const { searchQuery, handleSearch } = useCategorySearchFilter();

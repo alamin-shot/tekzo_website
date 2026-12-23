@@ -2,7 +2,7 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import SellYourDeviceContent from "@/Components/SellYourDevice/SellYourDeviceContent";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import { cookies } from "next/headers";
-import { getSeoPage } from "@/lib/api";
+import { getSeoPage } from "@/services/api";
 import type { Metadata } from "next";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";

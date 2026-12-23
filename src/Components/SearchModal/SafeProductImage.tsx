@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { ComponentProps } from "react";
-import { useSafeProductImage } from "@/Components/SearchModal/SafeProductImage/hooks/useSafeProductImage";
+import { useSafeProductImage } from "@/hooks/SearchModal/SafeProductImage/useSafeProductImage";
 
 // next/image that falls back to the placeholder if the source fails to load
 // (deleted file, broken CDN object). Remembers which src failed so a new

@@ -3,26 +3,17 @@
 import Image from "next/image";
 import { SwiperSlide } from "swiper/react";
 import type { HomeBannerProps } from "@/types/props/catalog";
-import { fieldsOf, mapOpt, rec } from "@/lib/json";
+import { mapOpt, rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import SwiperSliderHome from "./Swiper/HomeSlider";
 import PreFetchLink from "./CustomUIComponent/PreFetchLink";
 import SearchBar from "./SearchBar";
+import { isVideo, keyOf } from "@/helpers/ReuseableComponent/homeBanner.helpers";
 
 // Homepage-only. swiper is statically imported here on purpose — this
 // component is only ever rendered by HomePage.jsx, so it's the sole route
 // whose bundle pays for it. See Banner.jsx for why a dynamic()-wrapped
 // version of this inside the shared component didn't achieve that.
-// (`src || ""` then .test: RegExp.test stringifies its argument, as String() does.)
-const isVideo = (src: unknown): boolean => /\.(webm|mp4|ogg)$/i.test(String(src || ""));
-
-// `key={hero.id}`: throws for a null slide (as before); a missing id stays an
-// undefined key rather than the string "undefined".
-const keyOf = (hero: unknown): string | undefined => {
-  const id = fieldsOf(hero).id;
-  return id === undefined || id === null ? undefined : String(id);
-};
-
 const HomeBanner = ({ slidersData }: HomeBannerProps) => {
   const heroImage = rec(slidersData)?.sliders || [];
 

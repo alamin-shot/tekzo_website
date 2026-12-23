@@ -1,11 +1,11 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import { GrLocation } from "react-icons/gr";
-import { getOutlets } from "@/lib/api";
-import { buildMetadata } from "@/utils/buildMetadata";
+import { getOutlets } from "@/services/api";
+import { buildMetadata } from "@/helpers/buildMetadata";
 import { fieldsOf, lengthStrict, mapList, rec } from "@/lib/json";
 import { idKey } from "@/lib/render";
-import ClosedShowDetails from "@/app/(main)/outlets/_components/ClosedShowDetails";
+import ClosedShowDetails from "@/Components/Outlets/ClosedShowDetails";
 
 export async function generateMetadata() {
   const { seoData } = await getOutlets();

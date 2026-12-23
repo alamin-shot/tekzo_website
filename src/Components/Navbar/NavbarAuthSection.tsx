@@ -7,8 +7,8 @@ import { MdKeyboardArrowUp } from "react-icons/md";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
-import { mediaSrc } from "@/lib/media";
-import { useNavbarAuthSection } from "@/Components/Navbar/NavbarAuthSection/hooks/useNavbarAuthSection";
+import { mediaSrc } from "@/helpers/media";
+import { useNavbarAuthSection } from "@/hooks/Navbar/NavbarAuthSection/useNavbarAuthSection";
 
 // Only used by the unused Navbar.tsx (AUDIT_NOTES N14). Converted as-is.
 export default function NavbarAuthSection() {

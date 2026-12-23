@@ -1,6 +1,6 @@
 import { Loader2, Download, CreditCard } from "lucide-react";
-import { isOrderPayable } from "@/lib/dashboard/orderStatus";
-import type { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import { isOrderPayable } from "@/helpers/Dashboard/orderStatus";
+import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 
 type OrderRowActionsProps = Pick<
   ReturnType<typeof useOrderRow>,

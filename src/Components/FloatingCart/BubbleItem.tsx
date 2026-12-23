@@ -1,4 +1,4 @@
-import type { useFloatingCart } from "@/Components/FloatingCart/hooks/useFloatingCart";
+import type { useFloatingCart } from "@/hooks/FloatingCart/useFloatingCart";
 
 interface BubbleItemProps {
   floatingCart: ReturnType<typeof useFloatingCart>;

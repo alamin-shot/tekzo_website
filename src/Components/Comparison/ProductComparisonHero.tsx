@@ -6,7 +6,7 @@ import Title2 from "@/Components/ReuseableComponent/Title2";
 import CompareResult from "@/Components/Compare/CompareResult";
 import type { ProductComparisonHeroProps } from "@/types/props/checkout";
 import { rec } from "@/lib/json";
-import { useProductComparisonHero } from "@/Components/Comparison/ProductComparisonHero/hooks/useProductComparisonHero";
+import { useProductComparisonHero } from "@/hooks/Comparison/ProductComparisonHero/useProductComparisonHero";
 import ProductSlotSyncingSection from "@/Components/Comparison/ProductComparisonHero/ProductSlotSyncingSection";
 import SearchModal from "@/Components/Comparison/ProductComparisonHero/SearchModal";
 

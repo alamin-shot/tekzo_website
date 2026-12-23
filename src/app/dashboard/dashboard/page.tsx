@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { LayoutDashboard } from "lucide-react";
-import { getDashboard } from "@/fetch-API/getRecentOrder";
-import { getOrderStatuses } from "@/lib/api";
-import { mapDashboard } from "@/lib/dashboard/mapDashboard";
+import { getDashboard } from "@/services/account/getRecentOrder";
+import { getOrderStatuses } from "@/services/api";
+import { mapDashboard } from "@/helpers/Dashboard/mapDashboard";
 import DashboardOverview from "@/Components/Dashboard/Overview/DashboardOverview";
 
 // /dashboard/dashboard: the customer dashboard overview (GET /customer/dashboard).

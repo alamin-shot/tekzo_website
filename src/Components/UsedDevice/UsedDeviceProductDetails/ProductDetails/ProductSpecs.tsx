@@ -3,9 +3,9 @@
 import type { ProductSpecsProps } from "@/types/props/product";
 import { fieldsOf, mapList } from "@/lib/json";
 import { idKey } from "@/lib/render";
-import { nameKey } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductSpecs/productSpecs.helpers";
+import { nameKey } from "@/helpers/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductSpecs/productSpecs.helpers";
 import ProductSpecsTable from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductSpecs/ProductSpecsTable";
-import { useProductSpecs } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductSpecs/hooks/useProductSpecs";
+import { useProductSpecs } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductSpecs/useProductSpecs";
 
 const ProductSpecs = ({ productSpecs }: ProductSpecsProps) => {
   // Use productSpecs if available, otherwise fallback to empty array

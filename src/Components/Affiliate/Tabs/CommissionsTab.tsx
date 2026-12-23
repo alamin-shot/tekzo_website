@@ -3,7 +3,7 @@
 import {
   Percent, Info
 } from "lucide-react";
-import { useCommissionsTab } from "@/Components/Affiliate/Tabs/CommissionsTab/hooks/useCommissionsTab";
+import { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
 import CommissionsTabSection from "@/Components/Affiliate/Tabs/CommissionsTab/CommissionsTabSection";
 import CommissionIDTable from "@/Components/Affiliate/Tabs/CommissionsTab/CommissionIDTable";
 

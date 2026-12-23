@@ -1,7 +1,7 @@
 import AddressLabelFields from "@/Components/Affiliate/Tabs/AddressTab/AddressLabelFields";
 import AreaThanaFields from "@/Components/Affiliate/Tabs/AddressTab/AreaThanaFields";
 import CancelSection from "@/Components/Affiliate/Tabs/AddressTab/CancelSection";
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 
 interface AddressLabelFormProps {
   addressTab: ReturnType<typeof useAddressTab>;

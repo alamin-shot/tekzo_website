@@ -3,7 +3,7 @@ import UniqueVisitorsSection from "@/Components/Affiliate/Detail/LinkAnalytics/U
 import AttributedOrdersSection from "@/Components/Affiliate/Detail/LinkAnalytics/AttributedOrdersSection";
 import ConversionRateSection from "@/Components/Affiliate/Detail/LinkAnalytics/ConversionRateSection";
 import { TrendingUp, Wallet } from "lucide-react";
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
 
 type PerformanceKpiCardsProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {

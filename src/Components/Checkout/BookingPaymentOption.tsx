@@ -1,5 +1,5 @@
 import { labelClass } from "@/Components/Checkout/checkoutStyles";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 type BookingPaymentOptionProps = Pick<
   ReturnType<typeof useCheckout>,

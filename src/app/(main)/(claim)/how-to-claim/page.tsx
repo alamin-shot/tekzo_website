@@ -1,5 +1,5 @@
-import { buildMetadata } from "@/utils/buildMetadata";
-import { getSeoPage } from "@/lib/api";
+import { buildMetadata } from "@/helpers/buildMetadata";
+import { getSeoPage } from "@/services/api";
 import HowToClaimClient from "@/Components/Claim/HowToClaimClient";
 
 export async function generateMetadata() {

@@ -1,7 +1,7 @@
 import { LockIcon } from "@/Components/Login/ResetPassword/LockIcon";
 import { nodeOf } from "@/lib/render";
 import { Spinner } from "@/Components/Login/ResetPassword/Spinner";
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface EmailStepProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

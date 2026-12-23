@@ -2,7 +2,7 @@ import ActivePromoCouponSection from "@/Components/Affiliate/Tabs/OverviewTab/Ac
 import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import Right23Table from "@/Components/Affiliate/Tabs/OverviewTab/Right23Table";
-import type { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 
 interface RecentAttributedOrdersTableProps {
   overviewTab: ReturnType<typeof useOverviewTab>;

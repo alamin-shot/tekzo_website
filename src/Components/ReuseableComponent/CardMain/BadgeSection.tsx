@@ -1,7 +1,7 @@
 import { nodeOf } from "@/lib/render";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { rec } from "@/lib/json";
-import type { useCardMain } from "@/Components/ReuseableComponent/CardMain/hooks/useCardMain";
+import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 
 type BadgeSectionProps = Pick<
   ReturnType<typeof useCardMain>,

@@ -7,7 +7,7 @@ import SidebarFunction from "./NavFunction/SidebarFunction";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
 import NavbarAuthSection from "./NavbarAuthSection";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { getCategories, getBrands } from "@/lib/api";
+import { getCategories, getBrands } from "@/services/api";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 

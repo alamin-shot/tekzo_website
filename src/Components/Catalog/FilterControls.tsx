@@ -2,13 +2,13 @@
 
 import { Search, X } from "lucide-react";
 import type { CatalogSearchInputProps } from "@/types/props/catalogFilter";
-import { SEARCH_MAX_LENGTH } from "@/lib/catalogFilters";
+import { SEARCH_MAX_LENGTH } from "@/helpers/Catalog/catalogFilters";
 import {
   controlCls
-} from "@/Components/Catalog/FilterControls/filterControls.data";
-import { useCatalogSearchInput } from "@/Components/Catalog/FilterControls/hooks/useCatalogSearchInput";
+} from "@/data/Catalog/FilterControls/filterControls.data";
+import { useCatalogSearchInput } from "@/hooks/Catalog/FilterControls/useCatalogSearchInput";
 export { SelectMenu } from "@/Components/Catalog/FilterControls/SelectMenu";
-export { controlCls } from "@/Components/Catalog/FilterControls/filterControls.data";
+export { controlCls } from "@/data/Catalog/FilterControls/filterControls.data";
 
 /* ── Search: live (debounced) + Enter, clears cleanly, follows the URL ── */
 export function CatalogSearchInput({ value, placeholder, onCommit, className = "" }: CatalogSearchInputProps) {

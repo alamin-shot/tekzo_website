@@ -4,7 +4,7 @@ import { AvatarDisplay } from "@/Components/Dashboard/Profile/AvatarDisplay";
 import { nodeOf } from "@/lib/render";
 import { rec } from "@/lib/json";
 import Link from "next/link";
-import type { useProfileView } from "@/Components/Dashboard/Profile/hooks/useProfileView";
+import type { useProfileView } from "@/hooks/Dashboard/Profile/useProfileView";
 
 interface ProfileImageModalProps {
   profileView: ReturnType<typeof useProfileView>;

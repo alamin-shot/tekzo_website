@@ -2,9 +2,9 @@ import type { StorageComboboxProps } from "@/types/props/product";
 import {
   STORAGE_OPTIONS,
   inputCls,
-} from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+} from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
 import { ChevronDown, Check } from "lucide-react";
-import { useStorageCombobox } from "@/Components/PreownedDevice/PreOwnedFilter/StorageCombobox/hooks/useStorageCombobox";
+import { useStorageCombobox } from "@/hooks/PreownedDevice/PreOwnedFilter/StorageCombobox/useStorageCombobox";
 
 /* ── Storage Combobox (using hardcoded options) ───────────────────────────────────── */
 export function StorageCombobox({ value, onChange }: StorageComboboxProps) {

@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import TableContent from "@/Components/Affiliate/Tabs/CommissionsTab/TableContent";
-import type { useCommissionsTab } from "@/Components/Affiliate/Tabs/CommissionsTab/hooks/useCommissionsTab";
+import type { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
 
 interface CommissionIDTableProps {
   commissionsTab: ReturnType<typeof useCommissionsTab>;

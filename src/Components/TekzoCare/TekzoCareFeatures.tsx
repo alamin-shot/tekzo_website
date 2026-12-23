@@ -1,6 +1,6 @@
 "use client";
 
-import { FEATURES } from "@/Components/TekzoCare/TekzoCareFeatures/tekzoCareFeatures.data";
+import { FEATURES } from "@/data/TekzoCare/TekzoCareFeatures/tekzoCareFeatures.data";
 
 export default function TekzoCareFeatures() {
   return (

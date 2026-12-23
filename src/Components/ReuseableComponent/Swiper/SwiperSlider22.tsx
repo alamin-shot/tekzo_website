@@ -6,7 +6,7 @@ import LazySwiper from "./LazySwiper";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
-import { useSwiperSlider22 } from "@/Components/ReuseableComponent/Swiper/SwiperSlider22/hooks/useSwiperSlider22";
+import { useSwiperSlider22 } from "@/hooks/ReuseableComponent/Swiper/SwiperSlider22/useSwiperSlider22";
 
 const DEFAULT_BREAKPOINTS: SliderProps["breakpoints"] = {
   640: { slidesPerView: 2, spaceBetween: 20 },

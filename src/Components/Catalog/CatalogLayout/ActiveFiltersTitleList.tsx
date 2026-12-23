@@ -1,7 +1,7 @@
 import { X, ArrowUpDown } from "lucide-react";
 import { StatusDot } from "@/Components/Catalog/CatalogLayout/StatusDot";
 import { SelectMenu } from "@/Components/Catalog/FilterControls";
-import type { useCatalogLayout } from "@/Components/Catalog/CatalogLayout/hooks/useCatalogLayout";
+import type { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 import type { FilterOption } from "@/types/props/shop";
 
 interface ActiveFiltersTitleListProps {

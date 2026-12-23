@@ -3,8 +3,8 @@ import { Gift, X, Check } from "lucide-react";
 import { mapList, fieldsOf, rec } from "@/lib/json";
 import { keyFrom, str, nodeOf } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import { mediaSrc } from "@/helpers/media";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 interface GiftSectionProps {
   stickyBottomBar: ReturnType<typeof useStickyBottomBar>;

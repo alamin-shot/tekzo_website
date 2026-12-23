@@ -4,7 +4,7 @@ import type { SearchModalContentProps } from "@/types/search";
 import SearchSidebar from "./SearchSidebar";
 import SearchResults from "./SearchResults";
 import FeaturedGrid from "./FeaturedGrid";
-import { usePremiumModalContent } from "@/Components/SearchModal/ModalContent/hooks/usePremiumModalContent";
+import { usePremiumModalContent } from "@/hooks/SearchModal/ModalContent/usePremiumModalContent";
 
 // Body of the search modal: sidebar on the left; search results (while
 // typing) or featured products (before typing) on the right.

@@ -4,7 +4,7 @@ import type { AffiliateTopNavbarProps } from "@/types/props/affiliate";
 
 
 import { Search } from "lucide-react";
-import { useAffiliateTopNavbar } from "@/Components/Affiliate/AffiliateTopNavbar/hooks/useAffiliateTopNavbar";
+import { useAffiliateTopNavbar } from "@/hooks/Affiliate/AffiliateTopNavbar/useAffiliateTopNavbar";
 import SwitchWebsiteSection from "@/Components/Affiliate/AffiliateTopNavbar/SwitchWebsiteSection";
 export { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar/ThemeToggleIcon";
 

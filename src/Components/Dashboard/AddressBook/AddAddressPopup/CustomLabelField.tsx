@@ -2,9 +2,9 @@ import { Field } from "@/Components/Dashboard/AddressBook/AddAddressPopup/Field"
 import {
   inputCls,
   LABEL_MAX,
-} from "@/Components/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
+} from "@/data/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
 import { nodeOf } from "@/lib/render";
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 type CustomLabelFieldProps = Pick<
   ReturnType<typeof useAddressForm>,

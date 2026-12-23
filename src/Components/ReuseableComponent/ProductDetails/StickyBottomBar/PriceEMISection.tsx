@@ -1,6 +1,6 @@
 import { localeOpt } from "@/lib/json";
 import { ChevronRight } from "lucide-react";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 interface PriceEMISectionProps {
   stickyBottomBar: ReturnType<typeof useStickyBottomBar>;

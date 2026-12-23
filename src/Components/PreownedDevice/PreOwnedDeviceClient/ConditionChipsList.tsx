@@ -1,6 +1,6 @@
 import { fieldsOf } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 type ConditionChipsListProps = Pick<
   ReturnType<typeof usePreOwnedDevice>,

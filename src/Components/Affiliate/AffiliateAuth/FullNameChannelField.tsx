@@ -1,4 +1,4 @@
-import type { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import type { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 
 type FullNameChannelFieldProps = Pick<
   ReturnType<typeof useAffiliateAuth>,

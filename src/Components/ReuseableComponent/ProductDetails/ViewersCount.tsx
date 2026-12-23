@@ -1,6 +1,6 @@
 "use client";
 
-import { useViewersCount } from "@/Components/ReuseableComponent/ProductDetails/ViewersCount/hooks/useViewersCount";
+import { useViewersCount } from "@/hooks/ReuseableComponent/ProductDetails/ViewersCount/useViewersCount";
 
 export default function ViewersCount() {
   const { viewers } = useViewersCount();

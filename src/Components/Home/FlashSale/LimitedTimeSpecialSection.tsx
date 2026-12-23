@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { nodeOf } from "@/lib/render";
 import Fireworks from "@/Components/Home/FlashSale/Fireworks";
 import MotionZone from "@/Components/Motion/MotionZone";
@@ -7,7 +7,7 @@ import { Zap } from "lucide-react";
 import FlashSaleCountdown from "@/Components/Home/FlashSale/FlashSaleCountdown";
 import { FlashSaleSliders } from "@/Components/Home/FlashSale/flashSale.lazy";
 import { sliceOf } from "@/lib/json";
-import { HOME_FLASH_SALE_LIMIT } from "@/Components/Home/FlashSale/flashSale.data";
+import { HOME_FLASH_SALE_LIMIT } from "@/data/Home/FlashSale/flashSale.data";
 
 interface LimitedTimeSpecialSectionProps {
   bgImage: unknown;

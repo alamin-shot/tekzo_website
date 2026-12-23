@@ -1,4 +1,4 @@
-import type { useCouponsTab } from "@/Components/Affiliate/Tabs/CouponsTab/hooks/useCouponsTab";
+import type { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
 import type { AffiliateCoupon } from "@/types/affiliate";
 
 type TopRowProps = Pick<ReturnType<typeof useCouponsTab>, "isLight"> & {

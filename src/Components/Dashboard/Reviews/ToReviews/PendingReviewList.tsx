@@ -2,9 +2,9 @@ import { lengthStrict, mapList, fieldsOf, isList, rec } from "@/lib/json";
 import { Star } from "lucide-react";
 import { idKey, str, nodeOf } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import Link from "next/link";
-import type { useToReviews } from "@/Components/Dashboard/Reviews/ToReviews/hooks/useToReviews";
+import type { useToReviews } from "@/hooks/Dashboard/Reviews/ToReviews/useToReviews";
 
 type PendingReviewListProps = Pick<ReturnType<typeof useToReviews>, "orders">;
 

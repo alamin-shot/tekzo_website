@@ -1,4 +1,4 @@
-import { mapList, rec, lowerOpt, sliceOf, fieldsOf } from "@/lib/json";
+import { mapList, rec, sliceOf, fieldsOf } from "@/lib/json";
 import { idKey } from "@/lib/render";
 import SectionHeading from "@/Components/ReuseableComponent/SectionHeading";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
@@ -14,7 +14,7 @@ export default function FirstHalfCategoriesList({ firstHalf }: FirstHalfCategori
         <div key={idKey(item)} className="flex flex-col h-full">
           <SectionHeading
             title={rec(item)?.name}
-            link={`/categories/${lowerOpt(rec(item)?.slug)}`}
+            link={`/categories/${String(rec(item)?.slug)}`}
             logo={rec(item)?.logo}
             banner={rec(item)?.banner}
           />

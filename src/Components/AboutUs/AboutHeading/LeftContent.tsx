@@ -1,5 +1,5 @@
 import AboutSectionHeading from "@/Components/AboutUs/ReuseableComponent/AboutSectionHeading";
-import type { useAboutHeading } from "@/Components/AboutUs/AboutHeading/hooks/useAboutHeading";
+import type { useAboutHeading } from "@/hooks/AboutUs/AboutHeading/useAboutHeading";
 
 type LeftContentProps = Pick<
   ReturnType<typeof useAboutHeading>,

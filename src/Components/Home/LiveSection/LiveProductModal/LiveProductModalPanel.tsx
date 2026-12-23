@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { VideoTrack } from "@/Components/Home/LiveSection/LiveProductModal/VideoTrack";
 import { mapList } from "@/lib/json";
-import type { useLiveProductModal } from "@/Components/Home/LiveSection/LiveProductModal/hooks/useLiveProductModal";
+import type { useLiveProductModal } from "@/hooks/Home/LiveSection/LiveProductModal/useLiveProductModal";
 
 type LiveProductModalPanelProps = Pick<
   ReturnType<typeof useLiveProductModal>,

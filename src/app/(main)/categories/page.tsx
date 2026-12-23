@@ -4,7 +4,7 @@ import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import CategoryList from "@/Components/Categories/CategoryList";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import CategorySearchFilter from "@/Components/Categories/CategorySearchFilter";
-import { getCategoryProducts } from "@/lib/api";
+import { getCategoryProducts } from "@/services/api";
 import type { SearchPageProps } from "@/types/route";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";

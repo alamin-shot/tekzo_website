@@ -5,8 +5,8 @@ import { X } from "lucide-react";
 import type { ClaimWarrantyModalProps } from "@/types/props/dashboard";
 import {
   MAX
-} from "@/Components/Dashboard/Overview/devices/ClaimWarrantyModal/claimWarrantyModal.data";
-import { useClaimWarrantyModal } from "@/Components/Dashboard/Overview/devices/ClaimWarrantyModal/hooks/useClaimWarrantyModal";
+} from "@/data/Dashboard/Overview/devices/ClaimWarrantyModal/claimWarrantyModal.data";
+import { useClaimWarrantyModal } from "@/hooks/Dashboard/Overview/devices/ClaimWarrantyModal/useClaimWarrantyModal";
 
 
 

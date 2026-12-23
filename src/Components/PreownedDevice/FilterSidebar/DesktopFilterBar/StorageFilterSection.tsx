@@ -1,7 +1,7 @@
 import { nodeOf, idKey } from "@/lib/render";
-import { nameById } from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+import { nameById } from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import { fieldsOf } from "@/lib/json";
-import type { useDesktopFilterBar } from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/hooks/useDesktopFilterBar";
+import type { useDesktopFilterBar } from "@/hooks/PreownedDevice/FilterSidebar/DesktopFilterBar/useDesktopFilterBar";
 import type { UsedFilterValues } from "@/types/props/product";
 
 interface StorageFilterSectionProps {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Package, PauseCircle, PlayCircle, ExternalLink } from "lucide-react";
 import ProductCoreInfo from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ProductCoreInfo";
-import type { ProductOverviewPanelProps } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ProductOverviewPanel/saveCommissionPerPanel.data";
+import type { ProductOverviewPanelProps } from "@/types/components/Affiliate/Detail/ProductPromotionAnalytics/ProductOverviewPanel/saveCommissionPerPanel.types";
 
 export default function ProductOverviewPanel({
   isLight,

@@ -1,6 +1,6 @@
 import { Tag, X } from "lucide-react";
 import ProposedCouponCodeForm from "@/Components/Affiliate/Tabs/DangerZoneTab/ProposedCouponCodeForm";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface CreateRequestCustomFieldsProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

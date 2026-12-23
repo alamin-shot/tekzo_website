@@ -2,10 +2,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { mapList, rec, fieldsOf } from "@/lib/json";
 import Image from "next/image";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
-import { includesOpt } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/productDetails.helpers";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
+import { includesOpt } from "@/helpers/UsedDevice/UsedDeviceProductDetails/ProductDetails/productDetails.helpers";
 import { str } from "@/lib/render";
-import type { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 
 interface ClickZoomSectionProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

@@ -2,7 +2,7 @@ import { fieldsOf, rec } from "@/lib/json";
 import VerifiedPurchaseItem from "@/Components/ReuseableComponent/ProductDetails/ProductReview/VerifiedPurchaseItem";
 import { idKey } from "@/lib/render";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useProductReview } from "@/Components/ReuseableComponent/ProductDetails/ProductReview/hooks/useProductReview";
+import type { useProductReview } from "@/hooks/ReuseableComponent/ProductDetails/ProductReview/useProductReview";
 
 interface VerifiedPurchaseItemPanelProps {
   productReview: ReturnType<typeof useProductReview>;

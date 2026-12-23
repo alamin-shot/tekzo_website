@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { formatBDT } from "@/utils/formatBDT";
+import { formatBDT } from "@/helpers/formatBDT";
 import type { CartPreviewItem } from "@/types/cart";
 
 interface QtyListProps {

@@ -1,7 +1,7 @@
 "use client";
 import type { AffiliateBottomNavProps } from "@/types/props/affiliate";
 
-import { useAffiliateBottomNav } from "@/Components/Affiliate/AffiliateBottomNav/hooks/useAffiliateBottomNav";
+import { useAffiliateBottomNav } from "@/hooks/Affiliate/AffiliateBottomNav/useAffiliateBottomNav";
 import OverviewOrdersMenu from "@/Components/Affiliate/AffiliateBottomNav/OverviewOrdersMenu";
 
 export default function AffiliateBottomNav({ onOpenMenu }: AffiliateBottomNavProps) {

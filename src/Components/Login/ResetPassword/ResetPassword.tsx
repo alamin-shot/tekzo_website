@@ -1,7 +1,7 @@
 "use client";
 
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 import ResetPasswordCard from "@/Components/Login/ResetPassword/ResetPasswordCard";
 
 export default function ForgotPassword() {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { MarketplaceMobileFilterProps } from "@/types/props/product";
-import { useMobileFilterSidebar } from "@/Components/Marketplace/MobileFilterSidebar/hooks/useMobileFilterSidebar";
+import { useMobileFilterSidebar } from "@/hooks/Marketplace/MobileFilterSidebar/useMobileFilterSidebar";
 import FilterByBrandSection from "@/Components/Marketplace/MobileFilterSidebar/FilterByBrandSection";
 
 export default function MobileFilterSidebar({ isOpen, onClose, brands }: MarketplaceMobileFilterProps) {

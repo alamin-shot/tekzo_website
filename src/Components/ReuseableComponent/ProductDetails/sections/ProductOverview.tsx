@@ -2,7 +2,7 @@ import Breadcrumbs from "@/Components/ReuseableComponent/ProductDetails/ProductB
 import ProductInfoPanel from "@/Components/ReuseableComponent/ProductDetails/sections/ProductInfoPanel";
 import ProductGalleryPanel from "@/Components/ReuseableComponent/ProductDetails/sections/ProductGalleryPanel";
 import ProductOptionsPanel from "@/Components/ReuseableComponent/ProductDetails/sections/ProductOptionsPanel";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface ProductOverviewProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

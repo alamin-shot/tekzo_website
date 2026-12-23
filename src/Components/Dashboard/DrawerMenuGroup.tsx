@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import type { useDashboardMobileDrawer } from "@/Components/Dashboard/hooks/useDashboardMobileDrawer";
+import type { useDashboardMobileDrawer } from "@/hooks/Dashboard/useDashboardMobileDrawer";
 import type { DashboardMenuGroup } from "@/types/props/dashboard";
 
 type DrawerMenuGroupProps = Pick<

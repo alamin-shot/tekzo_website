@@ -4,7 +4,7 @@ import React from "react";
 import type { ItemMergeProps } from "@/types/props/layout";
 import { fieldsOf, lowerOpt, rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const ItemMerge = ({ item, name }: ItemMergeProps) => {
   const it = rec(item);
@@ -22,7 +22,7 @@ const ItemMerge = ({ item, name }: ItemMergeProps) => {
         </Link>
       )}
       {name === "categories" && (
-        <Link prefetch={false} href={`/categories/${lowerOpt(it?.slug)}`} className="flex flex-col items-center group">
+        <Link prefetch={false} href={`/categories/${String(it?.slug)}`} className="flex flex-col items-center group">
           {it?.logo ? (
             <Image src={str(it.logo) || "/placeholder.jpg"} alt={str(it.name || "Category") ?? ""} width={70} height={70} className="w-15 h-15 group-hover:scale-105 transition-transform duration-200" />
           ) : (

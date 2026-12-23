@@ -1,7 +1,7 @@
 import { lengthStrict, mapOpt, fieldsOf } from "@/lib/json";
 import TekzoCarePopupItem from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/TekzoCarePopupItem";
 import { idKey } from "@/lib/render";
-import type { useTekzoCarePopup } from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import type { useTekzoCarePopup } from "@/hooks/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/useTekzoCarePopup";
 
 type TekzoCareUnavailableSectionProps = Pick<
   ReturnType<typeof useTekzoCarePopup>,

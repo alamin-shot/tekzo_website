@@ -1,9 +1,9 @@
-import { hasImages } from "@/Components/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
+import { hasImages } from "@/helpers/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import ProductInfo from "@/Components/PreownedDevice/DeviceSidebar/ProductInfo";
-import type { DeviceSidebarSectionProps } from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarSection/deviceSidebarSection.data";
+import type { DeviceSidebarSectionProps } from "@/types/components/PreownedDevice/DeviceSidebar/DeviceSidebarSection/deviceSidebarSection.types";
 import DesktopImageSliderList from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarSection/DesktopImageSliderList";
 
 export default function DeviceSidebarSection({ deviceSidebar, listing }: DeviceSidebarSectionProps) {

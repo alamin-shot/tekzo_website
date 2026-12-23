@@ -11,7 +11,7 @@ import { Swiper } from "swiper/react";
 
 import { Autoplay, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
-import { useNewsSlider } from "@/Components/ReuseableComponent/Swiper/NewsSlider/hooks/useNewsSlider";
+import { useNewsSlider } from "@/hooks/ReuseableComponent/Swiper/NewsSlider/useNewsSlider";
 
 export default function NewsSlider({ children }: SliderProps) {
   const { isLoaded, setIsLoaded } = useNewsSlider();

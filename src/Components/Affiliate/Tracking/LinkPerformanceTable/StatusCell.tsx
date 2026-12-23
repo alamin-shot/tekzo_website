@@ -1,4 +1,4 @@
-import type { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 import type { AffiliateLink } from "@/types/affiliate";
 
 type StatusCellProps = Pick<

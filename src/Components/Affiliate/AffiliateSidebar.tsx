@@ -1,7 +1,7 @@
 "use client";
 import type { AffiliateOnCloseProps } from "@/types/props/affiliate";
 
-import { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 import TekzoPartnerHubSection from "@/Components/Affiliate/AffiliateSidebar/TekzoPartnerHubSection";
 import DangerZoneAccessSection from "@/Components/Affiliate/AffiliateSidebar/DangerZoneAccessSection";
 import AffiliateSidebarPanel from "@/Components/Affiliate/AffiliateSidebar/AffiliateSidebarPanel";

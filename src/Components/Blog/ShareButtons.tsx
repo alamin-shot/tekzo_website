@@ -2,7 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import type { ShareButtonsProps } from "@/types/props/content";
-import { useShareButtons } from "@/Components/Blog/ShareButtons/hooks/useShareButtons";
+import { useShareButtons } from "@/hooks/Blog/ShareButtons/useShareButtons";
 
 export default function ShareButtons({ url, title }: ShareButtonsProps) {
   const { openShareWindow, shareLinks, copyLink, copied } = useShareButtons({ url, title });

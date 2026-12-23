@@ -1,10 +1,10 @@
 import { SectionCard } from "@/Components/SellYourDevice/SectionCard";
 import { filterList, fieldsOf } from "@/lib/json";
 import TapAddPhotosItem from "@/Components/SellYourDevice/TapAddPhotosItem";
-import { PRIMARY } from "@/Components/SellYourDevice/sellYourDevice.data";
+import { PRIMARY } from "@/data/SellYourDevice/sellYourDevice.data";
 import { nodeOf } from "@/lib/render";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 interface ImagesSectionProps {
   sellYourDevice: ReturnType<typeof useSellYourDevice>;

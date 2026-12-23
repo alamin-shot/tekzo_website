@@ -1,11 +1,11 @@
 import {
   hasItems,
   nameById,
-} from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+} from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import ConditionFilterSection from "@/Components/PreownedDevice/FilterSidebar/ConditionFilterSection";
 import StorageFilterSection from "@/Components/PreownedDevice/FilterSidebar/StorageFilterSection";
 import { FilterChip } from "@/Components/PreownedDevice/FilterSidebar/FilterChip";
-import type { FilterContentProps } from "@/Components/PreownedDevice/FilterSidebar/FilterContent/filterContent.data";
+import type { FilterContentProps } from "@/types/components/PreownedDevice/FilterSidebar/FilterContent/filterContent.types";
 
 export default function FilterContent({
   mobileFilterSidebar,

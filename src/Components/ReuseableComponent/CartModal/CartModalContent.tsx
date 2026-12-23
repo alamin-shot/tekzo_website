@@ -2,10 +2,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import CartModalSkeleton from "@/Components/ReuseableComponent/CartModal/CartModalSkeleton";
 import CartModalBody from "@/Components/ReuseableComponent/CartModal/CartModalBody";
-import type { useCartModalViewProduct } from "@/Components/ReuseableComponent/CartModal/hooks/useCartModalViewProduct";
-import type { useCartModalAddToCart } from "@/Components/ReuseableComponent/CartModal/hooks/useCartModalAddToCart";
-import type { useCartModalSaveGuestCartItem } from "@/Components/ReuseableComponent/CartModal/hooks/useCartModalSaveGuestCartItem";
-import type { useCartModalState } from "@/Components/ReuseableComponent/CartModal/hooks/useCartModalState";
+import type { useCartModalViewProduct } from "@/hooks/ReuseableComponent/CartModal/useCartModalViewProduct";
+import type { useCartModalAddToCart } from "@/hooks/ReuseableComponent/CartModal/useCartModalAddToCart";
+import type { useCartModalSaveGuestCartItem } from "@/hooks/ReuseableComponent/CartModal/useCartModalSaveGuestCartItem";
+import type { useCartModalState } from "@/hooks/ReuseableComponent/CartModal/useCartModalState";
 
 type CartModalContentProps = Pick<
   ReturnType<typeof useCartModalViewProduct>,

@@ -2,7 +2,7 @@ import type { ReelProductDetailProps } from "@/types/props/home";
 import { rec } from "@/lib/json";
 import { X, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import Link from "next/link";
 import ProductDetailSection from "@/Components/Home/LiveSection/LiveProductModal/ProductDetail/ProductDetailSection";

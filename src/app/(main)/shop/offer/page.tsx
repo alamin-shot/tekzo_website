@@ -3,7 +3,7 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import Pagination from "@/Components/Shop/Pagination";
 import OfferCard from "@/Components/Shop/Offer/OfferCard";
-import { getOffers } from "@/lib/api";
+import { getOffers } from "@/services/api";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import type { SearchPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { FiCheckCircle } from "react-icons/fi";
-import type { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import type { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 
 interface GenderOptionsProps {
   editProfile: ReturnType<typeof useEditProfile>;

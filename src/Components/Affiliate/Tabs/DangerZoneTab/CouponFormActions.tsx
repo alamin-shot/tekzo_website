@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type CouponFormActionsProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

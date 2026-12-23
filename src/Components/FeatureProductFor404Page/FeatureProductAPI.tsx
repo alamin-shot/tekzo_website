@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import Title from "../ReuseableComponent/Title";
-import { getFeaturedProducts } from "@/lib/api";
+import { getFeaturedProducts } from "@/services/api";
 
 // swiper only ships to routes that actually render a slider
 const FeatureProductFor404Page = dynamic(

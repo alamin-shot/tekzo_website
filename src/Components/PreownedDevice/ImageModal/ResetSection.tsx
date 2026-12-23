@@ -1,5 +1,5 @@
 import { ZoomOut, ZoomIn, RotateCcw, X } from "lucide-react";
-import type { useImageModal } from "@/Components/PreownedDevice/ImageModal/hooks/useImageModal";
+import type { useImageModal } from "@/hooks/PreownedDevice/ImageModal/useImageModal";
 
 interface ResetSectionProps {
   imageModal: ReturnType<typeof useImageModal>;

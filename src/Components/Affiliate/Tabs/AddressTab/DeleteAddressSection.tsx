@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react";
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 
 type DeleteAddressSectionProps = Pick<
   ReturnType<typeof useAddressTab>,

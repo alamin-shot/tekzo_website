@@ -3,10 +3,10 @@ import {
   attrIdOf,
   isInStockVariant,
   includesStrict,
-} from "@/Components/ReuseableComponent/CartModal/cartModal.helpers";
+} from "@/helpers/ReuseableComponent/CartModal/cartModal.helpers";
 import { keyFrom, str } from "@/lib/render";
 import Image from "next/image";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
 import type { CartColorOption } from "@/types/props/product";
 import type { JsonRecord } from "@/types/json";
 

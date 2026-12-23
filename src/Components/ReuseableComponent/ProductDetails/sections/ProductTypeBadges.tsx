@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import Image from "next/image";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 type ProductTypeBadgesProps = Pick<ReturnType<typeof useProductDetails>, "pd">;
 

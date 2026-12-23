@@ -1,6 +1,6 @@
 import { Package, Globe, Calendar } from "lucide-react";
 import type { AffiliateLink } from "@/types/affiliate";
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 
 type LinkDetailMetaProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {
   link: AffiliateLink;

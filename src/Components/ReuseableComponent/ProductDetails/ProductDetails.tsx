@@ -7,7 +7,7 @@ import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { ProductDetailsProps } from "@/types/props/product";
 import { rec } from "@/lib/json";
 import { ProductTopNav } from "@/Components/ReuseableComponent/ProductDetails/sections/ProductTopNav";
-import { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 import ProductOverview from "@/Components/ReuseableComponent/ProductDetails/sections/ProductOverview";
 
 const MobileProductTopNav = ProductTopNav;

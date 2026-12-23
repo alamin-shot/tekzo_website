@@ -2,7 +2,7 @@ import type { WishlistCardProps } from "@/types/props/dashboard";
 import { nodeOf, str } from "@/lib/render";
 import { FiTrash2 } from "react-icons/fi";
 import { VariantBadges } from "@/Components/Dashboard/Wishlist/MyWishlist/VariantBadges";
-import { useWishlistCard } from "@/Components/Dashboard/Wishlist/MyWishlist/WishlistCard/hooks/useWishlistCard";
+import { useWishlistCard } from "@/hooks/Dashboard/Wishlist/MyWishlist/WishlistCard/useWishlistCard";
 import PriceActionSection from "@/Components/Dashboard/Wishlist/MyWishlist/WishlistCard/PriceActionSection";
 
 export function WishlistCard({ product, onRemove, onAddToCart }: WishlistCardProps) {

@@ -6,11 +6,11 @@ import ImageModal from "@/Components/PreownedDevice/ImageModal";
 import type { UsedProductDetailsProps } from "@/types/props/product";
 import { mapList, rec } from "@/lib/json";
 import { str } from "@/lib/render";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
 import {
   includesOpt
-} from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/productDetails.helpers";
-import { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+} from "@/helpers/UsedDevice/UsedDeviceProductDetails/ProductDetails/productDetails.helpers";
+import { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 import BrandGenericStatusSection from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/BrandGenericStatusSection";
 
 export default function ProductDetails({ productDetails, supportPhone, relatedProducts, afterDetails }: UsedProductDetailsProps) {

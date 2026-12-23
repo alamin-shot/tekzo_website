@@ -2,7 +2,7 @@ import Link from "next/link";
 import { rec, fieldsOf } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import Image from "next/image";
-import { safeImg } from "@/Components/Compare/CompareResult/compareResult.helpers";
+import { safeImg } from "@/helpers/Compare/CompareResult/compareResult.helpers";
 
 interface InfoProps {
   product: {};

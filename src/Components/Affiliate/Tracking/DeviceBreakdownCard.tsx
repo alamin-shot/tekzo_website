@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeviceBreakdownCard } from "@/Components/Affiliate/Tracking/DeviceBreakdownCard/hooks/useDeviceBreakdownCard";
+import { useDeviceBreakdownCard } from "@/hooks/Affiliate/Tracking/DeviceBreakdownCard/useDeviceBreakdownCard";
 import DeviceHardwareBreakdownSection from "@/Components/Affiliate/Tracking/DeviceBreakdownCard/DeviceHardwareBreakdownSection";
 
 export default function DeviceBreakdownCard() {

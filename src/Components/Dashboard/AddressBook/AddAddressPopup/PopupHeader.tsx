@@ -1,6 +1,6 @@
 import { rec } from "@/lib/json";
 import { FiX } from "react-icons/fi";
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 type PopupHeaderProps = Pick<ReturnType<typeof useAddressForm>, "handleClose"> & {
   initialData: unknown;

@@ -1,7 +1,7 @@
 "use client"; // Required for useState in Next.js App Router
 
 import Image from "next/image";
-import { useAboutHeading } from "@/Components/AboutUs/AboutHeading/hooks/useAboutHeading";
+import { useAboutHeading } from "@/hooks/AboutUs/AboutHeading/useAboutHeading";
 import LeftContent from "@/Components/AboutUs/AboutHeading/LeftContent";
 
 export default function AboutHeading() {

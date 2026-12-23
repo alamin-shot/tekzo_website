@@ -1,4 +1,4 @@
-import { getPolicies } from "@/lib/api";
+import { getPolicies } from "@/services/api";
 import { fieldsOf, isList } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";

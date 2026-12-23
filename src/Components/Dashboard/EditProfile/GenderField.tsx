@@ -4,7 +4,7 @@ import { nodeOf } from "@/lib/render";
 import { motion } from "framer-motion";
 import { FieldError } from "@/Components/Dashboard/EditProfile/FieldError";
 import GenderOptions from "@/Components/Dashboard/EditProfile/GenderOptions";
-import type { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import type { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 
 interface GenderFieldProps {
   editProfile: ReturnType<typeof useEditProfile>;

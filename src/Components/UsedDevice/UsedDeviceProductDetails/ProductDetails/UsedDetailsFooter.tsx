@@ -1,10 +1,10 @@
 "use client";
 
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import type { ProductDetailsProp } from "@/types/props/product";
 import { rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { useUsedDetailsFooter } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/UsedDetailsFooter/hooks/useUsedDetailsFooter";
+import { useUsedDetailsFooter } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/UsedDetailsFooter/useUsedDetailsFooter";
 
 export default function UsedDetailsFooter({ productDetails }: ProductDetailsProp) {
   const pd = rec(productDetails);

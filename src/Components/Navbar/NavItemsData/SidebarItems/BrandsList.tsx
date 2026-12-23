@@ -1,8 +1,8 @@
 import { mapOpt, lowerOpt, rec } from "@/lib/json";
-import { keyOf } from "@/Components/Navbar/NavItemsData/SidebarItems/sidebarItems.helpers";
+import { keyOf } from "@/helpers/Navbar/NavItemsData/SidebarItems/sidebarItems.helpers";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import AllPage from "@/Components/Navbar/NavFunction/AllPage";
 import React from "react";

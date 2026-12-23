@@ -1,7 +1,7 @@
 "use client";
 
 import type { EmiModalContentProps } from "@/types/props/product";
-import { useEmiModalContent } from "@/Components/ReuseableComponent/ProductDetails/EMI/EmiModalContent/hooks/useEmiModalContent";
+import { useEmiModalContent } from "@/hooks/ReuseableComponent/ProductDetails/EMI/EmiModalContent/useEmiModalContent";
 import InteractiveMobileSheetSection from "@/Components/ReuseableComponent/ProductDetails/EMI/EmiModalContent/InteractiveMobileSheetSection";
 import MainContainerContent from "@/Components/ReuseableComponent/ProductDetails/EMI/EmiModalContent/MainContainerContent";
 

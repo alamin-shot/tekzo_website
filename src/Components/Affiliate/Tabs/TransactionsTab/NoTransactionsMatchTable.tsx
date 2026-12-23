@@ -1,5 +1,5 @@
 import { CreditCard } from "lucide-react";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 type NoTransactionsMatchTableProps = Pick<
   ReturnType<typeof useTransactionsTab>,

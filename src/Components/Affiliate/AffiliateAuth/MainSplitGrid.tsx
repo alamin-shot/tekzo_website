@@ -1,6 +1,6 @@
 import { Sparkles, Percent, Wallet, Clock } from "lucide-react";
 import RightSideFields from "@/Components/Affiliate/AffiliateAuth/RightSideFields";
-import type { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import type { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 
 interface MainSplitGridProps {
   affiliateAuth: ReturnType<typeof useAffiliateAuth>;

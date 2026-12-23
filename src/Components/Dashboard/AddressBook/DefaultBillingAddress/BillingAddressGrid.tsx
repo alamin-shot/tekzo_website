@@ -1,8 +1,8 @@
 import { mapList, fieldsOf, rec } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
-import { addressLabelOf } from "@/lib/address";
+import { addressLabelOf } from "@/helpers/address";
 import RecipientLine from "@/Components/Dashboard/AddressBook/RecipientLine";
-import type { useDefaultBillingAddress } from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/hooks/useDefaultBillingAddress";
+import type { useDefaultBillingAddress } from "@/hooks/Dashboard/AddressBook/DefaultBillingAddress/useDefaultBillingAddress";
 
 type BillingAddressGridProps = Pick<
   ReturnType<typeof useDefaultBillingAddress>,

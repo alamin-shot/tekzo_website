@@ -2,7 +2,7 @@
 
 import CatalogEmptyState from "@/Components/Catalog/CatalogEmptyState";
 import type { CategoryProductsProps } from "@/types/props/shop";
-import { useCategoryProducts } from "@/Components/Home/Categories/CategoryDetails/CategoryProducts/hooks/useCategoryProducts";
+import { useCategoryProducts } from "@/hooks/Home/Categories/CategoryDetails/CategoryProducts/useCategoryProducts";
 import CategoryProductsSection from "@/Components/Home/Categories/CategoryDetails/CategoryProducts/CategoryProductsSection";
 
 

@@ -2,10 +2,10 @@ import ProductDetailsPanel from "@/Components/UsedDevice/UsedDeviceProductDetail
 import { nodeOf } from "@/lib/render";
 import ShareDetails from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShareDetails";
 import { fieldsOf } from "@/lib/json";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import UsedWarrantyInfo from "@/Components/UsedDevice/UsedDeviceProductDetails/UsedWarrantyInfo";
 import UsedDevicePurchasePanel from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/UsedDevicePurchasePanel";
-import type { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 
 interface RightSideSectionProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

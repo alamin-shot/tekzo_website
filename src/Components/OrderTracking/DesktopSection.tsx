@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import { toDateInput } from "@/lib/json";
-import type { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import type { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 import type { TrackingStep } from "@/types/props/checkout";
 
 interface DesktopSectionProps {

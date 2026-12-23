@@ -4,7 +4,7 @@ import type { LinkPerformanceTableProps } from "@/types/props/affiliate";
 import {
   Sparkles
 } from "lucide-react";
-import { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 import FilterRow from "@/Components/Affiliate/Tracking/LinkPerformanceTable/FilterRow";
 import TableContainer from "@/Components/Affiliate/Tracking/LinkPerformanceTable/TableContainer";
 

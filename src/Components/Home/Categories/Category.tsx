@@ -7,7 +7,7 @@ import type { CategorySliderProps } from "@/types/props/home";
 import { rec } from "@/lib/json";
 import { keyFrom } from "@/lib/render";
 import { CategoryCard } from "@/Components/Home/Categories/Category/CategoryCard";
-import { useCategory } from "@/Components/Home/Categories/Category/hooks/useCategory";
+import { useCategory } from "@/hooks/Home/Categories/Category/useCategory";
 
 const Category = ({ categoriesData = [] }: CategorySliderProps) => {
   const { slides, mounted } = useCategory({ categoriesData });

@@ -1,6 +1,6 @@
 import type { AvatarDisplayProps } from "@/types/props/dashboard";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { FiUser } from "react-icons/fi";
 
 export function AvatarDisplay({

@@ -3,11 +3,11 @@ import { CustomSelect } from "@/Components/PreownedDevice/PreOwnedFilter/CustomS
 import {
   SORT_OPTIONS,
   BATTERY_HEALTH_OPTIONS,
-} from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+} from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
 import { StorageCombobox } from "@/Components/PreownedDevice/PreOwnedFilter/StorageCombobox";
 import ApplyFields from "@/Components/PreownedDevice/PreOwnedFilter/ApplyFields";
 import { X } from "lucide-react";
-import type { usePreOwnedFilter } from "@/Components/PreownedDevice/PreOwnedFilter/hooks/usePreOwnedFilter";
+import type { usePreOwnedFilter } from "@/hooks/PreownedDevice/PreOwnedFilter/usePreOwnedFilter";
 
 interface DesktopFilterStripFieldsProps {
   preOwnedFilter: ReturnType<typeof usePreOwnedFilter>;

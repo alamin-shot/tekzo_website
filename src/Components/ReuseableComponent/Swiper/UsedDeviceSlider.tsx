@@ -6,7 +6,7 @@ import { Swiper } from "swiper/react";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
-import { useUsedDeviceSlider } from "@/Components/ReuseableComponent/Swiper/UsedDeviceSlider/hooks/useUsedDeviceSlider";
+import { useUsedDeviceSlider } from "@/hooks/ReuseableComponent/Swiper/UsedDeviceSlider/useUsedDeviceSlider";
 
 export default function UsedDeviceSlider({ children }: SliderProps) {
   const { isLoaded, setIsLoaded } = useUsedDeviceSlider();

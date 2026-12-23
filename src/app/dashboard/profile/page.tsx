@@ -1,5 +1,5 @@
 import ProfileView from "@/Components/Dashboard/Profile/ProfileView";
-import { getAuthUser } from "@/fetch-API/getAuthUser";
+import { getAuthUser } from "@/services/account/getAuthUser";
 import { redirect } from "next/navigation";
 
 export default async function ProfilePage() {

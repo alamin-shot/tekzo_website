@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect } from "react";
+import { createContext, useContext } from "react";
 import { useShallow } from "zustand/react/shallow";
 import type { DashboardThemeContextValue } from "@/types/store";
 import type { ChildrenProps } from "@/types/props/context";
 import { useDashboardUiStore } from "@/stores/dashboardUi.store";
+import { useDashboardThemeSync } from "@/hooks/context/useDashboardThemeSync";
 
 // Compatibility layer over src/stores/dashboardUi.store.ts (P3). Public API
 // (DashboardThemeProvider, useDashboardTheme, default export) is unchanged.
@@ -13,34 +14,7 @@ import { useDashboardUiStore } from "@/stores/dashboardUi.store";
 const DashboardThemeContext = createContext(false);
 
 export function DashboardThemeProvider({ children }: ChildrenProps) {
-  const hydrate = useDashboardUiStore((s) => s.hydrate);
-  const theme = useDashboardUiStore((s) => s.theme);
-
-  // 1. Hydrate preferences from localStorage on client mount
-  useEffect(() => {
-    hydrate();
-  }, [hydrate]);
-
-  // 2. Synchronize theme class on document element (removed on unmount,
-  //    i.e. when leaving the dashboard — as before).
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      if (theme === "light") {
-        document.documentElement.classList.add("light");
-        document.documentElement.classList.remove("dark");
-      } else {
-        document.documentElement.classList.add("dark");
-        document.documentElement.classList.remove("light");
-      }
-    }
-
-    return () => {
-      if (typeof document !== "undefined") {
-        document.documentElement.classList.remove("light");
-        document.documentElement.classList.remove("dark");
-      }
-    };
-  }, [theme]);
+  useDashboardThemeSync();
 
   return <DashboardThemeContext.Provider value={true}>{children}</DashboardThemeContext.Provider>;
 }

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { rec, itemOpt } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import { X } from "lucide-react";
 import type { JsonRecord } from "../../types/json";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 type OrderProductRowProps = Pick<
   ReturnType<typeof useCheckout>,

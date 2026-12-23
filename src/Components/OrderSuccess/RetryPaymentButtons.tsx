@@ -1,17 +1,13 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useRetryPaymentButtons } from "@/Components/OrderSuccess/RetryPaymentButtons/hooks/useRetryPaymentButtons";
+import { useRetryPaymentButtons } from "@/hooks/OrderSuccess/RetryPaymentButtons/useRetryPaymentButtons";
+import { METHODS } from "@/data/OrderSuccess/retryPaymentButtons.data";
 
 type RetryPaymentButtonsProps = {
   invoiceNumber: string;
   accessToken: string;
 };
-
-const METHODS = [
-  { id: "online", label: "Pay with SSLCommerz" },
-  { id: "bkash", label: "Pay with bKash" },
-] as const;
 
 // Try a failed or cancelled online payment again (POST /customer/gust-repay).
 // Works without an account: the access token from the result link proves the

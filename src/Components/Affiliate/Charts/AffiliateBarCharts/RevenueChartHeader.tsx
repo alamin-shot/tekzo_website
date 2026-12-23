@@ -1,6 +1,6 @@
 import { BarChart3, TrendingUp } from "lucide-react";
-import { PERIODS } from "@/Components/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.data";
-import type { useAffiliateBarCharts } from "@/Components/Affiliate/Charts/AffiliateBarCharts/hooks/useAffiliateBarCharts";
+import { PERIODS } from "@/data/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.data";
+import type { useAffiliateBarCharts } from "@/hooks/Affiliate/Charts/AffiliateBarCharts/useAffiliateBarCharts";
 
 type RevenueChartHeaderProps = Pick<
   ReturnType<typeof useAffiliateBarCharts>,

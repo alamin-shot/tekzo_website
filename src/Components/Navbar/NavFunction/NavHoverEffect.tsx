@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import type { NavHoverEffectProps } from "@/types/props/layout";
 import ModalBox from "../NavItemsData/ModalBox";
-import { useNavHoverEffect } from "@/Components/Navbar/NavFunction/NavHoverEffect/hooks/useNavHoverEffect";
+import { useNavHoverEffect } from "@/hooks/Navbar/NavFunction/NavHoverEffect/useNavHoverEffect";
 
 const NavHoverEffect = ({ children, title, categories, brands }: NavHoverEffectProps) => {
   const { isHovered, setIsHovered, handleEnter, handleLeave, handleClose, hasOpenedOnce } = useNavHoverEffect();

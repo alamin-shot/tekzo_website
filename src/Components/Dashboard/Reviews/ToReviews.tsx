@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { useToReviews } from "@/Components/Dashboard/Reviews/ToReviews/hooks/useToReviews";
+import { useToReviews } from "@/hooks/Dashboard/Reviews/ToReviews/useToReviews";
 import PendingReviewTable from "@/Components/Dashboard/Reviews/ToReviews/PendingReviewTable";
 
 export default function ToReviews() {

@@ -6,6 +6,7 @@ How the storefront is wired today. This is the reference for the JS → strict T
 - **Stack:** Next.js `16.4.6` (App Router, Turbopack, `output: "standalone"`), React `19.2.3`, Tailwind 4 (`@tailwindcss/postcss`).
 - **Code:** JavaScript only, 397 `.jsx` and 43 `.js` files under `src/`, about 55.6k lines.
 - **Related docs:**
+  - [ARCHITECTURE.md](ARCHITECTURE.md): **the current folder rules**, and where files moved on 23 December 2026.
   - [MODULES_INDEX.md](MODULES_INDEX.md): where each module lives and its size.
   - [AUDIT_NOTES.md](AUDIT_NOTES.md): the bug register, kept unchanged during conversion.
   - [baseline/README.md](baseline/README.md): the P0 parity artifacts.
@@ -18,8 +19,8 @@ How the storefront is wired today. This is the reference for the JS → strict T
 ```
 Browser ──► Next.js (src/proxy.ts, then App Router) ──► Backend REST API (NEXT_PUBLIC_API_URL, Laravel, envelope { data })
    │                 │                                     ▲
-   │                 ├─ Server Components: lib/api/ ──────┤  path A  (cached by tag / revalidate)
-   │                 ├─ "use server" lib/http/fetchAPI.ts ┤  path A′ (cookie → Bearer, no cache)
+   │                 ├─ Server Components: services/api/ ─┤  path A  (cached by tag / revalidate)
+   │                 ├─ "use server" services/http/fetchAPI ┤  path A′ (cookie → Bearer, no cache)
    │                 └─ /api/client-fetch route ───────────┤  path B  (browser → Next → API, adds auth_token)
    └─ direct fetch(NEXT_PUBLIC_API_URL…) ──────────────────┘  path C  (cross-origin, needs CORS)
 ```
@@ -27,17 +28,17 @@ Browser ──► Next.js (src/proxy.ts, then App Router) ──► Backend REST
 - **POS:** the frontend has **no direct POS integration**. Everything POS-related goes through the backend API. The only POS or loyalty field the frontend handles is `purchase_point`:
   - shown on product cards (`CardMain.jsx:182`), in `ProductBenefits*` and in `lib/seo/quickAnswers.js:40`;
   - sent on cart and buy-now payloads (`ProductDetails.jsx:369,406`, used `ProductDetails.jsx:169,205`, `DeviceCard.jsx:105`).
-- **Third-party scripts** are injected by GTM ([GTM.jsx](../../src/Components/GTM/GTM.jsx)) after window `load` + 6 s + idle, with a 15 s fallback. The container (live ID `GTM-P2…`) loads Meta Pixel, TikTok Pixel, Google Ads (AW), server-side GTM (`server.tekzo.com.bd`), Clarity and Bing. The local `.env.local` uses a **placeholder** GTM ID, so no tags fire locally.
+- **Third-party scripts** are injected by GTM ([GTM.jsx](../../src/Components/GTM/GTM.jsx)) after window `load` + 6 s + idle, with a 15 s fallback, and only when the visitor has accepted cookies (`Components/ConsentBanner`, `stores/consent.store.ts`). The container (live ID `GTM-P2…`) loads Meta Pixel, TikTok Pixel, Google Ads (AW), server-side GTM (`server.tekzo.com.bd`), Clarity and Bing. The local `.env.local` uses a **placeholder** GTM ID, so no tags fire locally.
 
 ## 2. Environment variables
 
 | Variable | Scope | Read in |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | public, inlined at build time | `lib/http` wrappers, `proxy.ts`, `api/*` routes, client components (path C) |
+| `NEXT_PUBLIC_API_URL` | public, inlined at build time | `services/http` wrappers, `proxy.ts`, `api/*` routes, client components (path C) |
 | `NEXT_PUBLIC_URL` | public | canonical URLs, sitemaps, robots, JSON-LD, metadata fallbacks |
 | `NEXT_PUBLIC_GTM_ID` | public | `GTM.jsx` |
 | `NEXT_PUBLIC_ECOMMERCE_TYPE` | public | storefront variant flag (`salamat` shows the Partners menu and footer links) |
-| `REVALIDATION_SECRET` | server only | `app/api/revalidate/route.ts` |
+| `REVALIDATION_SECRET` | server only | `services/routes/revalidate.route.ts` |
 | `INTERNAL_API_TOKEN` | server only | sent as `X-Internal-Token` by `proxy.ts`, `api/client-fetch`, and the server fetch wrappers |
 
 The template is [.env.example](../../.env.example), which is committable through `!.env.example`. The local backend is a LAN host, `192.168.68.63:8000`, and it rate-limits bursts: "Too Many Attempts" appears during `next build` static generation.
@@ -76,12 +77,12 @@ app/layout.jsx (server)
 
 | Path | Wrapper | Used for | Cache | Auth |
 |---|---|---|---|---|
-| A | [lib/api/](../../src/lib/api/index.ts) (53 exports, split by domain since P2) → `lib/http/fetchPublicAPI.ts` | All public catalog and content data | `next: { tags, revalidate }`, purged by `POST /api/revalidate` (`revalidateTag(tag, "max")`). Most routes also set `revalidate = 3600` | none |
-| A′ | [lib/http/fetchAPI.ts](../../src/lib/http/fetchAPI.ts) (`"use server"`; `utils/fetchAPI.ts` re-exports it) | dashboard layout and `elite-status`, `Login/actions.js`, `Contact/actions.js`, `fetch-API/*`, `library/*` | none | `auth_token` cookie → Bearer |
-| B | `lib/http/clientFetchAPI.ts` → [app/api/client-fetch/route.ts](../../src/app/api/client-fetch/route.ts) | Cart, wishlist, address, profile, orders, coupons, OTP, reviews, sell requests, checkout submit | none | adds the httpOnly cookie server-side. Guests are allowed only on `gust-phone-verify-request`, `gust-phone-verify`, `gust-buy-now` and `warranty-claims` |
+| A | [services/api/](../../src/services/api/index.ts) (53 exports, split by domain since P2) → `services/http/fetchPublicAPI.ts` | All public catalog and content data | `next: { tags, revalidate }`, purged by `POST /api/revalidate` (`revalidateTag(tag, "max")`). Most routes also set `revalidate = 3600` | none |
+| A′ | [services/http/fetchAPI.ts](../../src/services/http/fetchAPI.ts) (`"use server"`; client components call it as a Server Action) | dashboard layout and `elite-status`, `Login/actions.js`, `Contact/actions.js`, `fetch-API/*`, `library/*` | none | `auth_token` cookie → Bearer |
+| B | `services/http/clientFetchAPI.ts` → [services/routes/clientFetch.route.ts](../../src/services/routes/clientFetch.route.ts) | Cart, wishlist, address, profile, orders, coupons, OTP, reviews, sell requests, checkout submit | none | adds the httpOnly cookie server-side. Guests are allowed only on `gust-phone-verify-request`, `gust-phone-verify`, `gust-buy-now` and `warranty-claims` |
 | C | `fetch(process.env.NEXT_PUBLIC_API_URL + …)` in client components | search, districts and areas, guest-cart product re-fetch, compare, EMI, refurbished, invoices, reset-password OTP, popup dialogs | none (browser) | none. Cross-origin, so it depends on CORS. Locally, `/popup-dialogs` is **blocked by CORS** from `localhost` |
 
-Client components that import `@/lib/api` (checked file by file in P0):
+Client components that import `@/services/api` (checked file by file in P0):
 - `checkout/page.jsx` (`getSettings`)
 - `ProductDetails/OrderReassurance.jsx` (`getSettings`)
 - `UsedDevice/.../ProductReview.jsx` (`getProductReviews`)

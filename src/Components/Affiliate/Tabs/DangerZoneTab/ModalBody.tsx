@@ -2,7 +2,7 @@ import ProductAddedSuccessSection from "@/Components/Affiliate/Tabs/DangerZoneTa
 import { Search, Loader2, X } from "lucide-react";
 import SearchResultsList from "@/Components/Affiliate/Tabs/DangerZoneTab/SearchResultsList";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface ModalBodyProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

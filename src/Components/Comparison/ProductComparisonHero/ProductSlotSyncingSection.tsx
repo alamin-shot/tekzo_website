@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import { Search } from "lucide-react";
-import type { useProductComparisonHero } from "@/Components/Comparison/ProductComparisonHero/hooks/useProductComparisonHero";
+import type { useProductComparisonHero } from "@/hooks/Comparison/ProductComparisonHero/useProductComparisonHero";
 
 interface ProductSlotSyncingSectionProps {
   productComparisonHero: ReturnType<typeof useProductComparisonHero>;

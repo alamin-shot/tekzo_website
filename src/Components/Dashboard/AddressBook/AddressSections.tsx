@@ -2,7 +2,7 @@ import AddressSlotCard from "@/Components/Dashboard/AddressBook/AddressSlotCard"
 import AddressCard from "@/Components/Dashboard/AddressBook/AddressCard";
 import { idKey } from "@/lib/render";
 import { FiPlus } from "react-icons/fi";
-import type { useAddressBook } from "@/Components/Dashboard/AddressBook/hooks/useAddressBook";
+import type { useAddressBook } from "@/hooks/Dashboard/AddressBook/useAddressBook";
 
 interface AddressSectionsProps {
   addressBook: ReturnType<typeof useAddressBook>;

@@ -1,6 +1,6 @@
-import { TYPES } from "@/Components/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
-import { takenMessage } from "@/Components/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.helpers";
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import { TYPES } from "@/data/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
+import { takenMessage } from "@/helpers/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.helpers";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 interface AddressTypePickerProps {
   addressForm: ReturnType<typeof useAddressForm>;

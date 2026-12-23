@@ -1,5 +1,5 @@
 import { FilterChip } from "@/Components/PreownedDevice/FilterSidebar/FilterChip";
-import { nameById } from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+import { nameById } from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import { RotateCcw } from "lucide-react";
 import type { UsedFilterValues } from "@/types/props/product";
 

@@ -1,9 +1,9 @@
 import CatalogLayout from "@/Components/Catalog/CatalogLayout";
 import Image from "next/image";
 import { MdVerified } from "react-icons/md";
-import { SORT_OPTIONS_WITH_NEWEST, totalOf, pricesOf } from "@/lib/catalogFilters";
+import { SORT_OPTIONS_WITH_NEWEST, totalOf, pricesOf } from "@/helpers/Catalog/catalogFilters";
 import FirstList from "@/Components/UsedDevice/FirstList";
-import { requireString, rec, lowerOpt } from "@/lib/json";
+import { requireString, rec } from "@/lib/json";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import { idKey } from "@/lib/render";
 import Pagination from "@/Components/Shop/Pagination";
@@ -78,7 +78,7 @@ export default function UsedDeviceSection({
             product={product}
             name={rec(product)?.product_name}
             category={rec(rec(product)?.category)?.name}
-            categoryLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+            categoryLink={rec(rec(product)?.category)?.slug}
             currentPrice={rec(product)?.final_price}
             originalPrice={rec(product)?.regular_price}
             discountPercentage={rec(product)?.discount_label}

@@ -1,4 +1,4 @@
-import type { useCommissionsTab } from "@/Components/Affiliate/Tabs/CommissionsTab/hooks/useCommissionsTab";
+import type { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
 
 type TableContentProps = Pick<
   ReturnType<typeof useCommissionsTab>,

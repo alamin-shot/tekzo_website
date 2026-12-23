@@ -1,7 +1,7 @@
 import { nodeOf, idKey } from "@/lib/render";
-import { nameById } from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+import { nameById } from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import { fieldsOf } from "@/lib/json";
-import type { StorageFilterSectionProps } from "@/Components/PreownedDevice/FilterSidebar/StorageFilterSection/storageFilterSection.data";
+import type { StorageFilterSectionProps } from "@/types/components/PreownedDevice/FilterSidebar/StorageFilterSection/storageFilterSection.types";
 
 export default function StorageFilterSection({
   mobileFilterSidebar,

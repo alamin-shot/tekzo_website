@@ -1,5 +1,5 @@
-import { SECONDARY } from "@/Components/SellYourDevice/sellYourDevice.data";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import { SECONDARY } from "@/data/SellYourDevice/sellYourDevice.data";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type ExchangeToggleSectionProps = Pick<
   ReturnType<typeof useSellYourDevice>,

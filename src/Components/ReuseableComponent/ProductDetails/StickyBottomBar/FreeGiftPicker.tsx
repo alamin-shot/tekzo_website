@@ -1,9 +1,9 @@
 import { Gift, ChevronUp } from "lucide-react";
 import { lengthStrict } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 interface FreeGiftPickerProps {
   stickyBottomBar: ReturnType<typeof useStickyBottomBar>;

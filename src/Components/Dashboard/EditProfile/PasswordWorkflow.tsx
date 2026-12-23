@@ -1,7 +1,7 @@
 import type { PasswordWorkflowProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
 import { FiCheckCircle } from "react-icons/fi";
-import { usePasswordWorkflow } from "@/Components/Dashboard/EditProfile/PasswordWorkflow/hooks/usePasswordWorkflow";
+import { usePasswordWorkflow } from "@/hooks/Dashboard/EditProfile/PasswordWorkflow/usePasswordWorkflow";
 
 // ✅ PasswordWorkflow
 export function PasswordWorkflow({ step, setStep }: PasswordWorkflowProps) {

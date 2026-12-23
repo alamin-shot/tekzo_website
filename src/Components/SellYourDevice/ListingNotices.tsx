@@ -1,4 +1,4 @@
-import { PRIMARY } from "@/Components/SellYourDevice/sellYourDevice.data";
+import { PRIMARY } from "@/data/SellYourDevice/sellYourDevice.data";
 import { nodeOf } from "@/lib/render";
 
 /** Shown while the listing being edited is fetched. */

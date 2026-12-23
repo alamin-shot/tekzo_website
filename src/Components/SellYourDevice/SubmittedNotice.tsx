@@ -2,7 +2,7 @@ import BackMyListingsItem from "@/Components/SellYourDevice/BackMyListingsItem";
 import ListingSection from "@/Components/SellYourDevice/ListingSection";
 import PostAnotherAdButton from "@/Components/SellYourDevice/PostAnotherAdButton";
 import SellYourDeviceSection from "@/Components/SellYourDevice/SellYourDeviceSection";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 interface SubmittedNoticeProps {
   sellYourDevice: ReturnType<typeof useSellYourDevice>;

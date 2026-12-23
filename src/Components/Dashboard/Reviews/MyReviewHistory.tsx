@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { useMyReviewHistory } from "@/Components/Dashboard/Reviews/MyReviewHistory/hooks/useMyReviewHistory";
+import { useMyReviewHistory } from "@/hooks/Dashboard/Reviews/MyReviewHistory/useMyReviewHistory";
 import ReviewPagination from "@/Components/Dashboard/Reviews/MyReviewHistory/ReviewPagination";
 import ReviewCard from "@/Components/Dashboard/Reviews/MyReviewHistory/ReviewCard";
 

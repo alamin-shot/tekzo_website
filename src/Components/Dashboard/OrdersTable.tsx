@@ -1,7 +1,7 @@
-import { columns } from "@/Components/Dashboard/dashboardTable.data";
+import { columns } from "@/data/Dashboard/dashboardTable.data";
 import { OrderRow } from "@/Components/Dashboard/OrderRow";
 import { EmptyState } from "@/Components/Dashboard/EmptyState";
-import type { useDashboardTable } from "@/Components/Dashboard/hooks/useDashboardTable";
+import type { useDashboardTable } from "@/hooks/Dashboard/useDashboardTable";
 
 type OrdersTableProps = Pick<
   ReturnType<typeof useDashboardTable>,

@@ -14,7 +14,7 @@ export type VariantSlideFallback = {
   fallbackAlt?: unknown;
 };
 
-/** Search UI product, mapped by lib/search/mapSearchProduct from raw rows. */
+/** Search UI product, mapped by helpers/search/mapSearchProduct from raw rows. */
 export type SearchProduct = {
   id: unknown;
   slug: string;

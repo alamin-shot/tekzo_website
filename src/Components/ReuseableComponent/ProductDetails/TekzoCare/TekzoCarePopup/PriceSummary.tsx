@@ -1,6 +1,6 @@
 import { localeOpt, fieldsOf, addJs } from "@/lib/json";
-import { findOpt } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/tekzoCarePopup.helpers";
-import type { useTekzoCarePopup } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import { findOpt } from "@/helpers/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/tekzoCarePopup.helpers";
+import type { useTekzoCarePopup } from "@/hooks/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/useTekzoCarePopup";
 
 type PriceSummaryProps = Pick<
   ReturnType<typeof useTekzoCarePopup>,

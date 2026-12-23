@@ -1,4 +1,4 @@
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { PromotedSourceRow } from "@/types/affiliate";
 
 type TrafficSourcesTableProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {

@@ -1,7 +1,7 @@
 import DesktopSection from "@/Components/OrderTracking/DesktopSection";
 import { nodeOf } from "@/lib/render";
 import { toDateInput } from "@/lib/json";
-import type { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import type { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 
 interface OrderTrackingSectionProps {
   orderTracking: ReturnType<typeof useOrderTracking>;

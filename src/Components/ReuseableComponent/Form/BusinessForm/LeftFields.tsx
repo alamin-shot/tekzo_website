@@ -1,7 +1,7 @@
 import BusinessOwnerFields from "@/Components/ReuseableComponent/Form/BusinessForm/BusinessOwnerFields";
 import PrimaryPhoneFields from "@/Components/ReuseableComponent/Form/BusinessForm/PrimaryPhoneFields";
 import TradeLicenseNumberFields from "@/Components/ReuseableComponent/Form/BusinessForm/TradeLicenseNumberFields";
-import type { useBusinessForm } from "@/Components/ReuseableComponent/Form/BusinessForm/hooks/useBusinessForm";
+import type { useBusinessForm } from "@/hooks/ReuseableComponent/Form/BusinessForm/useBusinessForm";
 
 interface LeftFieldsProps {
   businessForm: ReturnType<typeof useBusinessForm>;

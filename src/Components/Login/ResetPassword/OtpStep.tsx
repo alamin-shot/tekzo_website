@@ -2,8 +2,8 @@ import { MailIcon } from "@/Components/Login/ResetPassword/MailIcon";
 import OtpInputs from "@/Components/Login/ResetPassword/OtpInputs";
 import { nodeOf } from "@/lib/render";
 import { Spinner } from "@/Components/Login/ResetPassword/Spinner";
-import { STEPS } from "@/Components/Login/ResetPassword/resetPassword.data";
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import { STEPS } from "@/data/Login/ResetPassword/resetPassword.data";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface OtpStepProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

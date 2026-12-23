@@ -1,10 +1,10 @@
 import {
   SORT_OPTIONS,
   STOCK_OPTIONS,
-} from "@/Components/Refurbished/RefurbishedSlugDetail/refurbishedSlugDetail.data";
+} from "@/data/Refurbished/RefurbishedSlugDetail/refurbishedSlugDetail.data";
 import PriceRangeFields from "@/Components/Refurbished/RefurbishedSlugDetail/PriceRangeFields";
 import { X } from "lucide-react";
-import type { useRefurbishedSlugDetail } from "@/Components/Refurbished/RefurbishedSlugDetail/hooks/useRefurbishedSlugDetail";
+import type { useRefurbishedSlugDetail } from "@/hooks/Refurbished/RefurbishedSlugDetail/useRefurbishedSlugDetail";
 
 interface FilterToolbarStripFieldsProps {
   refurbishedSlugDetail: ReturnType<typeof useRefurbishedSlugDetail>;

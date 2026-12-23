@@ -5,7 +5,7 @@ import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import FeaturedProductsSearchFilter from "@/Components/FeaturedProducts/FeaturedProductsSearchFilter";
 import FeaturedProductsList from "@/Components/FeaturedProducts/FeaturedProductsList";
-import { getFeaturedProducts } from "@/lib/api";
+import { getFeaturedProducts } from "@/services/api";
 import type { SearchPageProps } from "@/types/route";
 import { requireString } from "@/lib/json";
 

@@ -2,7 +2,7 @@ import type { HomeItemProps } from "@/types/props/home";
 import { rec, lowerOpt } from "@/lib/json";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { nodeOf } from "@/lib/render";
 
 export const BrandCard = ({ item }: HomeItemProps) => {

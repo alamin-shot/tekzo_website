@@ -1,16 +1,18 @@
 import { notFound } from "next/navigation";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import { GrLocation } from "react-icons/gr";
 import Banner from "@/Components/ReuseableComponent/Banner";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
-import { getOutlets } from "@/lib/api";
+import { getOutlets } from "@/services/api";
 import type { ParamsOnlyProps } from "@/types/route";
 import { fieldsOf, lengthStrict, mapList } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { formatTime } from "@/app/(main)/outlets/[id]/_components/page.data";
-import { getOutlet } from "@/app/(main)/outlets/[id]/_components/page.helpers";
-import OutletDetailList from "@/app/(main)/outlets/[id]/_components/OutletDetailList";
-import InfoCardsSection from "@/app/(main)/outlets/[id]/_components/InfoCardsSection";
+import { formatOutletTime } from "@/helpers/outletFormat";
+import { getOutlet } from "@/services/api/outletDetail";
+import OutletDetailList from "@/Components/Outlets/OutletDetail/OutletDetailList";
+import InfoCardsSection from "@/Components/Outlets/OutletDetail/InfoCardsSection";
+export { generateMetadata } from "@/services/metadata/outlet.metadata";
 
 // Without this, Next has no way to know which outlet slugs exist at build
 // time, so the route falls back to fully on-demand rendering even though
@@ -29,12 +31,13 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
   // `outlet.x` on a truthy payload (a primitive has no fields, as before)
   const outlet = fieldsOf(data);
 
-  const hours = `${formatTime(outlet.opens)} – ${formatTime(outlet.closes)}`;
+  const hours = `${formatOutletTime(outlet.opens)} – ${formatOutletTime(outlet.closes)}`;
   const mainImage = outlet.image;
   const galleryImages = outlet.images ?? [];
 
   return (
     <main className="overflow-x-hidden">
+      <BreadcrumbJsonLd items={[{ name: "Outlets", path: "/outlets" }, { name: outlet.name, path: `/outlets/${id}` }]} />
       <Banner image={"/loginPage/contact-about-bg.webp"} title={outlet.name} />
 
       <GrLocation className="fixed top-10 -right-20 lg:-top-[100px] lg:-right-[200px] text-[400px] lg:text-[1000px] -z-10 text-gray-100 opacity-50" />

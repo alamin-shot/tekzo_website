@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import type { useCouponsTab } from "@/Components/Affiliate/Tabs/CouponsTab/hooks/useCouponsTab";
+import type { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
 
 interface AffiliatePromoCouponsSectionProps {
   couponsTab: ReturnType<typeof useCouponsTab>;

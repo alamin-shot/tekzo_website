@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiChevronLeft } from "react-icons/fi";
 import { lengthStrict } from "@/lib/json";
-import type { useDefaultBillingAddress } from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/hooks/useDefaultBillingAddress";
+import type { useDefaultBillingAddress } from "@/hooks/Dashboard/AddressBook/DefaultBillingAddress/useDefaultBillingAddress";
 
 type BillingAddressHeaderProps = Pick<
   ReturnType<typeof useDefaultBillingAddress>,

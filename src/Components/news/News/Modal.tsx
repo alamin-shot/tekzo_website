@@ -1,10 +1,10 @@
 import type { NewsModalProps } from "@/types/props/content";
 import { fieldsOf } from "@/lib/json";
-import { formatDate } from "@/Components/news/News/news.helpers";
+import { formatDate } from "@/helpers/news/News/news.helpers";
 import { motion, AnimatePresence } from "framer-motion";
 import { switzer } from "@/lib/fonts";
 import { X } from "lucide-react";
-import { useModal } from "@/Components/news/News/Modal/hooks/useModal";
+import { useModal } from "@/hooks/news/News/Modal/useModal";
 import NewsModalHeader from "@/Components/news/News/Modal/NewsModalHeader";
 
 /* ---------- modal ---------- */

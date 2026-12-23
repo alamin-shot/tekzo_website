@@ -2,7 +2,7 @@ import { SecurityField } from "@/Components/Dashboard/EditProfile/SecurityField"
 import { rec } from "@/lib/json";
 import { FiPhone } from "react-icons/fi";
 import { VerificationWorkflow } from "@/Components/Dashboard/EditProfile/VerificationWorkflow";
-import type { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import type { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 
 interface MobileSecurityFieldProps {
   editProfile: ReturnType<typeof useEditProfile>;

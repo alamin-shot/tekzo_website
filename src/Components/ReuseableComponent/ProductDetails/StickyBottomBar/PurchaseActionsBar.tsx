@@ -1,5 +1,5 @@
 import DesktopSingleRow from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/DesktopSingleRow";
-import type { PurchaseActionsBarProps } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar/couponSaveCopiedSection.data";
+import type { PurchaseActionsBarProps } from "@/types/components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar/couponSaveCopiedSection.types";
 import MobilePurchaseRows from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar/MobilePurchaseRows";
 
 export default function PurchaseActionsBar({

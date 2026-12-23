@@ -1,11 +1,6 @@
 "use client";
 
-const SKILLS = [
-  { name: "iPhone Repair Success", percentage: 92 },
-  { name: "iPad & Tablet Repair", percentage: 85 },
-  { name: "MacBook & Laptop Service", percentage: 78 },
-  { name: "General Tech Diagnostics", percentage: 88 },
-];
+import { SKILLS } from "@/data/TekzoCare/tekzoCareMetrics.data";
 
 export default function TekzoCareMetrics() {
   return (

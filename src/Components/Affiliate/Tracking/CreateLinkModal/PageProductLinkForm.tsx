@@ -1,6 +1,6 @@
 import { X, AlertCircle, Sparkles } from "lucide-react";
 import type { FormEvent } from "react";
-import type { useCreateLinkModal } from "@/Components/Affiliate/Tracking/CreateLinkModal/hooks/useCreateLinkModal";
+import type { useCreateLinkModal } from "@/hooks/Affiliate/Tracking/CreateLinkModal/useCreateLinkModal";
 
 interface PageProductLinkFormProps {
   createLinkModal: ReturnType<typeof useCreateLinkModal>;

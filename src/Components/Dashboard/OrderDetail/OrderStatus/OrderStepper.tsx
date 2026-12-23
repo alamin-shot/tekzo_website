@@ -1,5 +1,5 @@
 import type { OrderStepperProps } from "@/types/props/dashboard";
-import { STATUS_STEPS } from "@/Components/Dashboard/OrderDetail/OrderStatus/orderStatus.data";
+import { STATUS_STEPS } from "@/data/Dashboard/OrderDetail/OrderStatus/orderStatus.data";
 import MobileStepper from "@/Components/Dashboard/OrderDetail/OrderStatus/OrderStepper/MobileStepper";
 import DesktopStepper from "@/Components/Dashboard/OrderDetail/OrderStatus/OrderStepper/DesktopStepper";
 

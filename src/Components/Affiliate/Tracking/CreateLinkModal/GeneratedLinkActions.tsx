@@ -1,5 +1,5 @@
 import { Check, Copy, ExternalLink, RotateCcw } from "lucide-react";
-import type { useCreateLinkModal } from "@/Components/Affiliate/Tracking/CreateLinkModal/hooks/useCreateLinkModal";
+import type { useCreateLinkModal } from "@/hooks/Affiliate/Tracking/CreateLinkModal/useCreateLinkModal";
 
 type GeneratedLinkActionsProps = Pick<
   ReturnType<typeof useCreateLinkModal>,

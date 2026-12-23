@@ -1,5 +1,5 @@
 import { ChevronRight, type LucideProps } from "lucide-react";
-import type { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 import React from "react";
 
 type AffiliateMobileDrawerItemProps = Pick<ReturnType<typeof useAffiliateMobileDrawer>, "isLight"> & {

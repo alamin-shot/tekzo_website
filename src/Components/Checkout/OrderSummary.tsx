@@ -1,7 +1,7 @@
 import { labelClass } from "@/Components/Checkout/checkoutStyles";
 import OrderItemList from "@/Components/Checkout/OrderItemList";
 import { nodeOf } from "@/lib/render";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface OrderSummaryProps {
   checkout: ReturnType<typeof useCheckout>;

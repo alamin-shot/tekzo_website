@@ -1,6 +1,6 @@
 import type { ReelTrackProps } from "@/types/props/home";
 import { mapList } from "@/lib/json";
-import { useVideoTrack } from "@/Components/Home/LiveSection/LiveProductModal/VideoTrack/hooks/useVideoTrack";
+import { useVideoTrack } from "@/hooks/Home/LiveSection/LiveProductModal/VideoTrack/useVideoTrack";
 import VideoTrackItem from "@/Components/Home/LiveSection/LiveProductModal/VideoTrack/VideoTrackItem";
 
 // ─── Video Track (desktop) ────────────────────────────────────────────────────

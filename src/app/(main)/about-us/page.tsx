@@ -1,4 +1,4 @@
-import { getSeoPage } from "@/lib/api";
+import { getSeoPage } from "@/services/api";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import AboutHeading from "@/Components/AboutUs/AboutHeading";

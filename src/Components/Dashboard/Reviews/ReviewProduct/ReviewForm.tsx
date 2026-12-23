@@ -1,7 +1,7 @@
 import ReviewProductInfo from "@/Components/Dashboard/Reviews/ReviewProduct/ReviewProductInfo";
 import { Camera } from "lucide-react";
 import Link from "next/link";
-import type { useReviewProduct } from "@/Components/Dashboard/Reviews/ReviewProduct/hooks/useReviewProduct";
+import type { useReviewProduct } from "@/hooks/Dashboard/Reviews/ReviewProduct/useReviewProduct";
 
 interface ReviewFormProps {
   reviewProduct: ReturnType<typeof useReviewProduct>;

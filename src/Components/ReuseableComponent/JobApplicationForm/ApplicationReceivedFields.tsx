@@ -1,6 +1,6 @@
 import { X, Check } from "lucide-react";
 import NameForm from "@/Components/ReuseableComponent/JobApplicationForm/NameForm";
-import type { useApplicationForm } from "@/Components/ReuseableComponent/JobApplicationForm/hooks/useApplicationForm";
+import type { useApplicationForm } from "@/hooks/ReuseableComponent/JobApplicationForm/useApplicationForm";
 
 interface ApplicationReceivedFieldsProps {
   applicationForm: ReturnType<typeof useApplicationForm>;

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ProductSearchPromoterProps } from "@/types/props/affiliate";
-import { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import PromotedProductLinkSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/PromotedProductLinkSection";
 import SearchInputBoxSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/SearchInputBoxSection";
 

@@ -2,9 +2,9 @@ import { nodeOf } from "@/lib/render";
 import {
   attrsFind,
   attrName,
-} from "@/Components/PreownedDevice/DeviceCard/deviceCard.helpers";
+} from "@/helpers/PreownedDevice/DeviceCard/deviceCard.helpers";
 import { fieldsOf, filterList, rec } from "@/lib/json";
-import { QUALITY_STYLE } from "@/Components/PreownedDevice/DeviceCard/deviceCard.data";
+import { QUALITY_STYLE } from "@/data/PreownedDevice/DeviceCard/deviceCard.data";
 import type { JsonRecord } from "@/types/json";
 
 interface SpecsBoxContainerProps {

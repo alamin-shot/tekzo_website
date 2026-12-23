@@ -1,5 +1,5 @@
 import { LayoutDashboard } from "lucide-react";
-import type { useAffiliateBottomNav } from "@/Components/Affiliate/AffiliateBottomNav/hooks/useAffiliateBottomNav";
+import type { useAffiliateBottomNav } from "@/hooks/Affiliate/AffiliateBottomNav/useAffiliateBottomNav";
 
 type OverviewButtonProps = Pick<
   ReturnType<typeof useAffiliateBottomNav>,

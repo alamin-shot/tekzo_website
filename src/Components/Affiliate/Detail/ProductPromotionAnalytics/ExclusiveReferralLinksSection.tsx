@@ -2,7 +2,7 @@ import ProductOverviewPanel from "@/Components/Affiliate/Detail/ProductPromotion
 import { Sparkles } from "lucide-react";
 import LinksGrid from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/LinksGrid";
 import ClickSocialSection from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ClickSocialSection";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 interface ExclusiveReferralLinksSectionProps {

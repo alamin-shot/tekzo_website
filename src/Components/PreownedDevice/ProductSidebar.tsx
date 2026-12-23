@@ -4,8 +4,8 @@ import Image from "next/image";
 import type { ProductSidebarProps } from "@/types/props/product";
 import { fieldsOf, itemAt, itemOpt, lengthStrict, mapOpt, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
-import { useProductSidebar } from "@/Components/PreownedDevice/ProductSidebar/hooks/useProductSidebar";
+import { mediaSrc } from "@/helpers/media";
+import { useProductSidebar } from "@/hooks/PreownedDevice/ProductSidebar/useProductSidebar";
 
 export default function ProductSidebar({ products }: ProductSidebarProps) {
   useProductSidebar({ products });

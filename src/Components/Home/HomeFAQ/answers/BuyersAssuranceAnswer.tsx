@@ -1,5 +1,5 @@
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { blueLinkClass } from "@/Components/Home/HomeFAQ/homeFAQ.data";
+import { blueLinkClass } from "@/data/Home/HomeFAQ/homeFAQ.data";
 import { nodeOf } from "@/lib/render";
 import type { HomeCustomerQuote } from "@/types/content";
 

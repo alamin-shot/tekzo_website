@@ -5,7 +5,7 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import BrandsWithFilter from "@/Components/Brands/BrandsWithFilter";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
-import { getAllBrands } from "@/lib/api";
+import { getAllBrands } from "@/services/api";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";

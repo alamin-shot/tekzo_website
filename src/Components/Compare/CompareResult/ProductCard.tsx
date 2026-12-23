@@ -3,7 +3,7 @@ import { rec, fieldsOf, itemOpt, itemAt } from "@/lib/json";
 import {
   someOpt,
   safeImg,
-} from "@/Components/Compare/CompareResult/compareResult.helpers";
+} from "@/helpers/Compare/CompareResult/compareResult.helpers";
 import Image from "next/image";
 import { str } from "@/lib/render";
 import { X } from "lucide-react";

@@ -1,6 +1,6 @@
 import { PieChart as PieIcon, Award } from "lucide-react";
-import { PERIODS } from "@/Components/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.data";
-import type { useAffiliatePieCharts } from "@/Components/Affiliate/Charts/AffiliatePieCharts/hooks/useAffiliatePieCharts";
+import { PERIODS } from "@/data/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.data";
+import type { useAffiliatePieCharts } from "@/hooks/Affiliate/Charts/AffiliatePieCharts/useAffiliatePieCharts";
 
 type TopSellingProductsListProps = Pick<
   ReturnType<typeof useAffiliatePieCharts>,

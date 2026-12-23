@@ -6,7 +6,7 @@ import Image from "next/image";
 import CategoryChips from "./CategoryChips";
 import CategoryList from "./CategoryList";
 import type { CategoriesClientWrapperProps } from "@/types/props/category";
-import { useCategoriesClientWrapper } from "@/Components/Categories/CategoriesClientWrapper/hooks/useCategoriesClientWrapper";
+import { useCategoriesClientWrapper } from "@/hooks/Categories/CategoriesClientWrapper/useCategoriesClientWrapper";
 
 export default function CategoriesClientWrapper({ categories, currentCategory: initialCategory }: CategoriesClientWrapperProps) {
   const { currentCategory, searchQuery, handleSearch } = useCategoriesClientWrapper({ initialCategory });

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { isOrderPayable } from "@/lib/dashboard/orderStatus";
-import type { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import { isOrderPayable } from "@/helpers/Dashboard/orderStatus";
+import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 
 type OrderDueCellProps = Pick<ReturnType<typeof useOrderRow>, "o"> & {
   order: unknown;

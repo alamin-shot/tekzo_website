@@ -1,11 +1,11 @@
 import type { ProductListJsonLdProps } from "@/types/props/layout";
 import { SITE_URL, serializeJsonLd } from "@/lib/seo/jsonLd";
 import { isList } from "@/lib/json";
-import { MAX_ITEMS } from "@/Components/SEO/ProductListJsonLd/productListJsonLd.data";
+import { MAX_ITEMS } from "@/data/SEO/ProductListJsonLd/productListJsonLd.data";
 import {
   toProductNode,
   isNode
-} from "@/Components/SEO/ProductListJsonLd/productListJsonLd.helpers";
+} from "@/helpers/SEO/ProductListJsonLd/productListJsonLd.helpers";
 
 /**
  * Content schema for a product listing page: CollectionPage -> ItemList ->

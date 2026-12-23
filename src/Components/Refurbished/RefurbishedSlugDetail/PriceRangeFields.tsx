@@ -1,4 +1,4 @@
-import type { useRefurbishedSlugDetail } from "@/Components/Refurbished/RefurbishedSlugDetail/hooks/useRefurbishedSlugDetail";
+import type { useRefurbishedSlugDetail } from "@/hooks/Refurbished/RefurbishedSlugDetail/useRefurbishedSlugDetail";
 
 interface PriceRangeFieldsProps {
   refurbishedSlugDetail: ReturnType<typeof useRefurbishedSlugDetail>;

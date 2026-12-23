@@ -7,7 +7,7 @@ import TekzoCareCard from "@/Components/ReuseableComponent/ProductDetails/TekzoC
 import ProductRatingReviewsCards from "@/Components/ReuseableComponent/ProductDetails/ProductRatingReviewsCards";
 import PurchaseButtonsMobile from "@/Components/ReuseableComponent/ProductDetails/sections/PurchaseButtonsMobile";
 import ShareDetails from "@/Components/ReuseableComponent/ProductDetails/ShareDetails";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface ProductOptionsPanelProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

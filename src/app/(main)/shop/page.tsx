@@ -1,11 +1,11 @@
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getShopProducts, getBrands, getCategories } from "@/lib/api";
+import { getShopProducts, getBrands, getCategories } from "@/services/api";
 import type { SearchPageProps } from "@/types/route";
 import { rec } from "@/lib/json";
-import { buildShopQuery } from "@/app/(main)/shop/_components/page.helpers";
-import ShopSection from "@/app/(main)/shop/_components/ShopSection";
-export { generateMetadata } from "@/app/(main)/shop/_components/page.metadata";
+import { buildShopQuery } from "@/services/api/queries/shopQuery";
+import ShopSection from "@/Components/Shop/ShopSection";
+export { generateMetadata } from "@/services/metadata/shop.metadata";
 
 const Shop = async ({ searchParams }: SearchPageProps) => {
   const params = await searchParams;

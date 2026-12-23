@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FiTag, FiShoppingBag, FiCheck, FiGift } from "react-icons/fi";
-import { useCoupons } from "@/Components/Dashboard/Coupons/Coupons/hooks/useCoupons";
+import { useCoupons } from "@/hooks/Dashboard/Coupons/Coupons/useCoupons";
 
 export default function Coupons() {
   const { handleClaim, inputCode, setInputCode, claimMsg } = useCoupons();

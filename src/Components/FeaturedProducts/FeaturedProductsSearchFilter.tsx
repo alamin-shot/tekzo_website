@@ -3,7 +3,7 @@
 import { IoSearchOutline } from "react-icons/io5";
 import { MdVerified } from "react-icons/md";
 import Image from "next/image";
-import { useFeaturedProductsSearchFilter } from "@/Components/FeaturedProducts/FeaturedProductsSearchFilter/hooks/useFeaturedProductsSearchFilter";
+import { useFeaturedProductsSearchFilter } from "@/hooks/FeaturedProducts/FeaturedProductsSearchFilter/useFeaturedProductsSearchFilter";
 
 export default function FeaturedProductsSearchFilter() {
   const { searchQuery, handleSearch } = useFeaturedProductsSearchFilter();

@@ -4,7 +4,7 @@ import {
   FiEdit3
 } from "react-icons/fi";
 import type { ProfileViewProps } from "@/types/props/dashboard";
-import { useProfileView } from "@/Components/Dashboard/Profile/hooks/useProfileView";
+import { useProfileView } from "@/hooks/Dashboard/Profile/useProfileView";
 import ProfileImageModal from "@/Components/Dashboard/Profile/ProfileImageModal";
 import ProfileContent from "@/Components/Dashboard/Profile/ProfileContent";
 

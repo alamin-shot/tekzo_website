@@ -1,5 +1,5 @@
 import { BadgePercent } from "lucide-react";
-import type { ProductCoreInfoProps } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ProductCoreInfo/saveCommissionPerSection.data";
+import type { ProductCoreInfoProps } from "@/types/components/Affiliate/Detail/ProductPromotionAnalytics/ProductCoreInfo/saveCommissionPerSection.types";
 
 export default function ProductCoreInfo({
   isRunning,

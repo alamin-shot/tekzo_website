@@ -8,7 +8,7 @@ import KeyFeatures from "@/Components/ReuseableComponent/ProductDetails/KeyFeatu
 import ProductVideo from "@/Components/ReuseableComponent/ProductDetails/ProductVideo";
 import type { ProductDetailsProp } from "@/types/props/product";
 import { nodeOf } from "@/lib/render";
-import { useDynamicPills } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/DynamicPills/hooks/useDynamicPills";
+import { useDynamicPills } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/DynamicPills/useDynamicPills";
 import CategoryTekzoWarrantySection from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/DynamicPills/CategoryTekzoWarrantySection";
 
 export default function DynamicPills({ productDetails }: ProductDetailsProp) {

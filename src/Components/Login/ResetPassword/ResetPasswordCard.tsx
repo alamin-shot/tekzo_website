@@ -1,9 +1,9 @@
-import { STEPS } from "@/Components/Login/ResetPassword/resetPassword.data";
+import { STEPS } from "@/data/Login/ResetPassword/resetPassword.data";
 import EmailStep from "@/Components/Login/ResetPassword/EmailStep";
 import OtpStep from "@/Components/Login/ResetPassword/OtpStep";
 import PasswordStep from "@/Components/Login/ResetPassword/PasswordStep";
 import { CheckIcon } from "@/Components/Login/ResetPassword/CheckIcon";
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface ResetPasswordCardProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

@@ -1,5 +1,5 @@
 import type { HomeSectionProps } from "@/types/props/home";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import { rec } from "@/lib/json";
 
 export default function DescText({ companySetting }: HomeSectionProps) {

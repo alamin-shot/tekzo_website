@@ -1,4 +1,4 @@
-import type { useAffiliateBottomNav } from "@/Components/Affiliate/AffiliateBottomNav/hooks/useAffiliateBottomNav";
+import type { useAffiliateBottomNav } from "@/hooks/Affiliate/AffiliateBottomNav/useAffiliateBottomNav";
 
 type ProfileButtonProps = Pick<
   ReturnType<typeof useAffiliateBottomNav>,

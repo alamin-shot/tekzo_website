@@ -6,7 +6,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { CardProps } from "@/types/props/catalog";
 import { nodeOf } from "@/lib/render";
-import { useCard } from "@/Components/ReuseableComponent/Card/hooks/useCard";
+import { useCard } from "@/hooks/ReuseableComponent/Card/useCard";
 import CardBody from "@/Components/ReuseableComponent/Card/CardBody";
 import CardContent from "@/Components/ReuseableComponent/Card/CardContent";
 

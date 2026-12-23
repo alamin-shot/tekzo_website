@@ -1,4 +1,4 @@
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface OtpInputsProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

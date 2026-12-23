@@ -1,12 +1,12 @@
 import Section from "../../ReuseableComponent/Section";
-import { getFlashSaleData } from "@/lib/api";
+import { getFlashSaleData } from "@/services/api";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { Zap } from "lucide-react";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import type { HomeSectionProps } from "@/types/props/home";
 import { lengthOf, mapList, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { HOME_FLASH_SALE_LIMIT } from "@/Components/Home/FlashSale/flashSale.data";
+import { HOME_FLASH_SALE_LIMIT } from "@/data/Home/FlashSale/flashSale.data";
 import LimitedTimeSpecialSection from "@/Components/Home/FlashSale/LimitedTimeSpecialSection";
 
 const FlashSale = async ({ slidersData }: HomeSectionProps) => {

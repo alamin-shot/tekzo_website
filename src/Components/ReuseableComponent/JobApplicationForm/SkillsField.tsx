@@ -1,4 +1,4 @@
-import type { useApplicationForm } from "@/Components/ReuseableComponent/JobApplicationForm/hooks/useApplicationForm";
+import type { useApplicationForm } from "@/hooks/ReuseableComponent/JobApplicationForm/useApplicationForm";
 
 type SkillsFieldProps = Pick<
   ReturnType<typeof useApplicationForm>,

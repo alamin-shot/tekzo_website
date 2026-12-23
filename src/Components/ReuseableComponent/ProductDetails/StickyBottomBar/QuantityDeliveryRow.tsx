@@ -1,9 +1,9 @@
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import { Minus, Plus, Truck } from "lucide-react";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 type QuantityDeliveryRowProps = Pick<ReturnType<typeof useStickyBottomBar>, "setting"> & {
   onDecrement: (() => void) | undefined;

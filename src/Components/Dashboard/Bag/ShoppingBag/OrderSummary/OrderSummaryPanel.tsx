@@ -1,5 +1,5 @@
 import SelectItemsBagList from "@/Components/Dashboard/Bag/ShoppingBag/OrderSummary/SelectItemsBagList";
-import { formatBDT } from "@/Components/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
+import { formatBDT } from "@/helpers/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
 import { rec } from "@/lib/json";
 import { FiShield } from "react-icons/fi";
 import { nodeOf } from "@/lib/render";

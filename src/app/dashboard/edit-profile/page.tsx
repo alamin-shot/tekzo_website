@@ -1,4 +1,4 @@
-import { getAuthUser } from "@/fetch-API/getAuthUser";
+import { getAuthUser } from "@/services/account/getAuthUser";
 import EditProfile from "@/Components/Dashboard/EditProfile/EditProfile";
 
 export default async function Page() {

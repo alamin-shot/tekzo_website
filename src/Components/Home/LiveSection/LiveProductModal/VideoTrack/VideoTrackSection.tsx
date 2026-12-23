@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { MediaPlayer } from "@/Components/Home/LiveSection/LiveProductModal/MediaPlayer";
 import { rec } from "@/lib/json";
 import { ProductDetail } from "@/Components/Home/LiveSection/LiveProductModal/ProductDetail";
-import type { useVideoTrack } from "@/Components/Home/LiveSection/LiveProductModal/VideoTrack/hooks/useVideoTrack";
+import type { useVideoTrack } from "@/hooks/Home/LiveSection/LiveProductModal/VideoTrack/useVideoTrack";
 
 type VideoTrackSectionProps = Pick<
   ReturnType<typeof useVideoTrack>,

@@ -1,6 +1,6 @@
 import { User } from "lucide-react";
 import ContactEmailFields from "@/Components/Affiliate/Tabs/ProfileTab/ContactEmailFields";
-import type { useProfileTab } from "@/Components/Affiliate/Tabs/ProfileTab/hooks/useProfileTab";
+import type { useProfileTab } from "@/hooks/Affiliate/Tabs/ProfileTab/useProfileTab";
 
 interface LeftColumnFieldsProps {
   profileTab: ReturnType<typeof useProfileTab>;

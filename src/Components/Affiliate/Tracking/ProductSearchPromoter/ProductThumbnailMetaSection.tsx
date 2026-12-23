@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Package } from "lucide-react";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import type { PromoterResult } from "@/types/props/affiliate";
 
 type ProductThumbnailMetaSectionProps = Pick<ReturnType<typeof useProductSearchPromoter>, "isLight"> & {

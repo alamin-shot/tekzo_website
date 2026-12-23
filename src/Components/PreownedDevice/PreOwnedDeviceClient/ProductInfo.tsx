@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
-import { formatHtml } from "@/lib/formatHtml";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import { formatHtml } from "@/helpers/formatHtml";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 type ProductInfoProps = Pick<
   ReturnType<typeof usePreOwnedDevice>,

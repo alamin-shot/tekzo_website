@@ -9,7 +9,7 @@ import MobileSecurityField from "@/Components/Dashboard/EditProfile/MobileSecuri
 import { PasswordWorkflow } from "@/Components/Dashboard/EditProfile/PasswordWorkflow";
 import BirthdayField from "@/Components/Dashboard/EditProfile/BirthdayField";
 import GenderField from "@/Components/Dashboard/EditProfile/GenderField";
-import type { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import type { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 
 interface ProfileFieldsProps {
   editProfile: ReturnType<typeof useEditProfile>;

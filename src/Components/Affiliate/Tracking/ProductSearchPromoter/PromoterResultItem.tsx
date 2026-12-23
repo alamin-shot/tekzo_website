@@ -1,7 +1,7 @@
 import ProductThumbnailMetaSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/ProductThumbnailMetaSection";
 import { ExternalLink, Plus } from "lucide-react";
 import type { PromoterResult } from "@/types/props/affiliate";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 
 type PromoterResultItemProps = Pick<
   ReturnType<typeof useProductSearchPromoter>,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { OrderStatusListProps } from "@/types/props/dashboard";
-import { useOrderStatusList } from "@/Components/Dashboard/OrderStatusList/hooks/useOrderStatusList";
+import { useOrderStatusList } from "@/hooks/Dashboard/OrderStatusList/useOrderStatusList";
 import TrackTable from "@/Components/Dashboard/OrderStatusList/TrackTable";
 
 export default function OrderStatusList({ statusCode, title }: OrderStatusListProps) {

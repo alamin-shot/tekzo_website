@@ -1,6 +1,6 @@
 import WithdrawalAmountField from "@/Components/Affiliate/Tabs/TransactionsTab/WithdrawalAmountField";
 import { Loader2 } from "lucide-react";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 interface WithdrawalAmountFormProps {
   transactionsTab: ReturnType<typeof useTransactionsTab>;

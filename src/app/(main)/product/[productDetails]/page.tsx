@@ -1,6 +1,8 @@
 // app/products/[productDetails]/page.jsx
 import ProductOpenGraph from "@/Components/SEO/ProductOpenGraph";
 import ProductJsonLd from "@/Components/SEO/ProductJsonLd";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
+import { productCrumbs } from "@/lib/seo/breadcrumbs";
 import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildProductAnswers } from "@/lib/seo/quickAnswers";
 import ProductViewTracker from "@/Components/Tracker/ProductViewTracker";
@@ -12,10 +14,10 @@ import {
   getSettings,
   getBrands,
   getPolicies,
-} from "@/lib/api";
+} from "@/services/api";
 import type { ParamsOnlyProps } from "@/types/route";
 import { isList, rec } from "@/lib/json";
-export { generateMetadata } from "@/app/(main)/product/[productDetails]/_components/page.metadata";
+export { generateMetadata } from "@/services/metadata/product.metadata";
 
 // Without this, the route had no generateStaticParams and no revalidate
 // window, so every visit re-ran the full SSR render even though the
@@ -52,6 +54,7 @@ const ProductDetailsPage = async ({ params }: ParamsOnlyProps) => {
     <div>
       <ProductOpenGraph product={data} />
       <ProductJsonLd seo={seo} product={data} />
+      <BreadcrumbJsonLd items={productCrumbs(data, `/product/${productDetails}`)} />
 
       <ProductViewTracker product={data} />
 

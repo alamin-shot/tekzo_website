@@ -2,7 +2,7 @@ import { CatalogSearchInput } from "@/Components/Catalog/FilterControls";
 import { logoOf } from "@/Components/Catalog/FilterSidebar";
 import Image from "next/image";
 import { X } from "lucide-react";
-import type { useCatalogLayout } from "@/Components/Catalog/CatalogLayout/hooks/useCatalogLayout";
+import type { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 
 interface SearchOverQuickListProps {
   catalogLayout: ReturnType<typeof useCatalogLayout>;

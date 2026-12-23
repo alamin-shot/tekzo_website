@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { fetchProfileWithToken } from "@/services/auth/sessionCheck";
 import { resolveLegacyRedirect } from "@/lib/proxy/legacyRedirects";
 
-const INTERNAL_API_TOKEN = process.env.INTERNAL_API_TOKEN;
 const PROTECTED_ROUTES = ['/dashboard'];
 const PUBLIC_ROUTES = ['/login', '/register'];
 
@@ -27,16 +27,12 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
         if (!token) return redirectToLogin(request);
 
         try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/customer/profile`, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    Accept: 'application/json',
-                    ...(INTERNAL_API_TOKEN && { 'X-Internal-Token': INTERNAL_API_TOKEN }),
-                },
-            });
+            const response = await fetchProfileWithToken(token);
             if (response.status === 401) return redirectToLogin(request);
-        } catch (error) {
-            return redirectToLogin(request);
+        } catch {
+            // The API could not be reached, which says nothing about the login:
+            // keep the customer signed in. The API still checks the token on
+            // every request, so no account data is shown without it.
         }
     }
 
@@ -64,7 +60,11 @@ function syncAuthMarker(request: NextRequest, response: NextResponse, token: str
 }
 
 function redirectToLogin(request: NextRequest): NextResponse {
-    const response = NextResponse.redirect(new URL('/login', request.url));
+    const { pathname, search } = request.nextUrl;
+    const loginUrl = new URL('/login', request.url);
+    // The login form sends the customer back to this page.
+    loginUrl.searchParams.set('redirect', `${pathname}${search}`);
+    const response = NextResponse.redirect(loginUrl);
     response.cookies.delete('auth_token');
     response.cookies.delete('has_auth');
     return response;

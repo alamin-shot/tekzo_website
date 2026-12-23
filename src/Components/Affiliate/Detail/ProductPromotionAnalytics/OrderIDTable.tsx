@@ -1,5 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 
 type OrderIDTableProps = Pick<
   ReturnType<typeof useProductPromotionAnalytics>,

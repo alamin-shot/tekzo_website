@@ -1,10 +1,10 @@
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import ProductInfo from "@/Components/PreownedDevice/PreOwnedDeviceClient/ProductInfo";
 import ActionInfoCardsSection from "@/Components/PreownedDevice/PreOwnedDeviceClient/ActionInfoCardsSection";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 interface TopProductInformationSectionProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;

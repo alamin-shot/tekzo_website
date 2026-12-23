@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "incremental": false, "plugins": [] },
+  "include": ["../next-env.d.ts", "../src/types/**/*.d.ts", "../vitest.config.mts", "../playwright.config.ts", "**/*.ts"],
+  "exclude": ["../node_modules"]
+}

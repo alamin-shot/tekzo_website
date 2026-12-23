@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { localeOpt } from "@/lib/json";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface PriceBadgeProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

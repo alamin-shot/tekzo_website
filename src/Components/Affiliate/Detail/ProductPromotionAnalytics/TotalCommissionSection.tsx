@@ -1,5 +1,5 @@
 import { Wallet } from "lucide-react";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type TotalCommissionSectionProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {

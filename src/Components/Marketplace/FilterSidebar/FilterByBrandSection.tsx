@@ -1,6 +1,6 @@
 import { IoClose } from "react-icons/io5";
 import BrandFilterList from "@/Components/Marketplace/FilterSidebar/BrandFilterList";
-import type { useFilterSidebar } from "@/Components/Marketplace/FilterSidebar/hooks/useFilterSidebar";
+import type { useFilterSidebar } from "@/hooks/Marketplace/FilterSidebar/useFilterSidebar";
 
 interface FilterByBrandSectionProps {
   filterSidebar: ReturnType<typeof useFilterSidebar>;

@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react";
-import type { usePayNowModal } from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/hooks/usePayNowModal";
+import type { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModal/usePayNowModal";
 
 interface PaySubmitButtonProps {
   payNowModal: ReturnType<typeof usePayNowModal>;

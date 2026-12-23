@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react";
-import type { useLogin } from "@/Components/Login/hooks/useLogin";
+import type { useLogin } from "@/hooks/Login/useLogin";
 
 interface ConfirmPasswordFieldProps {
   login: ReturnType<typeof useLogin>;

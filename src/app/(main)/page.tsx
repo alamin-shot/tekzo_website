@@ -1,5 +1,5 @@
-import { getSliders, getCategories, getBrands } from "@/lib/api";
-import HomePage from "./HomePage";
+import { getSliders, getCategories, getBrands } from "@/services/api";
+import HomePage from "@/Components/Home/HomePage";
 import HomeJsonLd from "@/Components/SEO/HomeJsonLd";
 
 const Home = async () => {

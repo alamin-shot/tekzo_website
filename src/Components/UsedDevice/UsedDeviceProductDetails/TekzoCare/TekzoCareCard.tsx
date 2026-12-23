@@ -2,7 +2,7 @@
 
 import TekzoCarePopup from "./TekzoCarePopup";
 import type { UsedTekzoCareCardProps } from "@/types/props/product";
-import { useTekzoCareCard } from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCareCard/hooks/useTekzoCareCard";
+import { useTekzoCareCard } from "@/hooks/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCareCard/useTekzoCareCard";
 import ClickableCardHeader from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCareCard/ClickableCardHeader";
 
 export default function TekzoCareCard({

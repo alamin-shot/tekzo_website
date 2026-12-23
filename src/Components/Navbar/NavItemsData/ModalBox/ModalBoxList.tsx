@@ -1,5 +1,5 @@
 import { mapOpt } from "@/lib/json";
-import { keyOf } from "@/Components/Navbar/NavItemsData/ModalBox/modalBox.helpers";
+import { keyOf } from "@/helpers/Navbar/NavItemsData/ModalBox/modalBox.helpers";
 import ItemMerge from "@/Components/Navbar/NavItemsData/ItemMerge";
 import Link from "next/link";
 import Image from "next/image";

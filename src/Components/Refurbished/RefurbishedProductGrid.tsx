@@ -5,12 +5,12 @@ import { MdVerified } from "react-icons/md";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import CatalogEmptyState from "@/Components/Catalog/CatalogEmptyState";
 import CatalogLayout from "@/Components/Catalog/CatalogLayout";
-import { pricesOf, totalOf } from "@/lib/catalogFilters";
+import { pricesOf, totalOf } from "@/helpers/Catalog/catalogFilters";
 import Pagination from "@/Components/Shop/Pagination";
 import type { RefurbishedProductGridProps } from "@/types/props/product";
 import { lowerOpt, rec } from "@/lib/json";
 import { idKey } from "@/lib/render";
-import { useRefurbishedProductGrid } from "@/Components/Refurbished/RefurbishedProductGrid/hooks/useRefurbishedProductGrid";
+import { useRefurbishedProductGrid } from "@/hooks/Refurbished/RefurbishedProductGrid/useRefurbishedProductGrid";
 
 
 export default function RefurbishedProductGrid({ initialProducts = [], brands = [], pagination = null, currentPage = 1 }: RefurbishedProductGridProps) {
@@ -41,7 +41,7 @@ export default function RefurbishedProductGrid({ initialProducts = [], brands = 
               product={product}
               name={rec(product)?.product_name || rec(product)?.name}
               category={rec(rec(product)?.category)?.name || rec(rec(product)?.brand)?.name || "Smartphone"}
-              categoryLink={lowerOpt(rec(rec(product)?.category)?.slug) || lowerOpt(rec(rec(product)?.brand)?.slug) || "smartphones"}
+              categoryLink={rec(rec(product)?.category)?.slug || lowerOpt(rec(rec(product)?.brand)?.slug) || "smartphones"}
               badge={rec(product)?.product_badge || "Refurbished"}
               currentPrice={rec(product)?.final_price}
               originalPrice={rec(product)?.regular_price}

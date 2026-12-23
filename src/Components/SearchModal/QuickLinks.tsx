@@ -1,7 +1,7 @@
 import type { QuickLinksProps } from "@/types/search";
 import { IoChevronDown } from "react-icons/io5";
 import SidebarLink from "./SidebarLink";
-import { QUICK_LINKS } from "./quickLinksData";
+import { QUICK_LINKS } from "@/data/SearchModal/quickLinksData";
 
 // Sidebar content while searching: collapsible list on mobile, always
 // visible on desktop. Open state is owned by SearchSidebar so it survives

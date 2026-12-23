@@ -1,7 +1,7 @@
 import BlogContent from "@/Components/Blog/BlogContent";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
-import { getFeaturedBlog, getRecentBlogs, getPopularBlogs, getTrendingBlogs, getBlogs } from "@/lib/api";
+import { getFeaturedBlog, getRecentBlogs, getPopularBlogs, getTrendingBlogs, getBlogs } from "@/services/api";
 import type { Metadata } from "next";
 import type { SearchPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";

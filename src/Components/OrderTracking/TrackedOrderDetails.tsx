@@ -1,9 +1,9 @@
 import { nodeOf } from "@/lib/render";
-import { str } from "@/Components/OrderTracking/orderTracking.helpers";
+import { str } from "@/helpers/OrderTracking/orderTracking.helpers";
 import { toDateInput, lengthOpt } from "@/lib/json";
 import OrderItemsSection from "@/Components/OrderTracking/OrderItemsSection";
 import type { JsonRecord } from "@/types/json";
-import type { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import type { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 
 type TrackedOrderDetailsProps = Pick<
   ReturnType<typeof useOrderTracking>,

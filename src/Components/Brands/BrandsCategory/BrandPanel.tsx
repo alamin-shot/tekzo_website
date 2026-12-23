@@ -2,7 +2,7 @@ import { str, nodeOf } from "@/lib/render";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { lowerOpt } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import type { JsonRecord } from "@/types/json";
 
 interface BrandPanelProps {

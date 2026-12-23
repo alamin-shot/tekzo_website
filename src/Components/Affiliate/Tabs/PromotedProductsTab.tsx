@@ -1,6 +1,6 @@
 "use client";
 
-import { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 import PromotedProductsKpis from "@/Components/Affiliate/Tabs/PromotedProductsTab/PromotedProductsKpis";
 import FilterSearchBar from "@/Components/Affiliate/Tabs/PromotedProductsTab/FilterSearchBar";
 import PromotedProductsTable from "@/Components/Affiliate/Tabs/PromotedProductsTab/PromotedProductsTable";

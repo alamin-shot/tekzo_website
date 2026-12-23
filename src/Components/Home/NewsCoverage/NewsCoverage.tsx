@@ -1,7 +1,7 @@
 import Title from "../../ReuseableComponent/Title";
 import TitleHeading from "../../ReuseableComponent/TitleHeading";
 import Section from "../../ReuseableComponent/Section";
-import { getNews } from "@/lib/api";
+import { getNews } from "@/services/api";
 import { rec } from "@/lib/json";
 import HomePageNews from "@/Components/HomePageNews/HomePageNews";
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft, AlertCircle
 } from "lucide-react";
-import { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import BackTrackingLinksSection from "@/Components/Affiliate/Detail/LinkAnalytics/BackTrackingLinksSection";
 import AttributedCustomerConversionsTable from "@/Components/Affiliate/Detail/LinkAnalytics/AttributedCustomerConversionsTable";
 import LinkDetailHeader from "@/Components/Affiliate/Detail/LinkAnalytics/LinkDetailHeader";

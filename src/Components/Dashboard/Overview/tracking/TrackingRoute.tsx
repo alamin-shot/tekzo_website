@@ -1,31 +1,15 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
+import { useId } from "react";
+import { usePrefersReducedMotion } from "@/hooks/Dashboard/Overview/tracking/usePrefersReducedMotion";
 import type { TrackingRouteProps } from "@/types/props/dashboard";
-import { smoothPath } from "@/lib/dashboard/smoothPath";
-import { buildRoute, gridY, ROUTE_H, ROUTE_W } from "@/lib/dashboard/routeGeometry";
+import { smoothPath } from "@/helpers/Dashboard/smoothPath";
+import { buildRoute, gridY, ROUTE_H, ROUTE_W } from "@/helpers/Dashboard/routeGeometry";
 import RouteLabels from "./RouteLabels";
 import StepDots from "./StepDots";
 import StepPills from "./StepPills";
 import Truck from "./Truck";
 import TruckDefs from "./TruckDefs";
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-function subscribeMotion(onChange: () => void): () => void {
-  const mq = window.matchMedia(REDUCED_MOTION);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-
-/** SMIL <animateMotion> ignores CSS media queries, so the drive-in is skipped in JS too. */
-function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => true,
-  );
-}
 
 export default function TrackingRoute({ flow, step, label, note }: TrackingRouteProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");

@@ -2,7 +2,7 @@
 
 import Banner from "../Banner";
 import type { JobApplicationFormProps } from "@/types/props/content";
-import { useApplicationForm } from "@/Components/ReuseableComponent/JobApplicationForm/hooks/useApplicationForm";
+import { useApplicationForm } from "@/hooks/ReuseableComponent/JobApplicationForm/useApplicationForm";
 import ApplicationReceivedFields from "@/Components/ReuseableComponent/JobApplicationForm/ApplicationReceivedFields";
 
 export default function ApplicationForm({ slug }: JobApplicationFormProps) {

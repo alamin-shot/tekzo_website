@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { CompanySettingProps } from "@/types/props/layout";
 import NavAuthClient from "./NavAuthClient";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { getCategories, getBrands } from "@/lib/api";
+import { getCategories, getBrands } from "@/services/api";
 import { rec } from "@/lib/json";
-import { mediaSrc } from "@/lib/media";
-import { navItems } from "@/Components/Navbar/Navbar2/navItems";
+import { mediaSrc } from "@/helpers/media";
+import { navItems } from "@/data/Navbar/Navbar2/navItems";
 import LeftSideMenu from "@/Components/Navbar/Navbar2/LeftSideMenu";
 
 const Navbar2 = async ({ companySetting }: CompanySettingProps) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { MarketplaceBrandsProps } from "@/types/props/product";
-import { useFilterSidebar } from "@/Components/Marketplace/FilterSidebar/hooks/useFilterSidebar";
+import { useFilterSidebar } from "@/hooks/Marketplace/FilterSidebar/useFilterSidebar";
 import FilterByBrandSection from "@/Components/Marketplace/FilterSidebar/FilterByBrandSection";
 
 export default function FilterSidebar({ brands }: MarketplaceBrandsProps) {

@@ -1,4 +1,4 @@
-import { benefits } from "@/Components/UsedDevice/WhyChooseSection/WhyChooseBenefits/whyChooseBenefits.data";
+import { benefits } from "@/data/UsedDevice/WhyChooseSection/WhyChooseBenefits/whyChooseBenefits.data";
 
 export default function WhyChooseBenefits() {
   const featured = benefits.slice(0, 2);

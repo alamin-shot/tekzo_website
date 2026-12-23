@@ -9,7 +9,7 @@ import { useCounter } from "@/context/CounterContext";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 // Large screen: wishlist + cart + account icons with live badges
 export function NavCountBadgesLg({ isLoggedIn, user }: NavBadgesProps) {

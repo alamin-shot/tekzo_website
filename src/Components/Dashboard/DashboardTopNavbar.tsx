@@ -1,7 +1,7 @@
 "use client";
 
 import type { DashboardUserProps } from "@/types/props/dashboard";
-import { useDashboardTopNavbar } from "@/Components/Dashboard/hooks/useDashboardTopNavbar";
+import { useDashboardTopNavbar } from "@/hooks/Dashboard/useDashboardTopNavbar";
 import NavbarActions from "@/Components/Dashboard/NavbarActions";
 
 export default function DashboardTopNavbar({ user }: DashboardUserProps) {

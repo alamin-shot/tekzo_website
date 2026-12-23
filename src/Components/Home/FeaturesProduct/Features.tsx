@@ -3,7 +3,7 @@ import Title from "../../ReuseableComponent/Title";
 import FeatureProductsCategory, { FeatureProductsCategorySkeleton } from "./FeatureProductsCategory";
 import TitleHeading from "../../ReuseableComponent/TitleHeading";
 import Section from "../../ReuseableComponent/Section";
-import { getFeaturedProducts } from "@/lib/api";
+import { getFeaturedProducts } from "@/services/api";
 import { Suspense } from "react";
 import type { HomeSectionProps } from "@/types/props/home";
 

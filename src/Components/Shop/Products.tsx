@@ -5,7 +5,7 @@ import CardMain from "../ReuseableComponent/CardMain";
 import type { ProductsProps } from "@/types/props/shop";
 import { mapList, rec, sliceOf } from "@/lib/json";
 import { idKey } from "@/lib/render";
-import { useProducts } from "@/Components/Shop/Products/hooks/useProducts";
+import { useProducts } from "@/hooks/Shop/Products/useProducts";
 
 const Products = ({ link }: ProductsProps) => {
   const { loading, products } = useProducts();

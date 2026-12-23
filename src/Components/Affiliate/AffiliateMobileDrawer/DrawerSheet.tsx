@@ -2,7 +2,7 @@ import TopHandleCloseSection from "@/Components/Affiliate/AffiliateMobileDrawer/
 import { FaSackDollar } from "react-icons/fa6";
 import { Eye, EyeOff, type LucideProps } from "lucide-react";
 import DrawerNavigation from "@/Components/Affiliate/AffiliateMobileDrawer/DrawerNavigation";
-import type { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 import React from "react";
 
 interface DrawerSheetProps {

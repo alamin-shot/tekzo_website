@@ -1,7 +1,7 @@
 "use client";
 
 import type { DashboardTableProps } from "@/types/props/dashboard";
-import { useDashboardTable } from "@/Components/Dashboard/hooks/useDashboardTable";
+import { useDashboardTable } from "@/hooks/Dashboard/useDashboardTable";
 import OrdersTable from "@/Components/Dashboard/OrdersTable";
 
 // --- Main Page ---

@@ -1,7 +1,7 @@
 import type { OrderHistoryRowProps } from "@/types/props/dashboard";
 import Link from "next/link";
 import { nodeOf } from "@/lib/render";
-import { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 import OrderPaidCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderPaidCell";
 import OrderStatusCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderStatusCell";
 import OrderNumberCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderNumberCell";

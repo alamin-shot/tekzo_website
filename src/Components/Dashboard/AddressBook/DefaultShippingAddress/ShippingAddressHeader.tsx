@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiChevronLeft } from "react-icons/fi";
 import { lengthStrict } from "@/lib/json";
-import type { useDefaultShippingAddress } from "@/Components/Dashboard/AddressBook/DefaultShippingAddress/hooks/useDefaultShippingAddress";
+import type { useDefaultShippingAddress } from "@/hooks/Dashboard/AddressBook/DefaultShippingAddress/useDefaultShippingAddress";
 
 type ShippingAddressHeaderProps = Pick<
   ReturnType<typeof useDefaultShippingAddress>,

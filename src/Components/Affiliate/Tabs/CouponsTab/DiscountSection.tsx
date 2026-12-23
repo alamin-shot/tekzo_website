@@ -1,6 +1,6 @@
 import TopRow from "@/Components/Affiliate/Tabs/CouponsTab/TopRow";
 import { Check, Copy } from "lucide-react";
-import type { useCouponsTab } from "@/Components/Affiliate/Tabs/CouponsTab/hooks/useCouponsTab";
+import type { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
 
 type DiscountSectionProps = Pick<
   ReturnType<typeof useCouponsTab>,

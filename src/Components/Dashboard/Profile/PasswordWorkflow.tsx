@@ -1,7 +1,7 @@
 import type { ProfileWorkflowProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
 import { FiCheckCircle } from "react-icons/fi";
-import { usePasswordWorkflow } from "@/Components/Dashboard/Profile/PasswordWorkflow/hooks/usePasswordWorkflow";
+import { usePasswordWorkflow } from "@/hooks/Dashboard/Profile/PasswordWorkflow/usePasswordWorkflow";
 
 export function PasswordWorkflow({ user, step, setStep }: ProfileWorkflowProps) {
   const { form, handleChange, error, handleSubmit, loading } = usePasswordWorkflow({ user, setStep });

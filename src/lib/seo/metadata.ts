@@ -15,6 +15,11 @@ export function tagsOr(tags: unknown, fallback: string[]): string[] {
     : fallback;
 }
 
+/** The layout adds "| TEKZO" to every title; a title that already ends in it would show it twice. */
+export function withoutSiteName(title: string | undefined): string | undefined {
+  return title?.replace(/\s*[|–—-]\s*tekzo\s*$/i, "") || title;
+}
+
 /**
  * The pages' "ensure the OG image is absolute" block:
  *   if (og && og.startsWith("/")) og = base + og;

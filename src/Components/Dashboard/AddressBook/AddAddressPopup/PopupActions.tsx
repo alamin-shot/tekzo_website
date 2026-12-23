@@ -1,4 +1,4 @@
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 type PopupActionsProps = Pick<
   ReturnType<typeof useAddressForm>,

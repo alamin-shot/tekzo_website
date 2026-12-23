@@ -1,8 +1,8 @@
 import { fieldsOf } from "@/lib/json";
-import { addressRecipientOf, addressContactOf, addressLabelOf } from "@/lib/address";
+import { addressRecipientOf, addressContactOf, addressLabelOf } from "@/helpers/address";
 import { idKey, nodeOf } from "@/lib/render";
 import { Check } from "lucide-react";
-import type { useAuthorizeUserAddress } from "@/Components/Checkout/AuthorizeUserAddress/hooks/useAuthorizeUserAddress";
+import type { useAuthorizeUserAddress } from "@/hooks/Checkout/AuthorizeUserAddress/useAuthorizeUserAddress";
 
 type AddressCardsProps = Pick<
   ReturnType<typeof useAuthorizeUserAddress>,

@@ -3,7 +3,7 @@ import { Eye, EyeOff, Home, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar/ThemeToggleIcon";
 import Link from "next/link";
-import type { useAffiliateTopNavbar } from "@/Components/Affiliate/AffiliateTopNavbar/hooks/useAffiliateTopNavbar";
+import type { useAffiliateTopNavbar } from "@/hooks/Affiliate/AffiliateTopNavbar/useAffiliateTopNavbar";
 
 interface SwitchWebsiteSectionProps {
   affiliateTopNavbar: ReturnType<typeof useAffiliateTopNavbar>;

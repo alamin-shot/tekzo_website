@@ -3,12 +3,12 @@ import { nodeOf, idKey } from "@/lib/render";
 import {
   sortVariantsByStorage,
   attrIdOf,
-} from "@/Components/ReuseableComponent/ProductDetails/productDetails.helpers";
+} from "@/helpers/ReuseableComponent/ProductDetails/productDetails.helpers";
 import { fieldsOf, rec, mapList } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import type { JsonRecord } from "@/types/json";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 type VariantListDesktopProps = Pick<
   ReturnType<typeof useProductDetails>,

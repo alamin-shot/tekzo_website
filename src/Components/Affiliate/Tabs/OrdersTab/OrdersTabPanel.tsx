@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import OrdersTabSection from "@/Components/Affiliate/Tabs/OrdersTab/OrdersTabSection";
-import type { useOrdersTab } from "@/Components/Affiliate/Tabs/OrdersTab/hooks/useOrdersTab";
+import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 import type { AffiliateOrder } from "@/types/affiliate";
 
 type OrdersTabPanelProps = Pick<

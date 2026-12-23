@@ -1,14 +1,14 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getFaqs } from "@/lib/api";
+import { getFaqs } from "@/services/api";
 import React, { Suspense } from "react";
-import TekzoFAQ from "./TekzoFAQ";
+import TekzoFAQ from "@/Components/Faq/TekzoFAQ";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import { SITE_URL, serializeJsonLd } from "@/lib/seo/jsonLd";
 import type { Metadata } from "next";
 import { pageCanonical } from "@/lib/seo/jsonLd";
 import { isList, rec } from "@/lib/json";
 import { str } from "@/lib/render";
-import { tagsOr } from "@/lib/seo/metadata";
+import { tagsOr, withoutSiteName } from "@/lib/seo/metadata";
 
 // Plain-text answer for FAQPage schema (answers come from the CMS as HTML).
 const stripHtml = (html: unknown): string =>
@@ -23,7 +23,7 @@ const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const seoData = rec((await getFaqs()).seoData);
   return {
-    title: str(seoData?.title) || "FAQ | TEKZO",
+    title: withoutSiteName(str(seoData?.title)) || "FAQ",
     description: str(seoData?.description) || "",
     keywords: tagsOr(seoData?.tags, []),
     openGraph: {

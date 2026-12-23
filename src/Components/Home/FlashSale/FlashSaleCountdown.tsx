@@ -3,10 +3,7 @@
 import { useNowSeconds } from "@/hooks/useNowSeconds";
 import type { HomeSectionProps } from "@/types/props/home";
 import { toDateInput } from "@/lib/json";
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
+import { pad } from "@/helpers/Home/FlashSale/flashSaleCountdown.helpers";
 
 type FlashSaleCountdownProps = HomeSectionProps & {
   /** "hero": large tiles on the dark home flash-sale card. Default keeps the original look. */

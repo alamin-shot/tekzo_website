@@ -4,7 +4,7 @@ import TotalPurchasesSection from "@/Components/Affiliate/Detail/ProductPromotio
 import TotalCommissionSection from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/TotalCommissionSection";
 import ConversionRateSection from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ConversionRateSection";
 import { TrendingUp, Sparkles } from "lucide-react";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type PerformanceKpiCardsProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {

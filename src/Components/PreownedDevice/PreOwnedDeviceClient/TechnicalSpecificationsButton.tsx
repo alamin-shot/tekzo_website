@@ -1,4 +1,4 @@
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 type TechnicalSpecificationsButtonProps = Pick<ReturnType<typeof usePreOwnedDevice>, "setShowSpecsModal">;
 

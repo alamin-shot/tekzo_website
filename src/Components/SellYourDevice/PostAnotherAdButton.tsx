@@ -2,8 +2,8 @@ import {
   emptyForm,
   PRIMARY,
   SECONDARY,
-} from "@/Components/SellYourDevice/sellYourDevice.data";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+} from "@/data/SellYourDevice/sellYourDevice.data";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type PostAnotherAdButtonProps = Pick<
   ReturnType<typeof useSellYourDevice>,

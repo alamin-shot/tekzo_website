@@ -1,6 +1,6 @@
 import type { BagProductCardProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
-import { formatBDT } from "@/Components/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
+import { formatBDT } from "@/helpers/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
 import { QuantityButton } from "@/Components/Dashboard/Bag/ShoppingBag/QuantityButton";
 import ProductCardBody from "@/Components/Dashboard/Bag/ShoppingBag/ProductCard/ProductCardBody";
 

@@ -3,12 +3,12 @@
 import {
   R_OUT,
   R_IN
-} from "@/Components/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.data";
+} from "@/data/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.data";
 import {
   polar,
   slicePath,
-} from "@/Components/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.helpers";
-import { useAffiliatePieCharts } from "@/Components/Affiliate/Charts/AffiliatePieCharts/hooks/useAffiliatePieCharts";
+} from "@/helpers/Affiliate/Charts/AffiliatePieCharts/affiliatePieCharts.helpers";
+import { useAffiliatePieCharts } from "@/hooks/Affiliate/Charts/AffiliatePieCharts/useAffiliatePieCharts";
 import AffiliatePieChartsList from "@/Components/Affiliate/Charts/AffiliatePieCharts/AffiliatePieChartsList";
 import TopSellingProductsList from "@/Components/Affiliate/Charts/AffiliatePieCharts/TopSellingProductsList";
 

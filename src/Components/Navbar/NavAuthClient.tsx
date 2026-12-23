@@ -7,8 +7,8 @@ import Image from "next/image";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { NavCountBadgesLg, NavCartBadgeSm } from "./NavCountBadges";
 import NavHoverEffect from "./NavFunction/NavHoverEffect";
-import { mediaSrc } from "@/lib/media";
-import { useNavAuth } from "@/Components/Navbar/NavAuthClient/hooks/useNavAuth";
+import { mediaSrc } from "@/helpers/media";
+import { useNavAuth } from "@/hooks/Navbar/NavAuthClient/useNavAuth";
 
 export default function NavAuthClient() {
   const { isLoggedIn, profilePicture, user } = useNavAuth();

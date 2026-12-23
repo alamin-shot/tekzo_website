@@ -1,5 +1,5 @@
 import BusinessOwnerPanel from "@/Components/ReuseableComponent/Form/BusinessForm/BusinessOwnerPanel";
-import type { useBusinessForm } from "@/Components/ReuseableComponent/Form/BusinessForm/hooks/useBusinessForm";
+import type { useBusinessForm } from "@/hooks/ReuseableComponent/Form/BusinessForm/useBusinessForm";
 
 interface BusinessOwnerBodyProps {
   businessForm: ReturnType<typeof useBusinessForm>;

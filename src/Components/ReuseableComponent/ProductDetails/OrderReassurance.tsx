@@ -3,7 +3,7 @@
 import { Smartphone, Phone } from "lucide-react";
 import type { OrderReassuranceProps } from "@/types/props/product";
 import { nodeOf } from "@/lib/render";
-import { useOrderReassurance } from "@/Components/ReuseableComponent/ProductDetails/OrderReassurance/hooks/useOrderReassurance";
+import { useOrderReassurance } from "@/hooks/ReuseableComponent/ProductDetails/OrderReassurance/useOrderReassurance";
 
 export default function OrderReassurance({ supportPhone: propSupportPhone }: OrderReassuranceProps) {
   const { phone, cleanPhone } = useOrderReassurance({ propSupportPhone });

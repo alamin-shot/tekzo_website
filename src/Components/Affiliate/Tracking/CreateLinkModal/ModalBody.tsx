@@ -1,7 +1,7 @@
 import PageProductLinkForm from "@/Components/Affiliate/Tracking/CreateLinkModal/PageProductLinkForm";
 import { Sparkles } from "lucide-react";
 import GeneratedLinkActions from "@/Components/Affiliate/Tracking/CreateLinkModal/GeneratedLinkActions";
-import type { useCreateLinkModal } from "@/Components/Affiliate/Tracking/CreateLinkModal/hooks/useCreateLinkModal";
+import type { useCreateLinkModal } from "@/hooks/Affiliate/Tracking/CreateLinkModal/useCreateLinkModal";
 import type { FormEvent } from "react";
 
 interface ModalBodyProps {

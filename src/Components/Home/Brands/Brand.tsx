@@ -7,7 +7,7 @@ import type { BrandSliderProps } from "@/types/props/home";
 import { rec } from "@/lib/json";
 import { keyFrom } from "@/lib/render";
 import { BrandCard } from "@/Components/Home/Brands/Brand/BrandCard";
-import { useBrand } from "@/Components/Home/Brands/Brand/hooks/useBrand";
+import { useBrand } from "@/hooks/Home/Brands/Brand/useBrand";
 
 const Brand = ({ brandsData = [] }: BrandSliderProps) => {
   const { slides, mounted } = useBrand({ brandsData });

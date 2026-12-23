@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import clientFetchAPI from "@/lib/http/clientFetchAPI";
+import { getOrderTracking } from "@/services/customer/order.service";
 import { apiStatus } from "@/lib/http/apiErrorMessage";
 import { rec } from "@/lib/json";
-import { applyTrackingUpdate } from "@/lib/dashboard/mapTracking";
+import { applyTrackingUpdate } from "@/helpers/Dashboard/mapTracking";
 import type { LiveTrackingResult, LiveTrackingStop, OverviewTracking } from "@/types/dashboardView";
 
 const POLL_MS = 60_000; // backend doc §3: every 60 s, visible tab only
@@ -30,7 +30,7 @@ export function useLiveTracking(initial: OverviewTracking[], selectedId: number 
     const tick = async (): Promise<void> => {
       if (document.visibilityState !== "visible") return;
       try {
-        const res = await clientFetchAPI(`/customer/orders/${id}/tracking`, "GET");
+        const res = await getOrderTracking(id);
         const data = rec(res)?.data;
         if (!alive || !rec(data)) return;
         setOrders((xs) => xs.map((o) => (o.id === id ? applyTrackingUpdate(o, data) : o)));

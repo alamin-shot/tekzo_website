@@ -1,4 +1,4 @@
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type MinOrderAmountFieldProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

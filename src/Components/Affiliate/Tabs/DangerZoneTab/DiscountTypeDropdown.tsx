@@ -1,6 +1,6 @@
 import type { DiscountTypeDropdownProps } from "@/types/props/affiliate";
 import { ChevronDown } from "lucide-react";
-import { useDiscountTypeDropdown } from "@/Components/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/hooks/useDiscountTypeDropdown";
+import { useDiscountTypeDropdown } from "@/hooks/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/useDiscountTypeDropdown";
 import DiscountTypeDropdownSection from "@/Components/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/DiscountTypeDropdownSection";
 
 // ─── Reusable Premium Discount Type Dropdown ───

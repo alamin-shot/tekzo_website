@@ -4,8 +4,8 @@ import type { DeviceSidebarProps } from "@/types/props/product";
 import { fieldsOf } from "@/lib/json";
 
 import ImageModal from "./ImageModal";
-import { hasImages } from "@/Components/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
-import { useDeviceSidebar } from "@/Components/PreownedDevice/DeviceSidebar/hooks/useDeviceSidebar";
+import { hasImages } from "@/helpers/PreownedDevice/DeviceSidebar/deviceSidebar.helpers";
+import { useDeviceSidebar } from "@/hooks/PreownedDevice/DeviceSidebar/useDeviceSidebar";
 import DeviceDetails from "@/Components/PreownedDevice/DeviceSidebar/DeviceDetails";
 
 export default function DeviceSidebar({

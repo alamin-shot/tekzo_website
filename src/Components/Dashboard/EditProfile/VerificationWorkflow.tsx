@@ -1,7 +1,7 @@
 import type { VerificationWorkflowProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
 import { FiCheckCircle } from "react-icons/fi";
-import { useVerificationWorkflow } from "@/Components/Dashboard/EditProfile/VerificationWorkflow/hooks/useVerificationWorkflow";
+import { useVerificationWorkflow } from "@/hooks/Dashboard/EditProfile/VerificationWorkflow/useVerificationWorkflow";
 import OtpEntry from "@/Components/Dashboard/EditProfile/VerificationWorkflow/OtpEntry";
 
 // ✅ VerificationWorkflow

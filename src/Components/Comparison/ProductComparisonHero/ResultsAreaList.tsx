@@ -1,7 +1,7 @@
 import { lengthStrict, mapList, rec } from "@/lib/json";
 import { keyFrom, str, nodeOf } from "@/lib/render";
 import Image from "next/image";
-import type { useProductComparisonHero } from "@/Components/Comparison/ProductComparisonHero/hooks/useProductComparisonHero";
+import type { useProductComparisonHero } from "@/hooks/Comparison/ProductComparisonHero/useProductComparisonHero";
 
 interface ResultsAreaListProps {
   productComparisonHero: ReturnType<typeof useProductComparisonHero>;

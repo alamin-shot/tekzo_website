@@ -1,7 +1,7 @@
 import { AlertCircle } from "lucide-react";
 import PartnerEmailForm from "@/Components/Affiliate/AffiliateAuth/PartnerEmailForm";
 import FullNameChannelForm from "@/Components/Affiliate/AffiliateAuth/FullNameChannelForm";
-import type { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import type { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 
 interface RightSideFieldsProps {
   affiliateAuth: ReturnType<typeof useAffiliateAuth>;

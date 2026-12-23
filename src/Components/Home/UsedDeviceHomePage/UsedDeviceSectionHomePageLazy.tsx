@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
-import { useUsedDeviceSectionHomePageLazy } from "@/Components/Home/UsedDeviceHomePage/UsedDeviceSectionHomePageLazy/hooks/useUsedDeviceSectionHomePageLazy";
+import { useUsedDeviceSectionHomePageLazy } from "@/hooks/Home/UsedDeviceHomePage/UsedDeviceSectionHomePageLazy/useUsedDeviceSectionHomePageLazy";
 
 // Swiper + product card images only ship once this slider actually scrolls
 // into view, instead of hydrating on initial load for a below-the-fold

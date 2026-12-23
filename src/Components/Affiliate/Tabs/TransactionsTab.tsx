@@ -4,7 +4,7 @@ import type { WithdrawModalProps } from "@/types/props/affiliate";
 import {
   Wallet
 } from "lucide-react";
-import { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 import BalanceCards from "@/Components/Affiliate/Tabs/TransactionsTab/BalanceCards";
 import RequestPayoutDisbursementFields from "@/Components/Affiliate/Tabs/TransactionsTab/RequestPayoutDisbursementFields";
 import TransactionIDTable from "@/Components/Affiliate/Tabs/TransactionsTab/TransactionIDTable";

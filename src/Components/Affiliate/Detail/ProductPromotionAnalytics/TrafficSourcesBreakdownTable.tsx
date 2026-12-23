@@ -1,7 +1,7 @@
 import TrafficSourcesTable from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/TrafficSourcesTable";
 import HardwareBreakdownSection from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/HardwareBreakdownSection";
 import { MapPin } from "lucide-react";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type {
   PromotedSourceRow,
   DeviceBreakdown,

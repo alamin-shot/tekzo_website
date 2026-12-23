@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
-import { getNewArrivalProducts } from "@/lib/api";
+import { getNewArrivalProducts } from "@/services/api";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import PageDescription from "@/Components/Description/PageDescription";
 import type { SearchPageProps } from "@/types/route";
 import { rec } from "@/lib/json";
-import TekzoNewArrivalSection from "@/app/(main)/new-arrival-products/_components/TekzoNewArrivalSection";
+import TekzoNewArrivalSection from "@/Components/NewArrival/TekzoNewArrivalSection";
 
 export async function generateMetadata({ searchParams }: SearchPageProps): Promise<Metadata> {
   const resolvedSearchParams = await searchParams;

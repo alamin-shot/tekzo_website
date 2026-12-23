@@ -1,4 +1,4 @@
-import type { useCalendarPicker } from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/hooks/useCalendarPicker";
+import type { useCalendarPicker } from "@/hooks/Affiliate/Tabs/DangerZoneTab/CalendarPicker/useCalendarPicker";
 
 type CalendarPickerPanelProps = Pick<
   ReturnType<typeof useCalendarPicker>,

@@ -6,7 +6,7 @@ import LazySwiper from "./LazySwiper";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
-import { useSwiperSlider44 } from "@/Components/ReuseableComponent/Swiper/SwiperSlider44/hooks/useSwiperSlider44";
+import { useSwiperSlider44 } from "@/hooks/ReuseableComponent/Swiper/SwiperSlider44/useSwiperSlider44";
 
 export default function SwiperSlider44({ children }: SliderProps) {
   const { isLoaded, setIsLoaded } = useSwiperSlider44();

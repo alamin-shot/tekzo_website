@@ -1,5 +1,5 @@
 import type { OverviewSpendCardProps } from "@/types/props/dashboard";
-import { compact, currencySymbol } from "@/lib/dashboard/format";
+import { compact, currencySymbol } from "@/helpers/Dashboard/format";
 import NotchedCard from "../ui/NotchedCard";
 import GrowthBadge from "../ui/GrowthBadge";
 import CardActions from "./CardActions";

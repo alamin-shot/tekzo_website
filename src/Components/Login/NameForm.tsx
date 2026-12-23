@@ -3,7 +3,7 @@ import EmailMobileNumberField from "@/Components/Login/EmailMobileNumberField";
 import { nodeOf } from "@/lib/render";
 import PasswordField from "@/Components/Login/PasswordField";
 import ConfirmPasswordField from "@/Components/Login/ConfirmPasswordField";
-import type { useLogin } from "@/Components/Login/hooks/useLogin";
+import type { useLogin } from "@/hooks/Login/useLogin";
 
 interface NameFormProps {
   login: ReturnType<typeof useLogin>;

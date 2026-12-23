@@ -1,7 +1,7 @@
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { requireString } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import type { useCardMain } from "@/Components/ReuseableComponent/CardMain/hooks/useCardMain";
+import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 
 type BottomRightSectionProps = Pick<
   ReturnType<typeof useCardMain>,
@@ -60,7 +60,7 @@ export default function BottomRightSection({
         nodeOf(categoryPageCond)
       )}
       {brandLink ? (
-        <PreFetchLink prefetch={false} href={`/categories/${requireString(brandLink).toLowerCase()}`} className="capitalize hover:text-primary">
+        <PreFetchLink prefetch={false} href={`/categories/${requireString(brandLink)}`} className="capitalize hover:text-primary">
           {nodeOf(brandName)}
         </PreFetchLink>
       ) : (

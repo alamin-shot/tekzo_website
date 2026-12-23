@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import { getHomeNewArrivalProducts } from "@/lib/api";
+import { getHomeNewArrivalProducts } from "@/services/api";
 import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import Title from "@/Components/ReuseableComponent/Title";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";

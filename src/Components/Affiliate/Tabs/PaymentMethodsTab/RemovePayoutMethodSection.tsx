@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react";
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 type RemovePayoutMethodSectionProps = Pick<
   ReturnType<typeof usePaymentMethodsTab>,

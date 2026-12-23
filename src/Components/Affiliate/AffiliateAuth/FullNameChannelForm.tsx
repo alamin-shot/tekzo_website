@@ -2,7 +2,7 @@ import FullNameChannelField from "@/Components/Affiliate/AffiliateAuth/FullNameC
 import EmailFields from "@/Components/Affiliate/AffiliateAuth/EmailFields";
 import PrimaryPromotionalChannelField from "@/Components/Affiliate/AffiliateAuth/PrimaryPromotionalChannelField";
 import { Loader2 } from "lucide-react";
-import type { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import type { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 
 interface FullNameChannelFormProps {
   affiliateAuth: ReturnType<typeof useAffiliateAuth>;

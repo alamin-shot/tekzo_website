@@ -2,7 +2,7 @@ import { nodeOf } from "@/lib/render";
 import SpecsBoxContainer from "@/Components/PreownedDevice/DeviceCard/SpecsBoxContainer";
 import { fieldsOf } from "@/lib/json";
 import Link from "next/link";
-import type { useDeviceCard } from "@/Components/PreownedDevice/DeviceCard/hooks/useDeviceCard";
+import type { useDeviceCard } from "@/hooks/PreownedDevice/DeviceCard/useDeviceCard";
 
 interface BodyProps {
   deviceCard: ReturnType<typeof useDeviceCard>;

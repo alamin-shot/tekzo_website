@@ -2,10 +2,10 @@
 
 import type { SidebarProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
-import { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 import SidebarHeader from "@/Components/Dashboard/Sidebar/SidebarHeader";
 import SidebarContent from "@/Components/Dashboard/Sidebar/SidebarContent";
-export { DASHBOARD_MENU_GROUPS } from "@/Components/Dashboard/Sidebar/sidebar.data";
+export { DASHBOARD_MENU_GROUPS } from "@/data/Dashboard/Sidebar/sidebar.data";
 
 export default function Sidebar({ user, onClose, logoSrc }: SidebarProps) {
   const sidebar = useSidebar({ user, onClose });

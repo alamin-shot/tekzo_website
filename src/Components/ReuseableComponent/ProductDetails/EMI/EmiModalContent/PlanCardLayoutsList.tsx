@@ -1,4 +1,4 @@
-import type { useEmiModalContent } from "@/Components/ReuseableComponent/ProductDetails/EMI/EmiModalContent/hooks/useEmiModalContent";
+import type { useEmiModalContent } from "@/hooks/ReuseableComponent/ProductDetails/EMI/EmiModalContent/useEmiModalContent";
 
 type PlanCardLayoutsListProps = Pick<
   ReturnType<typeof useEmiModalContent>,

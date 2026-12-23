@@ -1,12 +1,12 @@
 import PaymentMethodPicker from "@/Components/Checkout/PaymentMethodPicker";
 import BookingPaymentOption from "@/Components/Checkout/BookingPaymentOption";
 import AuthorizeUserAddress from "@/Components/Checkout/AuthorizeUserAddress";
-import { addressRecipientOf } from "@/lib/address";
+import { addressRecipientOf } from "@/helpers/address";
 import { nodeOf } from "@/lib/render";
 import { rec } from "@/lib/json";
 import CheckoutRecipient from "@/Components/Checkout/CheckoutRecipient";
 import GuestAddressForm from "@/Components/Checkout/GuestAddressForm";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface CheckoutDetailsProps {
   checkout: ReturnType<typeof useCheckout>;

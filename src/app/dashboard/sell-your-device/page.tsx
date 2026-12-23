@@ -1,5 +1,5 @@
 import SellYourDevice from "@/Components/SellYourDevice/SellYourDevice";
-import { getCategoryTree, getBrands, getDistricts } from "@/lib/api";
+import { getCategoryTree, getBrands, getDistricts } from "@/services/api";
 import Link from "next/link";
 import { List } from "lucide-react";
 

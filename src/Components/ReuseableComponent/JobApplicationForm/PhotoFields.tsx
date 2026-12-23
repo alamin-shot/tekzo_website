@@ -1,5 +1,5 @@
 import { Image as ImageIcon } from "lucide-react";
-import type { useApplicationForm } from "@/Components/ReuseableComponent/JobApplicationForm/hooks/useApplicationForm";
+import type { useApplicationForm } from "@/hooks/ReuseableComponent/JobApplicationForm/useApplicationForm";
 
 type PhotoFieldsProps = Pick<
   ReturnType<typeof useApplicationForm>,

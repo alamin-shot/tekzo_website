@@ -2,7 +2,7 @@
 
 import AffiliateBarCharts from "@/Components/Affiliate/Charts/AffiliateBarCharts";
 import AffiliatePieCharts from "@/Components/Affiliate/Charts/AffiliatePieCharts";
-import { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 import TotalClicksConversionSection from "@/Components/Affiliate/Tabs/OverviewTab/TotalClicksConversionSection";
 import BalanceCards from "@/Components/Affiliate/Tabs/OverviewTab/BalanceCards";
 import RecentAttributedOrdersTable from "@/Components/Affiliate/Tabs/OverviewTab/RecentAttributedOrdersTable";

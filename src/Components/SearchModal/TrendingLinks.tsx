@@ -1,18 +1,12 @@
 import { IoFlameOutline } from "react-icons/io5";
 import SidebarLink from "./SidebarLink";
-import { QUICK_LINKS } from "./quickLinksData";
+import { QUICK_LINKS } from "@/data/SearchModal/quickLinksData";
 import type { TrendingLinksProps } from "@/types/search";
-import { fieldsOf, isList, rec } from "@/lib/json";
+import { fieldsOf } from "@/lib/json";
 import { keyFrom, nodeOf } from "@/lib/render";
+import { toCategoryList } from "@/helpers/SearchModal/trendingLinks.helpers";
 
 const CATEGORY_LINK_CLASS = "group lg:flex items-center justify-between cursor-pointer hidden";
-
-// /home-categories may arrive as a bare array or wrapped in { data: [...] };
-// anything else renders no categories instead of crashing on .map().
-const toCategoryList = (homeCat: unknown): unknown[] => {
-  const data = rec(homeCat)?.data;
-  return isList(homeCat) ? homeCat : isList(data) ? data : [];
-};
 
 // Sidebar content before the user types: quick links + home categories.
 export default function TrendingLinks({ loading, homeCat, onSelect }: TrendingLinksProps) {

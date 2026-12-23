@@ -3,7 +3,7 @@ import type { SearchModalOverlayProps } from "@/types/search";
 
 import { motion, AnimatePresence } from "framer-motion";
 import ModalContent from "../SearchModal/ModalContent";
-import { useSearchModalOverlay } from "@/Components/ReuseableComponent/SearchModalOverlay/hooks/useSearchModalOverlay";
+import { useSearchModalOverlay } from "@/hooks/ReuseableComponent/SearchModalOverlay/useSearchModalOverlay";
 
 // Split out from Banner so framer-motion + the search results UI (and their
 // own data fetching) only ship to the client once the modal actually opens,

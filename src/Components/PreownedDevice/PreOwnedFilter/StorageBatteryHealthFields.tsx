@@ -1,8 +1,8 @@
 import { StorageCombobox } from "@/Components/PreownedDevice/PreOwnedFilter/StorageCombobox";
 import { CustomSelect } from "@/Components/PreownedDevice/PreOwnedFilter/CustomSelect";
-import { BATTERY_HEALTH_OPTIONS } from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
-import { text } from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.helpers";
-import type { usePreOwnedFilter } from "@/Components/PreownedDevice/PreOwnedFilter/hooks/usePreOwnedFilter";
+import { BATTERY_HEALTH_OPTIONS } from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+import { text } from "@/helpers/PreownedDevice/PreOwnedFilter/preOwnedFilter.helpers";
+import type { usePreOwnedFilter } from "@/hooks/PreownedDevice/PreOwnedFilter/usePreOwnedFilter";
 
 interface StorageBatteryHealthFieldsProps {
   preOwnedFilter: ReturnType<typeof usePreOwnedFilter>;

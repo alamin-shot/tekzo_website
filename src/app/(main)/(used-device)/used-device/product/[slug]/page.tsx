@@ -4,16 +4,18 @@ import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildUsedDeviceAnswers } from "@/lib/seo/quickAnswers";
 import ProductOpenGraph from "@/Components/SEO/ProductOpenGraph";
 import ProductJsonLd from "@/Components/SEO/ProductJsonLd";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
+import { productCrumbs } from "@/lib/seo/breadcrumbs";
 import ProductViewTracker from "@/Components/Tracker/ProductViewTracker";
 import {
   getBrands,
   getUsedDeviceProduct,
   getSettings,
   getPreOwnedRelatedProducts,
-} from "@/lib/api";
+} from "@/services/api";
 import type { SlugPageProps } from "@/types/route";
 import { fieldsOf, isList, rec } from "@/lib/json";
-export { generateMetadata } from "@/app/(main)/(used-device)/used-device/product/[slug]/_components/page.metadata";
+export { generateMetadata } from "@/services/metadata/usedDeviceProduct.metadata";
 
 // swiper only ships to routes that actually render a slider
 const ProductDetails = dynamic(
@@ -39,6 +41,7 @@ const ProductDetailsPage = async ({ params, searchParams }: SlugPageProps) => {
     <div>
       <ProductOpenGraph product={data} />
       <ProductJsonLd seo={seo} />
+      <BreadcrumbJsonLd items={productCrumbs(data, `/used-device/product/${slug}${preOwnedId ? `?preOwnedId=${String(preOwnedId)}` : ""}`)} />
 
       <ProductViewTracker product={data} />
 

@@ -1,5 +1,5 @@
 import { Eye, Download } from "lucide-react";
-import type { useOrderSuccess } from "@/Components/OrderSuccess/hooks/useOrderSuccess";
+import type { useOrderSuccess } from "@/hooks/OrderSuccess/useOrderSuccess";
 
 type ReceiptActionsProps = Pick<
   ReturnType<typeof useOrderSuccess>,

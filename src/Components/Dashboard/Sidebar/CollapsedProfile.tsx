@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { str, initialsOf } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
-import { DASHBOARD_MENU_GROUPS } from "@/Components/Dashboard/Sidebar/sidebar.data";
+import { mediaSrc } from "@/helpers/media";
+import { DASHBOARD_MENU_GROUPS } from "@/data/Dashboard/Sidebar/sidebar.data";
 import { ImSpinner2 } from "react-icons/im";
 import { LogOut } from "lucide-react";
-import type { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import type { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 import type { JsonRecord } from "@/types/json";
 
 interface CollapsedProfileProps {

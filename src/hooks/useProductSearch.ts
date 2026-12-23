@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import type { SearchProduct } from "@/types/product";
 import type { ProductSearchState } from "@/types/search";
 import { isList, rec } from "@/lib/json";
-import { isSearchProduct } from "@/lib/search/mapSearchProduct";
+import { isSearchProduct } from "@/helpers/search/mapSearchProduct";
+import { fetchLiveSearchResponse } from "@/services/storefront/public.service";
 
 const DEBOUNCE_MS = 250;
 const UNAVAILABLE = "Search is temporarily unavailable. Please try again shortly.";
@@ -40,9 +41,7 @@ export function useProductSearch(query: string): ProductSearchState {
     const controller = new AbortController();
     const id = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, {
-          signal: controller.signal,
-        });
+        const res = await fetchLiveSearchResponse(trimmed, controller.signal);
         const body: unknown = await res.json().catch(() => null);
         if (!res.ok) {
           // 400 carries a user-facing reason (e.g. query too long); every

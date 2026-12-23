@@ -2,7 +2,7 @@ import OverviewButton from "@/Components/Affiliate/AffiliateBottomNav/OverviewBu
 import OrdersButton from "@/Components/Affiliate/AffiliateBottomNav/OrdersButton";
 import { Grid, BadgePercent } from "lucide-react";
 import ProfileButton from "@/Components/Affiliate/AffiliateBottomNav/ProfileButton";
-import type { useAffiliateBottomNav } from "@/Components/Affiliate/AffiliateBottomNav/hooks/useAffiliateBottomNav";
+import type { useAffiliateBottomNav } from "@/hooks/Affiliate/AffiliateBottomNav/useAffiliateBottomNav";
 
 interface OverviewOrdersMenuProps {
   affiliateBottomNav: ReturnType<typeof useAffiliateBottomNav>;

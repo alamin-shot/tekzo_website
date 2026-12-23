@@ -5,11 +5,11 @@ import {
   GRADIENT_TEXT,
   PILL_ARROW,
   ROW_HEIGHT,
-} from "@/Components/ReuseableComponent/CardMain/cardMain.data";
+} from "@/data/ReuseableComponent/CardMain/cardMain.data";
 import { MdArrowForwardIos } from "react-icons/md";
 import { nodeOf } from "@/lib/render";
 import { ShoppingBag } from "lucide-react";
-import type { useCardMain } from "@/Components/ReuseableComponent/CardMain/hooks/useCardMain";
+import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 
 interface ButtonRowProps {
   cardMain: ReturnType<typeof useCardMain>;

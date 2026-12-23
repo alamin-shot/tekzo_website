@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 
 type OrderPaidCellProps = Pick<ReturnType<typeof useOrderRow>, "o">;
 

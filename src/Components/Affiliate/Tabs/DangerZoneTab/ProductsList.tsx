@@ -1,6 +1,6 @@
 import LeftSection from "@/Components/Affiliate/Tabs/DangerZoneTab/LeftSection";
 import { Power, Trash2 } from "lucide-react";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface ProductsListProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

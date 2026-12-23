@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
 import type { ErrorBoundaryProps } from "@/types/props/layout";
 import { rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
+import { useLogError } from "@/hooks/ErrorFallback/useLogError";
 
 // Shared UI for the route error boundaries (src/app/error.jsx,
 // src/app/(main)/error.jsx). Deliberately self-contained: no API calls,
 // no next/image, no context, so it can never fail for the same reason
 // (e.g. the backend being down) as the page it replaces.
 export default function ErrorFallback({ error, retry, reset }: ErrorBoundaryProps) {
-  useEffect(() => {
-    // Server Component errors arrive with a generic message plus a digest
-    // that matches the server log entry; client errors may not be Errors.
-    console.error(error);
-  }, [error]);
+  useLogError(error);
 
   // Next 16.4: retry() re-fetches and re-renders the segment (recovers from
   // a failed server fetch); reset() only re-renders. Prefer retry.

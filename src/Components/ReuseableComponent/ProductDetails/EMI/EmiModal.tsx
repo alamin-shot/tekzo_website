@@ -1,39 +1,10 @@
-import React, { useEffect } from "react";
-import { lockScroll, unlockScroll } from "@/utils/scrollLock";
+import React from "react";
+import { useEmiModalScrollLock } from "@/hooks/ReuseableComponent/ProductDetails/EMI/useEmiModalScrollLock";
 import { motion, AnimatePresence } from "framer-motion";
 import type { EmiModalProps } from "@/types/props/product";
 
 export default function EmiModal({ isOpen, onClose, children }: EmiModalProps) {
-  useEffect(() => {
-    const preventScroll = (e: Event) => {
-      const modalContent = document.querySelector(".modal-content");
-      // wheel/touch targets are DOM nodes; `contains(null)` is false
-      if (modalContent && modalContent.contains(e.target instanceof Node ? e.target : null)) return;
-      e.preventDefault();
-    };
-
-    if (isOpen) {
-      lockScroll();
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
-      document.addEventListener("wheel", preventScroll, { passive: false });
-      document.addEventListener("touchmove", preventScroll, { passive: false });
-    } else {
-      unlockScroll();
-      document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
-      document.removeEventListener("wheel", preventScroll);
-      document.removeEventListener("touchmove", preventScroll);
-    }
-
-    return () => {
-      unlockScroll();
-      document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
-      document.removeEventListener("wheel", preventScroll);
-      document.removeEventListener("touchmove", preventScroll);
-    };
-  }, [isOpen]);
+  useEmiModalScrollLock(isOpen);
 
   return (
     <AnimatePresence>

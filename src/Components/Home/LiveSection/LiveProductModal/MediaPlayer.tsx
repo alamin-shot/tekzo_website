@@ -1,9 +1,9 @@
 import type { MediaPlayerProps } from "@/types/props/home";
-import { isVideoUrl } from "@/Components/Home/LiveSection/LiveProductModal/liveProductModal.helpers";
+import { isVideoUrl } from "@/helpers/Home/LiveSection/LiveProductModal/liveProductModal.helpers";
 import { str } from "@/lib/render";
 import { VolumeX, Volume2 } from "lucide-react";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 // Renders video or image-with-play-overlay depending on the URL type
 export function MediaPlayer({

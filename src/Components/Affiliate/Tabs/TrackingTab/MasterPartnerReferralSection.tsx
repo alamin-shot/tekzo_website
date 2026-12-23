@@ -1,6 +1,6 @@
 import { Sparkles, Check, Copy } from "lucide-react";
 import PrimaryStorefrontLinkSection from "@/Components/Affiliate/Tabs/TrackingTab/PrimaryStorefrontLinkSection";
-import type { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 
 interface MasterPartnerReferralSectionProps {
   trackingTab: ReturnType<typeof useTrackingTab>;

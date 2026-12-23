@@ -1,14 +1,15 @@
-import { getCategoryInfo, getCategoryProductsBySlug } from "@/lib/api";
+import { getCategoryInfo, getCategoryProductsBySlug } from "@/services/api";
 import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildListingAnswers } from "@/lib/seo/quickAnswers";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import SingleCategory from "@/Components/Home/Categories/CategoryDetails/SingleCategory";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { SlugPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
-export { generateMetadata } from "@/app/(main)/categories/[slug]/_components/page.metadata";
+export { generateMetadata } from "@/services/metadata/category.metadata";
 
 export const revalidate = 3600;
 
@@ -31,6 +32,7 @@ export default async function CategoryPage({ params, searchParams }: SlugPagePro
   return (
     <div>
       <ProductListJsonLd products={listing?.products} path={`/categories/${slug}`} name={categoryInfo?.name} />
+      <BreadcrumbJsonLd items={[{ name: "Categories", path: "/categories" }, { name: categoryInfo?.name, path: `/categories/${String(categoryInfo?.slug || slug)}` }]} />
       <Banner image={categoryInfo?.banner || "/all-product-banner.webp"} title={categoryInfo?.name || "no product found"} h1={undefined} hideImageOnMobile={undefined} />
       {product ? (
         <>

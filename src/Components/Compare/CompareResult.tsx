@@ -5,7 +5,7 @@ import type { CompareResultProps } from "@/types/props/checkout";
 import { rec } from "@/lib/json";
 import {
   buildGroupedSpecs
-} from "@/Components/Compare/CompareResult/compareResult.helpers";
+} from "@/helpers/Compare/CompareResult/compareResult.helpers";
 import { ProductCard } from "@/Components/Compare/CompareResult/ProductCard";
 import ComparisonTablesList from "@/Components/Compare/CompareResult/ComparisonTablesList";
 

@@ -1,6 +1,6 @@
 import { idKey, nodeOf } from "@/lib/render";
 import { itemOpt, fieldsOf, itemAt } from "@/lib/json";
-import { formatBDT } from "@/Components/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
+import { formatBDT } from "@/helpers/Dashboard/Bag/ShoppingBag/shoppingBag.helpers";
 import { FiGift } from "react-icons/fi";
 import type { BagItem } from "@/types/props/dashboard";
 

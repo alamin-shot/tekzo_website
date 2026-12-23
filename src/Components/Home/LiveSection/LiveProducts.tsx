@@ -4,7 +4,7 @@ import LiveProductModal from "./LiveProductModal";
 import type { LiveProductsProps } from "@/types/props/home";
 import { keyFrom } from "@/lib/render";
 import { ProductCard } from "@/Components/Home/LiveSection/LiveProducts/ProductCard";
-import { useLiveProducts } from "@/Components/Home/LiveSection/LiveProducts/hooks/useLiveProducts";
+import { useLiveProducts } from "@/hooks/Home/LiveSection/LiveProducts/useLiveProducts";
 
 export default function LiveProducts({ reels = [] }: LiveProductsProps) {
   const { products, openModal, modalOpen, setModalOpen, activeIndex } = useLiveProducts({ reels });

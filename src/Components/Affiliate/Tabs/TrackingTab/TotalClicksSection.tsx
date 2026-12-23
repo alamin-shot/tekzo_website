@@ -1,5 +1,5 @@
 import { MousePointerClick } from "lucide-react";
-import type { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 
 type TotalClicksSectionProps = Pick<
   ReturnType<typeof useTrackingTab>,

@@ -1,10 +1,10 @@
 import { SectionCard } from "@/Components/SellYourDevice/SectionCard";
 import { Label } from "@/Components/SellYourDevice/Label";
-import { inputCls, selectCls } from "@/Components/SellYourDevice/sellYourDevice.helpers";
+import { inputCls, selectCls } from "@/helpers/SellYourDevice/sellYourDevice.helpers";
 import { inputValue, nodeOf, keyFrom, idKey } from "@/lib/render";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
 import { lengthStrict, mapList, fieldsOf } from "@/lib/json";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type BasicInfoProps = Pick<
   ReturnType<typeof useSellYourDevice>,

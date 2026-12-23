@@ -1,8 +1,8 @@
-import { formatBDT } from "@/Components/Dashboard/Wishlist/MyWishlist/myWishlist.helpers";
+import { formatBDT } from "@/helpers/Dashboard/Wishlist/MyWishlist/myWishlist.helpers";
 import { nodeOf } from "@/lib/render";
 import { FiShoppingCart } from "react-icons/fi";
 import type { WishlistItem } from "@/types/props/dashboard";
-import type { useWishlistCard } from "@/Components/Dashboard/Wishlist/MyWishlist/WishlistCard/hooks/useWishlistCard";
+import type { useWishlistCard } from "@/hooks/Dashboard/Wishlist/MyWishlist/WishlistCard/useWishlistCard";
 
 type PriceActionSectionProps = Pick<
   ReturnType<typeof useWishlistCard>,

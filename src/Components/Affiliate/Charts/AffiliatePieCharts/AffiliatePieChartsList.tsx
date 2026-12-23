@@ -1,4 +1,4 @@
-import type { useAffiliatePieCharts } from "@/Components/Affiliate/Charts/AffiliatePieCharts/hooks/useAffiliatePieCharts";
+import type { useAffiliatePieCharts } from "@/hooks/Affiliate/Charts/AffiliatePieCharts/useAffiliatePieCharts";
 
 type AffiliatePieChartsListProps = Pick<
   ReturnType<typeof useAffiliatePieCharts>,

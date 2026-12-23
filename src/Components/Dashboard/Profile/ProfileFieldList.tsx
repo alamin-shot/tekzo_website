@@ -6,7 +6,7 @@ import PhoneVerifyInline from "@/Components/Dashboard/Profile/PhoneVerifyInline"
 import { PhoneVerificationWorkflow } from "@/Components/Dashboard/Profile/PhoneVerificationWorkflow";
 import { PasswordWorkflow } from "@/Components/Dashboard/Profile/PasswordWorkflow";
 import { PiGenderIntersexLight } from "react-icons/pi";
-import type { useProfileView } from "@/Components/Dashboard/Profile/hooks/useProfileView";
+import type { useProfileView } from "@/hooks/Dashboard/Profile/useProfileView";
 
 interface ProfileFieldListProps {
   profileView: ReturnType<typeof useProfileView>;

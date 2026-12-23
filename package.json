@@ -8,7 +8,9 @@
     "start": "node node_modules/next/dist/bin/next start",
     "lint": "node node_modules/eslint/bin/eslint.js",
     "tailwind:init": "npx tailwindcss init",
-    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/typescript/bin/tsc --noEmit -p tests",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "test:e2e": "node node_modules/@playwright/test/cli.js test"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -25,6 +27,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24.19.4",
     "@types/react": "~19.2.0",
@@ -34,7 +37,8 @@
     "eslint-plugin-react": "^7.37.5",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "unrs-resolver@1.11.1": true

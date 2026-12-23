@@ -1,5 +1,5 @@
 import AboutSectionHeading from "@/Components/AboutUs/ReuseableComponent/AboutSectionHeading";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import Image from "next/image";
 
 interface OurFeaturesSectionProps {

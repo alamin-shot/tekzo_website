@@ -3,7 +3,7 @@
 import { FiCheckCircle } from "react-icons/fi";
 import { lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { useDefaultBillingAddress } from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/hooks/useDefaultBillingAddress";
+import { useDefaultBillingAddress } from "@/hooks/Dashboard/AddressBook/DefaultBillingAddress/useDefaultBillingAddress";
 import NoBillingAddress from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/NoBillingAddress";
 import BillingAddressHeader from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/BillingAddressHeader";
 import BillingAddressGrid from "@/Components/Dashboard/AddressBook/DefaultBillingAddress/BillingAddressGrid";

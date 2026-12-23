@@ -3,7 +3,7 @@ import { localeOpt } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import Link from "next/link";
 import ProfileDropdown from "@/Components/Dashboard/ProfileDropdown";
-import type { useDashboardTopNavbar } from "@/Components/Dashboard/hooks/useDashboardTopNavbar";
+import type { useDashboardTopNavbar } from "@/hooks/Dashboard/useDashboardTopNavbar";
 
 interface NavbarActionsProps {
   dashboardTopNavbar: ReturnType<typeof useDashboardTopNavbar>;

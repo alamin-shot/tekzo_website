@@ -1,8 +1,8 @@
 import type { MouseEvent } from "react";
-import { bindRecognitionHandlers } from "@/hooks/bindRecognitionHandlers";
-import { ensureMicPermission } from "@/hooks/useVoiceSearch.helpers";
-import { ERROR_MESSAGES } from "@/hooks/useVoiceSearch.data";
-import type { UseVoiceSearchToggleListeningParams } from "@/hooks/useVoiceSearchToggleListening.data";
+import { bindRecognitionHandlers } from "@/helpers/bindRecognitionHandlers";
+import { ensureMicPermission } from "@/helpers/useVoiceSearch.helpers";
+import { ERROR_MESSAGES } from "@/data/useVoiceSearch.data";
+import type { UseVoiceSearchToggleListeningParams } from "@/types/hooks/useVoiceSearchToggleListening.types";
 
 export function useVoiceSearchToggleListening({ voiceSearchState, stopListening, showVoiceError, onTranscript }: UseVoiceSearchToggleListeningParams) {
   const {

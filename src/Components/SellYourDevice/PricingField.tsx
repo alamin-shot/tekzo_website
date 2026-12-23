@@ -2,8 +2,8 @@ import { SectionCard } from "@/Components/SellYourDevice/SectionCard";
 import { Label } from "@/Components/SellYourDevice/Label";
 import { inputValue } from "@/lib/render";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
-import { SECONDARY } from "@/Components/SellYourDevice/sellYourDevice.data";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import { SECONDARY } from "@/data/SellYourDevice/sellYourDevice.data";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type PricingFieldProps = Pick<
   ReturnType<typeof useSellYourDevice>,

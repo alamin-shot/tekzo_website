@@ -6,7 +6,7 @@ import {
   someOpt,
   includesOpt,
   productMatches,
-} from "@/Components/Categories/CategoryList/categoryList.helpers";
+} from "@/helpers/Categories/CategoryList/categoryList.helpers";
 import CategoryPanel from "@/Components/Categories/CategoryList/CategoryPanel";
 import SecondHalfCategoriesList from "@/Components/Categories/CategoryList/SecondHalfCategoriesList";
 import FirstHalfCategoriesList from "@/Components/Categories/CategoryList/FirstHalfCategoriesList";

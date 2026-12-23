@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import ProductsPanel from "@/Components/Affiliate/Tabs/DangerZoneTab/ProductsPanel";
 import ProductsList from "@/Components/Affiliate/Tabs/DangerZoneTab/ProductsList";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface ProductsDangerTabProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

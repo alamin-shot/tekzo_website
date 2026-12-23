@@ -2,7 +2,7 @@ import ValueField from "@/Components/Affiliate/Tabs/DangerZoneTab/ValueField";
 import CouponLimitFields from "@/Components/Affiliate/Tabs/DangerZoneTab/CouponLimitFields";
 import EasyAccessPremiumField from "@/Components/Affiliate/Tabs/DangerZoneTab/EasyAccessPremiumField";
 import CouponFormActions from "@/Components/Affiliate/Tabs/DangerZoneTab/CouponFormActions";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface ProposedCouponCodeFormProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

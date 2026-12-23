@@ -1,4 +1,4 @@
-import type { useShippingDetails } from "@/Components/ReuseableComponent/ProductDetails/ShippingDetails/hooks/useShippingDetails";
+import type { useShippingDetails } from "@/hooks/ReuseableComponent/ProductDetails/ShippingDetails/useShippingDetails";
 
 type ContextualPopupSectionProps = Pick<ReturnType<typeof useShippingDetails>, "isOpen">;
 

@@ -1,8 +1,7 @@
 import type { TrendBarProps } from "@/types/props/dashboard";
-import { compact } from "@/lib/dashboard/format";
+import { compact } from "@/helpers/Dashboard/format";
+import { BAR_MAX_H } from "@/data/Dashboard/Overview/charts/trendBar.data";
 
-export const BAR_MAX_H = 170; // px for the tallest month
-export const BAR_LABEL_H = 34; // month pill + gap under the bars
 const STUB = 10; // empty months still show a ghost stub
 const MIN = 6;
 

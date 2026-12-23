@@ -1,7 +1,7 @@
 "use client";
 
 import type { AffiliateSearchProps, AffiliateSearchResult } from "@/types/props/affiliate";
-import { useAffiliateSearch } from "@/Components/Affiliate/AffiliateSearch/hooks/useAffiliateSearch";
+import { useAffiliateSearch } from "@/hooks/Affiliate/AffiliateSearch/useAffiliateSearch";
 import AffiliateSearchField from "@/Components/Affiliate/AffiliateSearch/AffiliateSearchField";
 import NoResultsList from "@/Components/Affiliate/AffiliateSearch/NoResultsList";
 

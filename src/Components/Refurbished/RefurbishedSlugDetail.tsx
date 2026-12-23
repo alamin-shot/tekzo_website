@@ -2,7 +2,7 @@
 
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { RefurbishedSlugDetailProps } from "@/types/props/product";
-import { useRefurbishedSlugDetail } from "@/Components/Refurbished/RefurbishedSlugDetail/hooks/useRefurbishedSlugDetail";
+import { useRefurbishedSlugDetail } from "@/hooks/Refurbished/RefurbishedSlugDetail/useRefurbishedSlugDetail";
 import TrustHighlightsStripSection from "@/Components/Refurbished/RefurbishedSlugDetail/TrustHighlightsStripSection";
 import ProductGrid from "@/Components/Refurbished/RefurbishedSlugDetail/ProductGrid";
 import MobileFilterControlsFields from "@/Components/Refurbished/RefurbishedSlugDetail/MobileFilterControlsFields";

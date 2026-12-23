@@ -1,12 +1,12 @@
 "use client";
 
 import type { CatalogLayoutProps } from "@/types/props/catalogFilter";
-import { SORT_OPTIONS, clearAllPatch } from "@/lib/catalogFilters";
+import { SORT_OPTIONS, clearAllPatch } from "@/helpers/Catalog/catalogFilters";
 import FilterConsole from "./FilterConsole";
 import {
   DEFAULT_PRICE_CEILING
-} from "@/Components/Catalog/CatalogLayout/catalogLayout.data";
-import { useCatalogLayout } from "@/Components/Catalog/CatalogLayout/hooks/useCatalogLayout";
+} from "@/data/Catalog/CatalogLayout/catalogLayout.data";
+import { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 import ActiveFiltersTitleList from "@/Components/Catalog/CatalogLayout/ActiveFiltersTitleList";
 import AllFiltersSection from "@/Components/Catalog/CatalogLayout/AllFiltersSection";
 import TopRow from "@/Components/Catalog/CatalogLayout/TopRow";

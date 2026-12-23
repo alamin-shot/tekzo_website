@@ -1,9 +1,9 @@
 import type { ProductTopNavProps } from "@/types/props/product";
 import { rec, lengthStrict, mapList, fieldsOf } from "@/lib/json";
-import { DEFAULT_POLICIES } from "@/Components/ReuseableComponent/ProductDetails/productDetails.data";
+import { DEFAULT_POLICIES } from "@/data/ReuseableComponent/ProductDetails/productDetails.data";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, keyFrom, nodeOf } from "@/lib/render";
 import SidebarFunction from "@/Components/Navbar/NavFunction/SidebarFunction";
 import { Menu } from "lucide-react";

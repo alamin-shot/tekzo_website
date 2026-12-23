@@ -5,7 +5,7 @@ import ReceiptActions from "@/Components/OrderSuccess/ReceiptActions";
 import Link from "next/link";
 import { Home, ShoppingBag } from "lucide-react";
 import type { OrderSummaryView } from "@/types/props/checkout";
-import type { useOrderSuccess } from "@/Components/OrderSuccess/hooks/useOrderSuccess";
+import type { useOrderSuccess } from "@/hooks/OrderSuccess/useOrderSuccess";
 
 type OrderReceiptProps = Pick<
   ReturnType<typeof useOrderSuccess>,

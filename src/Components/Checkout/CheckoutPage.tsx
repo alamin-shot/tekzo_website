@@ -2,7 +2,7 @@
 
 import Banner from "@/Components/ReuseableComponent/Banner";
 import CheckoutTracker from "@/Components/Tracker/CheckoutTracker";
-import { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import { useCheckout } from "@/hooks/Checkout/useCheckout";
 import CheckoutContent from "@/Components/Checkout/CheckoutContent";
 
 export default function CheckoutPage() {

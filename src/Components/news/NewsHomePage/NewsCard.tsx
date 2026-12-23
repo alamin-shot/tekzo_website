@@ -2,7 +2,7 @@ import type { NewsHomeCardProps } from "@/types/props/content";
 import { fieldsOf, requireString } from "@/lib/json";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 
 export function NewsCard({ news: entry, onClick }: NewsHomeCardProps) {

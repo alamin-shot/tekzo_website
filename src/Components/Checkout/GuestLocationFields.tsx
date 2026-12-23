@@ -2,7 +2,7 @@ import { labelClass, inputClass } from "@/Components/Checkout/checkoutStyles";
 import { inputValue, idKey, nodeOf } from "@/lib/render";
 import { filterList, requireString, fieldsOf } from "@/lib/json";
 import { Loader2 } from "lucide-react";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface GuestLocationFieldsProps {
   checkout: ReturnType<typeof useCheckout>;

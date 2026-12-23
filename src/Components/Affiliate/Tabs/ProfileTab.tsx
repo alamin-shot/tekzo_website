@@ -1,6 +1,6 @@
 "use client";
 
-import { useProfileTab } from "@/Components/Affiliate/Tabs/ProfileTab/hooks/useProfileTab";
+import { useProfileTab } from "@/hooks/Affiliate/Tabs/ProfileTab/useProfileTab";
 import ProfileTabHeader from "@/Components/Affiliate/Tabs/ProfileTab/ProfileTabHeader";
 import RightColumnFields from "@/Components/Affiliate/Tabs/ProfileTab/RightColumnFields";
 import LeftColumnFields from "@/Components/Affiliate/Tabs/ProfileTab/LeftColumnFields";

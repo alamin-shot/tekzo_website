@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ProductSpecs from "./ProductSpecs";
 import type { DynamicPillsProps } from "@/types/props/product";
 import { TabSkeleton } from "@/Components/ReuseableComponent/ProductDetails/DynamicPills/TabSkeleton";
-import { useDynamicPills } from "@/Components/ReuseableComponent/ProductDetails/DynamicPills/hooks/useDynamicPills";
+import { useDynamicPills } from "@/hooks/ReuseableComponent/ProductDetails/DynamicPills/useDynamicPills";
 import Header from "@/Components/ReuseableComponent/ProductDetails/DynamicPills/Header";
 
 // "specifications" is the only tab active by default, so the other three

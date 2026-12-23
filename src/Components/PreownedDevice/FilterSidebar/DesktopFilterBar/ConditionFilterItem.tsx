@@ -2,9 +2,9 @@ import { nodeOf, idKey } from "@/lib/render";
 import {
   nameById,
   hasItems,
-} from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+} from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import { mapList, fieldsOf } from "@/lib/json";
-import type { useDesktopFilterBar } from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/hooks/useDesktopFilterBar";
+import type { useDesktopFilterBar } from "@/hooks/PreownedDevice/FilterSidebar/DesktopFilterBar/useDesktopFilterBar";
 import type { UsedFilterValues } from "@/types/props/product";
 
 type ConditionFilterItemProps = Pick<

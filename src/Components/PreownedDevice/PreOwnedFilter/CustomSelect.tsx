@@ -1,7 +1,7 @@
 import type { CustomSelectProps } from "@/types/props/shop";
-import { inputCls } from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+import { inputCls } from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
 import { ChevronDown, Check } from "lucide-react";
-import { useCustomSelect } from "@/Components/PreownedDevice/PreOwnedFilter/CustomSelect/hooks/useCustomSelect";
+import { useCustomSelect } from "@/hooks/PreownedDevice/PreOwnedFilter/CustomSelect/useCustomSelect";
 
 /* ── Polished Custom Select ─────────────────────────────────── */
 export function CustomSelect({ value, onChange, options, placeholder }: CustomSelectProps) {

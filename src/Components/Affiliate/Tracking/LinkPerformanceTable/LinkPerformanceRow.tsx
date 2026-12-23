@@ -2,7 +2,7 @@ import LinkDestinationCell from "@/Components/Affiliate/Tracking/LinkPerformance
 import StatusCell from "@/Components/Affiliate/Tracking/LinkPerformanceTable/StatusCell";
 import Actions from "@/Components/Affiliate/Tracking/LinkPerformanceTable/Actions";
 import type { AffiliateLink } from "@/types/affiliate";
-import type { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 
 type LinkPerformanceRowProps = Pick<
   ReturnType<typeof useLinkPerformanceTable>,

@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import Image from "next/image";
 import { str } from "@/lib/render";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { useWelcomePopup } from "@/Components/WelcomePopup/hooks/useWelcomePopup";
+import { useWelcomePopup } from "@/hooks/WelcomePopup/useWelcomePopup";
 
 export default function WelcomePopup() {
   const { mounted, popup, data, handleClose } = useWelcomePopup();

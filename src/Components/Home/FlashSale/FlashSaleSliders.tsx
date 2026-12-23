@@ -4,7 +4,7 @@ import { SwiperSlide } from "swiper/react";
 import SwiperSlider22 from "@/Components/ReuseableComponent/Swiper/SwiperSlider22";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import type { HomeSectionProps } from "@/types/props/home";
-import { lengthOf, lowerOpt, mapList, rec } from "@/lib/json";
+import { lengthOf, mapList, rec } from "@/lib/json";
 import { idKey } from "@/lib/render";
 
 // The hero card takes the left column from lg up, so three cards fit beside it.
@@ -30,7 +30,7 @@ const FlashSaleSliders = ({ products }: HomeSectionProps) => {
               name={product?.product_name}
               product={entry}
               category={rec(product?.category)?.name}
-              categoryLink={lowerOpt(rec(product?.category)?.slug)}
+              categoryLink={rec(product?.category)?.slug}
               badge={product?.badge}
               currentPrice={product?.final_price}
               originalPrice={product?.regular_price}

@@ -4,7 +4,7 @@ import OrderReassurance from "@/Components/ReuseableComponent/ProductDetails/Ord
 import WarrantyInfo from "@/Components/ReuseableComponent/ProductDetails/WarrantyInfo";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import type { useDynamicPills } from "@/Components/ReuseableComponent/ProductDetails/DynamicPills/hooks/useDynamicPills";
+import type { useDynamicPills } from "@/hooks/ReuseableComponent/ProductDetails/DynamicPills/useDynamicPills";
 
 interface HeaderProps {
   dynamicPills: ReturnType<typeof useDynamicPills>;

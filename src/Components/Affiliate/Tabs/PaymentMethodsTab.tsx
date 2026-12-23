@@ -1,6 +1,6 @@
 "use client";
 
-import { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 import PayoutAccountsDisbursementSection from "@/Components/Affiliate/Tabs/PaymentMethodsTab/PayoutAccountsDisbursementSection";
 import RemovePayoutMethodSection from "@/Components/Affiliate/Tabs/PaymentMethodsTab/RemovePayoutMethodSection";
 import PaymentMethodCard from "@/Components/Affiliate/Tabs/PaymentMethodsTab/PaymentMethodCard";

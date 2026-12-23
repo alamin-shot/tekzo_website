@@ -1,6 +1,6 @@
 import LinkDetailMeta from "@/Components/Affiliate/Detail/LinkAnalytics/LinkDetailMeta";
 import { Check, Copy, Share2 } from "lucide-react";
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
 
 interface LinkDetailHeaderProps {

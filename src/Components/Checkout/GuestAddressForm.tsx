@@ -3,7 +3,7 @@ import { labelClass, inputClass } from "@/Components/Checkout/checkoutStyles";
 import GuestLocationFields from "@/Components/Checkout/GuestLocationFields";
 import { inputValue } from "@/lib/render";
 import CheckoutRecipient from "@/Components/Checkout/CheckoutRecipient";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface GuestAddressFormProps {
   checkout: ReturnType<typeof useCheckout>;

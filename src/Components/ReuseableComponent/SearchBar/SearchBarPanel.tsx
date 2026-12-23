@@ -1,7 +1,7 @@
 import MicButton from "@/Components/ReuseableComponent/SearchBarParts/MicButton";
 import SearchInput from "@/Components/ReuseableComponent/SearchBarParts/SearchInput";
 import SearchBarAction from "@/Components/ReuseableComponent/SearchBarParts/SearchBarAction";
-import type { useSearchBar } from "@/Components/ReuseableComponent/SearchBar/hooks/useSearchBar";
+import type { useSearchBar } from "@/hooks/ReuseableComponent/SearchBar/useSearchBar";
 
 interface SearchBarPanelProps {
   searchBar: ReturnType<typeof useSearchBar>;

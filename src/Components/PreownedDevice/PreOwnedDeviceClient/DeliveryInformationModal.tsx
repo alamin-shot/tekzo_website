@@ -1,6 +1,6 @@
 import CommonModal from "@/Components/PreownedDevice/CommonModal";
 import DeliveryContent from "@/Components/PreownedDevice/ModalContents/DeliveryContent";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 type DeliveryInformationModalProps = Pick<
   ReturnType<typeof usePreOwnedDevice>,

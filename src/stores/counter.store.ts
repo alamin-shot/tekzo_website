@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import type { BadgeCount, CountUpdate, CounterStore } from "@/types/store";
-import clientFetchAPI from "@/utils/clientFetchAPI";
-import hasAuthCookie from "@/utils/hasAuthCookie";
+import { getCart } from "@/services/customer/cart.service";
+import { getWishlist } from "@/services/customer/wishlist.service";
+import hasAuthCookie from "@/helpers/hasAuthCookie";
 import { isList, rec } from "@/lib/json";
 import { guestCartCount } from "@/lib/guestCart";
 
@@ -48,7 +49,7 @@ export const useCounterStore = create<CounterStore>()((set) => ({
       return;
     }
     try {
-      const res = await clientFetchAPI("/customer/carts", "GET");
+      const res = await getCart();
       const items = rec(rec(res)?.data)?.cartItems ?? [];
       set({ cartCount: lengthOf(items) });
     } catch {
@@ -62,7 +63,7 @@ export const useCounterStore = create<CounterStore>()((set) => ({
       return;
     }
     try {
-      const res = await clientFetchAPI("/customer/wishlists", "GET");
+      const res = await getWishlist();
       const payload = rec(res)?.data ?? res ?? {};
       const p = rec(payload);
       const items = p?.wishlists ?? p?.wishlistItems ?? p?.cartItems ?? p?.items ?? (isList(payload) ? payload : []);

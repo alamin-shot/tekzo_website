@@ -5,8 +5,8 @@ import { Calendar, Clock, User, ArrowRight } from "lucide-react";
 import type { AllPostsCardProps } from "@/types/props/content";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
-import { formatPostDate } from "@/lib/formatPostDate";
-import { mediaSrc } from "@/lib/media";
+import { formatPostDate } from "@/helpers/formatPostDate";
+import { mediaSrc } from "@/helpers/media";
 
 export default function AllPostsCard({ post }: AllPostsCardProps) {
   if (!post) return null;

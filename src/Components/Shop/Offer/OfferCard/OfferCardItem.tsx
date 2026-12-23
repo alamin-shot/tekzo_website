@@ -1,8 +1,8 @@
 import type { OfferCardItemProps } from "@/types/props/offer";
 import { fieldsOf } from "@/lib/json";
-import { useCountdown } from "@/Components/Shop/Offer/OfferCard/offerCard.helpers";
+import { useCountdown } from "@/hooks/Shop/Offer/OfferCard/useCountdown";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { TimeUnit } from "@/Components/Shop/Offer/OfferCard/TimeUnit";
 import { Divider } from "@/Components/Shop/Offer/OfferCard/Divider";

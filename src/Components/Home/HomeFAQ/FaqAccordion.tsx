@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import type { FaqCardProps, FaqOpenState } from "@/types/props/home";
 import type { ChildrenOnlyProps } from "@/types/props/catalog";
-import { useFaqAccordion } from "@/Components/Home/HomeFAQ/FaqAccordion/hooks/useFaqAccordion";
+import { useFaqAccordion } from "@/hooks/Home/HomeFAQ/FaqAccordion/useFaqAccordion";
 
 // Client half of the homepage FAQ. HomeFAQ (a server component) renders the
 // questions and answers; only the single-open accordion state and the card

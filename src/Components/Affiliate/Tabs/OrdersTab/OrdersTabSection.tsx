@@ -1,4 +1,4 @@
-import type { useOrdersTab } from "@/Components/Affiliate/Tabs/OrdersTab/hooks/useOrdersTab";
+import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 import type { AffiliateOrder } from "@/types/affiliate";
 
 type OrdersTabSectionProps = Pick<ReturnType<typeof useOrdersTab>, "isLight"> & {

@@ -1,5 +1,5 @@
 import MinOrderAmountField from "@/Components/Affiliate/Tabs/DangerZoneTab/MinOrderAmountField";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type MinOrderMaxFieldsProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

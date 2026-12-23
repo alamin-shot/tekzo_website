@@ -2,7 +2,7 @@ import { Sparkles, Eye, EyeOff } from "lucide-react";
 import { FaSackDollar } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar";
-import type { useAffiliateLayoutShell } from "@/Components/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/hooks/useAffiliateLayoutShell";
+import type { useAffiliateLayoutShell } from "@/hooks/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/useAffiliateLayoutShell";
 
 interface MinimalMobileHeaderProps {
   affiliateLayoutShell: ReturnType<typeof useAffiliateLayoutShell>;

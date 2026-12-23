@@ -2,7 +2,7 @@
 
 import { MessageSquare, CheckCircle2, AlertCircle } from "lucide-react";
 import { nodeOf } from "@/lib/render";
-import { useContactForm } from "@/Components/Contact/ContactForm/hooks/useContactForm";
+import { useContactForm } from "@/hooks/Contact/ContactForm/useContactForm";
 import NameForm from "@/Components/Contact/ContactForm/NameForm";
 
 export default function ContactForm() {

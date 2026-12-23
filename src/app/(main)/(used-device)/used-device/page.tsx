@@ -1,11 +1,11 @@
-import { getUsedDevices } from "@/lib/api";
+import { getUsedDevices } from "@/services/api";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import WhyChooseSection from "@/Components/UsedDevice/WhyChooseSection/WhyChooseSection";
 import type { SearchPageProps } from "@/types/route";
 import { rec } from "@/lib/json";
-import { buildUsedDeviceQuery } from "@/app/(main)/(used-device)/used-device/_components/page.helpers";
-import Section from "@/app/(main)/(used-device)/used-device/_components/Section";
-export { generateMetadata } from "@/app/(main)/(used-device)/used-device/_components/page.metadata";
+import { buildUsedDeviceQuery } from "@/services/api/queries/usedDeviceQuery";
+import Section from "@/Components/UsedDevice/UsedDevicePage/Section";
+export { generateMetadata } from "@/services/metadata/usedDevice.metadata";
 
 // ✅ SSR — fetch on server with all filter parameters, pass to client
 export default async function Page({ searchParams }: SearchPageProps) {

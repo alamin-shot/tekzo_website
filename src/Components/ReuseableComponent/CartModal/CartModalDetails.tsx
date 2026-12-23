@@ -2,7 +2,7 @@ import { nodeOf } from "@/lib/render";
 import { localeOpt, rec } from "@/lib/json";
 import ColorPicker from "@/Components/ReuseableComponent/CartModal/ColorPicker";
 import VariantSelect from "@/Components/ReuseableComponent/VariantSelect";
-import { isInStockVariant } from "@/Components/ReuseableComponent/CartModal/cartModal.helpers";
+import { isInStockVariant } from "@/helpers/ReuseableComponent/CartModal/cartModal.helpers";
 import QuantityPicker from "@/Components/ReuseableComponent/CartModal/QuantityPicker";
 import type { JsonRecord } from "@/types/json";
 import type { CartColorOption } from "@/types/props/product";

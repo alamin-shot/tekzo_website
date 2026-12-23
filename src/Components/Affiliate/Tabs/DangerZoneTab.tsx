@@ -1,6 +1,6 @@
 "use client";
 
-import { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 import DirectURLEntrySection from "@/Components/Affiliate/Tabs/DangerZoneTab/DirectURLEntrySection";
 import ConfirmDeleteDialog from "@/Components/Affiliate/Tabs/DangerZoneTab/ConfirmDeleteDialog";
 import DangerZoneHeader from "@/Components/Affiliate/Tabs/DangerZoneTab/DangerZoneHeader";

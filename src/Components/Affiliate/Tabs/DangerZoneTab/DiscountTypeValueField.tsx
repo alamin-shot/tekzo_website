@@ -1,6 +1,6 @@
 import { DiscountTypeDropdown } from "@/Components/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown";
 import type { DiscountType } from "@/types/props/affiliate";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type DiscountTypeValueFieldProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

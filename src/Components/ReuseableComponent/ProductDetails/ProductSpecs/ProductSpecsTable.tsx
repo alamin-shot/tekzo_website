@@ -1,5 +1,5 @@
 import { nodeOf } from "@/lib/render";
-import { nameKey } from "@/Components/ReuseableComponent/ProductDetails/ProductSpecs/productSpecs.helpers";
+import { nameKey } from "@/helpers/ReuseableComponent/ProductDetails/ProductSpecs/productSpecs.helpers";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { mapOpt, fieldsOf } from "@/lib/json";

@@ -1,7 +1,7 @@
 import { SectionCard } from "@/Components/SellYourDevice/SectionCard";
 import { inputValue } from "@/lib/render";
-import { PRIMARY } from "@/Components/SellYourDevice/sellYourDevice.data";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import { PRIMARY } from "@/data/SellYourDevice/sellYourDevice.data";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type KeyFeaturesFieldsProps = Pick<
   ReturnType<typeof useSellYourDevice>,

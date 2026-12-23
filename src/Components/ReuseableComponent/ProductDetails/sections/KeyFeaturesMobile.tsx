@@ -1,5 +1,5 @@
 import { nodeOf } from "@/lib/render";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import type { JsonRecord } from "@/types/json";
 
 interface KeyFeaturesMobileProps {

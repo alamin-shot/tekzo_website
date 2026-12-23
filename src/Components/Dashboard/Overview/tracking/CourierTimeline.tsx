@@ -1,5 +1,5 @@
 import type { CourierTimelineProps } from "@/types/props/dashboard";
-import { dateTime } from "@/lib/dashboard/format";
+import { dateTime } from "@/helpers/Dashboard/format";
 
 const VISIBLE = 3;
 

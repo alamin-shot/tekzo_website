@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import VoiceListeningModal from "./SearchBarParts/VoiceListeningModal";
-import { useSearchBar } from "@/Components/ReuseableComponent/SearchBar/hooks/useSearchBar";
+import { useSearchBar } from "@/hooks/ReuseableComponent/SearchBar/useSearchBar";
 import SearchBarPanel from "@/Components/ReuseableComponent/SearchBar/SearchBarPanel";
 
 // framer-motion + the search results UI only ship to the client once the

@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 type PayoutAccountsDisbursementSectionProps = Pick<
   ReturnType<typeof usePaymentMethodsTab>,

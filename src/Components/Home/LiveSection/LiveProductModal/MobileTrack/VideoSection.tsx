@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import type { VideoSectionProps } from "@/Components/Home/LiveSection/LiveProductModal/MobileTrack/VideoSection/videoSection.types";
+import type { VideoSectionProps } from "@/types/components/Home/LiveSection/LiveProductModal/MobileTrack/VideoSection/videoSection.types";
 import IndicatorsList from "@/Components/Home/LiveSection/LiveProductModal/MobileTrack/VideoSection/IndicatorsList";
 import VideoPanel from "@/Components/Home/LiveSection/LiveProductModal/MobileTrack/VideoSection/VideoPanel";
 

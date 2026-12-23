@@ -1,6 +1,6 @@
 import { Sparkles, Search, Loader2, X } from "lucide-react";
 import SearchResultsDropdownSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/SearchResultsDropdownSection";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 
 interface SearchInputBoxSectionProps {
   productSearchPromoter: ReturnType<typeof useProductSearchPromoter>;

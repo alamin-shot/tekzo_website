@@ -1,6 +1,6 @@
 "use client";
 
-import { useConnectedAccounts } from "@/Components/Dashboard/Profile/ConnectedAccounts/hooks/useConnectedAccounts";
+import { useConnectedAccounts } from "@/hooks/Dashboard/Profile/ConnectedAccounts/useConnectedAccounts";
 
 export default function ConnectedAccounts() {
   const { loaded, rows, message, disconnect, busy, connect } = useConnectedAccounts();

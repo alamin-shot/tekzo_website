@@ -1,5 +1,5 @@
 import { nodeOf } from "@/lib/render";
-import { orderStatusBadge } from "@/lib/dashboard/orderStatus";
+import { orderStatusBadge } from "@/helpers/Dashboard/orderStatus";
 import Link from "next/link";
 import { FiMessageSquare } from "react-icons/fi";
 import DeliverTo from "@/Components/OrderSuccess/DeliverTo";

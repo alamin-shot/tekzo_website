@@ -1,7 +1,7 @@
 "use client";
 
 import type { PageDescriptionProps } from "@/types/props/catalog";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import { rec } from "@/lib/json";
 import PageDescriptionView from "./PageDescriptionView";
 

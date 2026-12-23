@@ -2,7 +2,7 @@ import { Loader2, ShoppingBag, PhoneCall, Phone, CircleStar } from "lucide-react
 import Link from "next/link";
 import { nodeOf } from "@/lib/render";
 import CheckoutFormBody from "@/Components/Checkout/CheckoutFormBody";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface CheckoutContentProps {
   checkout: ReturnType<typeof useCheckout>;

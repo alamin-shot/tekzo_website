@@ -1,9 +1,9 @@
 "use client";
 import type { FormEvent } from "react";
 import type { CreateLinkModalProps } from "@/types/props/affiliate";
-import { STORE_URL } from "@/lib/affiliate/routes";
+import { STORE_URL } from "@/helpers/Affiliate/routes";
 
-import { useCreateLinkModal } from "@/Components/Affiliate/Tracking/CreateLinkModal/hooks/useCreateLinkModal";
+import { useCreateLinkModal } from "@/hooks/Affiliate/Tracking/CreateLinkModal/useCreateLinkModal";
 import ModalHeader from "@/Components/Affiliate/Tracking/CreateLinkModal/ModalHeader";
 import ModalBody from "@/Components/Affiliate/Tracking/CreateLinkModal/ModalBody";
 

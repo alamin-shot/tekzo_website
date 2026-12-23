@@ -2,11 +2,11 @@ import type { SelectMenuProps } from "@/types/props/catalogFilter";
 import {
   triggerCls,
   optionCls
-} from "@/Components/Catalog/FilterControls/filterControls.helpers";
+} from "@/helpers/Catalog/FilterControls/filterControls.helpers";
 import { Chevron } from "@/Components/Catalog/FilterControls/Chevron";
-import { menuCls } from "@/Components/Catalog/FilterControls/filterControls.data";
+import { menuCls } from "@/data/Catalog/FilterControls/filterControls.data";
 import { Check } from "lucide-react";
-import { useSelectMenu } from "@/Components/Catalog/FilterControls/SelectMenu/hooks/useSelectMenu";
+import { useSelectMenu } from "@/hooks/Catalog/FilterControls/SelectMenu/useSelectMenu";
 
 /* ── Plain select (sort, availability): shows its name until something is picked ── */
 export function SelectMenu({ value, onChange, options, ariaLabel, icon }: SelectMenuProps) {

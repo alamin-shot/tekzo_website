@@ -2,7 +2,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import { mapList, fieldsOf, rec } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import type { Dispatch, SetStateAction } from "react";
 
 interface MobileImageSliderListProps {

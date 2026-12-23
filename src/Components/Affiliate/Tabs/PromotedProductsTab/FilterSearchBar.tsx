@@ -1,6 +1,6 @@
 import { Search, X } from "lucide-react";
 import FiltersSortingSection from "@/Components/Affiliate/Tabs/PromotedProductsTab/FiltersSortingSection";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 
 interface FilterSearchBarProps {
   promotedProductsTab: ReturnType<typeof usePromotedProductsTab>;

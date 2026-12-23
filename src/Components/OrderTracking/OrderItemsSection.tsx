@@ -1,7 +1,7 @@
 import { mapList, fieldsOf } from "@/lib/json";
-import { str } from "@/Components/OrderTracking/orderTracking.helpers";
+import { str } from "@/helpers/OrderTracking/orderTracking.helpers";
 import { nodeOf } from "@/lib/render";
-import type { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import type { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 
 type OrderItemsSectionProps = Pick<ReturnType<typeof useOrderTracking>, "od">;
 

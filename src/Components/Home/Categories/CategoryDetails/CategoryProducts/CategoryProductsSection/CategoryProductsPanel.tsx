@@ -27,7 +27,7 @@ export default function CategoryProductsPanel({ filteredProducts, fromCategory }
           link={rec(product)?.slug}
           isStock={rec(product)?.is_stock}
           from={"categories"}
-          brandLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+          brandLink={rec(rec(product)?.category)?.slug}
           brandName={rec(rec(product)?.category)?.name}
           // categoryLink={product?.category?.slug?.toLowerCase()}
           categoryLink={lowerOpt(rec(rec(product)?.brand)?.slug)}

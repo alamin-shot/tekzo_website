@@ -1,7 +1,7 @@
 import type { ReviewRowProps } from "@/types/props/dashboard";
 import { fieldsOf } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { StarRating } from "@/Components/Dashboard/Reviews/MyReviewHistory/StarRating";
 import { ScoreCard } from "@/Components/Dashboard/Reviews/MyReviewHistory/ScoreCard";

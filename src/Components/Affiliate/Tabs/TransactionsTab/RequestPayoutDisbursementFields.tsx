@@ -1,6 +1,6 @@
 import { X, AlertCircle } from "lucide-react";
 import WithdrawalAmountForm from "@/Components/Affiliate/Tabs/TransactionsTab/WithdrawalAmountForm";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 interface RequestPayoutDisbursementFieldsProps {
   transactionsTab: ReturnType<typeof useTransactionsTab>;

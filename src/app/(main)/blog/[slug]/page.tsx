@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getBlogBySlug, getRecentBlogs } from "@/lib/api";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
+import { getBlogBySlug, getRecentBlogs } from "@/services/api";
 import { SITE_URL, absoluteUrl, serializeJsonLd, toIsoDate } from "@/lib/seo/jsonLd";
 import type { ParamsOnlyProps } from "@/types/route";
 import { fieldsOf, filterList, mapList, rec } from "@/lib/json";
-import { toRelatedPost } from "@/app/(main)/blog/[slug]/_components/page.helpers";
-import MainContainer from "@/app/(main)/blog/[slug]/_components/MainContainer";
-export { generateMetadata } from "@/app/(main)/blog/[slug]/_components/page.metadata";
+import { toRelatedPost } from "@/helpers/Blog/BlogArticle/blogArticle.helpers";
+import MainContainer from "@/Components/Blog/BlogArticle/MainContainer";
+export { generateMetadata } from "@/services/metadata/blogPost.metadata";
 
 export default async function BlogDetailsPage({ params }: ParamsOnlyProps) {
   const { slug } = await params;
@@ -57,6 +58,8 @@ export default async function BlogDetailsPage({ params }: ParamsOnlyProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
+
+      <BreadcrumbJsonLd items={[{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${slug}` }]} />
 
       {/* Page Banner */}
       <Banner image={"/loginPage/contact-about-bg.webp"} title={"Blog Details"} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 import DeleteAddressSection from "@/Components/Affiliate/Tabs/AddressTab/DeleteAddressSection";
 import SavedAddressGrid from "@/Components/Affiliate/Tabs/AddressTab/SavedAddressGrid";
 import AddressLabelPanel from "@/Components/Affiliate/Tabs/AddressTab/AddressLabelPanel";

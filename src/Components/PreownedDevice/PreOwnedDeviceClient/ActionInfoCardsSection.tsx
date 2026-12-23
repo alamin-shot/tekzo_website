@@ -2,7 +2,7 @@ import TechnicalSpecificationsButton from "@/Components/PreownedDevice/PreOwnedD
 import PerksBenefitsButton from "@/Components/PreownedDevice/PreOwnedDeviceClient/PerksBenefitsButton";
 import FAQButton from "@/Components/PreownedDevice/PreOwnedDeviceClient/FAQButton";
 import DeliveryInfo from "@/Components/PreownedDevice/PreOwnedDeviceClient/DeliveryInfo";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 type ActionInfoCardsSectionProps = Pick<
   ReturnType<typeof usePreOwnedDevice>,

@@ -1,11 +1,11 @@
 import { rec, fieldsOf } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, initialsOf, nodeOf } from "@/lib/render";
 import { ChevronDown, LogOut } from "lucide-react";
 import ProfileMenuLinks from "@/Components/Dashboard/ProfileMenuLinks";
 import { ImSpinner2 } from "react-icons/im";
-import type { useDashboardTopNavbar } from "@/Components/Dashboard/hooks/useDashboardTopNavbar";
+import type { useDashboardTopNavbar } from "@/hooks/Dashboard/useDashboardTopNavbar";
 
 interface ProfileDropdownProps {
   dashboardTopNavbar: ReturnType<typeof useDashboardTopNavbar>;

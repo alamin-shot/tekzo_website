@@ -1,23 +1,20 @@
-import { getAllBrands, getBrandProducts } from "@/lib/api";
+import { getBrandProducts } from "@/services/api";
 import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildListingAnswers } from "@/lib/seo/quickAnswers";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import SingleCategory from "@/Components/Home/Categories/CategoryDetails/SingleCategory";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { SlugPageProps } from "@/types/route";
-import { fieldsOf, lowerOpt, mapList, rec } from "@/lib/json";
-export { generateMetadata } from "@/app/(main)/brands/[slug]/_components/page.metadata";
+import { fieldsOf, rec } from "@/lib/json";
+export { generateMetadata } from "@/services/metadata/brand.metadata";
 
 export const revalidate = 3600;
 
-export async function generateStaticParams() {
-  const result = await getAllBrands();
-  const brands = rec(rec(result)?.data)?.brands || [];
-  // (`brands.map` / `brand.slug` threw for a non-array / null brand; kept)
-  return mapList(brands, (brand) => ({ slug: lowerOpt(fieldsOf(brand).slug) }));
-}
+// No generateStaticParams: the filters make this page render per visit anyway,
+// and an empty brand list during a build made every brand page answer 500.
 
 // ─── Page Component ───────────────────────────────────────
 export default async function BrandPage({ params, searchParams }: SlugPageProps) {
@@ -37,6 +34,7 @@ export default async function BrandPage({ params, searchParams }: SlugPageProps)
   return (
     <div>
       <ProductListJsonLd products={listing?.products} path={`/brands/${slug}`} name={listing?.name} />
+      <BreadcrumbJsonLd items={[{ name: "Brands", path: "/brands" }, { name: listing?.name, path: `/brands/${slug}` }]} />
       <Banner image={listing?.banner || "/all-product-banner.webp"} title={listing?.name || "product not found"} h1={undefined} hideImageOnMobile={undefined} />
       {product ? (
         <>

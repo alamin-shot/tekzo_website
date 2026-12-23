@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import type { ParamsOnlyProps } from "@/types/route";
 import { nodeOf } from "@/lib/render";
-import { useReviewProduct } from "@/Components/Dashboard/Reviews/ReviewProduct/hooks/useReviewProduct";
+import { useReviewProduct } from "@/hooks/Dashboard/Reviews/ReviewProduct/useReviewProduct";
 import ReviewForm from "@/Components/Dashboard/Reviews/ReviewProduct/ReviewForm";
 
 export default function ReviewProductPage({ params }: ParamsOnlyProps) {

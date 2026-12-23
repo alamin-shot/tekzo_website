@@ -3,8 +3,8 @@
 import type { EliteContentProps } from "@/types/props/dashboard";
 import { fieldsOf, findIndexList, findList, itemAt, itemOpt, lengthStrict, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { TIER_STYLES } from "@/Components/Dashboard/EliteStatus/EliteContent/eliteContent.data";
-import { useEliteContent } from "@/Components/Dashboard/EliteStatus/EliteContent/hooks/useEliteContent";
+import { TIER_STYLES } from "@/data/Dashboard/EliteStatus/EliteContent/eliteContent.data";
+import { useEliteContent } from "@/hooks/Dashboard/EliteStatus/EliteContent/useEliteContent";
 import EliteHero from "@/Components/Dashboard/EliteStatus/EliteContent/EliteHero";
 import PointsEarnedGoalSection from "@/Components/Dashboard/EliteStatus/EliteContent/PointsEarnedGoalSection";
 import BenefitsSection from "@/Components/Dashboard/EliteStatus/EliteContent/BenefitsSection";

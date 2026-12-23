@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionInView } from "@/Components/Motion/hooks/useMotionInView";
+import { useMotionInView } from "@/hooks/Motion/useMotionInView";
 
 /** Put inside a decorated block: its animations then run only while the block is visible. */
 export default function MotionZone() {

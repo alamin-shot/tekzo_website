@@ -1,7 +1,7 @@
 "use client";
 
 import type { InvoiceButtonsProps } from "@/types/props/checkout";
-import { useInvoiceDownloadButton } from "@/Components/OrderSuccess/InvoiceDownloadButton/hooks/useInvoiceDownloadButton";
+import { useInvoiceDownloadButton } from "@/hooks/OrderSuccess/InvoiceDownloadButton/useInvoiceDownloadButton";
 
 // Download the PDF invoice for an order (order failed / canceled pages).
 // Same request as the success page's "Download PDF".

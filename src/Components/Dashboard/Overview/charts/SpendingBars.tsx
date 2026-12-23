@@ -1,6 +1,7 @@
 import type { SpendingBarsProps } from "@/types/props/dashboard";
-import { compact } from "@/lib/dashboard/format";
-import TrendBar, { BAR_LABEL_H, BAR_MAX_H } from "./TrendBar";
+import { compact } from "@/helpers/Dashboard/format";
+import TrendBar from "./TrendBar";
+import { BAR_LABEL_H, BAR_MAX_H } from "@/data/Dashboard/Overview/charts/trendBar.data";
 
 const TICKS = [1, 0.5, 0];
 

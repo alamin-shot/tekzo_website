@@ -1,7 +1,7 @@
 import type { ProfileWorkflowProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
 import { FiCheckCircle } from "react-icons/fi";
-import { useEmailVerificationWorkflow } from "@/Components/Dashboard/Profile/EmailVerificationWorkflow/hooks/useEmailVerificationWorkflow";
+import { useEmailVerificationWorkflow } from "@/hooks/Dashboard/Profile/EmailVerificationWorkflow/useEmailVerificationWorkflow";
 
 export function EmailVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps) {
   const {

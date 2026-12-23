@@ -1,9 +1,9 @@
 import { Label } from "@/Components/SellYourDevice/Label";
-import { selectCls, inputCls } from "@/Components/SellYourDevice/sellYourDevice.helpers";
+import { selectCls, inputCls } from "@/helpers/SellYourDevice/sellYourDevice.helpers";
 import { inputValue, idKey, nodeOf } from "@/lib/render";
 import { mapList, fieldsOf } from "@/lib/json";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type BrandSelectModelFieldsProps = Pick<
   ReturnType<typeof useSellYourDevice>,

@@ -5,7 +5,7 @@ import React from "react";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, mapList } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const Category2 = ({ slidersData }: HomeSectionProps) => {
   const fourCardBannersImage = fieldsOf(slidersData).fourCardBanners;

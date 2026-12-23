@@ -1,5 +1,5 @@
 import MiniCartSection from "@/Components/FloatingCart/MiniCartSection";
-import type { useFloatingCart } from "@/Components/FloatingCart/hooks/useFloatingCart";
+import type { useFloatingCart } from "@/hooks/FloatingCart/useFloatingCart";
 import type { CartPreviewItem } from "@/types/cart";
 
 interface MiniCartPanelProps {

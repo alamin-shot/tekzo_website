@@ -1,6 +1,6 @@
 "use client";
 
-import { useOrdersTab } from "@/Components/Affiliate/Tabs/OrdersTab/hooks/useOrdersTab";
+import { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 import SearchSegmentedFiltersSection from "@/Components/Affiliate/Tabs/OrdersTab/SearchSegmentedFiltersSection";
 import OrdersTabPanel from "@/Components/Affiliate/Tabs/OrdersTab/OrdersTabPanel";
 import OrdersTablePanel from "@/Components/Affiliate/Tabs/OrdersTab/OrdersTablePanel";

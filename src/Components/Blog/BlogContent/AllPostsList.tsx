@@ -1,6 +1,6 @@
 import { SectionHeading } from "@/Components/Blog/BlogContent/SectionHeading";
 import AllPostsCard from "@/Components/Blog/AllPostsCard";
-import { slugKey } from "@/Components/Blog/BlogContent/blogContent.helpers";
+import { slugKey } from "@/helpers/Blog/BlogContent/blogContent.helpers";
 import Pagination from "@/Components/Shop/Pagination";
 import PostCard from "@/Components/Blog/PostCard";
 import type { BlogListPost, TagPost } from "@/types/content";

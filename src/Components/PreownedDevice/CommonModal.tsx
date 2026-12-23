@@ -2,7 +2,7 @@
 
 import type { CommonModalProps } from "@/types/props/product";
 import ModalContainerPanel from "@/Components/PreownedDevice/CommonModal/ModalContainerPanel";
-import { useModalScrollLock } from "@/Components/PreownedDevice/hooks/useModalScrollLock";
+import { useModalScrollLock } from "@/hooks/PreownedDevice/useModalScrollLock";
 
 /**
  * Common Modal Component

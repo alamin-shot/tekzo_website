@@ -1,7 +1,7 @@
 import TableFiltersField from "@/Components/Affiliate/Tabs/TransactionsTab/TableFiltersField";
 import NoTransactionsMatchTable from "@/Components/Affiliate/Tabs/TransactionsTab/NoTransactionsMatchTable";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 interface TransactionIDTableProps {
   transactionsTab: ReturnType<typeof useTransactionsTab>;

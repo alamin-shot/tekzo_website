@@ -7,7 +7,7 @@ import Coupon from "@/Components/ReuseableComponent/ProductDetails/Coupon";
 import GiftForUser from "@/Components/ReuseableComponent/ProductDetails/Gift/GiftForUser";
 import PurchaseButtonsDesktop from "@/Components/ReuseableComponent/ProductDetails/sections/PurchaseButtonsDesktop";
 import ShareDetails from "@/Components/ReuseableComponent/ProductDetails/ShareDetails";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface ProductInfoPanelProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

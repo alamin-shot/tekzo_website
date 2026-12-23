@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf, keyFrom } from "@/lib/render";
 import { MdVerified } from "react-icons/md";
 import { lengthStrict, mapList, fieldsOf } from "@/lib/json";
-import type { useRefurbishedSlugDetail } from "@/Components/Refurbished/RefurbishedSlugDetail/hooks/useRefurbishedSlugDetail";
+import type { useRefurbishedSlugDetail } from "@/hooks/Refurbished/RefurbishedSlugDetail/useRefurbishedSlugDetail";
 
 type HeaderProps = Pick<ReturnType<typeof useRefurbishedSlugDetail>, "handleBrandTabClick"> & {
   logo: unknown;

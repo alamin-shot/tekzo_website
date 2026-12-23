@@ -5,7 +5,7 @@ import {
   slugKey,
   toPost,
   toAllPost,
-} from "@/Components/Blog/BlogContent/blogContent.helpers";
+} from "@/helpers/Blog/BlogContent/blogContent.helpers";
 import { SectionHeading } from "@/Components/Blog/BlogContent/SectionHeading";
 import AllPostsList from "@/Components/Blog/BlogContent/AllPostsList";
 

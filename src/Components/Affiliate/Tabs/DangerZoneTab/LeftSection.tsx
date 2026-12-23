@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Package } from "lucide-react";
 import Link from "next/link";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type LeftSectionProps = Pick<ReturnType<typeof useDangerZoneTab>, "isLight"> & {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Calendar } from "lucide-react";
 import { toDateInput } from "@/lib/json";
-import type { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 
 type OrderNumberCellProps = Pick<ReturnType<typeof useOrderRow>, "o">;
 

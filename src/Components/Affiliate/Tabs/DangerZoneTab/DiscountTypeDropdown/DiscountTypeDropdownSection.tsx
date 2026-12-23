@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import FlatAmountDirectButton from "@/Components/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/FlatAmountDirectButton";
-import type { useDiscountTypeDropdown } from "@/Components/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/hooks/useDiscountTypeDropdown";
+import type { useDiscountTypeDropdown } from "@/hooks/Affiliate/Tabs/DangerZoneTab/DiscountTypeDropdown/useDiscountTypeDropdown";
 import type { DiscountType } from "@/types/props/affiliate";
 
 type DiscountTypeDropdownSectionProps = Pick<

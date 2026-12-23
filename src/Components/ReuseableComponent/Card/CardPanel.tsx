@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MdArrowForwardIos } from "react-icons/md";
 import { nodeOf } from "@/lib/render";
-import type { useCard } from "@/Components/ReuseableComponent/Card/hooks/useCard";
+import type { useCard } from "@/hooks/ReuseableComponent/Card/useCard";
 
 type CardPanelProps = Pick<ReturnType<typeof useCard>, "setIsModalOpen"> & {
   from: unknown;

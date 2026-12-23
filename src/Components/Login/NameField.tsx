@@ -1,5 +1,5 @@
 import { nodeOf } from "@/lib/render";
-import type { useLogin } from "@/Components/Login/hooks/useLogin";
+import type { useLogin } from "@/hooks/Login/useLogin";
 
 type NameFieldProps = Pick<
   ReturnType<typeof useLogin>,

@@ -1,5 +1,5 @@
 import { nodeOf, keyFrom } from "@/lib/render";
-import type { useEmiModalContent } from "@/Components/ReuseableComponent/ProductDetails/EMI/EmiModalContent/hooks/useEmiModalContent";
+import type { useEmiModalContent } from "@/hooks/ReuseableComponent/ProductDetails/EMI/EmiModalContent/useEmiModalContent";
 
 interface DesktopViewFieldProps {
   emiModalContent: ReturnType<typeof useEmiModalContent>;

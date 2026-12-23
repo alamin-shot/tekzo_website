@@ -8,3 +8,4 @@ export type * from "@/types/tracking/trackingId";
 export type * from "@/types/tracking/addToCartItem";
 export type * from "@/types/tracking/beginCheckoutEvent";
 export type * from "@/types/tracking/dataLayerEvent";
+export type * from "@/types/tracking/orderTracking";

@@ -1,4 +1,4 @@
-import type { useClaimWarranty } from "@/Components/Claim/ClaimWarranty/hooks/useClaimWarranty";
+import type { useClaimWarranty } from "@/hooks/Claim/ClaimWarranty/useClaimWarranty";
 
 interface ImeiSLNumberFormProps {
   claimWarranty: ReturnType<typeof useClaimWarranty>;

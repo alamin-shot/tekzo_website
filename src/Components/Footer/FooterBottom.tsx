@@ -4,11 +4,10 @@ import Image from "next/image";
 import type { CompanySettingProps } from "@/types/props/layout";
 import type { FooterIconLink } from "@/types/nav";
 import { rec, requireString } from "@/lib/json";
-import { nodeOf, str } from "@/lib/render";
+import { nodeOf } from "@/lib/render";
+import CookieSettingsButton from "@/Components/ConsentBanner/CookieSettingsButton";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
-
-// `companySetting?.x || "/"` for a link prop (non-string values become "/").
-const linkOr = (value: unknown, fallback: string): string => (value ? (str(value) ?? fallback) : fallback);
+import { linkOr } from "@/helpers/Footer/footerBottom.helpers";
 
 const FooterBottom = ({ companySetting }: CompanySettingProps) => {
   const currentYear = new Date().getFullYear();
@@ -71,6 +70,7 @@ const FooterBottom = ({ companySetting }: CompanySettingProps) => {
           <br className="lg:hidden" /> All Rights Reserved. Trade Licence No:
           01/3809, OBN No: 98 5 40 01830
         </div>
+        <CookieSettingsButton />
       </div>
     </div>
   );

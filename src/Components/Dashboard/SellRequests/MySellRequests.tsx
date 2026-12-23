@@ -7,7 +7,7 @@ import {
 import { fieldsOf, lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import { DeleteConfirmModal } from "@/Components/Dashboard/SellRequests/MySellRequests/DeleteConfirmModal";
-import { useMySellRequests } from "@/Components/Dashboard/SellRequests/MySellRequests/hooks/useMySellRequests";
+import { useMySellRequests } from "@/hooks/Dashboard/SellRequests/MySellRequests/useMySellRequests";
 import SellRequestPagination from "@/Components/Dashboard/SellRequests/MySellRequests/SellRequestPagination";
 import SellRequestLog from "@/Components/Dashboard/SellRequests/MySellRequests/SellRequestLog";
 

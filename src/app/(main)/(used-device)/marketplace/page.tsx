@@ -1,9 +1,9 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getGroupedPreOwnedProducts, getPreOwnedBrands } from "@/lib/api";
+import { getGroupedPreOwnedProducts, getPreOwnedBrands } from "@/services/api";
 import type { SearchPageProps } from "@/types/route";
 import { fieldsOf, rec, requireString } from "@/lib/json";
-import MarketplaceList from "@/app/(main)/(used-device)/marketplace/_components/MarketplaceList";
-export { generateMetadata } from "@/app/(main)/(used-device)/marketplace/_components/page.metadata";
+import MarketplaceList from "@/Components/Marketplace/MarketplaceList";
+export { generateMetadata } from "@/services/metadata/marketplace.metadata";
 
 export const revalidate = 3600;
 

@@ -8,7 +8,7 @@ import PerksContent from "@/Components/PreownedDevice/ModalContents/PerksContent
 import FAQModal from "@/Components/PreownedDevice/PreOwnedDeviceClient/FAQModal";
 import DeliveryInformationModal from "@/Components/PreownedDevice/PreOwnedDeviceClient/DeliveryInformationModal";
 import DeviceConditionContent from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 interface AvailableUnitsSectionProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;

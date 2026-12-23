@@ -1,6 +1,6 @@
 import { Ticket, Check, Copy } from "lucide-react";
 import { nodeOf } from "@/lib/render";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 type CouponSectionProps = Pick<
   ReturnType<typeof useStickyBottomBar>,

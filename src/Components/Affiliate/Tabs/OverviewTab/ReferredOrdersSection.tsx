@@ -1,6 +1,6 @@
 import { ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 
 type ReferredOrdersSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,

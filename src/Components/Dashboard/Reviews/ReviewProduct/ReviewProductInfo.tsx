@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { isList, fieldsOf } from "@/lib/json";
 import { Star } from "lucide-react";
-import type { useReviewProduct } from "@/Components/Dashboard/Reviews/ReviewProduct/hooks/useReviewProduct";
+import type { useReviewProduct } from "@/hooks/Dashboard/Reviews/ReviewProduct/useReviewProduct";
 
 interface ReviewProductInfoProps {
   reviewProduct: ReturnType<typeof useReviewProduct>;

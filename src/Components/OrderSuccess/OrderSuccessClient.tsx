@@ -3,7 +3,7 @@
 import { CheckCircle } from "lucide-react";
 import PurchaseTracker from "@/Components/Tracker/PurchaseTracker";
 import type { OrderSuccessClientProps } from "@/types/props/checkout";
-import { useOrderSuccess } from "@/Components/OrderSuccess/hooks/useOrderSuccess";
+import { useOrderSuccess } from "@/hooks/OrderSuccess/useOrderSuccess";
 import OrderReceipt from "@/Components/OrderSuccess/OrderReceipt";
 
 const OrderSuccessClient = ({ invoiceNumber, accessToken }: OrderSuccessClientProps) => {

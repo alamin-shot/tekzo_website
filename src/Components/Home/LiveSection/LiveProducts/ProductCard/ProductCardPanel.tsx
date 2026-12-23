@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { localeOpt } from "@/lib/json";
 import type { ReelCardItem } from "@/types/props/home";

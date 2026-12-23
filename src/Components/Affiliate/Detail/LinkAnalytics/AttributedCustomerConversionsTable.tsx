@@ -1,5 +1,5 @@
 import OrderIDDateTable from "@/Components/Affiliate/Detail/LinkAnalytics/OrderIDDateTable";
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 
 type AttributedCustomerConversionsTableProps = Pick<
   ReturnType<typeof useLinkAnalytics>,

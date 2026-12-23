@@ -1,7 +1,7 @@
 import QuantityDeliveryRow from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/QuantityDeliveryRow";
 import { localeOpt } from "@/lib/json";
 import { ChevronRight, Loader2, Check } from "lucide-react";
-import type { MobilePurchaseRowsProps } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar/MobilePurchaseRows/bDTExpectedBDTSection.types";
+import type { MobilePurchaseRowsProps } from "@/types/components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar/MobilePurchaseRows/bDTExpectedBDTSection.types";
 
 export default function MobilePurchaseRows({
   setting,

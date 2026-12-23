@@ -2,13 +2,13 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import ContactForm from "@/Components/Contact/ContactForm";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
-import { getSeoPage, getSettings } from "@/lib/api";
+import { getSeoPage, getSettings } from "@/services/api";
 import type { Metadata } from "next";
 import { pageCanonical } from "@/lib/seo/jsonLd";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
-import InfoMapColumnSection from "@/app/(main)/contact-us/_components/InfoMapColumnSection";
+import InfoMapColumnSection from "@/Components/Contact/InfoMapColumnSection";
 
 export const revalidate = 3600;
 
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seoData = rec(seo);
 
   return {
-    title: str(seoData?.title) || "Contact Us | TEKZO",
+    title: str(seoData?.title) || "Contact Us",
     description: str(seoData?.description) || "Get in touch with TEKZO for customer support, product inquiries, and warranty services.",
     keywords: tagsOr(seoData?.tags, []),
     openGraph: {

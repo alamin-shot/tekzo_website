@@ -1,7 +1,7 @@
 import { nodeOf, str } from "@/lib/render";
 import Image from "next/image";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
-import { includesStrict } from "@/Components/ReuseableComponent/CartModal/cartModal.helpers";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
+import { includesStrict } from "@/helpers/ReuseableComponent/CartModal/cartModal.helpers";
 import type { CartColorOption } from "@/types/props/product";
 
 interface SelectedColorPreviewProps {

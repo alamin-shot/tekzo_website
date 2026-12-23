@@ -1,12 +1,12 @@
 import { Search } from "lucide-react";
 import { nodeOf, idKey } from "@/lib/render";
-import { columns } from "@/Components/Dashboard/OrderStatusList/orderStatusList.data";
+import { columns } from "@/data/Dashboard/OrderStatusList/orderStatusList.data";
 import { SkeletonRow } from "@/Components/Dashboard/OrderStatusList/SkeletonRow";
 import { fieldsOf } from "@/lib/json";
-import { orderStatusBadge } from "@/lib/dashboard/orderStatus";
+import { orderStatusBadge } from "@/helpers/Dashboard/orderStatus";
 import TrackRow from "@/Components/Dashboard/OrderStatusList/TrackRow";
 import { EmptyState } from "@/Components/Dashboard/OrderStatusList/EmptyState";
-import type { useOrderStatusList } from "@/Components/Dashboard/OrderStatusList/hooks/useOrderStatusList";
+import type { useOrderStatusList } from "@/hooks/Dashboard/OrderStatusList/useOrderStatusList";
 
 type TrackTableProps = Pick<
   ReturnType<typeof useOrderStatusList>,

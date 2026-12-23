@@ -1,6 +1,6 @@
 import LeftFields from "@/Components/ReuseableComponent/Form/BusinessForm/LeftFields";
-import { clickById } from "@/Components/ReuseableComponent/Form/BusinessForm/businessForm.helpers";
-import type { useBusinessForm } from "@/Components/ReuseableComponent/Form/BusinessForm/hooks/useBusinessForm";
+import { clickById } from "@/helpers/ReuseableComponent/Form/BusinessForm/businessForm.helpers";
+import type { useBusinessForm } from "@/hooks/ReuseableComponent/Form/BusinessForm/useBusinessForm";
 
 interface BusinessOwnerPanelProps {
   businessForm: ReturnType<typeof useBusinessForm>;

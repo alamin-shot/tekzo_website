@@ -2,11 +2,11 @@ import { Store, ArrowRight } from "lucide-react";
 import { fieldsOf } from "@/lib/json";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { idKey, nodeOf } from "@/lib/render";
-import { brandHref } from "@/Components/Brands/BrandsWithFilter/brandsWithFilter.helpers";
+import { brandHref } from "@/helpers/Brands/BrandsWithFilter/brandsWithFilter.helpers";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { Logo } from "@/Components/Brands/BrandsWithFilter/Logo";
-import type { useBrandsWithFilter } from "@/Components/Brands/BrandsWithFilter/hooks/useBrandsWithFilter";
+import type { useBrandsWithFilter } from "@/hooks/Brands/BrandsWithFilter/useBrandsWithFilter";
 
 type FlagshipStoresListProps = Pick<ReturnType<typeof useBrandsWithFilter>, "flagship">;
 

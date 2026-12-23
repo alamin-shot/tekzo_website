@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ORDER_STATUS_BADGE_CLASS } from "@/lib/dashboard/orderStatus";
+import { ORDER_STATUS_BADGE_CLASS } from "@/helpers/Dashboard/orderStatus";
 import { nodeOf } from "@/lib/render";
 import { rec } from "@/lib/json";
-import type { useOrderRow } from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/hooks/useOrderRow";
+import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
 
 type OrderStatusCellProps = Pick<
   ReturnType<typeof useOrderRow>,

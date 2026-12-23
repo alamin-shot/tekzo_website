@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import type { ProductReviewProps } from "@/types/props/product";
 
-import { useProductReview } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/hooks/useProductReview";
+import { useProductReview } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/useProductReview";
 import ReviewSummaryCard from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/ReviewSummaryCard";
 import HeaderFiltersSection from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/HeaderFiltersSection";
 import VerifiedPurchaseItemPanel from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/VerifiedPurchaseItemPanel";

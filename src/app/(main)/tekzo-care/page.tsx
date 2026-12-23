@@ -7,7 +7,7 @@ import TekzoCarePromises from "@/Components/TekzoCare/TekzoCarePromises";
 import TekzoCareServices from "@/Components/TekzoCare/TekzoCareServices";
 import TekzoCareValueProposition from "@/Components/TekzoCare/TekzoCareValueProposition";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
-import { getSeoPage } from "@/lib/api";
+import { getSeoPage } from "@/services/api";
 import type { Metadata } from "next";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";

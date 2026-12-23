@@ -3,7 +3,7 @@ import { FiUser, FiCamera } from "react-icons/fi";
 import { FieldError } from "@/Components/Dashboard/EditProfile/FieldError";
 import { Sparkles } from "lucide-react";
 import ProfileFields from "@/Components/Dashboard/EditProfile/ProfileFields";
-import type { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import type { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 
 interface ProfileFormProps {
   editProfile: ReturnType<typeof useEditProfile>;

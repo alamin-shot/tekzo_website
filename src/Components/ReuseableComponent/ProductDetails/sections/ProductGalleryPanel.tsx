@@ -2,7 +2,7 @@ import PriceBadge from "@/Components/ReuseableComponent/ProductDetails/sections/
 import ProductTypeBadges from "@/Components/ReuseableComponent/ProductDetails/sections/ProductTypeBadges";
 import GalleryMainImage from "@/Components/ReuseableComponent/ProductDetails/sections/GalleryMainImage";
 import ColorThumbnails from "@/Components/ReuseableComponent/ProductDetails/sections/ColorThumbnails";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface ProductGalleryPanelProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

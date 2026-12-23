@@ -1,6 +1,6 @@
 import { Plus, Tag } from "lucide-react";
 import CouponsList from "@/Components/Affiliate/Tabs/DangerZoneTab/CouponsList";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface CouponsDangerTabProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

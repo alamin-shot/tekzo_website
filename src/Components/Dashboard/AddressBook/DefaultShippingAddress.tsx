@@ -3,7 +3,7 @@
 import { FiCheckCircle } from "react-icons/fi";
 import { lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { useDefaultShippingAddress } from "@/Components/Dashboard/AddressBook/DefaultShippingAddress/hooks/useDefaultShippingAddress";
+import { useDefaultShippingAddress } from "@/hooks/Dashboard/AddressBook/DefaultShippingAddress/useDefaultShippingAddress";
 import NoShippingAddress from "@/Components/Dashboard/AddressBook/DefaultShippingAddress/NoShippingAddress";
 import ShippingAddressHeader from "@/Components/Dashboard/AddressBook/DefaultShippingAddress/ShippingAddressHeader";
 import ShippingAddressGrid from "@/Components/Dashboard/AddressBook/DefaultShippingAddress/ShippingAddressGrid";

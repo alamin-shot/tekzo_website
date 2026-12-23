@@ -3,7 +3,7 @@ import Image from "next/image";
 import { str } from "@/lib/render";
 import { fieldsOf } from "@/lib/json";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface GalleryMainImageProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

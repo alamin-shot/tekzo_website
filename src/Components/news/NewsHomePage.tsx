@@ -9,7 +9,7 @@ import { mapList } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
 import { Modal } from "@/Components/news/NewsHomePage/Modal";
 import { NewsCard } from "@/Components/news/NewsHomePage/NewsCard";
-import { useNewsHomePage } from "@/Components/news/NewsHomePage/hooks/useNewsHomePage";
+import { useNewsHomePage } from "@/hooks/news/NewsHomePage/useNewsHomePage";
 
 export default function NewsHomePage({ newsData }: NewsProps) {
   const { setSelected, selected } = useNewsHomePage();

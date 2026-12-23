@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeviceConditionContent } from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent/hooks/useDeviceConditionContent";
+import { useDeviceConditionContent } from "@/hooks/PreownedDevice/ModalContents/DeviceConditionContent/useDeviceConditionContent";
 import ContentAreaAnimationItem from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent/ContentAreaAnimationItem";
 
 export default function DeviceConditionContent() {

@@ -1,7 +1,7 @@
 import { Field } from "@/Components/Dashboard/AddressBook/AddAddressPopup/Field";
-import { inputCls } from "@/Components/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
+import { inputCls } from "@/data/Dashboard/AddressBook/AddAddressPopup/addAddressPopup.data";
 import { inputValue, nodeOf } from "@/lib/render";
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 type RecipientFieldsProps = Pick<
   ReturnType<typeof useAddressForm>,

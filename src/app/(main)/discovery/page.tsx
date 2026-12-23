@@ -1,8 +1,8 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getSeoPage } from "@/lib/api";
+import { getSeoPage } from "@/services/api";
 import { rec } from "@/lib/json";
-import DiscoveryContent from "@/app/(main)/discovery/_components/DiscoveryContent";
-export { generateMetadata } from "@/app/(main)/discovery/_components/page.metadata";
+import DiscoveryContent from "@/Components/Discovery/DiscoveryContent";
+export { generateMetadata } from "@/services/metadata/discovery.metadata";
 
 export default async function DiscoveryPage() {
   const seoData = rec(await getSeoPage("discovery"));

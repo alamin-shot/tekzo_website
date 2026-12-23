@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PostCard from "@/Components/Blog/PostCard";
 import Pagination from "@/Components/Shop/Pagination";
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getBlogsByTag } from "@/lib/api";
+import { getBlogsByTag } from "@/services/api";
 import type { ParamsOnlyProps, SlugPageProps } from "@/types/route";
 import type { TagPost } from "@/types/content";
 import { fieldsOf, mapList, rec } from "@/lib/json";

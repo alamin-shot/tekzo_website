@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
-import { useFeatureProductsCategory2Lazy } from "@/Components/Home/FeaturesProduct/FeatureProductsCategory2Lazy/hooks/useFeatureProductsCategory2Lazy";
+import { useFeatureProductsCategory2Lazy } from "@/hooks/Home/FeaturesProduct/FeatureProductsCategory2Lazy/useFeatureProductsCategory2Lazy";
 
 // Swiper + ~72 brand banner images only ship once this slider actually scrolls
 // into view, instead of hydrating (and downloading every banner) on initial

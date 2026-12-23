@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { srcOf } from "@/Components/PreownedDevice/ImageModal/imageModal.helpers";
+import { srcOf } from "@/helpers/PreownedDevice/ImageModal/imageModal.helpers";
 
 interface ImageContainerPanelProps {
   currentIndex: number;

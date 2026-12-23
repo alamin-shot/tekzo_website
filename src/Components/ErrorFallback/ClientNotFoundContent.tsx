@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useClientNotFoundContent } from "@/Components/ErrorFallback/ClientNotFoundContent/hooks/useClientNotFoundContent";
+import { useClientNotFoundContent } from "@/hooks/ErrorFallback/ClientNotFoundContent/useClientNotFoundContent";
 
 // lottie-react (and its lottie-web runtime) only ships when this page is
 // actually visited, instead of getting hoisted into the shared/common

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { SectionHeadingProps } from "@/types/props/catalog";
 import { requireString } from "@/lib/json";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
 import { nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const SectionHeading = ({ logo, link, title, banner }: SectionHeadingProps) => {
   // `banner.includes(…)` on a truthy non-string threw before; kept.

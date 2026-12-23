@@ -1,13 +1,13 @@
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
 import CouponSection from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/CouponSection";
 import GiftSection from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/GiftSection";
 import { Truck } from "lucide-react";
 import PriceEMISection from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/PriceEMISection";
 import QuantityActions from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/QuantityActions";
-import type { DesktopSingleRowProps } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/DesktopSingleRow/desktopSingleRow.data";
+import type { DesktopSingleRowProps } from "@/types/components/ReuseableComponent/ProductDetails/StickyBottomBar/DesktopSingleRow/desktopSingleRow.types";
 
 export default function DesktopSingleRow({
   stickyBottomBar,

@@ -1,10 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
-import { formatHtml } from "@/lib/formatHtml";
-import type { useModal } from "@/Components/news/NewsHomePage/Modal/hooks/useModal";
+import { formatHtml } from "@/helpers/formatHtml";
+import type { useModal } from "@/hooks/news/NewsHomePage/Modal/useModal";
 
 type ScrollMoreSectionProps = Pick<
   ReturnType<typeof useModal>,

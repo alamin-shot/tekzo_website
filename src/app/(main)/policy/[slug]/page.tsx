@@ -1,10 +1,10 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getPolicies, getPolicyBySlug } from "@/lib/api";
-import { formatHtml } from "@/lib/formatHtml";
+import { getPolicies, getPolicyBySlug } from "@/services/api";
+import { formatHtml } from "@/helpers/formatHtml";
 import { fieldsOf, mapList, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import type { ParamsOnlyProps } from "@/types/route";
-export { generateMetadata } from "@/app/(main)/policy/[slug]/_components/page.metadata";
+export { generateMetadata } from "@/services/metadata/policy.metadata";
 
 export const revalidate = 3600;
 

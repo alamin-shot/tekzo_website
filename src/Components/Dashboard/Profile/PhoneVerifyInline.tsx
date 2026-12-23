@@ -1,10 +1,10 @@
 "use client";
 
 import type { PhoneVerifyInlineProps } from "@/types/props/dashboard";
-import clientFetchAPI from "@/utils/clientFetchAPI";
+import { requestPhoneVerification, verifyPhone } from "@/services/customer/profile.service";
 import { apiErrorMessage } from "@/lib/http/apiErrorMessage";
 import { toDateInput } from "@/lib/json";
-import { usePhoneVerifyInline } from "@/Components/Dashboard/Profile/PhoneVerifyInline/hooks/usePhoneVerifyInline";
+import { usePhoneVerifyInline } from "@/hooks/Dashboard/Profile/PhoneVerifyInline/usePhoneVerifyInline";
 import PhoneOtpInput from "@/Components/Dashboard/Profile/PhoneVerifyInline/PhoneOtpInput";
 
 // Phone verification next to the profile phone (UPD-002):
@@ -34,7 +34,7 @@ export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerif
     setLoading(true);
     setError("");
     try {
-      await clientFetchAPI("/customer/phone-verify-request", "POST", { phone_number: phoneNumber });
+      await requestPhoneVerification({ phone_number: phoneNumber });
       setStep("code");
     } catch (err) {
       setError(apiErrorMessage(err, "Failed to send the verification code."));
@@ -51,7 +51,7 @@ export default function PhoneVerifyInline({ phone, verified, verifiedAt, onVerif
     setLoading(true);
     setError("");
     try {
-      await clientFetchAPI("/customer/phone-verify", "POST", { phone_number: phoneNumber, code: code.trim() });
+      await verifyPhone({ phone_number: phoneNumber, code: code.trim() });
       setStep("idle");
       setCode("");
       onVerified();

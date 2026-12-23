@@ -1,7 +1,8 @@
 // src/Components/SEO/ProductJsonLd.tsx
 import type { ProductJsonLdProps } from "@/types/props/layout";
 import { SITE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo/jsonLd";
-import { RETURN_POLICY, SHIPPING_DETAILS } from "@/lib/seo/merchantPolicies";
+import { RETURN_POLICY, SHIPPING_DETAILS } from "@/data/SEO/merchantPolicies.data";
+import { productCodes } from "@/lib/seo/productCodes";
 import { rec } from "@/lib/json";
 
 const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
@@ -40,6 +41,7 @@ const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
     image: [image],
     url: canonical,
     sku: variant?.sku || p?.sku,
+    ...productCodes(p, variant),
 
     // ─── Brand ───────────────────────────────
     ...(seoBrand?.name || productBrand?.name

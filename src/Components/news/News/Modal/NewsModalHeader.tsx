@@ -1,9 +1,9 @@
 import { nodeOf, str } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { Calendar } from "lucide-react";
-import { formatHtml } from "@/lib/formatHtml";
-import type { useModal } from "@/Components/news/News/Modal/hooks/useModal";
+import { formatHtml } from "@/helpers/formatHtml";
+import type { useModal } from "@/hooks/news/News/Modal/useModal";
 import type { JsonRecord } from "@/types/json";
 
 type NewsModalHeaderProps = Pick<

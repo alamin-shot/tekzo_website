@@ -1,4 +1,4 @@
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 interface BankNameFieldsProps {
   paymentMethodsTab: ReturnType<typeof usePaymentMethodsTab>;

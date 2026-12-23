@@ -1,12 +1,12 @@
 import type { NewsCardProps } from "@/types/props/content";
 import { fieldsOf } from "@/lib/json";
-import { formatDate } from "@/Components/news/News/news.helpers";
+import { formatDate } from "@/helpers/news/News/news.helpers";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { Calendar, ArrowRight } from "lucide-react";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 
 /* ---------- card ---------- */
 

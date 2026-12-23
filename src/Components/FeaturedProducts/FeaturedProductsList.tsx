@@ -1,11 +1,9 @@
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { FeaturedProductsListProps } from "@/types/props/home";
-import { fieldsOf, isList, lengthOf, lowerOpt, mapList, rec, requireString } from "@/lib/json";
+import { fieldsOf, isList, lengthOf, mapList, rec } from "@/lib/json";
 import { keyFrom } from "@/lib/render";
-
-// `(x || "").toLowerCase()` — a truthy non-string threw before; kept.
-const lower = (value: unknown): string => requireString(value || "").toLowerCase();
+import { lower } from "@/helpers/FeaturedProducts/featuredProductsList.helpers";
 
 const FeaturedProductsList = ({ products = [], searchQuery = "" }: FeaturedProductsListProps) => {
   const productList = isList(products)
@@ -60,7 +58,7 @@ const FeaturedProductsList = ({ products = [], searchQuery = "" }: FeaturedProdu
           product={entry}
           name={product?.product_name || product?.name}
           category={rec(product?.category)?.name || product?.category}
-          categoryLink={lowerOpt(rec(product?.category)?.slug)}
+          categoryLink={rec(product?.category)?.slug}
           badge={product?.badge}
           currentPrice={product?.final_price}
           originalPrice={product?.regular_price}

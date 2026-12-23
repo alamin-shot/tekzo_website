@@ -1,5 +1,5 @@
 import LinkPerformanceRow from "@/Components/Affiliate/Tracking/LinkPerformanceTable/LinkPerformanceRow";
-import type { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 
 interface TableContainerProps {
   linkPerformanceTable: ReturnType<typeof useLinkPerformanceTable>;

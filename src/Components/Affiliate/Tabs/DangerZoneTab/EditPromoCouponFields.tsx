@@ -1,6 +1,6 @@
 import { Edit3, X } from "lucide-react";
 import CouponCodeForm from "@/Components/Affiliate/Tabs/DangerZoneTab/CouponCodeForm";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 type EditPromoCouponFieldsProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

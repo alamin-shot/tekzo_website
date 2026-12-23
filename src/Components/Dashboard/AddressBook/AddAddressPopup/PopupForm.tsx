@@ -6,7 +6,7 @@ import { nodeOf } from "@/lib/render";
 import AddressTypePicker from "@/Components/Dashboard/AddressBook/AddAddressPopup/AddressTypePicker";
 import CustomLabelField from "@/Components/Dashboard/AddressBook/AddAddressPopup/CustomLabelField";
 import PopupActions from "@/Components/Dashboard/AddressBook/AddAddressPopup/PopupActions";
-import type { useAddressForm } from "@/Components/Dashboard/AddressBook/AddAddressPopup/hooks/useAddressForm";
+import type { useAddressForm } from "@/hooks/Dashboard/AddressBook/AddAddressPopup/useAddressForm";
 
 interface PopupFormProps {
   addressForm: ReturnType<typeof useAddressForm>;

@@ -2,8 +2,8 @@
 
 import { Swiper } from "swiper/react";
 import type { LazySwiperProps } from "@/types/props/home";
-import { rec } from "@/lib/json";
-import { useLazySwiper } from "@/Components/ReuseableComponent/Swiper/LazySwiper/hooks/useLazySwiper";
+import { useLazySwiper } from "@/hooks/ReuseableComponent/Swiper/LazySwiper/useLazySwiper";
+import { needs } from "@/helpers/ReuseableComponent/Swiper/lazySwiper.helpers";
 
 // Drop-in replacement for <Swiper> for carousels that are usually below the
 // fold. Until the carousel comes within `rootMargin` of the viewport it
@@ -19,15 +19,6 @@ import { useLazySwiper } from "@/Components/ReuseableComponent/Swiper/LazySwiper
 //
 // Note: Swiper React always calls swiper.init() on mount, so `init={false}`
 // can't be used for this; the component itself has to mount later.
-
-// Mirrors swiper/react's needsNavigation/needsPagination/needsScrollbar:
-// a container div is rendered only when the param is enabled and no
-// external element was given.
-function needs(param: unknown, keys: string[]): boolean {
-  if (!param) return false;
-  if (param === true) return true;
-  return keys.every((k) => typeof rec(param)?.[k] === "undefined");
-}
 
 export default function LazySwiper({ rootMargin = "250px 0px", children, className, style, ...swiperProps }: LazySwiperProps) {
   const { active, placeholderRef } = useLazySwiper({ rootMargin });

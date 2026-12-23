@@ -3,12 +3,13 @@
 import type { ReactNode } from "react";
 import { LayoutGrid, PackageCheck, Tag, Wallet } from "lucide-react";
 import type { CatalogFilterPatch, FilterSidebarPanelProps, FilterSectionId } from "@/types/props/catalogFilter";
-import { optionItems, priceLabel } from "@/lib/catalogFilters";
+import { optionItems, priceLabel } from "@/helpers/Catalog/catalogFilters";
 import PriceBudget from "./PriceBudget";
 import { SidebarSection } from "@/Components/Catalog/FilterSidebar/SidebarSection";
-import { useFilterSections } from "@/Components/Catalog/FilterSidebar/hooks/useFilterSections";
+import { useFilterSections } from "@/hooks/Catalog/FilterSidebar/useFilterSections";
 import { OptionGrid } from "@/Components/Catalog/FilterSidebar/OptionGrid";
-import { STOCK_CARDS, StockCards } from "@/Components/Catalog/FilterSidebar/StockCards";
+import { StockCards } from "@/Components/Catalog/FilterSidebar/StockCards";
+import { STOCK_CARDS } from "@/data/Catalog/FilterSidebar/stockCards.data";
 import {
   SidebarSearchBlock
 } from "@/Components/Catalog/FilterSidebar/SidebarSearchBlock";
@@ -16,7 +17,7 @@ export { SidebarSearchBlock } from "@/Components/Catalog/FilterSidebar/SidebarSe
 export { StockCards } from "@/Components/Catalog/FilterSidebar/StockCards";
 export { OptionGrid } from "@/Components/Catalog/FilterSidebar/OptionGrid";
 export { SidebarSection } from "@/Components/Catalog/FilterSidebar/SidebarSection";
-export { logoOf } from "@/Components/Catalog/FilterSidebar/filterSidebar.helpers";
+export { logoOf } from "@/helpers/Catalog/FilterSidebar/filterSidebar.helpers";
 
 /**
  * The scrollable filter body shared by the desktop sidebar (live: every

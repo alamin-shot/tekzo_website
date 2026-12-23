@@ -1,5 +1,5 @@
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import type { useCalendarPicker } from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker/hooks/useCalendarPicker";
+import type { useCalendarPicker } from "@/hooks/Affiliate/Tabs/DangerZoneTab/CalendarPicker/useCalendarPicker";
 
 interface TodaySectionProps {
   calendarPicker: ReturnType<typeof useCalendarPicker>;

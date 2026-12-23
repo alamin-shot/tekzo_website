@@ -1,7 +1,7 @@
 "use client";
 
 import type { TekzoCarePopupProps } from "@/types/props/product";
-import { useTekzoCarePopup } from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import { useTekzoCarePopup } from "@/hooks/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/useTekzoCarePopup";
 import TekzoCareUnavailableSection from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCarePopup/TekzoCareUnavailableSection";
 
 export default function TekzoCarePopup({

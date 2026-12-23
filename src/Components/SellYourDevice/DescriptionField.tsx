@@ -3,7 +3,7 @@ import { Label } from "@/Components/SellYourDevice/Label";
 import { inputValue, nodeOf } from "@/lib/render";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
 import { lengthStrict } from "@/lib/json";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type DescriptionFieldProps = Pick<
   ReturnType<typeof useSellYourDevice>,

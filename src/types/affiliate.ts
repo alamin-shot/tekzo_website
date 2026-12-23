@@ -1,7 +1,7 @@
 /**
  * Affiliate Programme domain types.
  *
- * The portal currently runs on demo data (src/lib/affiliate/mockData.ts).
+ * The portal currently runs on demo data (src/data/Affiliate/mockData.ts).
  * These shapes are the contract the backend affiliate API should return, so
  * the mock layer can be swapped for real requests without touching the UI.
  */

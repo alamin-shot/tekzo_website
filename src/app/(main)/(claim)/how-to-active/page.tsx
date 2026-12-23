@@ -1,5 +1,11 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "How to Activate Your Warranty",
+  description: "See step by step how to activate the warranty of a product you bought from TEKZO.",
+};
 
 export default function HowToActive() {
   return (

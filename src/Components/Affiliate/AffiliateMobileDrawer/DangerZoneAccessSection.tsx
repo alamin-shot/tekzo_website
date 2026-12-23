@@ -1,5 +1,5 @@
 import { ShieldAlert, AlertTriangle } from "lucide-react";
-import type { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 
 type DangerZoneAccessSectionProps = Pick<
   ReturnType<typeof useAffiliateMobileDrawer>,

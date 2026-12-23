@@ -2,9 +2,9 @@ import CardMain from "@/Components/ReuseableComponent/CardMain";
 import { idKey, nodeOf } from "@/lib/render";
 import { rec, lowerOpt } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import Pagination from "@/Components/Shop/Pagination";
-import type { CategoryProductsSectionProps } from "@/Components/Home/Categories/CategoryDetails/CategoryProducts/CategoryProductsSection/categoryProductsSection.data";
+import type { CategoryProductsSectionProps } from "@/types/components/Home/Categories/CategoryDetails/CategoryProducts/CategoryProductsSection/categoryProductsSection.types";
 import CategoryProductsPanel from "@/Components/Home/Categories/CategoryDetails/CategoryProducts/CategoryProductsSection/CategoryProductsPanel";
 
 export default function CategoryProductsSection({
@@ -58,7 +58,7 @@ export default function CategoryProductsSection({
             link={rec(product)?.slug}
             isStock={rec(product)?.is_stock}
             from={"categories"}
-            brandLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+            brandLink={rec(rec(product)?.category)?.slug}
             brandName={rec(rec(product)?.category)?.name}
             // categoryLink={product?.category?.slug?.toLowerCase()}
             categoryLink={lowerOpt(rec(rec(product)?.brand)?.slug)}

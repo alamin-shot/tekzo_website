@@ -1,6 +1,6 @@
-import { PAYMENT_METHODS } from "@/Components/Dashboard/Orders/OrderHistory/orderHistory.data";
+import { PAYMENT_METHODS } from "@/data/Dashboard/Orders/OrderHistory/orderHistory.data";
 import Image from "next/image";
-import type { usePayNowModal } from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/hooks/usePayNowModal";
+import type { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModal/usePayNowModal";
 
 type PaymentMethodListProps = Pick<
   ReturnType<typeof usePayNowModal>,

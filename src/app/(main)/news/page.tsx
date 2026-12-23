@@ -1,6 +1,6 @@
 import News from "@/Components/news/News";
 import Banner from "@/Components/ReuseableComponent/Banner";
-import { getNews } from "@/lib/api";
+import { getNews } from "@/services/api";
 import type { Metadata } from "next";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";

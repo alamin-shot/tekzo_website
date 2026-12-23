@@ -1,6 +1,6 @@
 import { EyeOffIcon } from "@/Components/Login/ResetPassword/EyeOffIcon";
 import { EyeIcon } from "@/Components/Login/ResetPassword/EyeIcon";
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface ConfirmPasswordInputProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

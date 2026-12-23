@@ -2,7 +2,7 @@ import SearchOverQuickList from "@/Components/Catalog/CatalogLayout/SearchOverQu
 import { SlidersHorizontal } from "lucide-react";
 import PriceBudget from "@/Components/Catalog/PriceBudget";
 import type { ReactNode } from "react";
-import type { useCatalogLayout } from "@/Components/Catalog/CatalogLayout/hooks/useCatalogLayout";
+import type { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 
 interface TopRowProps {
   catalogLayout: ReturnType<typeof useCatalogLayout>;

@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { HomeSectionProps } from "@/types/props/home";
 import { fieldsOf, firstOf, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 const FeatureProductsCategory = ({ slidersData }: HomeSectionProps) => {
   const threeCardBannersImage = rec(slidersData)?.threeCardBanners || [];

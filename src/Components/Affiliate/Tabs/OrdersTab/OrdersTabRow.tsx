@@ -1,6 +1,6 @@
 import { Tag, Eye } from "lucide-react";
 import type { AffiliateOrder } from "@/types/affiliate";
-import type { useOrdersTab } from "@/Components/Affiliate/Tabs/OrdersTab/hooks/useOrdersTab";
+import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 
 type OrdersTabRowProps = Pick<
   ReturnType<typeof useOrdersTab>,

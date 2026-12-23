@@ -1,4 +1,4 @@
-import { benefits } from "@/Components/Home/WhyChooseTekzo/whyChooseTekzo.data";
+import { benefits } from "@/data/Home/WhyChooseTekzo/whyChooseTekzo.data";
 import DesktopList from "@/Components/Home/WhyChooseTekzo/DesktopList";
 
 export default function WhyChooseTekzo() {

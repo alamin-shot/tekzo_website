@@ -1,11 +1,11 @@
 import SwiperSlider4 from "@/Components/ReuseableComponent/Swiper/SwiperSlider4";
-import { mapList, sliceOf, rec, lowerOpt } from "@/lib/json";
+import { mapList, sliceOf, rec } from "@/lib/json";
 import { SwiperSlide } from "swiper/react";
 import { idKey, str, nodeOf } from "@/lib/render";
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import Title from "@/Components/ReuseableComponent/Title";
 import SwiperSlider44 from "@/Components/ReuseableComponent/Swiper/SwiperSlider44";
 import type { JsonRecord } from "@/types/json";
@@ -27,7 +27,7 @@ export default function FeatureProductsSection({ productList, banner }: FeatureP
               name={product?.product_name}
               product={entry}
               category={rec(product?.category)?.name}
-              categoryLink={lowerOpt(rec(product?.category)?.slug)}
+              categoryLink={rec(product?.category)?.slug}
               currentPrice={product?.final_price}
               originalPrice={product?.regular_price}
               discountPercentage={product?.discount_label}
@@ -76,7 +76,7 @@ export default function FeatureProductsSection({ productList, banner }: FeatureP
               name={product?.product_name}
               product={entry}
               category={rec(product?.category)?.name}
-              categoryLink={lowerOpt(rec(product?.category)?.slug)}
+              categoryLink={rec(product?.category)?.slug}
               currentPrice={product?.final_price}
               originalPrice={product?.regular_price}
               discountPercentage={product?.discount_label}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ISSUES } from "@/Components/TekzoCare/TekzoCarePromises/tekzoCarePromises.data";
+import { ISSUES } from "@/data/TekzoCare/TekzoCarePromises/tekzoCarePromises.data";
 
 export default function TekzoCarePromises() {
   return (

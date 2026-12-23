@@ -6,8 +6,8 @@ import ProductSelectorPopup from "./ProductSelectorPopup";
 import type { GiftPopupProps } from "@/types/props/product";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
-import { useGiftPopup } from "@/Components/ReuseableComponent/ProductDetails/Gift/GiftPopup/hooks/useGiftPopup";
+import { mediaSrc } from "@/helpers/media";
+import { useGiftPopup } from "@/hooks/ReuseableComponent/ProductDetails/Gift/GiftPopup/useGiftPopup";
 
 export default function GiftPopup({ productDetails, onSelectGift }: GiftPopupProps) {
   const { selectedGift, cardRef, setIsOpen, isOpen, setSelectedGift } = useGiftPopup({ productDetails, onSelectGift });

@@ -1,6 +1,6 @@
 import { Receipt } from "lucide-react";
 import OrderIDTable from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/OrderIDTable";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 
 type AttributedPurchasesOrdersTableProps = Pick<
   ReturnType<typeof useProductPromotionAnalytics>,

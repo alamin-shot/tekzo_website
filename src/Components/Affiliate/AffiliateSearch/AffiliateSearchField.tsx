@@ -1,5 +1,5 @@
 import { Search, X } from "lucide-react";
-import type { useAffiliateSearch } from "@/Components/Affiliate/AffiliateSearch/hooks/useAffiliateSearch";
+import type { useAffiliateSearch } from "@/hooks/Affiliate/AffiliateSearch/useAffiliateSearch";
 import type { AffiliateSearchResult } from "@/types/props/affiliate";
 
 interface AffiliateSearchFieldProps {

@@ -1,7 +1,7 @@
 import ActiveLinksSection from "@/Components/Affiliate/Tabs/TrackingTab/ActiveLinksSection";
 import TotalClicksSection from "@/Components/Affiliate/Tabs/TrackingTab/TotalClicksSection";
 import { Users, ShoppingBag, Percent, Wallet } from "lucide-react";
-import type { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 
 type TrackingKpiCardsProps = Pick<
   ReturnType<typeof useTrackingTab>,

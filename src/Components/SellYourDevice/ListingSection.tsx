@@ -1,5 +1,5 @@
 import { nodeOf } from "@/lib/render";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type ListingSectionProps = Pick<
   ReturnType<typeof useSellYourDevice>,

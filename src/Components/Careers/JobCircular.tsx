@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CareerCardProps, JobCircularProps } from "@/types/props/content";
 import { fieldsOf, lengthStrict, lowerOpt, mapList, mapOpt, rec } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
 
 
 // ─── Career Card ──────────────────────────────────────────────────────────────

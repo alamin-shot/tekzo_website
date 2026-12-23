@@ -5,7 +5,7 @@ import LoginPageAnimation from "@/Components/ReuseableComponent/LoginPage/LoginP
 import LoginToggle from "@/Components/ReuseableComponent/LoginPage/LoginToggle";
 import SocialLoginButtons from "./SocialLoginButtons";
 import { nodeOf } from "@/lib/render";
-import { useLogin } from "@/Components/Login/hooks/useLogin";
+import { useLogin } from "@/hooks/Login/useLogin";
 import NameForm from "@/Components/Login/NameForm";
 
 const LoginPage = () => {

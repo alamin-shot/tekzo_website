@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Package, ExternalLink } from "lucide-react";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import type { PromotedPreview } from "@/types/props/affiliate";
 
 type SelectedProductPreviewProps = Pick<ReturnType<typeof useProductSearchPromoter>, "isLight"> & {

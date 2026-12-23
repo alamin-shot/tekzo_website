@@ -1,4 +1,4 @@
-import { ORBIT_ITEMS } from "@/Components/TekzoCare/TekzoCareHero/tekzoCareHero.data";
+import { ORBIT_ITEMS } from "@/data/TekzoCare/TekzoCareHero/tekzoCareHero.data";
 
 interface RightSectionProps {
   secondaryColor: "#18ac8f";

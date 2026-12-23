@@ -1,4 +1,4 @@
-import type { usePayNowModal } from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/hooks/usePayNowModal";
+import type { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModal/usePayNowModal";
 
 type AmountInputProps = Pick<
   ReturnType<typeof usePayNowModal>,

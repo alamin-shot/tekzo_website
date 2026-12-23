@@ -1,6 +1,6 @@
 import { fieldsOf } from "@/lib/json";
 import { keyFrom, nodeOf } from "@/lib/render";
-import type { useMobileFilterSidebar } from "@/Components/Marketplace/MobileFilterSidebar/hooks/useMobileFilterSidebar";
+import type { useMobileFilterSidebar } from "@/hooks/Marketplace/MobileFilterSidebar/useMobileFilterSidebar";
 
 type BrandFilterListProps = Pick<
   ReturnType<typeof useMobileFilterSidebar>,

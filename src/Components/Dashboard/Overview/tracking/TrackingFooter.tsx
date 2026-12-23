@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Wallet } from "lucide-react";
 import type { TrackingFooterProps } from "@/types/props/dashboard";
-import { money } from "@/lib/dashboard/format";
+import { money } from "@/helpers/Dashboard/format";
 
 export default function TrackingFooter({ due, total, currency, trackingUrl }: TrackingFooterProps) {
   return (

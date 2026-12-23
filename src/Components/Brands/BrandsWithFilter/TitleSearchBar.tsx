@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { MdVerified } from "react-icons/md";
 import { IoSearchOutline } from "react-icons/io5";
-import type { useBrandsWithFilter } from "@/Components/Brands/BrandsWithFilter/hooks/useBrandsWithFilter";
+import type { useBrandsWithFilter } from "@/hooks/Brands/BrandsWithFilter/useBrandsWithFilter";
 
 type TitleSearchBarProps = Pick<
   ReturnType<typeof useBrandsWithFilter>,

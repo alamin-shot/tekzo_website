@@ -1,6 +1,6 @@
 import { Building, Smartphone, Star } from "lucide-react";
 import type { AffiliatePaymentMethod } from "@/types/affiliate";
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 type PaymentMethodDetailsProps = Pick<
   ReturnType<typeof usePaymentMethodsTab>,

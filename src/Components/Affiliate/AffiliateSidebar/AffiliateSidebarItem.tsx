@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, type LucideProps } from "lucide-react";
 import React from "react";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 type AffiliateSidebarItemProps = Pick<
   ReturnType<typeof useAffiliateSidebar>,

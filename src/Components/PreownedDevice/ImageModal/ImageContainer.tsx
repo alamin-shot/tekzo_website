@@ -1,8 +1,8 @@
 import {
   countOf
-} from "@/Components/PreownedDevice/ImageModal/imageModal.helpers";
+} from "@/helpers/PreownedDevice/ImageModal/imageModal.helpers";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { ImageContainerProps } from "@/Components/PreownedDevice/ImageModal/ImageContainer/imageContainer.data";
+import type { ImageContainerProps } from "@/types/components/PreownedDevice/ImageModal/ImageContainer/imageContainer.types";
 import ImageContainerPanel from "@/Components/PreownedDevice/ImageModal/ImageContainer/ImageContainerPanel";
 
 export default function ImageContainer({ imageModal, currentImage, images }: ImageContainerProps) {

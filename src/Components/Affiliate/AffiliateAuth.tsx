@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Sun, Moon } from "lucide-react";
-import { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 import MainSplitGrid from "@/Components/Affiliate/AffiliateAuth/MainSplitGrid";
 
 export default function AffiliateAuth() {

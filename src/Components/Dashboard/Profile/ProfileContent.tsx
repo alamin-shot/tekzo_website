@@ -4,7 +4,7 @@ import { rec } from "@/lib/json";
 import { FiAward, FiShield } from "react-icons/fi";
 import ProfileFieldList from "@/Components/Dashboard/Profile/ProfileFieldList";
 import ConnectedAccounts from "@/Components/Dashboard/Profile/ConnectedAccounts";
-import type { useProfileView } from "@/Components/Dashboard/Profile/hooks/useProfileView";
+import type { useProfileView } from "@/hooks/Dashboard/Profile/useProfileView";
 
 interface ProfileContentProps {
   profileView: ReturnType<typeof useProfileView>;

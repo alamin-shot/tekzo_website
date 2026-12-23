@@ -1,5 +1,5 @@
 import { Check, Copy } from "lucide-react";
-import type { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 
 interface LinksGridProps {
   productPromotionAnalytics: ReturnType<typeof useProductPromotionAnalytics>;

@@ -1,6 +1,6 @@
 import { Check, Copy } from "lucide-react";
 import ShortRedirectLinkSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/ShortRedirectLinkSection";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import type { PromotedPreview } from "@/types/props/affiliate";
 
 interface GeneratedLinkBoxesSectionProps {

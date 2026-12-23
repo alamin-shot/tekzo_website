@@ -1,4 +1,4 @@
-import type { useVerificationWorkflow } from "@/Components/Dashboard/EditProfile/VerificationWorkflow/hooks/useVerificationWorkflow";
+import type { useVerificationWorkflow } from "@/hooks/Dashboard/EditProfile/VerificationWorkflow/useVerificationWorkflow";
 
 interface OtpEntryProps {
   verificationWorkflow: ReturnType<typeof useVerificationWorkflow>;

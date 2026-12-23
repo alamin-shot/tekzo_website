@@ -1,18 +1,9 @@
 import { isList, rec, toDateInput } from "@/lib/json";
+import { DEFAULT_SOCIAL_PROFILES } from "@/data/SEO/socialProfiles.data";
 
 // Shared helpers for <script type="application/ld+json"> blocks.
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_URL || "https://www.tekzo.com.bd").replace(/\/$/, "");
-
-// Fallback social profiles, used only when the settings API returns none.
-// Replace with the confirmed official URLs if any of these are wrong.
-export const DEFAULT_SOCIAL_PROFILES = [
-  "https://www.facebook.com/tekzobd",
-  "https://www.instagram.com/tekzo.com.bd/",
-  "https://www.linkedin.com/company/tekzo-com-bd/",
-  "https://www.youtube.com/@TEKZO_BD",
-  "https://www.tiktok.com/@tekzobd",
-];
 
 // JSON.stringify does not escape "<", so a CMS value containing
 // "</script>" would close the tag early and inject HTML. < is

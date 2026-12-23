@@ -1,8 +1,8 @@
-import type { Brand } from "@/Components/Brands/BrandsWithFilter/brandsWithFilter.data";
+import type { Brand } from "@/data/Brands/BrandsWithFilter/brandsWithFilter.data";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str } from "@/lib/render";
-import { firstLetter } from "@/Components/Brands/BrandsWithFilter/brandsWithFilter.helpers";
+import { firstLetter } from "@/helpers/Brands/BrandsWithFilter/brandsWithFilter.helpers";
 
 /** Brand logo tile; falls back to the brand's initial when there is no logo. */
 export const Logo = ({ brand, className }: { brand: Brand; className: string }) =>

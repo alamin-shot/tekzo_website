@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import type { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import type { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 import type { DashboardMenuGroup } from "@/types/props/dashboard";
 
 type SidebarItemProps = Pick<

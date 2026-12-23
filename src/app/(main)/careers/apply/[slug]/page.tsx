@@ -1,4 +1,4 @@
-import { getJobDetails } from "@/lib/api";
+import { getJobDetails } from "@/services/api";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import JobRichText from "@/Components/Careers/JobRichText";
 import { notFound } from "next/navigation";
@@ -7,7 +7,7 @@ import type { ParamsOnlyProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { tagsOr } from "@/lib/seo/metadata";
-import RightColumnSection from "@/app/(main)/careers/apply/[slug]/_components/RightColumnSection";
+import RightColumnSection from "@/Components/Careers/JobApply/RightColumnSection";
 
 // ─── Dynamic SEO Metadata ─────────────────────────────────────────────────────
 export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Metadata> {

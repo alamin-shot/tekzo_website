@@ -5,7 +5,7 @@ import Link from "next/link";
 import { idKey, nodeOf } from "@/lib/render";
 import { WishlistCard } from "@/Components/Dashboard/Wishlist/MyWishlist/WishlistCard";
 import { SkeletonCard } from "@/Components/Dashboard/Wishlist/MyWishlist/SkeletonCard";
-import { useMyWishlist } from "@/Components/Dashboard/Wishlist/MyWishlist/hooks/useMyWishlist";
+import { useMyWishlist } from "@/hooks/Dashboard/Wishlist/MyWishlist/useMyWishlist";
 import WishlistHeader from "@/Components/Dashboard/Wishlist/MyWishlist/WishlistHeader";
 
 // --- Main Page ---

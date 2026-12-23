@@ -2,8 +2,8 @@ import { Loader2 } from "lucide-react";
 import { keyFrom, nodeOf } from "@/lib/render";
 import OrderProductRow from "@/Components/Checkout/OrderProductRow";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import { mediaSrc } from "@/helpers/media";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface OrderItemListProps {
   checkout: ReturnType<typeof useCheckout>;

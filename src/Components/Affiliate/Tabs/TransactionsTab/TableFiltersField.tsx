@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 interface TableFiltersFieldProps {
   transactionsTab: ReturnType<typeof useTransactionsTab>;

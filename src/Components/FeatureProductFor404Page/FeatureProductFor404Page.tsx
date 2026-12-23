@@ -6,7 +6,7 @@ import CardMain from "@/Components/ReuseableComponent/CardMain";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import SwiperSlider2 from "../ReuseableComponent/Swiper/SwiperSlider4";
 import type { FeatureProductFor404Props } from "@/types/props/checkout";
-import { isList, lowerOpt, rec } from "@/lib/json";
+import { isList, rec } from "@/lib/json";
 import { keyFrom } from "@/lib/render";
 
 const FeatureProductFor404Page = ({ products = [] }: FeatureProductFor404Props) => {
@@ -30,7 +30,7 @@ const FeatureProductFor404Page = ({ products = [] }: FeatureProductFor404Props) 
                 name={rec(product)?.product_name}
                 product={product}
                 category={rec(rec(product)?.category)?.name}
-                categoryLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+                categoryLink={rec(rec(product)?.category)?.slug}
                 currentPrice={rec(product)?.final_price}
                 originalPrice={rec(product)?.regular_price}
                 discountPercentage={rec(product)?.discount_label}
@@ -70,7 +70,7 @@ const FeatureProductFor404Page = ({ products = [] }: FeatureProductFor404Props) 
                 name={rec(product)?.product_name}
                 product={product}
                 category={rec(rec(product)?.category)?.name}
-                categoryLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+                categoryLink={rec(rec(product)?.category)?.slug}
                 currentPrice={rec(product)?.final_price}
                 originalPrice={rec(product)?.regular_price}
                 discountPercentage={rec(product)?.discount_label}

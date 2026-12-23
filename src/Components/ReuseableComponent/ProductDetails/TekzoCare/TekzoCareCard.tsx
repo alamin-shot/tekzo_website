@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ShieldOff } from "lucide-react";
 import type { TekzoCareCardProps } from "@/types/props/product";
 import { fieldsOf } from "@/lib/json";
-import { useTekzoCareCard } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/hooks/useTekzoCareCard";
+import { useTekzoCareCard } from "@/hooks/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/useTekzoCareCard";
 import Header from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/Header";
 import PlansList from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/PlansList";
 

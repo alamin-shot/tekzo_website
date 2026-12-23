@@ -1,12 +1,13 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 import { notFound } from "next/navigation";
-import { getOfferWithProducts } from "@/lib/api";
-import { filterAndSortProducts } from "@/utils/filterProducts";
+import { getOfferWithProducts } from "@/services/api";
+import { filterAndSortProducts } from "@/helpers/filterProducts";
 import type { SlugPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
-import ShowingItemsSection from "@/app/(main)/shop/offer/[slug]/_components/ShowingItemsSection";
-export { generateMetadata } from "@/app/(main)/shop/offer/[slug]/_components/page.metadata";
+import ShowingItemsSection from "@/Components/Shop/Offer/ShowingItemsSection";
+export { generateMetadata } from "@/services/metadata/offer.metadata";
 
 export default async function OfferSlugPage({ params, searchParams }: SlugPageProps) {
   const { slug } = await params;
@@ -34,6 +35,7 @@ export default async function OfferSlugPage({ params, searchParams }: SlugPagePr
   return (
     <div>
       <ProductListJsonLd products={displayProducts} path={`/shop/offer/${slug}`} name={info?.title} />
+      <BreadcrumbJsonLd items={[{ name: "Shop", path: "/shop" }, { name: "Offers", path: "/shop/offer" }, { name: info?.title, path: `/shop/offer/${slug}` }]} />
       <Banner image={info?.banner} title={info?.title} h1={undefined} hideImageOnMobile={undefined} />
       <ShowingItemsSection
         info={info}

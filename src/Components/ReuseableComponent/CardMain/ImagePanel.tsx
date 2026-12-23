@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { nodeOf } from "@/lib/render";
 import BottomLeftSection from "@/Components/ReuseableComponent/CardMain/BottomLeftSection";
-import type { ImagePanelProps } from "@/Components/ReuseableComponent/CardMain/ImagePanel/imagePanel.data";
+import type { ImagePanelProps } from "@/types/components/ReuseableComponent/CardMain/ImagePanel/imagePanel.types";
 import BottomRightPanel from "@/Components/ReuseableComponent/CardMain/ImagePanel/BottomRightPanel";
 import ImageBody from "@/Components/ReuseableComponent/CardMain/ImagePanel/ImageBody";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { nodeOf } from "@/lib/render";
-import { useShoppingBag } from "@/Components/Dashboard/Bag/ShoppingBag/hooks/useShoppingBag";
+import { useShoppingBag } from "@/hooks/Dashboard/Bag/ShoppingBag/useShoppingBag";
 import BagContent from "@/Components/Dashboard/Bag/ShoppingBag/BagContent";
 
 // --- Main Component ---

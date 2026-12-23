@@ -1,5 +1,5 @@
 import { ShoppingCart } from "lucide-react";
-import type { useDeviceSidebar } from "@/Components/PreownedDevice/DeviceSidebar/hooks/useDeviceSidebar";
+import type { useDeviceSidebar } from "@/hooks/PreownedDevice/DeviceSidebar/useDeviceSidebar";
 
 interface SidebarPurchaseButtonsProps {
   deviceSidebar: ReturnType<typeof useDeviceSidebar>;

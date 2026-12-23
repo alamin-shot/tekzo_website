@@ -1,4 +1,4 @@
-import { STATUS_STEPS } from "@/Components/Dashboard/OrderDetail/OrderStatus/orderStatus.data";
+import { STATUS_STEPS } from "@/data/Dashboard/OrderDetail/OrderStatus/orderStatus.data";
 import { FiX, FiCheck } from "react-icons/fi";
 
 interface MobileStepperProps {

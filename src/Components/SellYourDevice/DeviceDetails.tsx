@@ -7,13 +7,13 @@ import {
   RAM_OPTIONS,
   ROM_OPTIONS,
   COLORS,
-} from "@/Components/SellYourDevice/sellYourDevice.data";
+} from "@/data/SellYourDevice/sellYourDevice.data";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
 import type { SellSpecSelect } from "@/types/props/product";
-import { selectCls } from "@/Components/SellYourDevice/sellYourDevice.helpers";
+import { selectCls } from "@/helpers/SellYourDevice/sellYourDevice.helpers";
 import { inputValue } from "@/lib/render";
 import ExchangeToggleSection from "@/Components/SellYourDevice/ExchangeToggleSection";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type DeviceDetailsProps = Pick<
   ReturnType<typeof useSellYourDevice>,

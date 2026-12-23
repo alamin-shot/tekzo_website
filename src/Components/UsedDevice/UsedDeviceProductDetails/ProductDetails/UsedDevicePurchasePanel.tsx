@@ -1,7 +1,7 @@
 import MobileTekzoCareCard from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard";
 import ProductBenefits from "@/Components/ReuseableComponent/ProductDetails/ProductBenefits";
 import { ShoppingCart } from "lucide-react";
-import type { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 
 interface UsedDevicePurchasePanelProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

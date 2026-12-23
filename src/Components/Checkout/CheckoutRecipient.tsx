@@ -2,7 +2,7 @@
 
 import { UserRound } from "lucide-react";
 import type { CheckoutRecipientProps } from "@/types/address";
-import { addressContactOf, addressRecipientOf } from "@/lib/address";
+import { addressContactOf, addressRecipientOf } from "@/helpers/address";
 
 const inputCls =
   "w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 bg-dark outline-none transition-all focus:border-secondary focus:ring-2 focus:ring-secondary/20 placeholder:text-gray-400";

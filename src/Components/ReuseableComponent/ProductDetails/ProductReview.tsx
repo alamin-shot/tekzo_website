@@ -4,7 +4,7 @@ import {
   MessageSquareOff
 } from "lucide-react";
 import type { ProductReviewProps } from "@/types/props/product";
-import { useProductReview } from "@/Components/ReuseableComponent/ProductDetails/ProductReview/hooks/useProductReview";
+import { useProductReview } from "@/hooks/ReuseableComponent/ProductDetails/ProductReview/useProductReview";
 import ReviewSummaryCard from "@/Components/ReuseableComponent/ProductDetails/ProductReview/ReviewSummaryCard";
 import HeaderFiltersSection from "@/Components/ReuseableComponent/ProductDetails/ProductReview/HeaderFiltersSection";
 import VerifiedPurchaseItemPanel from "@/Components/ReuseableComponent/ProductDetails/ProductReview/VerifiedPurchaseItemPanel";

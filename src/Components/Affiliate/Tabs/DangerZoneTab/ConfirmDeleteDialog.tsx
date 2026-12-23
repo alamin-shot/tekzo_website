@@ -1,7 +1,7 @@
 import { Trash2, AlertTriangle } from "lucide-react";
 import type { AffiliatePromotedProduct, AffiliateCoupon } from "@/types/affiliate";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
-import type { ConfirmModalState } from "@/Components/Affiliate/Tabs/DangerZoneTab/dangerZoneTab.types";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
+import type { ConfirmModalState } from "@/types/components/Affiliate/Tabs/DangerZoneTab/dangerZoneTab.types";
 
 type ConfirmDeleteDialogProps = Pick<
   ReturnType<typeof useDangerZoneTab>,

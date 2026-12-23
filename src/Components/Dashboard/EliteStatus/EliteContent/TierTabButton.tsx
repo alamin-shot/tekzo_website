@@ -1,6 +1,6 @@
 import { nodeOf, str } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { FiLock } from "react-icons/fi";
 import type { Dispatch } from "react";
 import type { JsonRecord } from "@/types/json";

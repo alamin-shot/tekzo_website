@@ -2,7 +2,7 @@
 
 import React from "react";
 import { CheckCircle2, Info } from "lucide-react";
-import { formatHtml } from "@/lib/formatHtml";
+import { formatHtml } from "@/helpers/formatHtml";
 import type { ProductDetailsProp } from "@/types/props/product";
 import { rec } from "@/lib/json";
 

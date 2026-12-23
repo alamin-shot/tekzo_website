@@ -1,6 +1,6 @@
 import AffiliateSidebarSection from "@/Components/Affiliate/AffiliateSidebar/AffiliateSidebarSection";
 import AffiliateSidebarItem from "@/Components/Affiliate/AffiliateSidebar/AffiliateSidebarItem";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 interface ScrollableSidebarBodyProps {
   affiliateSidebar: ReturnType<typeof useAffiliateSidebar>;

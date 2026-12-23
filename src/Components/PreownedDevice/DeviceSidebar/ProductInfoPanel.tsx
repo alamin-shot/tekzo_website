@@ -1,8 +1,8 @@
 import { nodeOf } from "@/lib/render";
 import { Heart } from "lucide-react";
 import { mapOpt, rec } from "@/lib/json";
-import { formatHtml } from "@/lib/formatHtml";
-import type { useDeviceSidebar } from "@/Components/PreownedDevice/DeviceSidebar/hooks/useDeviceSidebar";
+import { formatHtml } from "@/helpers/formatHtml";
+import type { useDeviceSidebar } from "@/hooks/PreownedDevice/DeviceSidebar/useDeviceSidebar";
 
 type ProductInfoPanelProps = Pick<
   ReturnType<typeof useDeviceSidebar>,

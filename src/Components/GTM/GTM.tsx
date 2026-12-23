@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useGTM } from "@/Components/GTM/hooks/useGTM";
+import { useGTM } from "@/hooks/GTM/useGTM";
 
 export default function GTM() {
     const { shouldLoad, GTM_ID } = useGTM();
@@ -26,15 +26,7 @@ export default function GTM() {
                     }}
                 />
             )}
-
-            <noscript>
-                <iframe
-                    src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-                    height="0"
-                    width="0"
-                    style={{display: "none", visibility: "hidden"}}
-                />
-            </noscript>
+            {/* No <noscript> frame: without JavaScript a visitor can't accept cookies. */}
         </>
     );
 }

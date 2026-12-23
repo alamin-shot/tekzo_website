@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { CatalogFilterPatch, CatalogNavigateOptions, UseCatalogFiltersResult } from "@/types/props/catalogFilter";
-import { activeFilterCount, applyCatalogPatch, clearAllPatch, readCatalogFilters } from "@/lib/catalogFilters";
+import { activeFilterCount, applyCatalogPatch, clearAllPatch, readCatalogFilters } from "@/helpers/Catalog/catalogFilters";
 
 // The URL is the only filter state: every control reads `filters` from here
 // and writes through `setFilters`, so the toolbar, drawer, chips, empty state

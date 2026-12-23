@@ -6,8 +6,8 @@ import type { AuthorizeUserAddressProps } from "@/types/props/checkout";
 import {
   TYPE_ICONS,
   TYPE_NAMES
-} from "@/Components/Checkout/AuthorizeUserAddress/authorizeUserAddress.data";
-import { useAuthorizeUserAddress } from "@/Components/Checkout/AuthorizeUserAddress/hooks/useAuthorizeUserAddress";
+} from "@/data/Checkout/AuthorizeUserAddress/authorizeUserAddress.data";
+import { useAuthorizeUserAddress } from "@/hooks/Checkout/AuthorizeUserAddress/useAuthorizeUserAddress";
 import AddressCards from "@/Components/Checkout/AuthorizeUserAddress/AddressCards";
 
 export default function AuthorizeUserAddress({ onAddressSelect }: AuthorizeUserAddressProps) {

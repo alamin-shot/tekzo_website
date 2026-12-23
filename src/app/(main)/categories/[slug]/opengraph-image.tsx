@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getCategoryInfo } from "@/lib/api";
+import { getCategoryInfo } from "@/services/api";
 import type { ParamsOnlyProps } from "@/types/route";
 import { rec } from "@/lib/json";
-import ShopPremiumTechSection from "@/app/(main)/categories/[slug]/opengraph-image/ShopPremiumTechSection";
+import ShopPremiumTechSection from "@/Components/Categories/OpenGraphImage/ShopPremiumTechSection";
 
 // Image metadata
 export const alt = "Category Image";

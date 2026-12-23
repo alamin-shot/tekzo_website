@@ -1,6 +1,6 @@
-import { ICONS } from "@/Components/Affiliate/AffiliateSearch/affiliateSearch.data";
+import { ICONS } from "@/data/Affiliate/AffiliateSearch/affiliateSearch.data";
 import { CornerDownLeft } from "lucide-react";
-import type { useAffiliateSearch } from "@/Components/Affiliate/AffiliateSearch/hooks/useAffiliateSearch";
+import type { useAffiliateSearch } from "@/hooks/Affiliate/AffiliateSearch/useAffiliateSearch";
 import type { AffiliateSearchResult } from "@/types/props/affiliate";
 
 type NoResultsListProps = Pick<

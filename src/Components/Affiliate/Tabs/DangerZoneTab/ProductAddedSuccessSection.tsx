@@ -1,6 +1,6 @@
 import { CheckCircle2, ArrowRight, Check, Copy } from "lucide-react";
 import Link from "next/link";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type ProductAddedSuccessSectionProps = Pick<

@@ -1,5 +1,5 @@
 import { SectionBlock } from "@/Components/Compare/CompareResult/SectionBlock";
-import { OVERVIEW_FIELDS } from "@/Components/Compare/CompareResult/compareResult.data";
+import { OVERVIEW_FIELDS } from "@/data/Compare/CompareResult/compareResult.data";
 import { Row } from "@/Components/Compare/CompareResult/Row";
 import { keyFrom } from "@/lib/render";
 import type { CompareGroupedSpec } from "@/types/props/checkout";

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, initialsOf, nodeOf } from "@/lib/render";
 import { rec } from "@/lib/json";
 import { ChevronRight } from "lucide-react";
-import type { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import type { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 import type { JsonRecord } from "@/types/json";
 
 type SidebarProfileCardProps = Pick<

@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import type { TekzoCarePopupProps } from "@/types/props/product";
 import { fieldsOf, mapOpt } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
-import { useTekzoCarePopup } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/hooks/useTekzoCarePopup";
+import { useTekzoCarePopup } from "@/hooks/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/useTekzoCarePopup";
 import PriceSummary from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCarePopup/PriceSummary";
 
 export default function TekzoCarePopup({

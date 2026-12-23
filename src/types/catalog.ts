@@ -1,4 +1,4 @@
-// Listing-page result shapes assembled by lib/api from loosely shaped
+// Listing-page result shapes assembled by services/api from loosely shaped
 // backend payloads. Item and SEO payloads stay `unknown` until the pages
 // that consume them are converted.
 

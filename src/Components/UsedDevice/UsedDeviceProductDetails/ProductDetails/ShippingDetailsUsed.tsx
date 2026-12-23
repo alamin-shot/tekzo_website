@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { IoIosArrowDown } from "react-icons/io";
-import { useShippingDetailsUsed } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShippingDetailsUsed/hooks/useShippingDetailsUsed";
+import { useShippingDetailsUsed } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShippingDetailsUsed/useShippingDetailsUsed";
 import ContextualPopupSection from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShippingDetailsUsed/ContextualPopupSection";
 
 export default function ShippingDetailsUsed() {

@@ -1,16 +1,14 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import CardMain from "../ReuseableComponent/CardMain";
 import type { ShopProductsProps } from "@/types/props/shop";
-import { lowerOpt, rec, spreadList } from "@/lib/json";
+import { rec } from "@/lib/json";
+import { useShopProducts } from "@/hooks/Shop/useShopProducts";
 import { idKey } from "@/lib/render";
 
 const ShopProducts = ({ shopProducts }: ShopProductsProps) => {
-  // The API returns the list already sorted (sold-out last on price sorts):
-  // re-sorting here would mix sold-out items back in.
-  const data = rec(shopProducts)?.data;
-  const sortedProducts = useMemo(() => (data ? spreadList(data) : []), [data]);
+  const sortedProducts = useShopProducts(shopProducts);
 
   return (
     <div className="">
@@ -21,7 +19,7 @@ const ShopProducts = ({ shopProducts }: ShopProductsProps) => {
             product={product}
             name={rec(product)?.product_name}
             category={rec(rec(product)?.category)?.name}
-            categoryLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+            categoryLink={rec(rec(product)?.category)?.slug}
             badge={rec(product)?.product_badge}
             currentPrice={rec(product)?.final_price}
             originalPrice={rec(product)?.regular_price}

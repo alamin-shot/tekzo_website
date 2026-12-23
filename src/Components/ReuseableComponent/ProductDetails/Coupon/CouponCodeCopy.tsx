@@ -1,7 +1,7 @@
 import { nodeOf } from "@/lib/render";
 import { Check, Copy } from "lucide-react";
 import type { JsonRecord } from "@/types/json";
-import type { useCoupon } from "@/Components/ReuseableComponent/ProductDetails/Coupon/hooks/useCoupon";
+import type { useCoupon } from "@/hooks/ReuseableComponent/ProductDetails/Coupon/useCoupon";
 
 type CouponCodeCopyProps = Pick<ReturnType<typeof useCoupon>, "copied"> & {
   couponData: JsonRecord | undefined;

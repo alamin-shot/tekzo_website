@@ -1,8 +1,8 @@
-import { useOptionGrid } from "@/Components/Catalog/FilterSidebar/hooks/useOptionGrid";
+import { useOptionGrid } from "@/hooks/Catalog/FilterSidebar/useOptionGrid";
 import { Search, Check } from "lucide-react";
-import { logoOf } from "@/Components/Catalog/FilterSidebar/filterSidebar.helpers";
+import { logoOf } from "@/helpers/Catalog/FilterSidebar/filterSidebar.helpers";
 import Image from "next/image";
-import { OPTION_LIMIT } from "@/Components/Catalog/FilterSidebar/filterSidebar.data";
+import { OPTION_LIMIT } from "@/data/Catalog/FilterSidebar/filterSidebar.data";
 
 /* ── Multi-tile / pill selector for brand and category (single value in the URL) ── */
 export function OptionGrid({ items, value, onChange, variant, noun }: { items: unknown; value: string; onChange: (slug: string) => void; variant: "tiles" | "pills"; noun: string }) {

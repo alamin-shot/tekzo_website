@@ -3,7 +3,7 @@
 import { Clock } from "lucide-react";
 import type { CourierPanelProps } from "@/types/props/dashboard";
 import { useNowSeconds } from "@/hooks/useNowSeconds";
-import { timeAgo } from "@/lib/dashboard/format";
+import { timeAgo } from "@/helpers/Dashboard/format";
 import { TONE_CLASSES } from "../ui/StatusPill";
 import CourierTimeline from "./CourierTimeline";
 

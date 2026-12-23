@@ -5,8 +5,8 @@ import type { DeviceCardProps } from "@/types/props/product";
 import { nodeOf, str } from "@/lib/render";
 import dynamic from "next/dynamic";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { mediaSrc } from "@/lib/media";
-import { useDeviceCard } from "@/Components/PreownedDevice/DeviceCard/hooks/useDeviceCard";
+import { mediaSrc } from "@/helpers/media";
+import { useDeviceCard } from "@/hooks/PreownedDevice/DeviceCard/useDeviceCard";
 import Body from "@/Components/PreownedDevice/DeviceCard/Body";
 
 // only mounts after a user opens it, and swiper only ships to routes that

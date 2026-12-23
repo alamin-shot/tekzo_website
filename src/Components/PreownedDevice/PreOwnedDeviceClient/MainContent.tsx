@@ -4,7 +4,7 @@ import ConditionChipsList from "@/Components/PreownedDevice/PreOwnedDeviceClient
 import PreOwnedFilter from "@/Components/PreownedDevice/PreOwnedFilter";
 import DeviceCard from "@/Components/PreownedDevice/DeviceCard";
 import Pagination from "@/Components/Shop/Pagination";
-import type { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 
 interface MainContentProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;

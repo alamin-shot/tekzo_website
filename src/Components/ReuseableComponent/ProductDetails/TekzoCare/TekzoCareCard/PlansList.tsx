@@ -1,7 +1,7 @@
 import { isList, fieldsOf, localeOpt } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
 import { Check } from "lucide-react";
-import type { useTekzoCareCard } from "@/Components/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/hooks/useTekzoCareCard";
+import type { useTekzoCareCard } from "@/hooks/ReuseableComponent/ProductDetails/TekzoCare/TekzoCareCard/useTekzoCareCard";
 
 type PlansListProps = Pick<
   ReturnType<typeof useTekzoCareCard>,

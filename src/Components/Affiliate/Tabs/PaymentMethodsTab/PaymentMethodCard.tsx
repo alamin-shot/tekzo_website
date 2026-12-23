@@ -1,6 +1,6 @@
 import PaymentMethodDetails from "@/Components/Affiliate/Tabs/PaymentMethodsTab/PaymentMethodDetails";
 import { ShieldCheck, Edit2, Trash2 } from "lucide-react";
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 interface PaymentMethodCardProps {
   paymentMethodsTab: ReturnType<typeof usePaymentMethodsTab>;

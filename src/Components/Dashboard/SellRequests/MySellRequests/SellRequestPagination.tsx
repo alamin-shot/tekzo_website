@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useMySellRequests } from "@/Components/Dashboard/SellRequests/MySellRequests/hooks/useMySellRequests";
+import type { useMySellRequests } from "@/hooks/Dashboard/SellRequests/MySellRequests/useMySellRequests";
 
 type SellRequestPaginationProps = Pick<
   ReturnType<typeof useMySellRequests>,

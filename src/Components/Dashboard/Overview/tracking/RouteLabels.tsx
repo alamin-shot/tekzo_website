@@ -1,5 +1,5 @@
 import type { RouteLabelsProps } from "@/types/props/dashboard";
-import { ROUTE_H, ROUTE_W } from "@/lib/dashboard/routeGeometry";
+import { ROUTE_H, ROUTE_W } from "@/helpers/Dashboard/routeGeometry";
 
 /** Delivery note above the truck, dashed drop line, "Step N of M" pill below. */
 export default function RouteLabels({ x, y, step, total, note }: RouteLabelsProps) {

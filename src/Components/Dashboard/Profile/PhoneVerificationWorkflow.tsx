@@ -1,7 +1,7 @@
 import type { ProfileWorkflowProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
 import { FiCheckCircle } from "react-icons/fi";
-import { usePhoneVerificationWorkflow } from "@/Components/Dashboard/Profile/PhoneVerificationWorkflow/hooks/usePhoneVerificationWorkflow";
+import { usePhoneVerificationWorkflow } from "@/hooks/Dashboard/Profile/PhoneVerificationWorkflow/usePhoneVerificationWorkflow";
 
 export function PhoneVerificationWorkflow({ user, step, setStep }: ProfileWorkflowProps) {
   const {

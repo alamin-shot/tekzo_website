@@ -1,10 +1,11 @@
 import Banner from "@/Components/ReuseableComponent/Banner";
 import ProductListJsonLd from "@/Components/SEO/ProductListJsonLd";
-import { getFlashSaleData, DEFAULT_FLASH_SALE_SEO } from "@/lib/api";
+import { getFlashSaleData } from "@/services/api";
+import { DEFAULT_FLASH_SALE_SEO } from "@/data/FlashSale/flashSaleSeo.data";
 import type { SearchPageProps } from "@/types/route";
 import { isList } from "@/lib/json";
-import OfferEndingSection from "@/app/(main)/flash-sale/_components/OfferEndingSection";
-export { generateMetadata } from "@/app/(main)/flash-sale/_components/page.metadata";
+import OfferEndingSection from "@/Components/FlashSale/OfferEndingSection";
+export { generateMetadata } from "@/services/metadata/flashSale.metadata";
 
 export const revalidate = 3600;
 

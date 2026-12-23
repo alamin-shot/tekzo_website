@@ -1,4 +1,4 @@
-import { productMetaTags } from "@/app/(main)/product/[productDetails]/_components/productMetaTags";
+import { productMetaTags } from "@/lib/seo/productMetaTags";
 
 /**
  * Next's metadata API can only write these as name="…", which Meta ignores.

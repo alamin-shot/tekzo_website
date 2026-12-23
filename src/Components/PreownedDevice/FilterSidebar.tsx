@@ -2,7 +2,7 @@
 
 import { Filter, X } from "lucide-react";
 import type { UsedMobileFilterSidebarProps } from "@/types/props/product";
-import { useMobileFilterSidebar } from "@/Components/PreownedDevice/FilterSidebar/hooks/useMobileFilterSidebar";
+import { useMobileFilterSidebar } from "@/hooks/PreownedDevice/FilterSidebar/useMobileFilterSidebar";
 import FilterContent from "@/Components/PreownedDevice/FilterSidebar/FilterContent";
 export { DesktopFilterBar } from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar";
 

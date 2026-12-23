@@ -1,7 +1,7 @@
 import DangerZoneSection from "@/Components/Affiliate/Tabs/DangerZoneTab/DangerZoneSection";
 import Tabs from "@/Components/Affiliate/Tabs/DangerZoneTab/Tabs";
 import { Search, X } from "lucide-react";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface DangerZoneHeaderProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

@@ -3,8 +3,8 @@
 import { Check, ChevronDown } from "lucide-react";
 import { fieldsOf } from "@/lib/json";
 import { idKey, nodeOf } from "@/lib/render";
-import type { VariantSelectProps } from "@/Components/ReuseableComponent/VariantSelect/variantSelect.types";
-import { useVariantSelect } from "@/Components/ReuseableComponent/VariantSelect/hooks/useVariantSelect";
+import type { VariantSelectProps } from "@/types/components/ReuseableComponent/VariantSelect/variantSelect.types";
+import { useVariantSelect } from "@/hooks/ReuseableComponent/VariantSelect/useVariantSelect";
 
 /**
  * Styled replacement for the native variant <select>: a button that opens a listbox

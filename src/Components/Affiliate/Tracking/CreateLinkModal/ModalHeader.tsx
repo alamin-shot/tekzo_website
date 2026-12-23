@@ -1,5 +1,5 @@
 import { Link2, X } from "lucide-react";
-import type { useCreateLinkModal } from "@/Components/Affiliate/Tracking/CreateLinkModal/hooks/useCreateLinkModal";
+import type { useCreateLinkModal } from "@/hooks/Affiliate/Tracking/CreateLinkModal/useCreateLinkModal";
 
 type ModalHeaderProps = Pick<
   ReturnType<typeof useCreateLinkModal>,

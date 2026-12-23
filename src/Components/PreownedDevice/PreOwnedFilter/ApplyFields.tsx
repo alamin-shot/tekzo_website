@@ -1,7 +1,7 @@
 import { Field } from "@/Components/PreownedDevice/PreOwnedFilter/Field";
-import { text } from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.helpers";
-import { inputCls } from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
-import type { usePreOwnedFilter } from "@/Components/PreownedDevice/PreOwnedFilter/hooks/usePreOwnedFilter";
+import { text } from "@/helpers/PreownedDevice/PreOwnedFilter/preOwnedFilter.helpers";
+import { inputCls } from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+import type { usePreOwnedFilter } from "@/hooks/PreownedDevice/PreOwnedFilter/usePreOwnedFilter";
 
 interface ApplyFieldsProps {
   preOwnedFilter: ReturnType<typeof usePreOwnedFilter>;

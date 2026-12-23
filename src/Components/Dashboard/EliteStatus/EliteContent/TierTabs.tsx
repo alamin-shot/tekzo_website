@@ -1,5 +1,5 @@
 import { mapList, fieldsOf } from "@/lib/json";
-import { TIER_STYLES } from "@/Components/Dashboard/EliteStatus/EliteContent/eliteContent.data";
+import { TIER_STYLES } from "@/data/Dashboard/EliteStatus/EliteContent/eliteContent.data";
 import TierTabButton from "@/Components/Dashboard/EliteStatus/EliteContent/TierTabButton";
 import { idKey } from "@/lib/render";
 import type { Dispatch } from "react";

@@ -3,7 +3,7 @@ import Banner from "@/Components/ReuseableComponent/Banner";
 import Title from "../ReuseableComponent/Title";
 import Link from "next/link";
 import type { SeoDataProps } from "@/types/props/content";
-import { useClaimWarranty } from "@/Components/Claim/ClaimWarranty/hooks/useClaimWarranty";
+import { useClaimWarranty } from "@/hooks/Claim/ClaimWarranty/useClaimWarranty";
 import FormResultContainer from "@/Components/Claim/ClaimWarranty/FormResultContainer";
 
 export default function ClaimWarranty({ seoData: seo }: SeoDataProps) {

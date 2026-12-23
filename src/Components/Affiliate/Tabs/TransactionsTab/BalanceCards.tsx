@@ -1,5 +1,5 @@
 import { Wallet, ArrowUpRight, Sparkles, RotateCcw } from "lucide-react";
-import type { useTransactionsTab } from "@/Components/Affiliate/Tabs/TransactionsTab/hooks/useTransactionsTab";
+import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
 
 type BalanceCardsProps = Pick<
   ReturnType<typeof useTransactionsTab>,

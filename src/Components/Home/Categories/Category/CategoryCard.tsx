@@ -1,14 +1,14 @@
 import type { HomeItemProps } from "@/types/props/home";
-import { rec, lowerOpt } from "@/lib/json";
+import { rec } from "@/lib/json";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { nodeOf } from "@/lib/render";
 
 export const CategoryCard = ({ item }: HomeItemProps) => {
   const i = rec(item);
   return (
-  <PreFetchLink prefetch={false} href={`/categories/${lowerOpt(i?.slug)}`} aria-label={`${i?.name} home category`} className="flex flex-col items-center group w-full text-center">
+  <PreFetchLink prefetch={false} href={`/categories/${String(i?.slug)}`} aria-label={`${i?.name} home category`} className="flex flex-col items-center group w-full text-center">
     {/* White box with a subtle border; on hover only the border darkens and the name turns teal */}
     <div className="w-full aspect-square bg-white border border-gray-200/80 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 shadow-xs group-hover:border-gray-300 transition-colors duration-200">
       <Image

@@ -1,6 +1,6 @@
 import { X, ShoppingCart } from "lucide-react";
 import DeviceSidebarPanel from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarPanel";
-import type { useDeviceSidebar } from "@/Components/PreownedDevice/DeviceSidebar/hooks/useDeviceSidebar";
+import type { useDeviceSidebar } from "@/hooks/PreownedDevice/DeviceSidebar/useDeviceSidebar";
 
 interface MobileBottomSheetSectionProps {
   deviceSidebar: ReturnType<typeof useDeviceSidebar>;

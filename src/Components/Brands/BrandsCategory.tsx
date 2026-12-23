@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { fieldsOf, lengthOf, mapList, rec, sliceOf } from "@/lib/json";
 import { idKey, nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
-import { getBrandsData } from "@/Components/Brands/BrandsCategory/brandsCategory.helpers";
+import { mediaSrc } from "@/helpers/media";
+import { getBrandsData } from "@/helpers/Brands/BrandsCategory/brandsCategory.helpers";
 import BrandPanel from "@/Components/Brands/BrandsCategory/BrandPanel";
 import BrandBody from "@/Components/Brands/BrandsCategory/BrandBody";
 

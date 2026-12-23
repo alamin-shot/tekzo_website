@@ -1,5 +1,5 @@
-import { LETTERS } from "@/Components/Brands/BrandsWithFilter/brandsWithFilter.data";
-import type { useBrandsWithFilter } from "@/Components/Brands/BrandsWithFilter/hooks/useBrandsWithFilter";
+import { LETTERS } from "@/data/Brands/BrandsWithFilter/brandsWithFilter.data";
+import type { useBrandsWithFilter } from "@/hooks/Brands/BrandsWithFilter/useBrandsWithFilter";
 
 type AllBrandsListProps = Pick<
   ReturnType<typeof useBrandsWithFilter>,

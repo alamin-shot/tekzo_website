@@ -1,5 +1,5 @@
 import { MousePointerClick, TrendingUp, ShoppingBag, Percent } from "lucide-react";
-import type { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 
 type TotalClicksConversionSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,

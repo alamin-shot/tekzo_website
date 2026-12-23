@@ -1,9 +1,9 @@
 import type { ReelCardProps } from "@/types/props/home";
-import { isVideoUrl } from "@/Components/Home/LiveSection/LiveProducts/liveProducts.helpers";
+import { isVideoUrl } from "@/helpers/Home/LiveSection/LiveProducts/liveProducts.helpers";
 import { str } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
-import { useProductCard } from "@/Components/Home/LiveSection/LiveProducts/ProductCard/hooks/useProductCard";
+import { mediaSrc } from "@/helpers/media";
+import { useProductCard } from "@/hooks/Home/LiveSection/LiveProducts/ProductCard/useProductCard";
 import ProductCardPanel from "@/Components/Home/LiveSection/LiveProducts/ProductCard/ProductCardPanel";
 
 export function ProductCard({ product, onClick }: ReelCardProps) {

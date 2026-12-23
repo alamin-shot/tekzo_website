@@ -3,7 +3,7 @@ import { Calendar } from "lucide-react";
 import StatusCell from "@/Components/Affiliate/Tabs/PromotedProductsTab/StatusCell";
 import Actions from "@/Components/Affiliate/Tabs/PromotedProductsTab/Actions";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 
 type PromotedProductRowProps = Pick<
   ReturnType<typeof usePromotedProductsTab>,

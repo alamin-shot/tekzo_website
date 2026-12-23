@@ -1,5 +1,5 @@
 import { CheckCircle2, ShieldCheck, Clock, AlertCircle } from "lucide-react";
-import type { useCommissionsTab } from "@/Components/Affiliate/Tabs/CommissionsTab/hooks/useCommissionsTab";
+import type { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
 
 type CommissionsTabSectionProps = Pick<
   ReturnType<typeof useCommissionsTab>,

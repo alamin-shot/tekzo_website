@@ -1,7 +1,7 @@
 "use client";
 
 import AddAddressPopup from "@/Components/Dashboard/AddressBook/AddAddressPopup";
-import { useAddressBook } from "@/Components/Dashboard/AddressBook/hooks/useAddressBook";
+import { useAddressBook } from "@/hooks/Dashboard/AddressBook/useAddressBook";
 import AddressBookHeader from "@/Components/Dashboard/AddressBook/AddressBookHeader";
 import AddressSections from "@/Components/Dashboard/AddressBook/AddressSections";
 

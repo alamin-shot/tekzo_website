@@ -1,9 +1,9 @@
 import Image from "next/image";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import { rec } from "@/lib/json";
-import { mediaUrl, mediaSrc } from "@/lib/media";
+import { mediaUrl, mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 interface ProductQuickInfoProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

@@ -10,7 +10,7 @@ import { idKey, nodeOf } from "@/lib/render";
 import { NewsCardSkeleton } from "@/Components/HomePageNews/NewsCardSkeleton";
 import { Modal } from "@/Components/HomePageNews/Modal";
 import { NewsCard } from "@/Components/HomePageNews/NewsCard";
-import { useHomePageNews } from "@/Components/HomePageNews/HomePageNews/hooks/useHomePageNews";
+import { useHomePageNews } from "@/hooks/HomePageNews/HomePageNews/useHomePageNews";
 
 export default function HomePageNews({ newsData }: HomePageNewsProps) {
   const { isLoading, setSelected, selected } = useHomePageNews({ newsData });

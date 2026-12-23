@@ -1,6 +1,6 @@
 "use client";
 
-import { useDecorativeMotion } from "@/Components/Motion/hooks/useDecorativeMotion";
+import { useDecorativeMotion } from "@/hooks/Motion/useDecorativeMotion";
 
 export default function DecorativeMotion() {
   useDecorativeMotion();

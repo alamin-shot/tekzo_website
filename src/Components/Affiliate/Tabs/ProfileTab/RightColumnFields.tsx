@@ -1,6 +1,6 @@
 import { Youtube } from "lucide-react";
 import NotificationPreferencesFields from "@/Components/Affiliate/Tabs/ProfileTab/NotificationPreferencesFields";
-import type { useProfileTab } from "@/Components/Affiliate/Tabs/ProfileTab/hooks/useProfileTab";
+import type { useProfileTab } from "@/hooks/Affiliate/Tabs/ProfileTab/useProfileTab";
 
 interface RightColumnFieldsProps {
   profileTab: ReturnType<typeof useProfileTab>;

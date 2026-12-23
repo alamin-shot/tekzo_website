@@ -1,10 +1,10 @@
 import CollapsedProfile from "@/Components/Dashboard/Sidebar/CollapsedProfile";
 import SidebarProfileCard from "@/Components/Dashboard/Sidebar/SidebarProfileCard";
-import { DASHBOARD_MENU_GROUPS } from "@/Components/Dashboard/Sidebar/sidebar.data";
+import { DASHBOARD_MENU_GROUPS } from "@/data/Dashboard/Sidebar/sidebar.data";
 import SidebarItem from "@/Components/Dashboard/Sidebar/SidebarItem";
 import { ImSpinner2 } from "react-icons/im";
 import { LogOut } from "lucide-react";
-import type { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import type { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 
 interface SidebarContentProps {
   sidebar: ReturnType<typeof useSidebar>;

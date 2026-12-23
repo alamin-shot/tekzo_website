@@ -1,6 +1,6 @@
-import { buildMetadata } from "@/utils/buildMetadata";
+import { buildMetadata } from "@/helpers/buildMetadata";
 import OrderTracking from "@/Components/OrderTracking/OrderTracking";
-import { getSeoPage } from "@/lib/api";
+import { getSeoPage } from "@/services/api";
 
 export async function generateMetadata() {
   const seo = await getSeoPage("order-tracking");

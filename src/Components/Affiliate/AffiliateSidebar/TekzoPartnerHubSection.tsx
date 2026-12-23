@@ -1,5 +1,5 @@
 import { PanelLeftOpen, Sparkles, PanelLeftClose } from "lucide-react";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 type TekzoPartnerHubSectionProps = Pick<
   ReturnType<typeof useAffiliateSidebar>,

@@ -1,6 +1,6 @@
 import { ArrowUpDown } from "lucide-react";
 import FilterList from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/FilterList";
-import type { useProductReview } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/hooks/useProductReview";
+import type { useProductReview } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/useProductReview";
 
 interface HeaderFiltersSectionProps {
   productReview: ReturnType<typeof useProductReview>;

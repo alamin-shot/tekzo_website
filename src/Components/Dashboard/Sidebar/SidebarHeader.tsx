@@ -1,6 +1,6 @@
 import { PanelLeftOpen, PanelLeftClose } from "lucide-react";
 import DashboardLogo from "@/Components/Dashboard/DashboardLogo";
-import type { useSidebar } from "@/Components/Dashboard/Sidebar/hooks/useSidebar";
+import type { useSidebar } from "@/hooks/Dashboard/Sidebar/useSidebar";
 
 interface SidebarHeaderProps {
   sidebar: ReturnType<typeof useSidebar>;

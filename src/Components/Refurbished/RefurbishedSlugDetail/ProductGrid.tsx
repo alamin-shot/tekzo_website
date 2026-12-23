@@ -2,7 +2,7 @@ import CardMain from "@/Components/ReuseableComponent/CardMain";
 import { idKey, nodeOf } from "@/lib/render";
 import { rec, lowerOpt } from "@/lib/json";
 import Pagination from "@/Components/Shop/Pagination";
-import type { useRefurbishedSlugDetail } from "@/Components/Refurbished/RefurbishedSlugDetail/hooks/useRefurbishedSlugDetail";
+import type { useRefurbishedSlugDetail } from "@/hooks/Refurbished/RefurbishedSlugDetail/useRefurbishedSlugDetail";
 
 type ProductGridProps = Pick<ReturnType<typeof useRefurbishedSlugDetail>, "filteredProducts"> & {
   pagination: unknown;
@@ -19,7 +19,7 @@ export default function ProductGrid({ filteredProducts, pagination, currentPage 
             product={product}
             name={rec(product)?.product_name || rec(product)?.name}
             category={rec(rec(product)?.category)?.name || rec(rec(product)?.brand)?.name || "Smartphone"}
-            categoryLink={lowerOpt(rec(rec(product)?.category)?.slug) || lowerOpt(rec(rec(product)?.brand)?.slug) || "smartphones"}
+            categoryLink={rec(rec(product)?.category)?.slug || lowerOpt(rec(rec(product)?.brand)?.slug) || "smartphones"}
             badge={rec(product)?.product_badge || "Refurbished"}
             currentPrice={rec(product)?.final_price}
             originalPrice={rec(product)?.regular_price}

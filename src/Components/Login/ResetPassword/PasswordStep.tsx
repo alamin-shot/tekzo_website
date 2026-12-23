@@ -4,8 +4,8 @@ import ConfirmPasswordInput from "@/Components/Login/ResetPassword/ConfirmPasswo
 import { nodeOf } from "@/lib/render";
 import PasswordStrengthHint from "@/Components/Login/ResetPassword/PasswordStrengthHint";
 import { Spinner } from "@/Components/Login/ResetPassword/Spinner";
-import { STEPS } from "@/Components/Login/ResetPassword/resetPassword.data";
-import type { useForgotPassword } from "@/Components/Login/ResetPassword/hooks/useForgotPassword";
+import { STEPS } from "@/data/Login/ResetPassword/resetPassword.data";
+import type { useForgotPassword } from "@/hooks/Login/ResetPassword/useForgotPassword";
 
 interface PasswordStepProps {
   forgotPassword: ReturnType<typeof useForgotPassword>;

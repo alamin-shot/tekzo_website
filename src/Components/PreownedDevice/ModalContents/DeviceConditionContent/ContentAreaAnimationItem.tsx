@@ -1,5 +1,5 @@
 import ConditionDescription from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent/ConditionDescription";
-import type { useDeviceConditionContent } from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent/hooks/useDeviceConditionContent";
+import type { useDeviceConditionContent } from "@/hooks/PreownedDevice/ModalContents/DeviceConditionContent/useDeviceConditionContent";
 
 interface ContentAreaAnimationItemProps {
   deviceConditionContent: ReturnType<typeof useDeviceConditionContent>;

@@ -4,7 +4,7 @@ import { inputValue, nodeOf } from "@/lib/render";
 import { X, Loader2 } from "lucide-react";
 import { requireString } from "@/lib/json";
 import OrderSummary from "@/Components/Checkout/OrderSummary";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface CheckoutFormBodyProps {
   checkout: ReturnType<typeof useCheckout>;

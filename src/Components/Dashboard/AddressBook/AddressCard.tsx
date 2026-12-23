@@ -1,11 +1,10 @@
-import { FiMapPin, FiEdit3, FiPhone, FiCheckCircle, FiHome, FiBriefcase } from "react-icons/fi";
+import { FiEdit3, FiPhone, FiCheckCircle } from "react-icons/fi";
 import RecipientLine from "@/Components/Dashboard/AddressBook/RecipientLine";
 import type { AddressCardProps } from "@/types/address";
 import { fieldsOf, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { addressLabelOf, addressTypeOf } from "@/lib/address";
-
-const TYPE_ICON = { home: FiHome, office: FiBriefcase, other: FiMapPin };
+import { addressLabelOf, addressTypeOf } from "@/helpers/address";
+import { TYPE_ICON } from "@/data/Dashboard/AddressBook/addressCard.data";
 
 // One saved address in the address book (Home / Office slot or an Other address).
 export default function AddressCard({ address, onEdit }: AddressCardProps) {

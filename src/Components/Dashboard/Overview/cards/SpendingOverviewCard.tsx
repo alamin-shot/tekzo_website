@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wallet } from "lucide-react";
 import type { SpendingOverviewCardProps } from "@/types/props/dashboard";
-import { compact, currencySymbol, money } from "@/lib/dashboard/format";
+import { compact, currencySymbol, money } from "@/helpers/Dashboard/format";
 import NotchedCard from "../ui/NotchedCard";
 import GrowthBadge from "../ui/GrowthBadge";
 import SpendingBars from "../charts/SpendingBars";

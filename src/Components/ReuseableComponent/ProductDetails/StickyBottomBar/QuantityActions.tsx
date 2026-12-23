@@ -1,5 +1,5 @@
 import { Minus, Plus, Loader2, Check } from "lucide-react";
-import type { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import type { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 
 type QuantityActionsProps = Pick<
   ReturnType<typeof useStickyBottomBar>,

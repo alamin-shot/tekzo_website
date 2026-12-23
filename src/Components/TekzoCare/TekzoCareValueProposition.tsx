@@ -1,6 +1,6 @@
 "use client";
 
-import { WHY_CHOOSE_US } from "@/Components/TekzoCare/TekzoCareValueProposition/tekzoCareValueProposition.data";
+import { WHY_CHOOSE_US } from "@/data/TekzoCare/TekzoCareValueProposition/tekzoCareValueProposition.data";
 
 export default function TekzoCareValueProposition() {
   return (

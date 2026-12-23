@@ -7,7 +7,7 @@ import {
 } from "react-icons/fi";
 import type { EditProfileProps } from "@/types/props/dashboard";
 import { FieldError } from "@/Components/Dashboard/EditProfile/FieldError";
-import { useEditProfile } from "@/Components/Dashboard/EditProfile/hooks/useEditProfile";
+import { useEditProfile } from "@/hooks/Dashboard/EditProfile/useEditProfile";
 import ProfileForm from "@/Components/Dashboard/EditProfile/ProfileForm";
 
 export default function EditProfile({ user }: EditProfileProps) {

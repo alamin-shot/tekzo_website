@@ -2,7 +2,7 @@ import Title2 from "@/Components/ReuseableComponent/Title2";
 import { nodeOf } from "@/lib/render";
 import TrackedOrderDetails from "@/Components/OrderTracking/TrackedOrderDetails";
 import OrderTrackingSection from "@/Components/OrderTracking/OrderTrackingSection";
-import type { useOrderTracking } from "@/Components/OrderTracking/hooks/useOrderTracking";
+import type { useOrderTracking } from "@/hooks/OrderTracking/useOrderTracking";
 
 interface TrackOrderPanelProps {
   orderTracking: ReturnType<typeof useOrderTracking>;

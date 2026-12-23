@@ -1,7 +1,7 @@
 import TrafficSourcesTable from "@/Components/Affiliate/Detail/LinkAnalytics/TrafficSourcesTable";
 import MobileDevicesDesktopSection from "@/Components/Affiliate/Detail/LinkAnalytics/MobileDevicesDesktopSection";
 import { MapPin } from "lucide-react";
-import type { useLinkAnalytics } from "@/Components/Affiliate/Detail/LinkAnalytics/hooks/useLinkAnalytics";
+import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
 
 type TrafficSourceAttributionTableProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {

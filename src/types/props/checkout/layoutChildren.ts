@@ -1,3 +1,4 @@
+import type { OrderTracking } from "@/types/tracking";
 import type { ReactNode } from "react";
 
 export type LayoutChildrenProps = {
@@ -77,4 +78,5 @@ export type CheckoutPayload = {
   /** Per-order "send to someone else"; omitted to use the address's saved recipient. */
   recipient_name?: string;
   recipient_phone?: string;
+  tracking?: OrderTracking;
 };

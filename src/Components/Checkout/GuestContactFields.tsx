@@ -1,6 +1,6 @@
 import { labelClass, inputClass } from "@/Components/Checkout/checkoutStyles";
 import { nodeOf } from "@/lib/render";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 interface GuestContactFieldsProps {
   checkout: ReturnType<typeof useCheckout>;

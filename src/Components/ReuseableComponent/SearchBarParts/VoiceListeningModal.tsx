@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import type { VoiceListeningModalProps } from "@/Components/ReuseableComponent/SearchBarParts/VoiceListeningModal/voiceListeningModal.types";
+import type { VoiceListeningModalProps } from "@/types/components/ReuseableComponent/SearchBarParts/VoiceListeningModal/voiceListeningModal.types";
+import { useStopOnEscape } from "@/hooks/ReuseableComponent/SearchBarParts/VoiceListeningModal/useStopOnEscape";
 import ListeningSection from "@/Components/ReuseableComponent/SearchBarParts/VoiceListeningModal/ListeningSection";
 
 // Centered voice-input overlay styled to match TEKZO's #002620 / secondary palette,
@@ -11,14 +11,7 @@ export default function VoiceListeningModal({
   liveTranscript,
   onStop,
 }: VoiceListeningModalProps) {
-  useEffect(() => {
-    if (!isListening) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onStop();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isListening, onStop]);
+  useStopOnEscape(isListening, onStop);
 
   if (!isListening) return null;
 

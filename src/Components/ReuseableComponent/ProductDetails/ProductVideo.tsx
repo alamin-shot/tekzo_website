@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { useAutoPlayVideo } from "@/hooks/ReuseableComponent/ProductDetails/useAutoPlayVideo";
 import type { ProductDetailsProp, ProductVideoCardProps } from "@/types/props/product";
 import { mapList, rec } from "@/lib/json";
 import { idKey, str } from "@/lib/render";
@@ -40,16 +41,7 @@ export default function ProductVideo({ productDetails }: ProductDetailsProp) {
 
 // Separate component for each card to manage individual video refs safely
 function ProductCard({ product }: ProductVideoCardProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    // Ensures video plays even if the browser tries to block autoplay initially
-    if (videoRef.current) {
-      videoRef.current.play().catch((error) => {
-        throw error;
-      });
-    }
-  }, []);
+  const videoRef = useAutoPlayVideo();
 
   return (
     <div className="flex flex-col items-center group cursor-pointer w-full ">

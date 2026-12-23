@@ -2,7 +2,7 @@ import { nodeOf } from "@/lib/render";
 import { lengthStrict } from "@/lib/json";
 import Link from "next/link";
 import { FiPlus } from "react-icons/fi";
-import type { useAddressBook } from "@/Components/Dashboard/AddressBook/hooks/useAddressBook";
+import type { useAddressBook } from "@/hooks/Dashboard/AddressBook/useAddressBook";
 
 type AddressBookHeaderProps = Pick<
   ReturnType<typeof useAddressBook>,

@@ -1,6 +1,6 @@
 import type { NewsHomeModalProps } from "@/types/props/content";
 import { motion } from "framer-motion";
-import { useModal } from "@/Components/news/NewsHomePage/Modal/hooks/useModal";
+import { useModal } from "@/hooks/news/NewsHomePage/Modal/useModal";
 import ScrollMoreSection from "@/Components/news/NewsHomePage/Modal/ScrollMoreSection";
 
 export function Modal({ news: entry, onClose }: NewsHomeModalProps) {

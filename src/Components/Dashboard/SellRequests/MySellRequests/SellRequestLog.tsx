@@ -4,7 +4,7 @@ import { lengthStrict, mapList, fieldsOf } from "@/lib/json";
 import { Smartphone } from "lucide-react";
 import Link from "next/link";
 import { RequestRow } from "@/Components/Dashboard/SellRequests/MySellRequests/RequestRow";
-import type { useMySellRequests } from "@/Components/Dashboard/SellRequests/MySellRequests/hooks/useMySellRequests";
+import type { useMySellRequests } from "@/hooks/Dashboard/SellRequests/MySellRequests/useMySellRequests";
 
 interface SellRequestLogProps {
   mySellRequests: ReturnType<typeof useMySellRequests>;

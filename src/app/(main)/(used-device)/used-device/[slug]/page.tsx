@@ -1,21 +1,27 @@
-import { getPreOwnedProducts, getConditions, getStorages } from "@/lib/api";
+import { getPreOwnedProducts, getConditions, getStorages } from "@/services/api";
 import PreOwnedDeviceClient from "@/Components/PreownedDevice/PreOwnedDeviceClient";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import type { Metadata } from "next";
-import type { ParamsOnlyProps, SlugPageProps } from "@/types/route";
+import type { SlugPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
 import { str } from "@/lib/render";
+import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
+import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 
-export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: SlugPageProps): Promise<Metadata> {
   const { slug } = await params;
   const res = await getPreOwnedProducts(slug);
-  const seo = rec(rec(rec(res)?.data)?.seoData);
+  const data = rec(rec(res)?.data);
+  const seo = rec(data?.seoData);
   if (!seo) return {};
+  const query = await searchParams;
+  const lastPage = rec(data?.pagination)?.last_page;
+  const canonical = str(seo.canonical);
   return {
-    title: str(seo.title),
+    title: pagedTitle(str(seo.title), query, lastPage),
     description: str(seo.description),
     keywords: str(seo.tags),
-    alternates: { canonical: str(seo.canonical) },
+    alternates: { canonical: canonical && pagedCanonical(canonical, query, lastPage) },
     openGraph: {
       title: str(seo.title),
       description: str(seo.description),
@@ -61,6 +67,7 @@ export default async function PreOwnedDevicePage({ params, searchParams }: SlugP
 
   return (
     <div>
+      <BreadcrumbJsonLd items={[{ name: "Used Devices", path: "/used-device" }, { name: rec(rec(listings)?.[0])?.product_name, path: `/used-device/${slug}` }]} />
       <PreOwnedDeviceClient
         listings={listings}
         conditions={conditions}

@@ -1,8 +1,8 @@
 "use client";
 
 import { Calendar } from "lucide-react";
-import { axisMoney } from "@/Components/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.helpers";
-import { useAffiliateBarCharts } from "@/Components/Affiliate/Charts/AffiliateBarCharts/hooks/useAffiliateBarCharts";
+import { axisMoney } from "@/helpers/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.helpers";
+import { useAffiliateBarCharts } from "@/hooks/Affiliate/Charts/AffiliateBarCharts/useAffiliateBarCharts";
 import RevenueChartHeader from "@/Components/Affiliate/Charts/AffiliateBarCharts/RevenueChartHeader";
 
 export default function AffiliateBarCharts() {

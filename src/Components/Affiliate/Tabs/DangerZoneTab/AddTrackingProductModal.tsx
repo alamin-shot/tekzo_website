@@ -1,6 +1,6 @@
 import { Package, X } from "lucide-react";
 import ModalBody from "@/Components/Affiliate/Tabs/DangerZoneTab/ModalBody";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface AddTrackingProductModalProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

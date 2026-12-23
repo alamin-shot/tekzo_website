@@ -1,6 +1,6 @@
 import AboutSectionHeading from "../../ReuseableComponent/AboutSectionHeading";
 import OurFeaturesSection from "@/Components/AboutUs/DynamicPill/OurFeatures/OurFeaturesSection";
-import { data } from "@/Components/AboutUs/DynamicPill/OurFeatures/ourFeatures.data";
+import { data } from "@/data/AboutUs/DynamicPill/OurFeatures/ourFeatures.data";
 
 const OurFeatures = () => {
   return (

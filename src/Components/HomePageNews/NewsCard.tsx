@@ -1,9 +1,9 @@
 import type { NewsCardProps } from "@/types/props/home";
 import { fieldsOf } from "@/lib/json";
-import { formatDate } from "@/Components/HomePageNews/homePageNews.helpers";
+import { formatDate } from "@/helpers/HomePageNews/homePageNews.helpers";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { Calendar, ArrowUpRight } from "lucide-react";
 

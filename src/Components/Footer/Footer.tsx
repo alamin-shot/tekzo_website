@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type { CompanySettingWithChildrenProps } from "@/types/props/layout";
 import FooterBottom from "./FooterBottom";
-import { useFooter } from "@/Components/Footer/Footer/hooks/useFooter";
+import { useFooter } from "@/hooks/Footer/Footer/useFooter";
 
 // lottie-react (and its lottie-web runtime, ~240KB) only ships once the
 // footer actually scrolls into view, instead of being fetched immediately

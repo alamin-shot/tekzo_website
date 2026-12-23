@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Package } from "lucide-react";
 import Link from "next/link";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type ProductInfoProps = Pick<ReturnType<typeof usePromotedProductsTab>, "isLight"> & {

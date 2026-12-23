@@ -6,7 +6,7 @@ import {
 import CreateLinkModal from "../Tracking/CreateLinkModal";
 import TrafficSourceChart from "../Tracking/TrafficSourceChart";
 import DeviceBreakdownCard from "../Tracking/DeviceBreakdownCard";
-import { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 import TrackingKpiCards from "@/Components/Affiliate/Tabs/TrackingTab/TrackingKpiCards";
 import MasterPartnerReferralSection from "@/Components/Affiliate/Tabs/TrackingTab/MasterPartnerReferralSection";
 

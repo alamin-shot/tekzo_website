@@ -1,4 +1,4 @@
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 
 interface AddressLabelFieldsProps {
   addressTab: ReturnType<typeof useAddressTab>;

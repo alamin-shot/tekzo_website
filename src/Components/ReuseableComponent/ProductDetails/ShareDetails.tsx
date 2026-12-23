@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ShareDetailsProps } from "@/types/props/product";
-import { useShareDetails } from "@/Components/ReuseableComponent/ProductDetails/ShareDetails/hooks/useShareDetails";
+import { useShareDetails } from "@/hooks/ReuseableComponent/ProductDetails/ShareDetails/useShareDetails";
 
 const ShareDetails = ({ selectedVariant, quantity = 1, supportPhone }: ShareDetailsProps) => {
   const { whatsappUrl, btnBase, iconStyle, imgClass, messengerUrl, handleShare } = useShareDetails({ supportPhone, selectedVariant, quantity });

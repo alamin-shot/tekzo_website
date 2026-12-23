@@ -5,10 +5,10 @@ import BrandsList from "@/Components/Navbar/NavItemsData/ModalBox/BrandsList";
 import ModalBoxList from "@/Components/Navbar/NavItemsData/ModalBox/ModalBoxList";
 import DiscoveryOptionsList from "@/Components/Navbar/NavItemsData/ModalBox/DiscoveryOptionsList";
 import UsedDeviceOptionsList from "@/Components/Navbar/NavItemsData/ModalBox/UsedDeviceOptionsList";
-import { companyProfile } from "@/Components/Navbar/NavItemsData/ModalBox/modalBox.data";
-import { partners } from "@/Components/Navbar/NavItemsData/ModalBox/modalBox.data";
-import { usedDeviceOptions } from "@/Components/Navbar/NavItemsData/ModalBox/modalBox.data";
-import { discoveryOptions } from "@/Components/Navbar/NavItemsData/ModalBox/modalBox.data";
+import { companyProfile } from "@/data/Navbar/NavItemsData/ModalBox/modalBox.data";
+import { partners } from "@/data/Navbar/NavItemsData/ModalBox/modalBox.data";
+import { usedDeviceOptions } from "@/data/Navbar/NavItemsData/ModalBox/modalBox.data";
+import { discoveryOptions } from "@/data/Navbar/NavItemsData/ModalBox/modalBox.data";
 
 const ModalBox = ({ title, categories, brands, setIsHovered }: ModalBoxProps) => {
   return (

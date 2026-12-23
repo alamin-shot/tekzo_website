@@ -1,4 +1,4 @@
-import type { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 
 interface UsedDevicePurchaseButtonsProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

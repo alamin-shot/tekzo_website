@@ -1,6 +1,6 @@
 import TotalPromotedSection from "@/Components/Affiliate/Tabs/PromotedProductsTab/TotalPromotedSection";
 import { MousePointerClick, ShoppingBag, Wallet } from "lucide-react";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 
 type PromotedProductsKpisProps = Pick<
   ReturnType<typeof usePromotedProductsTab>,

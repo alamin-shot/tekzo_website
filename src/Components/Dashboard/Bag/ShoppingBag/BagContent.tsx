@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ProductCard } from "@/Components/Dashboard/Bag/ShoppingBag/ProductCard";
 import { idKey } from "@/lib/render";
 import { OrderSummary } from "@/Components/Dashboard/Bag/ShoppingBag/OrderSummary";
-import type { useShoppingBag } from "@/Components/Dashboard/Bag/ShoppingBag/hooks/useShoppingBag";
+import type { useShoppingBag } from "@/hooks/Dashboard/Bag/ShoppingBag/useShoppingBag";
 
 interface BagContentProps {
   shoppingBag: ReturnType<typeof useShoppingBag>;

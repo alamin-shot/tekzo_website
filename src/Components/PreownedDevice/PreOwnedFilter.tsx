@@ -4,9 +4,9 @@ import { SlidersHorizontal } from "lucide-react";
 import type { UsedFilterProps } from "@/types/props/product";
 import {
   SORT_OPTIONS
-} from "@/Components/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
+} from "@/data/PreownedDevice/PreOwnedFilter/preOwnedFilter.data";
 import { CustomSelect } from "@/Components/PreownedDevice/PreOwnedFilter/CustomSelect";
-import { usePreOwnedFilter } from "@/Components/PreownedDevice/PreOwnedFilter/hooks/usePreOwnedFilter";
+import { usePreOwnedFilter } from "@/hooks/PreownedDevice/PreOwnedFilter/usePreOwnedFilter";
 import DesktopFilterStripFields from "@/Components/PreownedDevice/PreOwnedFilter/DesktopFilterStripFields";
 import FiltersStorageBatteryFields from "@/Components/PreownedDevice/PreOwnedFilter/FiltersStorageBatteryFields";
 

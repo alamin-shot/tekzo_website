@@ -3,7 +3,7 @@
 
 // Import Common Modal and Content Components
 import type { PreOwnedDeviceClientProps } from "@/types/props/product";
-import { usePreOwnedDevice } from "@/Components/PreownedDevice/PreOwnedDeviceClient/hooks/usePreOwnedDevice";
+import { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
 import AvailableUnitsSection from "@/Components/PreownedDevice/PreOwnedDeviceClient/AvailableUnitsSection";
 
 export default function PreOwnedDeviceClient({

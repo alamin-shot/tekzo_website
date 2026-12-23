@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { useMyWishlist } from "@/Components/Dashboard/Wishlist/MyWishlist/hooks/useMyWishlist";
+import type { useMyWishlist } from "@/hooks/Dashboard/Wishlist/MyWishlist/useMyWishlist";
 
 type WishlistHeaderProps = Pick<
   ReturnType<typeof useMyWishlist>,

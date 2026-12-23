@@ -4,7 +4,7 @@ import { lengthStrict, mapList } from "@/lib/json";
 import { Star } from "lucide-react";
 import Link from "next/link";
 import { ReviewRow } from "@/Components/Dashboard/Reviews/MyReviewHistory/ReviewRow";
-import type { useMyReviewHistory } from "@/Components/Dashboard/Reviews/MyReviewHistory/hooks/useMyReviewHistory";
+import type { useMyReviewHistory } from "@/hooks/Dashboard/Reviews/MyReviewHistory/useMyReviewHistory";
 
 type ReviewCardProps = Pick<
   ReturnType<typeof useMyReviewHistory>,

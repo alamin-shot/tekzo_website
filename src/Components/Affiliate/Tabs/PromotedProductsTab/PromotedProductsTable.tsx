@@ -1,6 +1,6 @@
 import { Package } from "lucide-react";
 import PromotedProductRow from "@/Components/Affiliate/Tabs/PromotedProductsTab/PromotedProductRow";
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 
 interface PromotedProductsTableProps {
   promotedProductsTab: ReturnType<typeof usePromotedProductsTab>;

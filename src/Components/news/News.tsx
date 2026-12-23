@@ -12,7 +12,7 @@ import { keyFrom, nodeOf } from "@/lib/render";
 import { NewsCardSkeleton } from "@/Components/news/News/NewsCardSkeleton";
 import { Modal } from "@/Components/news/News/Modal";
 import { NewsCard } from "@/Components/news/News/NewsCard";
-import { useNews } from "@/Components/news/News/hooks/useNews";
+import { useNews } from "@/hooks/news/News/useNews";
 
 /* ---------- section ---------- */
 

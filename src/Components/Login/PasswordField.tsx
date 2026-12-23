@@ -1,7 +1,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { nodeOf } from "@/lib/render";
 import Link from "next/link";
-import type { useLogin } from "@/Components/Login/hooks/useLogin";
+import type { useLogin } from "@/hooks/Login/useLogin";
 
 interface PasswordFieldProps {
   login: ReturnType<typeof useLogin>;

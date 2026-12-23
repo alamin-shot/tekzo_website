@@ -1,10 +1,10 @@
 import { str, nodeOf } from "@/lib/render";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import { firstOf, lengthOpt, mapList } from "@/lib/json";
 import { StarRating } from "@/Components/ReuseableComponent/ProductDetails/ProductReview/StarRating";
 import type { JsonRecord } from "@/types/json";
-import type { useProductReview } from "@/Components/ReuseableComponent/ProductDetails/ProductReview/hooks/useProductReview";
+import type { useProductReview } from "@/hooks/ReuseableComponent/ProductDetails/ProductReview/useProductReview";
 
 type VerifiedPurchaseItemProps = Pick<ReturnType<typeof useProductReview>, "formatDate"> & {
   index: number;

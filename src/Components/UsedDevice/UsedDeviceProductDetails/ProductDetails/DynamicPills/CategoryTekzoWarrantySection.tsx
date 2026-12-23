@@ -2,7 +2,7 @@ import { nodeOf } from "@/lib/render";
 import { rec } from "@/lib/json";
 import { motion } from "framer-motion";
 import type { JsonRecord } from "@/types/json";
-import type { useDynamicPills } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/DynamicPills/hooks/useDynamicPills";
+import type { useDynamicPills } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/DynamicPills/useDynamicPills";
 
 type CategoryTekzoWarrantySectionProps = Pick<
   ReturnType<typeof useDynamicPills>,

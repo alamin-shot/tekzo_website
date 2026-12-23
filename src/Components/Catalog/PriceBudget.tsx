@@ -2,8 +2,8 @@
 
 import { Minus, Plus } from "lucide-react";
 import type { PriceBudgetProps } from "@/types/props/catalogFilter";
-import { fmt } from "@/Components/Catalog/PriceBudget/priceBudget.helpers";
-import { usePriceBudget } from "@/Components/Catalog/PriceBudget/hooks/usePriceBudget";
+import { fmt } from "@/helpers/Catalog/PriceBudget/priceBudget.helpers";
+import { usePriceBudget } from "@/hooks/Catalog/PriceBudget/usePriceBudget";
 
 export default function PriceBudget({ min, max, prices, fallbackCeiling, onChange, title = "Price & Budget", bars: barCount = 16, compact = false, collapsible = true }: PriceBudgetProps) {
   const {

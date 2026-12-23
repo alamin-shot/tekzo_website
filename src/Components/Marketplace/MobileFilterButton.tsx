@@ -3,7 +3,7 @@
 import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2";
 import MobileFilterSidebar from "./MobileFilterSidebar";
 import type { MarketplaceBrandsProps } from "@/types/props/product";
-import { useMobileFilterButton } from "@/Components/Marketplace/MobileFilterButton/hooks/useMobileFilterButton";
+import { useMobileFilterButton } from "@/hooks/Marketplace/MobileFilterButton/useMobileFilterButton";
 
 export default function MobileFilterButton({ brands }: MarketplaceBrandsProps) {
   const { setIsMobileFilterOpen, isMobileFilterOpen } = useMobileFilterButton();

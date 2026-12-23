@@ -2,7 +2,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import EmiModalContent from "./EmiModalContent";
 import type { EmiProps } from "@/types/props/product";
-import { useEMI } from "@/Components/ReuseableComponent/ProductDetails/EMI/hooks/useEMI";
+import { useEMI } from "@/hooks/ReuseableComponent/ProductDetails/EMI/useEMI";
 
 // framer-motion + the modal UI only ship once the user actually opens it,
 // instead of bloating the product page's initial JS bundle.

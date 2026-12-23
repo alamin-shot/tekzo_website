@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
-import { useLiveSectionClient } from "@/Components/Home/LiveSection/LiveSectionClient/hooks/useLiveSectionClient";
+import { useLiveSectionClient } from "@/hooks/Home/LiveSection/LiveSectionClient/useLiveSectionClient";
 
 // Reels are autoplaying <video> tags plus a framer-motion modal (LiveProductModal).
 // ssr:false alone only skips server rendering — it still fetches/mounts (and starts

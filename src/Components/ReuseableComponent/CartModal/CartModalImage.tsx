@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { MEDIA_URL_PREFIXES } from "@/utils/variantImages";
-import { includesStrict } from "@/Components/ReuseableComponent/CartModal/cartModal.helpers";
+import { MEDIA_URL_PREFIXES } from "@/data/imageHosts.data";
+import { includesStrict } from "@/helpers/ReuseableComponent/CartModal/cartModal.helpers";
 import { str } from "@/lib/render";
 import CartModalActions from "@/Components/ReuseableComponent/CartModal/CartModalActions";
 

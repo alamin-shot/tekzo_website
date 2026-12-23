@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useMyReviewHistory } from "@/Components/Dashboard/Reviews/MyReviewHistory/hooks/useMyReviewHistory";
+import type { useMyReviewHistory } from "@/hooks/Dashboard/Reviews/MyReviewHistory/useMyReviewHistory";
 
 type ReviewPaginationProps = Pick<
   ReturnType<typeof useMyReviewHistory>,

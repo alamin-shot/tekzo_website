@@ -1,9 +1,9 @@
 import type { NewsModalProps } from "@/types/props/home";
 import { fieldsOf } from "@/lib/json";
-import { formatDate } from "@/Components/HomePageNews/homePageNews.helpers";
+import { formatDate } from "@/helpers/HomePageNews/homePageNews.helpers";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import { useModal } from "@/Components/HomePageNews/Modal/hooks/useModal";
+import { useModal } from "@/hooks/HomePageNews/Modal/useModal";
 import ScrollableContent from "@/Components/HomePageNews/Modal/ScrollableContent";
 
 export function Modal({ news, onClose }: NewsModalProps) {

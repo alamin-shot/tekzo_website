@@ -2,7 +2,7 @@ import DrawerProfileCard from "@/Components/Dashboard/DrawerProfileCard";
 import DrawerMenuGroup from "@/Components/Dashboard/DrawerMenuGroup";
 import { ImSpinner2 } from "react-icons/im";
 import { LogOut } from "lucide-react";
-import type { useDashboardMobileDrawer } from "@/Components/Dashboard/hooks/useDashboardMobileDrawer";
+import type { useDashboardMobileDrawer } from "@/hooks/Dashboard/useDashboardMobileDrawer";
 import type { DashboardMenuGroup } from "@/types/props/dashboard";
 
 interface DrawerBodyProps {

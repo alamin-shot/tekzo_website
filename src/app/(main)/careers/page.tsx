@@ -1,7 +1,7 @@
 // app/(main)/careers/page.tsx  ← SERVER COMPONENT ONLY
 
 import type { Metadata } from "next";
-import { getCareers } from "@/lib/api";
+import { getCareers } from "@/services/api";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import CareersClient from "@/Components/Careers/CareersClient";

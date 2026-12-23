@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import AddressLabelForm from "@/Components/Affiliate/Tabs/AddressTab/AddressLabelForm";
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 
 interface AddressLabelPanelProps {
   addressTab: ReturnType<typeof useAddressTab>;

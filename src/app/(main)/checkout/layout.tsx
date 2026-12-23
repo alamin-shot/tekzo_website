@@ -1,4 +1,4 @@
-import { getSeoPage, getSettings } from "@/lib/api";
+import { getSeoPage, getSettings } from "@/services/api";
 import type { Metadata } from "next";
 import type { LayoutChildrenProps } from "@/types/props/checkout";
 import { rec } from "@/lib/json";

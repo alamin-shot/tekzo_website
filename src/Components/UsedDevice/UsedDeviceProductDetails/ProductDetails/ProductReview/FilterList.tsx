@@ -1,5 +1,5 @@
 import { ListFilter } from "lucide-react";
-import type { useProductReview } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/hooks/useProductReview";
+import type { useProductReview } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/useProductReview";
 
 interface FilterListProps {
   productReview: ReturnType<typeof useProductReview>;

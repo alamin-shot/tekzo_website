@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { RecentOrdersCardProps } from "@/types/props/dashboard";
-import { money } from "@/lib/dashboard/format";
+import { money } from "@/helpers/Dashboard/format";
 import NotchedCard from "../ui/NotchedCard";
 import StatusPill from "../ui/StatusPill";
 import CardActions from "./CardActions";

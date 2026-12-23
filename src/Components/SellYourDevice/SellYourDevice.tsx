@@ -2,7 +2,7 @@
 
 import type { SellYourDeviceProps } from "@/types/props/product";
 import { FieldError } from "@/Components/SellYourDevice/FieldError";
-import { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 import SellYourDeviceButton from "@/Components/SellYourDevice/SellYourDeviceButton";
 import VideoURLField from "@/Components/SellYourDevice/VideoURLField";
 import DescriptionField from "@/Components/SellYourDevice/DescriptionField";

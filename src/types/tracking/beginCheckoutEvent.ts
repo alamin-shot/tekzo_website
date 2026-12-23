@@ -37,6 +37,8 @@ export type PurchaseUserData = {
 
 export type PurchaseEvent = {
   event: "purchase";
+  /** `purchase.{invoice_number}`; the backend sends the same one. */
+  event_id?: string;
   ecommerce: {
     transaction_id: TrackingValue;
     value: string;

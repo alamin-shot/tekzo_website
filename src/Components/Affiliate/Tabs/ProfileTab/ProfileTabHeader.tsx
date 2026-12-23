@@ -1,5 +1,5 @@
 import { Edit2, Loader2, Check } from "lucide-react";
-import type { useProfileTab } from "@/Components/Affiliate/Tabs/ProfileTab/hooks/useProfileTab";
+import type { useProfileTab } from "@/hooks/Affiliate/Tabs/ProfileTab/useProfileTab";
 
 interface ProfileTabHeaderProps {
   profileTab: ReturnType<typeof useProfileTab>;

@@ -3,7 +3,7 @@ import { IoCloseOutline } from "react-icons/io5";
 import { Search } from "lucide-react";
 import { nodeOf } from "@/lib/render";
 import ResultsAreaList from "@/Components/Comparison/ProductComparisonHero/ResultsAreaList";
-import type { useProductComparisonHero } from "@/Components/Comparison/ProductComparisonHero/hooks/useProductComparisonHero";
+import type { useProductComparisonHero } from "@/hooks/Comparison/ProductComparisonHero/useProductComparisonHero";
 
 interface SearchModalProps {
   productComparisonHero: ReturnType<typeof useProductComparisonHero>;

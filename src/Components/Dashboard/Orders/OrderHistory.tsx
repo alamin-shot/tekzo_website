@@ -2,7 +2,7 @@
 
 import { nodeOf } from "@/lib/render";
 import { PayNowModal } from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal";
-import { useOrderHistory } from "@/Components/Dashboard/Orders/OrderHistory/hooks/useOrderHistory";
+import { useOrderHistory } from "@/hooks/Dashboard/Orders/OrderHistory/useOrderHistory";
 import OrderHistoryTable from "@/Components/Dashboard/Orders/OrderHistory/OrderHistoryTable";
 
 // ─── Main Page ────────────────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import type { PayNowModalProps } from "@/types/props/dashboard";
 import { X } from "lucide-react";
 import { nodeOf } from "@/lib/render";
-import { usePayNowModal } from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/hooks/usePayNowModal";
+import { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModal/usePayNowModal";
 import PaySubmitButton from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/PaySubmitButton";
 import PaymentMethodList from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/PaymentMethodList";
 import AmountInput from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/AmountInput";

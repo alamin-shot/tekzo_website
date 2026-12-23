@@ -1,7 +1,7 @@
 import { SectionCard } from "@/Components/SellYourDevice/SectionCard";
 import { Label } from "@/Components/SellYourDevice/Label";
 import { inputValue } from "@/lib/render";
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type VideoURLFieldProps = Pick<
   ReturnType<typeof useSellYourDevice>,

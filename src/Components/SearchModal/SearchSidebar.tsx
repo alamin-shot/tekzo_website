@@ -3,7 +3,7 @@ import type { SearchSidebarProps } from "@/types/search";
 
 import TrendingLinks from "./TrendingLinks";
 import QuickLinks from "./QuickLinks";
-import { useSearchSidebar } from "@/Components/SearchModal/SearchSidebar/hooks/useSearchSidebar";
+import { useSearchSidebar } from "@/hooks/SearchModal/SearchSidebar/useSearchSidebar";
 
 // Left column of the search modal: trending links before typing, quick
 // links while searching.

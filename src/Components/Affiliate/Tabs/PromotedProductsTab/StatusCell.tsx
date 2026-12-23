@@ -1,4 +1,4 @@
-import type { usePromotedProductsTab } from "@/Components/Affiliate/Tabs/PromotedProductsTab/hooks/usePromotedProductsTab";
+import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 
 type StatusCellProps = Pick<ReturnType<typeof usePromotedProductsTab>, "isLight"> & {

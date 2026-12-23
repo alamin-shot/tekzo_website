@@ -5,15 +5,15 @@ import Link from "next/link";
 import {
   ArrowLeft, AlertCircle
 } from "lucide-react";
-import { useProductPromotionAnalytics } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/hooks/useProductPromotionAnalytics";
+import { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import PromotionDetailHeader from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/PromotionDetailHeader";
 import AttributedPurchasesOrdersTable from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/AttributedPurchasesOrdersTable";
 import PerformanceKpiCards from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/PerformanceKpiCards";
 import TrafficSourcesBreakdownTable from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/TrafficSourcesBreakdownTable";
 import ExclusiveReferralLinksSection from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/ExclusiveReferralLinksSection";
-import { promotionSources } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
-import { promotionDevices } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
-import { promotionGeos } from "@/Components/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
+import { promotionSources } from "@/helpers/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
+import { promotionDevices } from "@/helpers/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
+import { promotionGeos } from "@/helpers/Affiliate/Detail/ProductPromotionAnalytics/promotionBreakdown";
 
 export default function ProductPromotionAnalytics({ productId }: ProductAnalyticsProps) {
   const productPromotionAnalytics = useProductPromotionAnalytics({ productId });

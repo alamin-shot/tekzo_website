@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar";
 import { X } from "lucide-react";
-import type { useAffiliateMobileDrawer } from "@/Components/Affiliate/AffiliateMobileDrawer/hooks/useAffiliateMobileDrawer";
+import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 
 type TopHandleCloseSectionProps = Pick<
   ReturnType<typeof useAffiliateMobileDrawer>,

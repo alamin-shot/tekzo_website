@@ -1,9 +1,9 @@
 import type { UsedFilterSidebarProps } from "@/types/props/product";
 import {
   hasItems
-} from "@/Components/PreownedDevice/FilterSidebar/filterSidebar.helpers";
+} from "@/helpers/PreownedDevice/FilterSidebar/filterSidebar.helpers";
 import { Filter } from "lucide-react";
-import { useDesktopFilterBar } from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/hooks/useDesktopFilterBar";
+import { useDesktopFilterBar } from "@/hooks/PreownedDevice/FilterSidebar/DesktopFilterBar/useDesktopFilterBar";
 import ActiveStateBar from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/ActiveStateBar";
 import ConditionFilterItem from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/ConditionFilterItem";
 import StorageFilterSection from "@/Components/PreownedDevice/FilterSidebar/DesktopFilterBar/StorageFilterSection";

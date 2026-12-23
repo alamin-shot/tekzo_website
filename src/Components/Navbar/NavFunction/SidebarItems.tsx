@@ -6,8 +6,8 @@ import type { SidebarButtonItem } from "@/types/nav";
 import ExpandableContent from "./ExpandableContent";
 import SidebarItemsData from "../NavItemsData/SidebarItems";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { allItems } from "@/Components/Navbar/NavFunction/SidebarItems/sidebarItems.data";
-import { useSidebarItems } from "@/Components/Navbar/NavFunction/SidebarItems/hooks/useSidebarItems";
+import { allItems } from "@/data/Navbar/NavFunction/SidebarItems/sidebarItems.data";
+import { useSidebarItems } from "@/hooks/Navbar/NavFunction/SidebarItems/useSidebarItems";
 
 const SidebarItems = ({ setIsSidebarOpen, categories, brands }: SidebarItemsProps) => {
   const { handleToggle, openedItem } = useSidebarItems();

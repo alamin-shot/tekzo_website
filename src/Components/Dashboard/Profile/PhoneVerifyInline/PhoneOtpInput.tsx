@@ -1,4 +1,4 @@
-import type { usePhoneVerifyInline } from "@/Components/Dashboard/Profile/PhoneVerifyInline/hooks/usePhoneVerifyInline";
+import type { usePhoneVerifyInline } from "@/hooks/Dashboard/Profile/PhoneVerifyInline/usePhoneVerifyInline";
 
 type PhoneOtpInputProps = Pick<
   ReturnType<typeof usePhoneVerifyInline>,

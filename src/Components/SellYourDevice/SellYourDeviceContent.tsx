@@ -9,10 +9,10 @@ import CTASection from "@/Components/SellYourDevice/SellYourDeviceContent/CTASec
 import Hero from "@/Components/SellYourDevice/SellYourDeviceContent/Hero";
 import FAQSection from "@/Components/SellYourDevice/SellYourDeviceContent/FAQSection";
 import BenefitsGrid from "@/Components/SellYourDevice/SellYourDeviceContent/BenefitsGrid";
-import { features } from "@/Components/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
-import { deviceCategories } from "@/Components/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
-import { steps } from "@/Components/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
-import { stats } from "@/Components/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
+import { features } from "@/data/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
+import { deviceCategories } from "@/data/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
+import { steps } from "@/data/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
+import { stats } from "@/data/SellYourDevice/SellYourDeviceContent/sellYourDeviceContent.data";
 
 export default function SellYourDeviceContent({ isLoggedIn }: SellYourDeviceContentProps) {
   return (

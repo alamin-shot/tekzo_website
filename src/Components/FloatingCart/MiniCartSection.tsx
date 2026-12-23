@@ -1,6 +1,6 @@
-import { formatBDT } from "@/utils/formatBDT";
+import { formatBDT } from "@/helpers/formatBDT";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import type { MiniCartSectionProps } from "@/Components/FloatingCart/MiniCartSection/miniCartSection.data";
+import type { MiniCartSectionProps } from "@/types/components/FloatingCart/MiniCartSection/miniCartSection.types";
 import QtyList from "@/Components/FloatingCart/MiniCartSection/QtyList";
 
 export default function MiniCartSection({

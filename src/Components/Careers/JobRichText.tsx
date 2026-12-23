@@ -1,6 +1,7 @@
-import formatHtml from "@/lib/formatHtml";
-import type { JobBulletProps, JobRichTextProps, JobTextBlock } from "@/types/props/content";
+import formatHtml from "@/helpers/formatHtml";
+import type { JobBulletProps, JobRichTextProps } from "@/types/props/content";
 import { isList } from "@/lib/json";
+import { parsePlain } from "@/helpers/Careers/jobRichText.helpers";
 
 // Job fields (description / qualification / benefits) arrive as arrays of
 // strings. They may contain rich-text HTML from the admin editor, or — as the
@@ -15,27 +16,6 @@ const Bullet = ({ children, className }: JobBulletProps) => (
     <span>{children}</span>
   </li>
 );
-
-function parsePlain(text: string): JobTextBlock[] {
-  const blocks: JobTextBlock[] = [];
-  let current: JobTextBlock = { heading: null, items: [] };
-  // "Label:Next" (no space after colon) marks a subheading boundary;
-  // "word.Next" (lowercase/closing char, period, capital, no space) a sentence boundary.
-  const parts = text
-    .split(/(?<=[a-z0-9)\]]:)(?=[A-Z])|(?<=[a-z0-9)\]]\.)(?=[A-Z\[])/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  for (const part of parts) {
-    if (/:$/.test(part)) {
-      if (current.heading || current.items.length) blocks.push(current);
-      current = { heading: part.slice(0, -1), items: [] };
-    } else {
-      current.items.push(part);
-    }
-  }
-  if (current.heading || current.items.length) blocks.push(current);
-  return blocks;
-}
 
 export default function JobRichText({ items, className = "", gap = "space-y-3" }: JobRichTextProps) {
   const list = (isList(items) ? items : items ? [items] : []).filter(

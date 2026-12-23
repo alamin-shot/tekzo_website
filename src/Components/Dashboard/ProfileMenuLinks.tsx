@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { User, Package, ShoppingBag, Heart } from "lucide-react";
-import type { useDashboardTopNavbar } from "@/Components/Dashboard/hooks/useDashboardTopNavbar";
+import type { useDashboardTopNavbar } from "@/hooks/Dashboard/useDashboardTopNavbar";
 
 type ProfileMenuLinksProps = Pick<
   ReturnType<typeof useDashboardTopNavbar>,

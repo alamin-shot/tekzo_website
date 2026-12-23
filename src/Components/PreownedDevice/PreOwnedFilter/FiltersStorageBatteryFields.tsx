@@ -1,6 +1,6 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import StorageBatteryHealthFields from "@/Components/PreownedDevice/PreOwnedFilter/StorageBatteryHealthFields";
-import type { usePreOwnedFilter } from "@/Components/PreownedDevice/PreOwnedFilter/hooks/usePreOwnedFilter";
+import type { usePreOwnedFilter } from "@/hooks/PreownedDevice/PreOwnedFilter/usePreOwnedFilter";
 
 interface FiltersStorageBatteryFieldsProps {
   preOwnedFilter: ReturnType<typeof usePreOwnedFilter>;

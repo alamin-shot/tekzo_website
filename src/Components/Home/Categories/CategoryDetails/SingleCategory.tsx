@@ -5,11 +5,11 @@ import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import CategoryProducts from "./CategoryProducts";
 import { MdVerified } from "react-icons/md";
 import CatalogLayout from "@/Components/Catalog/CatalogLayout";
-import { pricesOf, totalOf } from "@/lib/catalogFilters";
+import { pricesOf, totalOf } from "@/helpers/Catalog/catalogFilters";
 import type { SingleCategoryProps } from "@/types/props/shop";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 
 // Brand and category listing pages. The category / brand tab walls and the
 // separate search + Filter strip were replaced by the centralized

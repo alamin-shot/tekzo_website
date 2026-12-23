@@ -1,5 +1,5 @@
 import { Loader2, Zap } from "lucide-react";
-import type { useAffiliateAuth } from "@/Components/Affiliate/AffiliateAuth/hooks/useAffiliateAuth";
+import type { useAffiliateAuth } from "@/hooks/Affiliate/AffiliateAuth/useAffiliateAuth";
 
 interface PartnerEmailFormProps {
   affiliateAuth: ReturnType<typeof useAffiliateAuth>;

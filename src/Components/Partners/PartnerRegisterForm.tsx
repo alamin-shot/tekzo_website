@@ -1,7 +1,7 @@
 "use client";
 
 import Form from "@/Components/ReuseableComponent/Form/BusinessForm";
-import { usePartnerRegisterForm } from "@/Components/Partners/PartnerRegisterForm/hooks/usePartnerRegisterForm";
+import { usePartnerRegisterForm } from "@/hooks/Partners/PartnerRegisterForm/usePartnerRegisterForm";
 
 interface PartnerRegisterFormProps {
   title: string;

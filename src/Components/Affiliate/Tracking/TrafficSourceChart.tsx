@@ -3,7 +3,7 @@
 import {
   TrendingUp, Compass
 } from "lucide-react";
-import { useTrafficSourceChart } from "@/Components/Affiliate/Tracking/TrafficSourceChart/hooks/useTrafficSourceChart";
+import { useTrafficSourceChart } from "@/hooks/Affiliate/Tracking/TrafficSourceChart/useTrafficSourceChart";
 
 export default function TrafficSourceChart() {
   const { isLight, aggregatedSources } = useTrafficSourceChart();

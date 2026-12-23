@@ -1,6 +1,6 @@
 import { Check, Copy, BarChart2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import type { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 import type { AffiliateLink } from "@/types/affiliate";
 
 type ActionsProps = Pick<

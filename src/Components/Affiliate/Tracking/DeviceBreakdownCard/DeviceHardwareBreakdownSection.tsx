@@ -1,5 +1,5 @@
 import { Smartphone, MapPin } from "lucide-react";
-import type { useDeviceBreakdownCard } from "@/Components/Affiliate/Tracking/DeviceBreakdownCard/hooks/useDeviceBreakdownCard";
+import type { useDeviceBreakdownCard } from "@/hooks/Affiliate/Tracking/DeviceBreakdownCard/useDeviceBreakdownCard";
 
 type DeviceHardwareBreakdownSectionProps = Pick<
   ReturnType<typeof useDeviceBreakdownCard>,

@@ -1,6 +1,6 @@
 import { Check, Lock } from "lucide-react";
 import type { EliteCardProps } from "@/types/props/dashboard";
-import { points } from "@/lib/dashboard/format";
+import { points } from "@/helpers/Dashboard/format";
 import NotchedCard from "../ui/NotchedCard";
 import CardActions from "./CardActions";
 

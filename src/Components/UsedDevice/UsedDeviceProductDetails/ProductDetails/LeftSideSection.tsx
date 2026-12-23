@@ -2,14 +2,14 @@ import { nodeOf } from "@/lib/render";
 import Link from "next/link";
 import { rec } from "@/lib/json";
 import Image from "next/image";
-import { mediaSrc } from "@/lib/media";
+import { mediaSrc } from "@/helpers/media";
 import PricingSelector from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/PricingSelector";
 import ShippingDetailsUsedMobile from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShippingDetailsUsedMobile";
 import VariantsListMobileList from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/VariantsListMobileList";
 import Coupon from "@/Components/ReuseableComponent/ProductDetails/Coupon";
 import GiftForUser from "@/Components/ReuseableComponent/ProductDetails/Gift/GiftForUser";
 import UsedDevicePurchaseButtons from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/UsedDevicePurchaseButtons";
-import type { useProductDetails } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/useProductDetails";
 
 interface LeftSideSectionProps {
   productDetailsState: ReturnType<typeof useProductDetails>;

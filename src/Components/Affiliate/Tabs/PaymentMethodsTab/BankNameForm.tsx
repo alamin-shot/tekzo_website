@@ -1,6 +1,6 @@
 import BankNameFields from "@/Components/Affiliate/Tabs/PaymentMethodsTab/BankNameFields";
 import { Loader2 } from "lucide-react";
-import type { usePaymentMethodsTab } from "@/Components/Affiliate/Tabs/PaymentMethodsTab/hooks/usePaymentMethodsTab";
+import type { usePaymentMethodsTab } from "@/hooks/Affiliate/Tabs/PaymentMethodsTab/usePaymentMethodsTab";
 
 interface BankNameFormProps {
   paymentMethodsTab: ReturnType<typeof usePaymentMethodsTab>;

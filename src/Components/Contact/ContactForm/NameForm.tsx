@@ -3,7 +3,7 @@ import EmailAddressOptionalFields from "@/Components/Contact/ContactForm/EmailAd
 import { nodeOf } from "@/lib/render";
 import { rec, itemAt } from "@/lib/json";
 import { Loader2, Send } from "lucide-react";
-import type { useContactForm } from "@/Components/Contact/ContactForm/hooks/useContactForm";
+import type { useContactForm } from "@/hooks/Contact/ContactForm/useContactForm";
 
 interface NameFormProps {
   contactForm: ReturnType<typeof useContactForm>;

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import EmiModalContent from "./EMI/EmiModalContent";
 import type { StickyBottomBarProps } from "@/types/props/product";
-import { useStickyBottomBar } from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/hooks/useStickyBottomBar";
+import { useStickyBottomBar } from "@/hooks/ReuseableComponent/ProductDetails/StickyBottomBar/useStickyBottomBar";
 import PurchaseActionsBar from "@/Components/ReuseableComponent/ProductDetails/StickyBottomBar/PurchaseActionsBar";
 
 const EmiModal = dynamic(() => import("./EMI/EmiModal"), { ssr: false });

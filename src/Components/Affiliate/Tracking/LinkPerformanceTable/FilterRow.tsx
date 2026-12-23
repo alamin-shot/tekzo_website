@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import type { useLinkPerformanceTable } from "@/Components/Affiliate/Tracking/LinkPerformanceTable/hooks/useLinkPerformanceTable";
+import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
 
 interface FilterRowProps {
   linkPerformanceTable: ReturnType<typeof useLinkPerformanceTable>;

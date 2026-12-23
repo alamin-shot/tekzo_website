@@ -1,5 +1,7 @@
 # Modules index
 
+> The folders were reorganised on 23 December 2026. For the current rules and a table of moved paths, see [ARCHITECTURE.md](ARCHITECTURE.md). Older sections below may still name the old paths.
+
 Where things live and how big they are, measured at commit `622a1f9`. Counts cover `.js`/`.jsx` files only. Update the "Conv." column as batches land.
 
 - **Conv. values:** `JS` (not converted) · `TS` (converted) · `SPLIT` (broken up into a feature folder).
@@ -53,6 +55,8 @@ Where things live and how big they are, measured at commit `622a1f9`. Counts cov
 | `src/config/env.ts` | `publicEnv`: literal `NEXT_PUBLIC_*` reads, no defaults | (P2) |
 | `src/config/env.server.ts` | `serverEnv`, `reportServerEnvIssues()`: zod-checked, `server-only`, never throws | (P2) |
 | `src/tracking/dataLayer.ts` | `pushDataLayer(event)`: does exactly `window.dataLayer = window.dataLayer \|\| []; push(event)` | (P4–P8) |
+| `src/tracking/consent.ts` | The cookie answer in `localStorage.cookie_consent` (asked again after 180 days); `clearTagCookies()`. Banner: `Components/ConsentBanner`, `hooks/ConsentBanner`, `stores/consent.store.ts` | `hooks/GTM/useGTM.ts` (through the store), `tracking/orderTracking.ts` |
+| `src/tracking/orderTracking.ts` | `orderTracking()`: the `tracking` object sent with an order; `purchaseEventId()` | `hooks/Checkout/useCheckoutPayload.ts`, `hooks/Tracker/usePurchaseTracker.ts` |
 
 Planned type files, created in the batch that first needs them: `checkout.ts`, `order.ts`, `auth.ts`, `dashboard.ts`, `store.ts`, `ui.ts`, `props/<domain>.ts`.
 
@@ -121,7 +125,7 @@ Types: `src/types/props/dashboard.ts`. New helpers in lib/render: `initialsOf` (
 | Used-device PDP | `Components/UsedDevice/UsedDeviceProductDetails/**`, `app/(main)/(used-device)/used-device/product/[slug]/page.tsx` | Price maths through `addJs` / `greaterJs` (JS `+` / `>`) |
 | Used-device listings | `Components/UsedDevice/{UsedDeviceClient,UsedDeviceFilter,WhyChooseSection/*}`, `Components/PreownedDevice/**`, `app/(main)/(used-device)/used-device/{page,[slug]/page}.tsx`, `hooks/useBodyScrollLock.ts` | `PreownedDevice/{FilterSidebar,ProductSidebar}` have no importers; `PreOwnedCard`, `PreOwnedCard2` not converted (unused) |
 | Marketplace | `Components/Marketplace/*` (5), `app/(main)/(used-device)/marketplace/page.tsx` | |
-| Refurbished | `Components/Refurbished/{RefurbishedProductGrid,RefurbishedSlugDetail}.tsx`, `app/(main)/refurbished/page.tsx` | `RefurbishedSlugDetail` has no importers; N21 kept |
+| Refurbished | `Components/Refurbished/{RefurbishedProductGrid,RefurbishedSlugDetail}.tsx`, `app/(main)/refurbished/page.tsx` | `RefurbishedSlugDetail` has no importers |
 | Sell your device | `Components/SellYourDevice/{SellYourDevice,SellYourDeviceContent}.tsx`, `app/(main)/(used-device)/sell-your-device/page.tsx` | `SellYourDevice` is also imported by the (still JS) `app/dashboard/sell-your-device` pages; N22 kept |
 
 Types: `src/types/props/product.ts`. New helpers: `inputValue` (lib/render: a form value as React reads `value=`), and in lib/json `filterList`, `findList`, `findIndexList`, `spreadList`, `lengthStrict`, `valuesOf`, `addJs`, `greaterJs`, `itemOpt`.
@@ -224,19 +228,19 @@ Types: `src/types/store.ts` (state, actions, hook return values) and `src/types/
 | Path | Role | Notes |
 |---|---|---|
 | `src/lib/json.ts` | Guards for untyped JSON: `isRecord`, `rec`, `isList`, `fieldsOf`, `orList`, `requireString`, `errMessage`, `isNextRedirect`, `toDateInput` | Each mirrors a JS idiom exactly (`a?.b`, destructuring, `x \|\| []` + array method, …). Use these instead of `as` or `Array.isArray` |
-| `src/lib/http/fetchPublicAPI.ts` | Path A: public fetch with `tags`/`revalidate` → `next` | Client-importable (bug 8c) |
-| `src/lib/http/fetchAPI.ts` | Path A′: `"use server"`, cookie → Bearer | **Bug #4 preserved.** Still a Server Action (verified in the build's server-reference manifest: same 8 actions, same page sets as P0) |
-| `src/lib/http/clientFetchAPI.ts` | Path B: browser → `/api/client-fetch` | |
+| `src/services/http/fetchPublicAPI.ts` | Path A: public fetch with `tags`/`revalidate` → `next` | Client-importable (bug 8c) |
+| `src/services/http/fetchAPI.ts` | Path A′: `"use server"`, cookie → Bearer | **Bug #4 preserved.** Still a Server Action (verified in the build's server-reference manifest: same 8 actions, same page sets as P0) |
+| `src/services/http/clientFetchAPI.ts` | Path B: browser → `/api/client-fetch` | |
 | `src/utils/{fetchAPI,fetchPublicAPI,clientFetchAPI}.ts` | One-line re-exports of `lib/http/*` | Keep the ~50 existing `@/utils/...` imports working. Remove once all importers are converted |
-| `src/lib/api/index.ts` | Barrel. `@/lib/api` resolves here | Same 53 exports as the old `lib/api.js` (diffed) |
-| `src/lib/api/settings.ts` | `getSettings`, `getSeoPage`, `getPopupDialog` | |
-| `src/lib/api/catalog.ts` | sliders, brands (`getAllBrands`, `getBrands`, `getBrandProducts`), categories (5) | |
-| `src/lib/api/product.ts` | featured, product, reviews (not `cache()`d), related, new arrivals (2) | |
-| `src/lib/api/offers.ts` | `DEFAULT_FLASH_SALE_SEO` (spliced verbatim), flash sale, offers, offer products, shop | |
-| `src/lib/api/devices.ts` | pre-owned (9), refurbished (3, incl. the `getRefurbisheds` alias) | |
-| `src/lib/api/content.ts` | news, blogs (7), reels, policies (2), FAQ, outlets, careers, team, job | |
-| `src/lib/api/location.ts` | `getDistricts` | |
-| `src/lib/api/shared.ts` | `dataOf` (`result?.data`), `setIf` (`if (v) query.set(k, v)`), `logFetchError` | |
+| `src/services/api/index.ts` | Barrel. `@/services/api` resolves here | Same 53 exports as the old `lib/api.js` (diffed) |
+| `src/services/api/settings.ts` | `getSettings`, `getSeoPage`, `getPopupDialog` | |
+| `src/services/api/catalog.ts` | sliders, brands (`getAllBrands`, `getBrands`, `getBrandProducts`), categories (5) | |
+| `src/services/api/product.ts` | featured, product, reviews (not `cache()`d), related, new arrivals (2) | |
+| `src/services/api/offers.ts` | `DEFAULT_FLASH_SALE_SEO` (spliced verbatim), flash sale, offers, offer products, shop | |
+| `src/services/api/devices.ts` | pre-owned (9), refurbished (3, incl. the `getRefurbisheds` alias) | |
+| `src/services/api/content.ts` | news, blogs (7), reels, policies (2), FAQ, outlets, careers, team, job | |
+| `src/services/api/location.ts` | `getDistricts` | |
+| `src/services/api/shared.ts` | `dataOf` (`result?.data`), `setIf` (`if (v) query.set(k, v)`), `logFetchError` | |
 
 Every fetcher returns `Promise<unknown>` (or a typed result object whose fields are `unknown`), with the same fallback values, cache tags and `revalidate` settings as before. Domain types replace `unknown` when the consuming pages are converted (P4–P9).
 
@@ -289,15 +293,15 @@ The folder table above is the pre-conversion inventory and is kept for history. 
 |---|---|
 | `Feature.tsx` | The component other files import. Its path did not change. Calls one hook and renders the parts |
 | `Feature/*.tsx` | The parts it renders. Private to the feature |
-| `Feature/hooks/use*.ts` | All state, effects and handlers. Components hold no `useState` or `useReducer` of their own |
-| `Feature/*.data.ts(x)` | Static lists and constants |
-| `Feature/*.helpers.ts` | Pure functions |
+| `src/hooks/Feature/…/use*.ts` | All state, effects and handlers, in the same path as the component. Components hold no `useState` or `useReducer` of their own |
+| `src/data/Feature/…/*.data.ts(x)` | Static lists, menus and texts, in the same path as the component |
+| `src/helpers/Feature/…/*.helpers.ts` | Helper functions, in the same path as the component |
 
 When a hook needs several smaller hooks, a `useFeatureState` hook owns the state and the others take it as an argument. Keep their call order: it is the effect order.
 
 **Routes.** `page.tsx` files are server components without `"use client"`. Route-only parts live in a private `_components/` folder next to the page, and long `generateMetadata` functions in `_components/page.metadata.ts`, re-exported from the page. Only `src/app/error.tsx` and `src/app/(main)/error.tsx` keep `"use client"`; Next.js requires it for error boundaries. Dashboard, checkout and offer client code moved from `src/app` to `Components/Dashboard`, `Components/Checkout` and the matching feature folders.
 
-**Barrels.** These keep their old import path and re-export from a folder of the same name: `lib/json`, `lib/api/{devices,content,catalog,product,offers}`, `lib/seo/quickAnswers`, `lib/catalogFilters`, `lib/guestCart`, `lib/socialAuth`, `lib/affiliate/mockData`, and the larger files in `src/types`.
+**Barrels.** These keep their old import path and re-export from a folder of the same name: `lib/json`, `lib/api/{devices,content,catalog,product,offers}`, `lib/seo/quickAnswers`, `helpers/Catalog/catalogFilters`, `lib/guestCart`, `lib/socialAuth`, `data/Affiliate/mockData`, and the larger files in `src/types`.
 
 **Things to know before editing**
 
@@ -310,9 +314,9 @@ When a hook needs several smaller hooks, a `useFeatureState` hook owns the state
 ## SEO, sitemap and motion modules (23 Dec 2026)
 
 - `src/config/features.ts`: feature switches. `AFFILIATE_ENABLED` is off, so affiliate routes return 404 and nothing links to them.
-- `src/lib/api/pageFailure.ts`: an API 404 becomes a real 404 page; other API failures throw, so a cached page keeps its last good version.
+- `src/services/api/pageFailure.ts`: an API 404 becomes a real 404 page; other API failures throw, so a cached page keeps its last good version.
 - `src/lib/seo/{sitemap,sitemapSources}.ts`: the only place sitemap XML is written, and the API lists behind it. Used by the five sitemap routes.
 - `src/lib/seo/{merchantPolicies,openingHours}.ts`: delivery and return terms, and outlet hours, for structured data.
 - `src/Components/SEO/ProductOpenGraph.tsx`: Meta product tags as `property=`.
 - `src/Components/Motion/`: decorative animations start after load, and in the flash-sale card run only while it is visible.
-- Backend requests and data flow: [SEO-TRACKING-AND-ARCHITECTURE.md](../backend-handoff/SEO-TRACKING-AND-ARCHITECTURE.md).
+- Open backend requests: [SEO-TRACKING-AND-ARCHITECTURE.md](../backend-handoff/SEO-TRACKING-AND-ARCHITECTURE.md). What we agreed with the backend: [BACKEND_CONTRACTS.md](BACKEND_CONTRACTS.md).

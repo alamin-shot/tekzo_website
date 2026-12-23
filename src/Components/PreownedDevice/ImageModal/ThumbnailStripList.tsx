@@ -1,8 +1,8 @@
 import { mapList } from "@/lib/json";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { srcOf } from "@/Components/PreownedDevice/ImageModal/imageModal.helpers";
-import type { useImageModal } from "@/Components/PreownedDevice/ImageModal/hooks/useImageModal";
+import { srcOf } from "@/helpers/PreownedDevice/ImageModal/imageModal.helpers";
+import type { useImageModal } from "@/hooks/PreownedDevice/ImageModal/useImageModal";
 
 type ThumbnailStripListProps = Pick<
   ReturnType<typeof useImageModal>,

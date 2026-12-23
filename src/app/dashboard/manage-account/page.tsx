@@ -1,10 +1,10 @@
 import { Sparkles, CheckCircle2, Clock, Truck, XCircle } from "lucide-react";
-import { getAuthUser } from "@/fetch-API/getAuthUser";
-import { getDashboard, getRecentOrder, getStatistics, getDefaultShippingAndBillingAddress } from "@/fetch-API/getRecentOrder";
+import { getAuthUser } from "@/services/account/getAuthUser";
+import { getDashboard, getRecentOrder, getStatistics, getDefaultShippingAndBillingAddress } from "@/services/account/getRecentOrder";
 import { lowerOpt, rec } from "@/lib/json";
-import AccountDashboardSection from "@/app/dashboard/manage-account/_components/AccountDashboardSection";
-import RecentOrdersTable from "@/app/dashboard/manage-account/_components/RecentOrdersTable";
-import PersonalProfileSection from "@/app/dashboard/manage-account/_components/PersonalProfileSection";
+import AccountDashboardSection from "@/Components/Dashboard/ManageAccount/AccountDashboardSection";
+import RecentOrdersTable from "@/Components/Dashboard/ManageAccount/RecentOrdersTable";
+import PersonalProfileSection from "@/Components/Dashboard/ManageAccount/PersonalProfileSection";
 
 const AccountDashboard = async () => {
   // UPD-001: one GET /customer/dashboard; the four older calls stay as the fallback

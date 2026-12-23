@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import type { DashboardMobileDrawerProps } from "@/types/props/dashboard";
 import DashboardLogo from "./DashboardLogo";
-import { useDashboardMobileDrawer } from "@/Components/Dashboard/hooks/useDashboardMobileDrawer";
+import { useDashboardMobileDrawer } from "@/hooks/Dashboard/useDashboardMobileDrawer";
 import DrawerBody from "@/Components/Dashboard/DrawerBody";
 
 export default function DashboardMobileDrawer({

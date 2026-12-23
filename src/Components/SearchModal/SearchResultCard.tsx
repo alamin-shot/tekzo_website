@@ -1,8 +1,8 @@
 import Link from "next/link";
 import SafeProductImage from "./SafeProductImage";
 import ProductBadges from "./ProductBadges";
-import { formatBDT } from "@/utils/formatBDT";
-import { hasRealDiscount } from "@/lib/search/mapSearchProduct";
+import { formatBDT } from "@/helpers/formatBDT";
+import { hasRealDiscount } from "@/helpers/search/mapSearchProduct";
 import type { SearchProductCardProps } from "@/types/search";
 
 // Card for live search results. Expects a mapped product (mapSearchProduct).

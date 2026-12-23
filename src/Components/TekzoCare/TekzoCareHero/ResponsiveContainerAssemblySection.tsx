@@ -1,4 +1,4 @@
-import { DEVICES, STATS } from "@/Components/TekzoCare/TekzoCareHero/tekzoCareHero.data";
+import { DEVICES, STATS } from "@/data/TekzoCare/TekzoCareHero/tekzoCareHero.data";
 import RightSection from "@/Components/TekzoCare/TekzoCareHero/RightSection";
 
 interface ResponsiveContainerAssemblySectionProps {

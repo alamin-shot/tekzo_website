@@ -1,5 +1,5 @@
 import { Link2, Check, Copy } from "lucide-react";
-import type { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 
 interface PrimaryStorefrontLinkSectionProps {
   trackingTab: ReturnType<typeof useTrackingTab>;

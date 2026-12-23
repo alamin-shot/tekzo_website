@@ -1,4 +1,4 @@
-import type { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 
 type ActivePromoCouponSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,

@@ -6,8 +6,8 @@ import { itemAt, lengthStrict } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import {
   countOf
-} from "@/Components/PreownedDevice/ImageModal/imageModal.helpers";
-import { useImageModal } from "@/Components/PreownedDevice/ImageModal/hooks/useImageModal";
+} from "@/helpers/PreownedDevice/ImageModal/imageModal.helpers";
+import { useImageModal } from "@/hooks/PreownedDevice/ImageModal/useImageModal";
 import ThumbnailStripList from "@/Components/PreownedDevice/ImageModal/ThumbnailStripList";
 import ResetSection from "@/Components/PreownedDevice/ImageModal/ResetSection";
 import ImageContainer from "@/Components/PreownedDevice/ImageModal/ImageContainer";

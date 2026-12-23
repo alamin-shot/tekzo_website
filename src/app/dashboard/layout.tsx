@@ -2,8 +2,8 @@ export const dynamic = "force-dynamic";
 
 import DashboardLayoutClient from "@/Components/Dashboard/DashboardLayoutClient";
 import { DashboardThemeProvider } from "@/context/DashboardThemeContext";
-import { getAuthUser } from "@/fetch-API/getAuthUser";
-import { getSettings } from "@/lib/api/settings";
+import { getAuthUser } from "@/services/account/getAuthUser";
+import { getSettings } from "@/services/api/settings";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
 import { switzer } from "@/lib/fonts";

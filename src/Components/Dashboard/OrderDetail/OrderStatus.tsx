@@ -5,7 +5,7 @@ import {
   FiChevronLeft
 } from "react-icons/fi";
 import { nodeOf } from "@/lib/render";
-import { useOrderStatus } from "@/Components/Dashboard/OrderDetail/OrderStatus/hooks/useOrderStatus";
+import { useOrderStatus } from "@/hooks/Dashboard/OrderDetail/OrderStatus/useOrderStatus";
 import OrderDetailBody from "@/Components/Dashboard/OrderDetail/OrderStatus/OrderDetailBody";
 
 // --- Main Page ---

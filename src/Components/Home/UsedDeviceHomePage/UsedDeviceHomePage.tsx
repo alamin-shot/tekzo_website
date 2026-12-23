@@ -5,7 +5,7 @@ import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import React from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import Section from "@/Components/ReuseableComponent/Section";
-import { getHomePreOwnedProducts } from "@/lib/api";
+import { getHomePreOwnedProducts } from "@/services/api";
 
 // swiper only ships to routes that actually render a slider
 const UsedDeviceSectionHomePage = dynamic(

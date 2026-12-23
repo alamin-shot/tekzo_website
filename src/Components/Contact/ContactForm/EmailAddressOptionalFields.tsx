@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import { rec, itemAt } from "@/lib/json";
-import type { useContactForm } from "@/Components/Contact/ContactForm/hooks/useContactForm";
+import type { useContactForm } from "@/hooks/Contact/ContactForm/useContactForm";
 
 type EmailAddressOptionalFieldsProps = Pick<
   ReturnType<typeof useContactForm>,

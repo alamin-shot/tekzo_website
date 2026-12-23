@@ -7,7 +7,13 @@
 @source "../Components/Dashboard/AddressBook/AddAddressPopup.tsx";
 @source "../Components/Dashboard/AddressBook/RecipientLine.tsx";
 @source "../Components/Dashboard/AddressBook/AddAddressPopup/*";
-@source "../Components/Dashboard/AddressBook/AddAddressPopup/hooks/*";
+@source not "../hooks/Dashboard";
+@source "../hooks/Dashboard/AddressBook/AddAddressPopup/*";
+@source not "../helpers/Dashboard";
+@source "../helpers/Dashboard/*.ts";
+@source "../helpers/Dashboard/AddressBook/AddAddressPopup/*";
+@source not "../data/Dashboard";
+@source "../data/Dashboard/AddressBook/AddAddressPopup/*";
 @import "swiper/css";
 @import "swiper/css/pagination";
 @import "swiper/css/navigation";

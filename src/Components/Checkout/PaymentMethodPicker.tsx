@@ -1,7 +1,7 @@
 import { labelClass } from "@/Components/Checkout/checkoutStyles";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
-import type { useCheckout } from "@/Components/Checkout/hooks/useCheckout";
+import type { useCheckout } from "@/hooks/Checkout/useCheckout";
 
 type PaymentMethodPickerProps = Pick<
   ReturnType<typeof useCheckout>,

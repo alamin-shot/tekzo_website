@@ -1,7 +1,7 @@
 import SelectedProductPreview from "@/Components/Affiliate/Tracking/ProductSearchPromoter/SelectedProductPreview";
 import GeneratedLinkBoxesSection from "@/Components/Affiliate/Tracking/ProductSearchPromoter/GeneratedLinkBoxesSection";
 import { Check } from "lucide-react";
-import type { useProductSearchPromoter } from "@/Components/Affiliate/Tracking/ProductSearchPromoter/hooks/useProductSearchPromoter";
+import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import type { PromotedPreview } from "@/types/props/affiliate";
 
 interface PromotedProductLinkSectionProps {

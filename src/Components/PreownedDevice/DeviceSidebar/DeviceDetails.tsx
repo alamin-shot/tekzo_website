@@ -2,7 +2,7 @@ import { X } from "lucide-react";
 import DeviceSidebarSection from "@/Components/PreownedDevice/DeviceSidebar/DeviceSidebarSection";
 import SidebarPurchaseButtons from "@/Components/PreownedDevice/DeviceSidebar/SidebarPurchaseButtons";
 import MobileBottomSheetSection from "@/Components/PreownedDevice/DeviceSidebar/MobileBottomSheetSection";
-import type { useDeviceSidebar } from "@/Components/PreownedDevice/DeviceSidebar/hooks/useDeviceSidebar";
+import type { useDeviceSidebar } from "@/hooks/PreownedDevice/DeviceSidebar/useDeviceSidebar";
 
 interface DeviceDetailsProps {
   deviceSidebar: ReturnType<typeof useDeviceSidebar>;

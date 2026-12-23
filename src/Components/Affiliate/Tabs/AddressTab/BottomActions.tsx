@@ -1,5 +1,5 @@
 import { CheckCircle2, Edit2, Trash2 } from "lucide-react";
-import type { useAddressTab } from "@/Components/Affiliate/Tabs/AddressTab/hooks/useAddressTab";
+import type { useAddressTab } from "@/hooks/Affiliate/Tabs/AddressTab/useAddressTab";
 import type { AffiliateAddress } from "@/types/affiliate";
 
 type BottomActionsProps = Pick<

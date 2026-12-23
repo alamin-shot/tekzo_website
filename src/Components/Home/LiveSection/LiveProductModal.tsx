@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import type { LiveProductModalProps } from "@/types/props/home";
 import { MobileTrack } from "@/Components/Home/LiveSection/LiveProductModal/MobileTrack";
-import { useLiveProductModal } from "@/Components/Home/LiveSection/LiveProductModal/hooks/useLiveProductModal";
+import { useLiveProductModal } from "@/hooks/Home/LiveSection/LiveProductModal/useLiveProductModal";
 import LiveProductModalPanel from "@/Components/Home/LiveSection/LiveProductModal/LiveProductModalPanel";
 
 // ─── Main Modal ───────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 import { CalendarPicker } from "@/Components/Affiliate/Tabs/DangerZoneTab/CalendarPicker";
-import type { useDangerZoneTab } from "@/Components/Affiliate/Tabs/DangerZoneTab/hooks/useDangerZoneTab";
+import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 
 interface EasyAccessPremiumFieldProps {
   dangerZoneTab: ReturnType<typeof useDangerZoneTab>;

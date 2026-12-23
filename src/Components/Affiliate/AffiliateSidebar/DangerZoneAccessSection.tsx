@@ -1,5 +1,5 @@
 import { ShieldAlert, AlertTriangle } from "lucide-react";
-import type { useAffiliateSidebar } from "@/Components/Affiliate/AffiliateSidebar/hooks/useAffiliateSidebar";
+import type { useAffiliateSidebar } from "@/hooks/Affiliate/AffiliateSidebar/useAffiliateSidebar";
 
 type DangerZoneAccessSectionProps = Pick<
   ReturnType<typeof useAffiliateSidebar>,

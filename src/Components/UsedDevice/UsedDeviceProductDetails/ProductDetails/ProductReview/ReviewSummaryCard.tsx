@@ -1,7 +1,7 @@
 import { nodeOf } from "@/lib/render";
 import { StarRating } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/StarRating";
 import { itemAt } from "@/lib/json";
-import type { useProductReview } from "@/Components/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/hooks/useProductReview";
+import type { useProductReview } from "@/hooks/UsedDevice/UsedDeviceProductDetails/ProductDetails/ProductReview/useProductReview";
 
 interface ReviewSummaryCardProps {
   productReview: ReturnType<typeof useProductReview>;

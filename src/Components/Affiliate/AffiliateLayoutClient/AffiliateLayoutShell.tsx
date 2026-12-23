@@ -5,7 +5,7 @@ import AffiliateSidebar from "@/Components/Affiliate/AffiliateSidebar";
 import AffiliateTopNavbar from "@/Components/Affiliate/AffiliateTopNavbar";
 import AffiliateBottomNav from "@/Components/Affiliate/AffiliateBottomNav";
 import AffiliateMobileDrawer from "@/Components/Affiliate/AffiliateMobileDrawer";
-import { useAffiliateLayoutShell } from "@/Components/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/hooks/useAffiliateLayoutShell";
+import { useAffiliateLayoutShell } from "@/hooks/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/useAffiliateLayoutShell";
 import MinimalMobileHeader from "@/Components/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/MinimalMobileHeader";
 
 export function AffiliateLayoutShell({ children }: AffiliateLayoutClientProps) {

@@ -1,18 +1,12 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
-import type { OverviewDevice } from "@/types/dashboardView";
 import type { DeviceTileProps } from "@/types/props/dashboard";
 import StatusPill, { TONE_CLASSES } from "../ui/StatusPill";
 import ClaimWarrantyModal from "./ClaimWarrantyModal";
 import DeviceImage from "./DeviceImage";
-import { useDeviceTile } from "@/Components/Dashboard/Overview/devices/DeviceTile/hooks/useDeviceTile";
-
-function warrantyText(d: OverviewDevice): string {
-  if (d.warranty === "active") return d.daysLeft !== null ? `${d.daysLeft}d warranty` : "Under warranty";
-  if (d.warranty === "expired") return "Warranty ended";
-  return "No warranty information";
-}
+import { useDeviceTile } from "@/hooks/Dashboard/Overview/devices/DeviceTile/useDeviceTile";
+import { warrantyText } from "@/helpers/Dashboard/Overview/devices/deviceTile.helpers";
 
 const WARRANTY_TONE = {
   active: TONE_CLASSES.success,

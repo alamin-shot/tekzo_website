@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Package, CheckCircle2, Plus } from "lucide-react";
-import type { TrackableProductItemProps } from "@/Components/Affiliate/Tabs/DangerZoneTab/TrackableProductItem/runningAddTrackingItem.data";
+import type { TrackableProductItemProps } from "@/types/components/Affiliate/Tabs/DangerZoneTab/TrackableProductItem/runningAddTrackingItem.types";
 
 export default function TrackableProductItem({
   product,

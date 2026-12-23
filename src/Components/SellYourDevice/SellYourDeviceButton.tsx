@@ -1,4 +1,4 @@
-import type { useSellYourDevice } from "@/Components/SellYourDevice/hooks/useSellYourDevice";
+import type { useSellYourDevice } from "@/hooks/SellYourDevice/useSellYourDevice";
 
 type SellYourDeviceButtonProps = Pick<
   ReturnType<typeof useSellYourDevice>,

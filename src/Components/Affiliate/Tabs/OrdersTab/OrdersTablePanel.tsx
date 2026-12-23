@@ -1,6 +1,6 @@
 import OrderIDDateTable from "@/Components/Affiliate/Tabs/OrdersTab/OrderIDDateTable";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { useOrdersTab } from "@/Components/Affiliate/Tabs/OrdersTab/hooks/useOrdersTab";
+import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 
 interface OrdersTablePanelProps {
   ordersTab: ReturnType<typeof useOrdersTab>;

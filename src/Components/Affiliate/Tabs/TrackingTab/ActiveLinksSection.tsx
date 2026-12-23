@@ -1,5 +1,5 @@
 import { Layers } from "lucide-react";
-import type { useTrackingTab } from "@/Components/Affiliate/Tabs/TrackingTab/hooks/useTrackingTab";
+import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
 
 type ActiveLinksSectionProps = Pick<
   ReturnType<typeof useTrackingTab>,

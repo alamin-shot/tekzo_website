@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Check, ChevronDown } from "lucide-react";
 import { nodeOf } from "@/lib/render";
-import type { useTekzoCareCard } from "@/Components/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCareCard/hooks/useTekzoCareCard";
+import type { useTekzoCareCard } from "@/hooks/UsedDevice/UsedDeviceProductDetails/TekzoCare/TekzoCareCard/useTekzoCareCard";
 
 interface ClickableCardHeaderProps {
   tekzoCareCard: ReturnType<typeof useTekzoCareCard>;

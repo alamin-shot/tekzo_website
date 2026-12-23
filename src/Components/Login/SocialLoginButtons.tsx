@@ -3,8 +3,8 @@
 import type { SocialLoginButtonsProps, SocialProvider } from "@/types/social";
 import { enabledSocialProviders, getSocialToken } from "@/lib/socialAuth";
 import { SOCIAL_LABELS } from "@/lib/http/apiErrorMessage";
-import { socialLoginAction } from "./actions/socialLogin.action";
-import { useSocialLoginButtons } from "@/Components/Login/SocialLoginButtons/hooks/useSocialLoginButtons";
+import { socialLoginAction } from "@/services/auth/socialLogin.action";
+import { useSocialLoginButtons } from "@/hooks/Login/SocialLoginButtons/useSocialLoginButtons";
 
 // "Continue with Google / Facebook / Apple" (UPD-003). Only providers whose
 // NEXT_PUBLIC_* client id is configured are shown; with none configured the

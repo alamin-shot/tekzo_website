@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import type { PageDescriptionViewProps } from "@/types/props/catalog";
-import { usePageDescriptionView } from "@/Components/ReuseableComponent/PageDescriptionView/hooks/usePageDescriptionView";
+import { usePageDescriptionView } from "@/hooks/ReuseableComponent/PageDescriptionView/usePageDescriptionView";
 
 /**
  * Collapsible description UI. Takes HTML that has ALREADY been passed through

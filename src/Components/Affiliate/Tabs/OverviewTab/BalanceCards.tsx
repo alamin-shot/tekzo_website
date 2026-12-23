@@ -1,7 +1,7 @@
 import AvailableBalanceSection from "@/Components/Affiliate/Tabs/OverviewTab/AvailableBalanceSection";
 import { TrendingUp, CheckCircle2, Clock } from "lucide-react";
 import ReferredOrdersSection from "@/Components/Affiliate/Tabs/OverviewTab/ReferredOrdersSection";
-import type { useOverviewTab } from "@/Components/Affiliate/Tabs/OverviewTab/hooks/useOverviewTab";
+import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
 
 type BalanceCardsProps = Pick<
   ReturnType<typeof useOverviewTab>,

@@ -1,6 +1,6 @@
 import CardMain from "@/Components/ReuseableComponent/CardMain";
 import { idKey } from "@/lib/render";
-import { rec, lowerOpt } from "@/lib/json";
+import { rec } from "@/lib/json";
 
 interface FirstListProps {
   firstHalf: unknown[];
@@ -15,7 +15,7 @@ export default function FirstList({ firstHalf }: FirstListProps) {
           product={product}
           name={rec(product)?.product_name}
           category={rec(rec(product)?.category)?.name}
-          categoryLink={lowerOpt(rec(rec(product)?.category)?.slug)}
+          categoryLink={rec(rec(product)?.category)?.slug}
           currentPrice={rec(product)?.final_price}
           originalPrice={rec(product)?.regular_price}
           discountPercentage={rec(product)?.discount_label}

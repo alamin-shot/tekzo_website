@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { ProductDetailsProp } from "@/types/props/product";
-import { useCoupon } from "@/Components/ReuseableComponent/ProductDetails/Coupon/hooks/useCoupon";
+import { useCoupon } from "@/hooks/ReuseableComponent/ProductDetails/Coupon/useCoupon";
 import CouponCodeCopy from "@/Components/ReuseableComponent/ProductDetails/Coupon/CouponCodeCopy";
 
 const Coupon = ({ productDetails }: ProductDetailsProp) => {

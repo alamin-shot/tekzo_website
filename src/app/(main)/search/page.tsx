@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import type { SearchPageProps } from "@/types/route";
 import { lengthOpt, rec } from "@/lib/json";
-import { getSearchProducts } from "@/app/(main)/search/_components/page.helpers";
-import SearchPageResults from "@/app/(main)/search/_components/SearchPageResults";
+import { getSearchProducts } from "@/services/api/searchResults";
+import SearchPageResults from "@/Components/SearchResults/SearchPageResults";
 
 export async function generateMetadata({ searchParams }: SearchPageProps) {
   const params = await searchParams;

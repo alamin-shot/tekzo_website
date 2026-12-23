@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { nodeOf } from "@/lib/render";
 import ShippingDetails from "@/Components/ReuseableComponent/ProductDetails/ShippingDetails";
-import type { useProductDetails } from "@/Components/ReuseableComponent/ProductDetails/hooks/useProductDetails";
+import type { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 
 type ViewersShippingDesktopProps = Pick<ReturnType<typeof useProductDetails>, "pd">;
 
