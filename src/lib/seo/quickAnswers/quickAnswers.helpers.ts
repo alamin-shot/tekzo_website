@@ -2,8 +2,9 @@ import type { QuickAnswerSource, QuickAnswerQuote } from "@/types/seo";
 import { brandOfficialSite } from "@/lib/seo/brandSites";
 import { rec, orList } from "@/lib/json";
 import type { JsonRecord } from "@/types/json";
+import { formatNumber } from "@/lib/formatNumber";
 
-export const taka = (n: unknown): string => `৳${Math.trunc(Number(n) || 0).toLocaleString("en-US")}`;
+export const taka = (n: unknown): string => `৳${formatNumber(Math.trunc(Number(n) || 0))}`;
 
 export const isTrue = (v: unknown): boolean => v === true || v === 1 || v === "1" || v === "true";
 

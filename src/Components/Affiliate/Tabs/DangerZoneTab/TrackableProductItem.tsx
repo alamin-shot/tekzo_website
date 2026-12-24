@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Package, CheckCircle2, Plus } from "lucide-react";
 import type { TrackableProductItemProps } from "@/types/components/Affiliate/Tabs/DangerZoneTab/TrackableProductItem/runningAddTrackingItem.types";
+import { formatNumber } from "@/lib/formatNumber";
 
 export default function TrackableProductItem({
   product,
@@ -48,13 +49,13 @@ export default function TrackableProductItem({
                               isLight ? "text-slate-500" : "text-dash-text-muted"
                             }`}>
             <span className={`font-mono font-bold ${isLight ? "text-sky-600" : "text-sky-400"}`}>
-              ৳{Number(price).toLocaleString()}
+              ৳{formatNumber(Number(price))}
             </span>
             {hasDiscount && (
               <span className={`line-through text-[10px] ${
                                   isLight ? "text-slate-400" : "text-dash-text-muted"
                                 }`}>
-                ৳{Number(regularPrice).toLocaleString()}
+                ৳{formatNumber(Number(regularPrice))}
               </span>
             )}
             {product.category && (

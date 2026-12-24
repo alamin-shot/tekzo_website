@@ -36,7 +36,7 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
     <PreFetchLink
       prefetch={false}
       href={"/flash-sale"}
-      className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E0402F]/40 bg-white px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-semibold text-[#E0402F] transition-colors hover:bg-[#E0402F] hover:text-white"
+      className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E0402F]/40 bg-white px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-semibold text-[#D43A2A] transition-colors hover:bg-[#E0402F] hover:text-white"
     >
       See All Deals <MdOutlineKeyboardArrowRight className="text-lg transition-transform group-hover:translate-x-0.5" />
     </PreFetchLink>

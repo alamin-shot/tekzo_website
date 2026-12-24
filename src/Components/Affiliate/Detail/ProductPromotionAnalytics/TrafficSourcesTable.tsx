@@ -1,5 +1,6 @@
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { PromotedSourceRow } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TrafficSourcesTableProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {
   sources: PromotedSourceRow[];
@@ -54,7 +55,7 @@ export default function TrafficSourcesTable({ isLight, sources }: TrafficSources
                   {item.purchases}
                 </td>
                 <td className={`py-2.5 px-3 text-right font-mono font-bold ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
-                  ৳{Number(item.commission).toLocaleString()}
+                  ৳{formatNumber(Number(item.commission))}
                 </td>
                 <td className={`py-2.5 px-3.5 text-right font-mono ${isLight ? "text-sky-700" : "text-sky-400"}`}>
                   {item.conversionRate}

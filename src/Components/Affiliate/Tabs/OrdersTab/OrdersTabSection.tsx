@@ -1,5 +1,6 @@
 import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
 import type { AffiliateOrder } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrdersTabSectionProps = Pick<ReturnType<typeof useOrdersTab>, "isLight"> & {
   selectedOrder: AffiliateOrder;
@@ -43,7 +44,7 @@ export default function OrdersTabSection({ isLight, selectedOrder }: OrdersTabSe
             Order Total:
           </span>
           <strong className={`text-sm font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-            ৳{Number(selectedOrder.orderValue).toLocaleString()}
+            ৳{formatNumber(Number(selectedOrder.orderValue))}
           </strong>
         </div>
 
@@ -54,7 +55,7 @@ export default function OrdersTabSection({ isLight, selectedOrder }: OrdersTabSe
             Commission ({selectedOrder.commissionRate}):
           </span>
           <strong className={`text-sm font-black ${isLight ? "text-emerald-600 font-bold" : "text-emerald-400 font-black"}`}>
-            +৳{Number(selectedOrder.commission).toLocaleString()}
+            +৳{formatNumber(Number(selectedOrder.commission))}
           </strong>
         </div>
       </div>

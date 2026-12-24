@@ -2,7 +2,8 @@
 
 import { SwiperSlide } from "swiper/react";
 import LazySwiper from "@/Components/ReuseableComponent/Swiper/LazySwiper";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Pagination } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 import type { BrandSliderProps } from "@/types/props/home";
 import { rec } from "@/lib/json";
 import { keyFrom } from "@/lib/render";
@@ -10,17 +11,17 @@ import { BrandCard } from "@/Components/Home/Brands/Brand/BrandCard";
 import { useBrand } from "@/hooks/Home/Brands/Brand/useBrand";
 
 const Brand = ({ brandsData = [] }: BrandSliderProps) => {
-  const { slides, mounted } = useBrand({ brandsData });
+  const { slides, mounted, containerRef } = useBrand({ brandsData });
 
   if (!slides.length) return null;
 
-  // Render first slide during SSR / initial paint; mount the rest after hydration
+  // Render first slide during SSR / initial paint; mount the rest near the viewport
   const visibleSlides = mounted ? slides : slides.slice(0, 1);
 
   return (
-    <div className="relative w-full overflow-hidden circle-pagination-container pt-2 pb-2">
+    <div ref={containerRef} className="relative w-full overflow-hidden circle-pagination-container pt-2 pb-2">
       <LazySwiper
-        modules={[Autoplay, Pagination]}
+        modules={[QuietAutoplay, Pagination]}
         slidesPerView={1}
         spaceBetween={20}
         speed={650}

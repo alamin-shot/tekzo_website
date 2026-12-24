@@ -7,6 +7,7 @@ import { ImageIcon, Pencil, Trash2 } from "lucide-react";
 import { formatDate } from "@/helpers/Dashboard/SellRequests/MySellRequests/mySellRequests.helpers";
 import { StatusBadge } from "@/Components/Dashboard/SellRequests/MySellRequests/StatusBadge";
 import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
 
 export function RequestRow({ request, isLast, onDeleteClick, deleting }: SellRequestRowProps) {
   const r = fieldsOf(request);
@@ -56,7 +57,7 @@ export function RequestRow({ request, isLast, onDeleteClick, deleting }: SellReq
       {/* Price, Status & Actions */}
       <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
         <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-          ৳{Number(r.asking_price).toLocaleString()}
+          ৳{formatNumber(Number(r.asking_price))}
         </span>
         <StatusBadge status={r.status} />
         <div className="flex items-center gap-1 mt-0.5">

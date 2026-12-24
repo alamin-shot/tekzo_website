@@ -1,4 +1,5 @@
 import type { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TableContentProps = Pick<
   ReturnType<typeof useCommissionsTab>,
@@ -42,13 +43,13 @@ export default function TableContent({ isLight, filteredRecords }: TableContentP
                   {item.product}
                 </td>
                 <td className={`py-4 px-4 text-right font-semibold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                  ৳{Number(item.orderValue).toLocaleString()}
+                  ৳{formatNumber(Number(item.orderValue))}
                 </td>
                 <td className={`py-4 px-4 text-right ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
                   {item.commissionRate}
                 </td>
                 <td className={`py-4 px-4 text-right font-bold ${isLight ? "text-emerald-600 font-bold" : "text-emerald-400 font-black"}`}>
-                  +৳{Number(item.commissionAmount).toLocaleString()}
+                  +৳{formatNumber(Number(item.commissionAmount))}
                 </td>
                 <td className="py-4 pr-6 text-center">
                   <span

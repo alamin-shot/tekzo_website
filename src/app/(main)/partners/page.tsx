@@ -6,10 +6,10 @@ const Partners = () => {
   return (
     <div className="">
       <Banner h1="Partner with TEKZO" image={"/all-product-banner.webp"} title={"partners"}></Banner>
-      <main className="container">
+      <div className="container">
         <Breadcrumbs></Breadcrumbs>
         <PartnerCard></PartnerCard>
-      </main>
+      </div>
     </div>
   );
 };

@@ -69,8 +69,9 @@ const nextConfig = {
             {
                 // Static files from /public (badges, icons, logos). Their
                 // names are not content-hashed, so they get 30 days rather
-                // than "immutable"; PSI reported a 4h lifetime.
-                source: "/:file*\\.(svg|webp|png|jpg|jpeg|gif|ico)",
+                // than "immutable"; PSI reported a 4h lifetime. Not the optimized
+                // images: those set their own, and a failed one must not be kept.
+                source: "/:file((?!images/optimized).*)\\.(svg|webp|png|jpg|jpeg|gif|ico)",
                 headers: [
                     {
                         key: "Cache-Control",
@@ -108,6 +109,10 @@ const nextConfig = {
     },
   },
   images: {
+    // Ends in .webp so Cloudflare stores the pictures close to visitors; proxy.ts
+    // passes it on to /_next/image (see src/lib/proxy/optimizedImages.ts). Old
+    // /_next/image links keep working.
+    path: "/images/optimized.webp",
     // AVIF output is disabled. The 94-96% CPU load previously blamed on AVIF
     // encoding is now treated as a suspected COMPROMISE INDICATOR, not a
     // performance cost: next@16.1.4 had an unauthenticated RCE in the image

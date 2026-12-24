@@ -4,6 +4,7 @@ import { Eye, EyeOff, type LucideProps } from "lucide-react";
 import DrawerNavigation from "@/Components/Affiliate/AffiliateMobileDrawer/DrawerNavigation";
 import type { useAffiliateMobileDrawer } from "@/hooks/Affiliate/AffiliateMobileDrawer/useAffiliateMobileDrawer";
 import React from "react";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface DrawerSheetProps {
   affiliateMobileDrawer: ReturnType<typeof useAffiliateMobileDrawer>;
@@ -62,7 +63,7 @@ export default function DrawerSheet({
           <span className={`text-sm font-black font-mono ${
               isLight ? "text-emerald-600" : "text-emerald-400"
             }`}>
-            {showBalance ? `৳${(derivedStats?.availableBalance || 0).toLocaleString()}` : "৳ ••••••"}
+            {showBalance ? `৳${formatNumber(derivedStats?.availableBalance || 0)}` : "৳ ••••••"}
           </span>
           {showBalance ? (
             <Eye className={`w-3.5 h-3.5 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`} />

@@ -9,7 +9,8 @@ const wrapperStyle: CssVarStyle = {
 
 import LazySwiper from "./LazySwiper";
 
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Pagination, Navigation } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
 import { useSwiperSlider4 } from "@/hooks/ReuseableComponent/Swiper/SwiperSlider4/useSwiperSlider4";
 
@@ -32,8 +33,8 @@ export default function SwiperSlider4({ children }: SliderProps) {
           }}
           pagination={{ clickable: true }}
           navigation={false}
-          modules={[Autoplay, Pagination, Navigation]}
-          className="mySwiper relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
+          modules={[QuietAutoplay, Pagination, Navigation]}
+          className="mySwiper slides-2-4 relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
           onInit={() => setIsLoaded(true)}
           slidesPerView={2}
           breakpoints={{

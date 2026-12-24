@@ -1,12 +1,11 @@
-"use client";
-
 import type { PageDescriptionProps } from "@/types/props/catalog";
 import { formatHtml } from "@/helpers/formatHtml";
 import { rec } from "@/lib/json";
 import PageDescriptionView from "./PageDescriptionView";
 
 /**
- * Reusable collapsible page description component.
+ * Reusable collapsible page description component. Not a client component: used
+ * from a server page, the text is formatted there and not again on the phone.
  *
  * @param {string} [title="Learn More"] - Title displayed on the collapsible trigger button.
  * @param {string} [description] - HTML/text content to display inside the description box.

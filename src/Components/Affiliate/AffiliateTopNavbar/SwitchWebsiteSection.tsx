@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar/ThemeToggleIcon";
 import Link from "next/link";
 import type { useAffiliateTopNavbar } from "@/hooks/Affiliate/AffiliateTopNavbar/useAffiliateTopNavbar";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface SwitchWebsiteSectionProps {
   affiliateTopNavbar: ReturnType<typeof useAffiliateTopNavbar>;
@@ -45,7 +46,7 @@ export default function SwitchWebsiteSection({ affiliateTopNavbar }: SwitchWebsi
         <div className="flex items-baseline gap-1 min-w-[70px] justify-center">
           <span className={`text-[11px] font-bold ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>৳</span>
           <span className={`font-mono text-xs font-bold tracking-tight ${isLight ? "text-slate-900" : "text-white"} ${!showBalance ? "tracking-widest text-[11px] select-none" : ""}`}>
-            {showBalance ? (derivedStats?.availableBalance || 0).toLocaleString() : "••••••"}
+            {showBalance ? formatNumber(derivedStats?.availableBalance || 0) : "••••••"}
           </span>
         </div>
 

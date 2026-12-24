@@ -17,7 +17,7 @@ interface SearchPageResultsProps {
 
 export default function SearchPageResults({ searchQuery, normalisedProducts, currentPage, hasProducts }: SearchPageResultsProps) {
   return (
-    <main>
+    <div>
       {/* Search heading */}
       <div className="my-container mt-6 mb-2">
         {searchQuery ? (
@@ -53,6 +53,6 @@ export default function SearchPageResults({ searchQuery, normalisedProducts, cur
           <Pagination shopProducts={normalisedProducts} currentPage={currentPage} />
         </Suspense>
       </Filter>
-    </main>
+    </div>
   );
 }

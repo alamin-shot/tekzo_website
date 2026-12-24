@@ -1,6 +1,7 @@
 import WithdrawalAmountField from "@/Components/Affiliate/Tabs/TransactionsTab/WithdrawalAmountField";
 import { Loader2 } from "lucide-react";
 import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
+import { localeOpt } from "@/lib/json";
 
 interface WithdrawalAmountFormProps {
   transactionsTab: ReturnType<typeof useTransactionsTab>;
@@ -20,7 +21,7 @@ export default function WithdrawalAmountForm({ transactionsTab }: WithdrawalAmou
               }`}>
         <span className={isLight ? "text-slate-600" : "text-dash-text-muted"}>Available Balance:</span>
         <span className={`font-black text-base ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
-          ৳{derivedStats?.availableBalance?.toLocaleString() || 0}
+          ৳{localeOpt(derivedStats?.availableBalance) || 0}
         </span>
       </div>
 

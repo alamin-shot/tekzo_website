@@ -37,7 +37,6 @@ export default function DesktopSingleRow({
           width={95}
           height={26}
           className="h-5.5 xl:h-6 w-auto max-w-[85px] xl:max-w-[95px] object-contain"
-          priority
         />
       </PreFetchLink>
 

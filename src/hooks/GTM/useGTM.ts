@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useConsentStore } from "@/stores/consent.store";
 import { pushDataLayer } from "@/tracking/dataLayer";
+import { deferTagListeners } from "@/tracking/deferTagListeners";
 
 export function useGTM() {
   const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
@@ -34,6 +35,7 @@ export function useGTM() {
       // macrotask lets that paint happen first.
       const load = () => {
           setTimeout(() => {
+              deferTagListeners();
               setShouldLoad(true);
               // Same as before: creates window.dataLayer if needed, then pushes.
               pushDataLayer({ event: "gtm_idle" });

@@ -45,7 +45,7 @@ The template is [.env.example](../../.env.example), which is committable through
 
 ## 3. Request pipeline: `src/proxy.ts`
 
-The matcher covers every page route. It skips `api`, `_next/static`, `_next/image`, `favicon.ico` and static file extensions. For each request:
+The matcher covers every page route. It skips `api`, `_next/static`, `_next/image`, `favicon.ico` and static file extensions. One image address does pass through it: `/images/optimized.webp` (`images.path` in `next.config.mjs`), which `lib/proxy/optimizedImages.ts` hands to `/_next/image`, so Cloudflare can store the pictures. For each page request:
 
 1. **Legacy 301 redirects:**
    - `/brand/details/:slug` and `/brand/:slug` → `/brands/:slug` (slug lowercased).

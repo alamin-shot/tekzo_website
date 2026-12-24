@@ -3,6 +3,7 @@ import { StatusDot } from "@/Components/Catalog/CatalogLayout/StatusDot";
 import { SelectMenu } from "@/Components/Catalog/FilterControls";
 import type { useCatalogLayout } from "@/hooks/Catalog/CatalogLayout/useCatalogLayout";
 import type { FilterOption } from "@/types/props/shop";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface ActiveFiltersTitleListProps {
   catalogLayout: ReturnType<typeof useCatalogLayout>;
@@ -40,7 +41,7 @@ export default function ActiveFiltersTitleList({ catalogLayout, title, total, so
       ) : null}
       <div className="min-w-0 flex items-baseline gap-2">
         <h2 className="text-base lg:text-lg font-semibold text-gray-900 truncate">{title}</h2>
-        {typeof total === "number" ? <span className="shrink-0 text-xs font-medium text-gray-400">{total.toLocaleString("en-US")} items</span> : null}
+        {typeof total === "number" ? <span className="shrink-0 text-xs font-medium text-gray-400">{formatNumber(total)} items</span> : null}
         <StatusDot pending={isPending} />
       </div>
       <div className="ml-auto w-[150px] sm:w-48 [&_button]:!h-9 [&_button]:!rounded-full">

@@ -7,6 +7,7 @@ import OrderStatusCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow
 import OrderNumberCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderNumberCell";
 import OrderDueCell from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderDueCell";
 import OrderRowActions from "@/Components/Dashboard/Orders/OrderHistory/OrderRow/OrderRowActions";
+import { formatNumber } from "@/lib/formatNumber";
 
 // ─── Order Row ────────────────────────────────────────────────────────────────
 export function OrderRow({ order, onPayNow }: OrderHistoryRowProps) {
@@ -35,7 +36,7 @@ export function OrderRow({ order, onPayNow }: OrderHistoryRowProps) {
 
       <td className="px-6 py-4 text-xs font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
         <Link href={`/dashboard/order-status/${String(o.id)}`} className="block">
-          ৳{Number(o.grand_total || 0).toLocaleString()}
+          ৳{formatNumber(Number(o.grand_total || 0))}
         </Link>
       </td>
 

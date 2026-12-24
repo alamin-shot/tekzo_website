@@ -1,6 +1,7 @@
 import { useMemo, type FormEvent } from "react";
 import type { useTransactionsTabFilteredTransactions } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTabFilteredTransactions";
 import type { useTransactionsTabState } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTabState";
+import { formatNumber } from "@/lib/formatNumber";
 
 type UseTransactionsTabWithdrawSubmitParams = Pick<
   ReturnType<typeof useTransactionsTabState>,
@@ -35,7 +36,7 @@ export function useTransactionsTabWithdrawSubmit({
     }
 
     if (amt > derivedStats.availableBalance) {
-      setModalError(`Requested amount exceeds your available balance of ৳${derivedStats.availableBalance.toLocaleString()}`);
+      setModalError(`Requested amount exceeds your available balance of ৳${formatNumber(derivedStats.availableBalance)}`);
       return;
     }
 

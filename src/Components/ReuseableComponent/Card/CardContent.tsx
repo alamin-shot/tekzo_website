@@ -3,6 +3,7 @@ import { nodeOf } from "@/lib/render";
 import { shortName } from "@/helpers/ReuseableComponent/Card/card.helpers";
 import CardPanel from "@/Components/ReuseableComponent/Card/CardPanel";
 import type { useCard } from "@/hooks/ReuseableComponent/Card/useCard";
+import { localeOpt } from "@/lib/json";
 
 type CardContentProps = Pick<
   ReturnType<typeof useCard>,
@@ -41,12 +42,12 @@ export default function CardContent({
         <div className="flex items-center lg:gap-2 md:mb-1">
           <div className="flex items-baseline gap-1 md:gap-2">
             <span className="text-gray-600 text-xs md:text-xl lg:text-lg font-semibold md:font-bold tracking-tight">
-              ৳ {currentPrice?.toLocaleString()}
+              ৳ {localeOpt(currentPrice)}
             </span>
             {/* AUDIT_NOTES N16 (preserved): renders a stray "0" when originalPrice is 0 */}
             {originalPrice && discountPercentage ? (
               <span className="text-gray-600 line-through text-[10px] md:text-sm font-normal">
-                ৳ {originalPrice?.toLocaleString()}
+                ৳ {localeOpt(originalPrice)}
               </span>
             ) : (
               nodeOf(originalPrice && discountPercentage)

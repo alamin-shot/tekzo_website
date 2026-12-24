@@ -23,8 +23,6 @@ const ShareDetails = ({ selectedVariant, quantity = 1, supportPhone }: ShareDeta
             width={32}
             height={32}
             className={imgClass}
-            priority
-            fetchPriority="high"
           />
         </div>
         Whatsapp
@@ -44,8 +42,6 @@ const ShareDetails = ({ selectedVariant, quantity = 1, supportPhone }: ShareDeta
             width={32}
             height={32}
             className={`${imgClass} brightness-0 invert`}
-            priority
-            fetchPriority="high"
           />
         </div>
         Messenger

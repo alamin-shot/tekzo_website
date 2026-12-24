@@ -2,6 +2,7 @@ import AvailableBalanceSection from "@/Components/Affiliate/Tabs/OverviewTab/Ava
 import { TrendingUp, CheckCircle2, Clock } from "lucide-react";
 import ReferredOrdersSection from "@/Components/Affiliate/Tabs/OverviewTab/ReferredOrdersSection";
 import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type BalanceCardsProps = Pick<
   ReturnType<typeof useOverviewTab>,
@@ -36,14 +37,14 @@ export default function BalanceCards({ isLight, derivedStats, handleNavClick }: 
             </div>
           </div>
           <div className={`text-2xl sm:text-3xl font-black tracking-tight ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-            ৳{(derivedStats?.lifetimeEarnings || 0).toLocaleString()}
+            ৳{formatNumber(derivedStats?.lifetimeEarnings || 0)}
           </div>
         </div>
         <div className={`mt-4 pt-3 border-t flex items-center gap-1.5 text-xs font-medium ${
             isLight ? "border-slate-100 text-emerald-700" : "border-dash-border-subtle text-emerald-400"
           }`}>
           <CheckCircle2 className={`w-3.5 h-3.5 ${isLight ? "text-emerald-600" : "text-emerald-400"}`} />
-          <span>৳{(derivedStats?.totalPayouts || 0).toLocaleString()} paid to bank</span>
+          <span>৳{formatNumber(derivedStats?.totalPayouts || 0)} paid to bank</span>
         </div>
       </div>
 
@@ -65,7 +66,7 @@ export default function BalanceCards({ isLight, derivedStats, handleNavClick }: 
             </div>
           </div>
           <div className={`text-2xl sm:text-3xl font-black tracking-tight ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-            ৳{(derivedStats?.pendingCommissions || 0).toLocaleString()}
+            ৳{formatNumber(derivedStats?.pendingCommissions || 0)}
           </div>
         </div>
         <div className={`mt-4 pt-3 border-t text-xs ${isLight ? "border-slate-100 text-slate-500" : "border-dash-border-subtle text-dash-text-muted"}`}>

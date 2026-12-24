@@ -3,6 +3,7 @@
 // read through src/lib/json.ts / src/lib/render.ts guards.
 
 export type * from "@/types/props/home/slider";
+export type * from "@/types/props/home/steadySwiper";
 export type * from "@/types/props/home/homeFAQ";
 export type * from "@/types/props/home/liveProductModal";
 export type * from "@/types/props/home/categorySlider";

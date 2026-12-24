@@ -65,13 +65,13 @@ const BrandsCategory = async () => {
   return (
     <div>
       <Banner image={rec(seo)?.banner || "/all-product-banner.webp"} title={rec(seo)?.title || "Brands"} h1={undefined} hideImageOnMobile={undefined} />
-      <main className="">
+      <div className="">
         <Breadcrumbs />
 
         <BrandsWithFilter initialBrands={brands} seoData={seo} />
 
         <PageDescription title="Learn More About Our Brands" description={rec(seo)?.page_description} />
-      </main>
+      </div>
     </div>
   );
 };

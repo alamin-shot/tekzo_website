@@ -1,5 +1,6 @@
 import { labelClass } from "@/Components/Checkout/checkoutStyles";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 type BookingPaymentOptionProps = Pick<
   ReturnType<typeof useCheckout>,
@@ -14,11 +15,11 @@ export default function BookingPaymentOption({ bookingTotal, totalAmount, handle
         {[
           {
             id: "booking",
-            label: `Pay Booking Amount Only (৳${bookingTotal.toLocaleString()})`,
+            label: `Pay Booking Amount Only (৳${formatNumber(bookingTotal)})`,
           },
           {
             id: "total",
-            label: `Pay Full Amount (৳${totalAmount.toLocaleString()})`,
+            label: `Pay Full Amount (৳${formatNumber(totalAmount)})`,
           },
         ].map((opt) => (
           <button

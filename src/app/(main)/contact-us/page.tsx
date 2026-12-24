@@ -65,7 +65,7 @@ export default async function ContactPage() {
 
       <Breadcrumbs />
       <div className="container">
-        <main className="py-4 lg:py-8 space-y-8 lg:space-y-12">
+        <div className="py-4 lg:py-8 space-y-8 lg:space-y-12">
           {/* Header Introduction with Badge */}
           <div className="text-center max-w-3xl mx-auto pt-2">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">Get In Touch</h1>
@@ -87,7 +87,7 @@ export default async function ContactPage() {
               locationLink={locationLink}
             />
           </div>
-        </main>
+        </div>
       </div>
       {/* Page Description Section */}
       <PageDescription title="Learn More About TEKZO Customer Support" description={seoData?.description} />

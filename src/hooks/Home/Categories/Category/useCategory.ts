@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
+import { useAfterLoad } from "@/hooks/useAfterLoad";
 import { isList } from "@/lib/json";
 
 interface UseCategoryParams {
@@ -6,17 +7,8 @@ interface UseCategoryParams {
 }
 
 export function useCategory({ categoriesData }: UseCategoryParams) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Mount the rest of the slides during idle time after initial paint/hydration
-    if (typeof requestIdleCallback === "function") {
-      const id = requestIdleCallback(() => setMounted(true), { timeout: 2000 });
-      return () => cancelIdleCallback(id);
-    }
-    const timer = setTimeout(() => setMounted(true), 200);
-    return () => clearTimeout(timer);
-  }, []);
+  // The rest of the slides are added once the page has loaded.
+  const mounted = useAfterLoad();
 
   // Group categories into chunks of 8 (8 items per slide on both mobile and desktop)
   const slides = useMemo(() => {

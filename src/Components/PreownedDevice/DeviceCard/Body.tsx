@@ -3,6 +3,7 @@ import SpecsBoxContainer from "@/Components/PreownedDevice/DeviceCard/SpecsBoxCo
 import { fieldsOf } from "@/lib/json";
 import Link from "next/link";
 import type { useDeviceCard } from "@/hooks/PreownedDevice/DeviceCard/useDeviceCard";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface BodyProps {
   deviceCard: ReturnType<typeof useDeviceCard>;
@@ -29,14 +30,14 @@ export default function Body({ deviceCard, listing, from }: BodyProps) {
         <div className="flex flex-col gap-1">
           {/* Main Price */}
           <p className="text-xl lg:text-2xl font-semibold text-gray-900 leading-none">
-            ৳{finalPrice.toLocaleString()}
+            ৳{formatNumber(finalPrice)}
           </p>
 
           {/* Discount row right below price */}
           {hasDiscount && (
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-xs lg:text-sm text-gray-600 line-through font-semibold">
-                ৳{regularPrice.toLocaleString()}
+                ৳{formatNumber(regularPrice)}
               </span>
               <span className="rounded bg-teal-50 text-teal-600 text-[10px] lg:text-xs font-semibold px-2 py-0.5 uppercase tracking-wide">
                 {nodeOf(fieldsOf(listing).discount_label || "-22%")}

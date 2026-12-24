@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Package } from "lucide-react";
 import type { useProductSearchPromoter } from "@/hooks/Affiliate/Tracking/ProductSearchPromoter/useProductSearchPromoter";
 import type { PromoterResult } from "@/types/props/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type ProductThumbnailMetaSectionProps = Pick<ReturnType<typeof useProductSearchPromoter>, "isLight"> & {
   imageUrl: string;
@@ -50,11 +51,11 @@ export default function ProductThumbnailMetaSection({
                             isLight ? "text-slate-500" : "text-dash-text-muted"
                           }`}>
           <span className={`font-mono font-bold ${isLight ? "text-sky-600" : "text-sky-400"}`}>
-            ৳{Number(price).toLocaleString()}
+            ৳{formatNumber(Number(price))}
           </span>
           {hasDiscount && regularPrice && (
             <span className={`line-through text-[10px] ${isLight ? "text-slate-400" : "text-dash-text-muted"}`}>
-              ৳{Number(regularPrice).toLocaleString()}
+              ৳{formatNumber(Number(regularPrice))}
             </span>
           )}
           {product.category && (

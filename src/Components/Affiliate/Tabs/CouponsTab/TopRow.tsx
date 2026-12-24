@@ -1,5 +1,6 @@
 import type { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
 import type { AffiliateCoupon } from "@/types/affiliate";
+import { localeOpt } from "@/lib/json";
 
 type TopRowProps = Pick<ReturnType<typeof useCouponsTab>, "isLight"> & {
   coupon: AffiliateCoupon;
@@ -53,7 +54,7 @@ export default function TopRow({ isLight, coupon, isActive }: TopRowProps) {
             Min Order:
           </span>
           <strong className={`font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-            ৳{coupon.minOrderAmount?.toLocaleString()}
+            ৳{localeOpt(coupon.minOrderAmount)}
           </strong>
         </div>
         <div>

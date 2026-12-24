@@ -5,6 +5,7 @@ import { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModa
 import PaySubmitButton from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/PaySubmitButton";
 import PaymentMethodList from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/PaymentMethodList";
 import AmountInput from "@/Components/Dashboard/Orders/OrderHistory/PayNowModal/AmountInput";
+import { formatNumber } from "@/lib/formatNumber";
 
 export function PayNowModal({ order, onClose }: PayNowModalProps) {
   const payNowModal = usePayNowModal({ order });
@@ -37,7 +38,7 @@ export function PayNowModal({ order, onClose }: PayNowModalProps) {
             Outstanding Due
           </span>
           <span className="text-lg font-black text-rose-600 dark:text-rose-400">
-            ৳{maxAmount.toLocaleString()}
+            ৳{formatNumber(maxAmount)}
           </span>
         </div>
 

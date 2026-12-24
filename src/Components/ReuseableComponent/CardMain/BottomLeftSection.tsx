@@ -17,14 +17,14 @@ export default function BottomLeftSection({ p }: BottomLeftSectionProps) {
       )}
       <div className="flex items-center gap-1 lg:gap-1.5">
         {p?.is_care ? (
-          <PreFetchLink prefetch={false} href={"/tekzo-care"}>
+          <PreFetchLink prefetch={false} href={"/tekzo-care"} className="-my-1.5 py-1.5">
             <Image src={"/product-details/tekzo-care.webp"} alt="warranty logo" width={160} height={52} priority={false} style={{ height: "auto" }} className="w-12 lg:w-[78px] 2xl:w-[92px] h-auto" />
           </PreFetchLink>
         ) : (
           nodeOf(p?.is_care)
         )}
         {p?.is_offer ? (
-          <PreFetchLink prefetch={false} href={"/shop/offer"}>
+          <PreFetchLink prefetch={false} href={"/shop/offer"} className="-my-1.5 py-1.5">
             <Image src={"/Offer.svg"} alt="warranty logo" width={80} height={55} priority={false} style={{ height: "auto" }} className="w-7 sm:w-8 lg:w-[46px] 2xl:w-[58px] h-auto" />
           </PreFetchLink>
         ) : (

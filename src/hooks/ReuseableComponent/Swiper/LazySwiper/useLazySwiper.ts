@@ -16,6 +16,9 @@ export function useLazySwiper({ rootMargin }: UseLazySwiperParams) {
   useLayoutEffect(() => {
     const el = placeholderRef.current;
     if (!el) return;
+    // Inside a DeferredSection the browser hasn't laid out yet: it is far away,
+    // and measuring it would force that layout.
+    if (el.checkVisibility?.({ contentVisibilityAuto: true }) === false) return;
     const margin = parseInt(rootMargin, 10) || 0;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight + margin && r.bottom > -margin) {

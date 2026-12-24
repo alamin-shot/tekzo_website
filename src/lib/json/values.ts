@@ -1,5 +1,6 @@
 import { isRecord, rec } from "@/lib/json/guards";
 import { firstOf } from "@/lib/json/lists";
+import { formatNumber } from "@/lib/formatNumber";
 
 /** A string, or the TypeError a string method call on a non-string would throw. */
 export function requireString(value: unknown): string {
@@ -58,13 +59,13 @@ export function lengthOf(value: unknown): unknown {
 }
 
 /**
- * JS `value?.toLocaleString()` for JSON values: numbers use
- * Number#toLocaleString; strings, booleans and objects return their string
+ * JS `value?.toLocaleString()` for JSON values: numbers get
+ * thousands separators (formatNumber); strings, booleans and objects return their string
  * form (what String/Object#toLocaleString give); null/undefined → undefined.
  */
 export function localeOpt(value: unknown): string | undefined {
   if (value === null || value === undefined) return undefined;
-  if (typeof value === "number") return value.toLocaleString();
+  if (typeof value === "number") return formatNumber(value);
   return String(value);
 }
 

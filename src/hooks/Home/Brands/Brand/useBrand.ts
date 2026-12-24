@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { isList } from "@/lib/json";
 
 interface UseBrandParams {
@@ -7,15 +7,20 @@ interface UseBrandParams {
 
 export function useBrand({ brandsData }: UseBrandParams) {
   const [mounted, setMounted] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
+  // The first slide comes with the page; the other ~100 brands are added when
+  // the visitor scrolls near them.
   useEffect(() => {
-    // Mount the rest of the slides during idle time after initial paint/hydration
-    if (typeof requestIdleCallback === "function") {
-      const id = requestIdleCallback(() => setMounted(true), { timeout: 2000 });
-      return () => cancelIdleCallback(id);
-    }
-    const timer = setTimeout(() => setMounted(true), 200);
-    return () => clearTimeout(timer);
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setMounted(true);
+      observer.disconnect();
+    }, { rootMargin: "600px" });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Group brands into chunks of 8 (8 items per slide on both mobile and desktop)
@@ -28,5 +33,5 @@ export function useBrand({ brandsData }: UseBrandParams) {
     return chunks;
   }, [brandsData]);
 
-  return { slides, mounted };
+  return { slides, mounted, containerRef };
 }

@@ -4,6 +4,7 @@ import {
   TrendingUp, Compass
 } from "lucide-react";
 import { useTrafficSourceChart } from "@/hooks/Affiliate/Tracking/TrafficSourceChart/useTrafficSourceChart";
+import { formatNumber } from "@/lib/formatNumber";
 
 export default function TrafficSourceChart() {
   const { isLight, aggregatedSources } = useTrafficSourceChart();
@@ -43,7 +44,7 @@ export default function TrafficSourceChart() {
                     {source.name}
                   </span>
                   <span className={`text-[10px] ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-                    ({source.clicks.toLocaleString()} clicks • {source.orders} orders)
+                    ({formatNumber(source.clicks)} clicks • {source.orders} orders)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

@@ -8,6 +8,7 @@ import {
 } from "@/data/Affiliate/AffiliateSearch/affiliateSearch.data";
 import { TAB_TO_ROUTE, AFFILIATE_BASE } from "@/data/Affiliate/routes.data";
 import type { UseAffiliateSearchParams } from "@/types/hooks/Affiliate/AffiliateSearch/useAffiliateSearch.types";
+import { formatNumber } from "@/lib/formatNumber";
 
 export function useAffiliateSearch({ open }: UseAffiliateSearchParams) {
   const router = useRouter();
@@ -84,7 +85,7 @@ export function useAffiliateSearch({ open }: UseAffiliateSearchParams) {
             key: `txn-${t.id}`,
             kind: "transaction" as const,
             title: t.description,
-            subtitle: `${t.id} · ${t.type} · ৳${t.amount.toLocaleString()}`,
+            subtitle: `${t.id} · ${t.type} · ৳${formatNumber(t.amount)}`,
             href: TAB_TO_ROUTE.transactions,
           })),
       ),

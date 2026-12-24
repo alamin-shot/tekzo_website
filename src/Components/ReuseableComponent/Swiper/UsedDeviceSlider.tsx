@@ -4,7 +4,8 @@ import type { SliderProps } from "@/types/props/home";
 
 import { Swiper } from "swiper/react";
 
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Pagination, Navigation } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
 import { useUsedDeviceSlider } from "@/hooks/ReuseableComponent/Swiper/UsedDeviceSlider/useUsedDeviceSlider";
 
@@ -27,7 +28,7 @@ export default function UsedDeviceSlider({ children }: SliderProps) {
           }}
           pagination={{ clickable: true }}
           navigation={false}
-          modules={[Autoplay, Pagination, Navigation]}
+          modules={[QuietAutoplay, Pagination, Navigation]}
           className="mySwiper relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
           onInit={() => setIsLoaded(true)}
           slidesPerView={2}

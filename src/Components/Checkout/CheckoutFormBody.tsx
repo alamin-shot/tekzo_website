@@ -5,6 +5,7 @@ import { X, Loader2 } from "lucide-react";
 import { requireString } from "@/lib/json";
 import OrderSummary from "@/Components/Checkout/OrderSummary";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface CheckoutFormBodyProps {
   checkout: ReturnType<typeof useCheckout>;
@@ -56,7 +57,7 @@ export default function CheckoutFormBody({ checkout, couponError }: CheckoutForm
             {couponApplied && (
               <p className="mt-2 text-sm text-green-600 font-medium">
                 ✓ Coupon applied
-                {user && discount > 0 ? ` — ৳${discount.toLocaleString()} off` : ""}
+                {user && discount > 0 ? ` — ৳${formatNumber(discount)} off` : ""}
               </p>
             )}
             {nodeOf(couponError && <p className="mt-2 text-sm text-red-500">{nodeOf(couponError)}</p>)}

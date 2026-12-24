@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isOrderPayable } from "@/helpers/Dashboard/orderStatus";
 import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrderDueCellProps = Pick<ReturnType<typeof useOrderRow>, "o"> & {
   order: unknown;
@@ -20,7 +21,7 @@ export default function OrderDueCell({ o, order }: OrderDueCellProps) {
                   : "text-emerald-600 dark:text-emerald-400 font-semibold"
             }
           >
-            ৳{Number(o.due_amount).toLocaleString()}
+            ৳{formatNumber(Number(o.due_amount))}
           </span>
         ) : (
           <span className="text-slate-300 dark:text-slate-600">—</span>

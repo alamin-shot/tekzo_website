@@ -1,5 +1,6 @@
 import { MousePointerClick } from "lucide-react";
 import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TotalClicksSectionProps = Pick<
   ReturnType<typeof useTrackingTab>,
@@ -18,7 +19,7 @@ export default function TotalClicksSection({ isLight, aggregatedStats }: TotalCl
       </div>
       <span className={`text-[11px] block ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Total Clicks</span>
       <span className={`text-lg font-black font-mono block ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-        {aggregatedStats.totalClicks.toLocaleString()}
+        {formatNumber(aggregatedStats.totalClicks)}
       </span>
     </div>
   );

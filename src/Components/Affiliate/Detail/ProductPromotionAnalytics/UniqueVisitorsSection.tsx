@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type UniqueVisitorsSectionProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {
   product: AffiliatePromotedProduct;
@@ -20,7 +21,7 @@ export default function UniqueVisitorsSection({ isLight, product }: UniqueVisito
       <div className={`mt-2 text-xl sm:text-2xl font-black ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-        {(product.uniqueVisitors || 0).toLocaleString()}
+        {formatNumber(product.uniqueVisitors || 0)}
       </div>
     </div>
   );

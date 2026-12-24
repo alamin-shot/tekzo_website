@@ -1,6 +1,7 @@
 import { Wallet } from "lucide-react";
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TotalCommissionSectionProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {
   product: AffiliatePromotedProduct;
@@ -20,7 +21,7 @@ export default function TotalCommissionSection({ isLight, product }: TotalCommis
       <div className={`mt-2 text-xl sm:text-2xl font-black font-mono ${
             isLight ? "text-emerald-700" : "text-emerald-400"
           }`}>
-        ৳{(product.totalCommission || 0).toLocaleString()}
+        ৳{formatNumber(product.totalCommission || 0)}
       </div>
     </div>
   );

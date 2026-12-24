@@ -5,6 +5,7 @@ import ConversionRateSection from "@/Components/Affiliate/Detail/LinkAnalytics/C
 import { TrendingUp, Wallet } from "lucide-react";
 import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type PerformanceKpiCardsProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {
   link: AffiliateLink;
@@ -41,7 +42,7 @@ export default function PerformanceKpiCards({ isLight, link, uniqueRatio }: Perf
         <span className={`text-base sm:text-lg font-black font-mono block ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-          ৳{link.totalSales.toLocaleString()}
+          ৳{formatNumber(link.totalSales)}
         </span>
       </div>
 
@@ -60,7 +61,7 @@ export default function PerformanceKpiCards({ isLight, link, uniqueRatio }: Perf
         <span className={`text-base sm:text-lg font-black font-mono block ${
             isLight ? "text-emerald-700" : "text-emerald-400"
           }`}>
-          ৳{link.totalCommission.toLocaleString()}
+          ৳{formatNumber(link.totalCommission)}
         </span>
       </div>
     </div>

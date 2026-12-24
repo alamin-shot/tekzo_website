@@ -4,6 +4,7 @@ import { Calendar } from "lucide-react";
 import { axisMoney } from "@/helpers/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.helpers";
 import { useAffiliateBarCharts } from "@/hooks/Affiliate/Charts/AffiliateBarCharts/useAffiliateBarCharts";
 import RevenueChartHeader from "@/Components/Affiliate/Charts/AffiliateBarCharts/RevenueChartHeader";
+import { formatNumber } from "@/lib/formatNumber";
 
 export default function AffiliateBarCharts() {
   const { isLight, period, setPeriod, currentData, ticks, max, setHoveredIndex, hoveredIndex } = useAffiliateBarCharts();
@@ -41,7 +42,7 @@ export default function AffiliateBarCharts() {
                       <Calendar className={`h-3 w-3 ${isLight ? "text-sky-600" : "text-sky-400"}`} />
                       {item.name}
                     </p>
-                    <p className={`font-mono text-sm font-black ${isLight ? "text-emerald-600" : "text-emerald-400"}`}>৳{item.revenue.toLocaleString()}</p>
+                    <p className={`font-mono text-sm font-black ${isLight ? "text-emerald-600" : "text-emerald-400"}`}>৳{formatNumber(item.revenue)}</p>
                     <p className={`text-[10px] ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>{item.orders} successfully sold orders</p>
                   </div>
                 ) : null}
@@ -60,7 +61,7 @@ export default function AffiliateBarCharts() {
       <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs ${
         isLight ? "border-slate-100 text-slate-500" : "border-dash-border-subtle text-dash-text-muted"
       }`}>
-        <span>Average Order: ৳{currentData.avgOrder.toLocaleString()}</span>
+        <span>Average Order: ৳{formatNumber(currentData.avgOrder)}</span>
         <span className={`font-medium ${isLight ? "text-sky-600" : "text-sky-400"}`}>
           Verified Cleared Revenue
         </span>

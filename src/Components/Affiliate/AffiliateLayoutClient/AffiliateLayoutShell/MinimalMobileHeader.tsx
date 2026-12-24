@@ -3,6 +3,7 @@ import { FaSackDollar } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { ThemeToggleIcon } from "@/Components/Affiliate/AffiliateTopNavbar";
 import type { useAffiliateLayoutShell } from "@/hooks/Affiliate/AffiliateLayoutClient/AffiliateLayoutShell/useAffiliateLayoutShell";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface MinimalMobileHeaderProps {
   affiliateLayoutShell: ReturnType<typeof useAffiliateLayoutShell>;
@@ -53,7 +54,7 @@ export default function MinimalMobileHeader({ affiliateLayoutShell }: MinimalMob
             ৳
           </span>
           <span className={`font-mono text-[11px] truncate tracking-tight ${isLight ? "text-slate-900" : "text-white"} ${!showBalance ? "tracking-widest" : ""}`}>
-            {showBalance ? (derivedStats?.availableBalance || 0).toLocaleString() : "••••"}
+            {showBalance ? formatNumber(derivedStats?.availableBalance || 0) : "••••"}
           </span>
           <div className={`shrink-0 ml-0.5 ${isLight ? "text-slate-400" : "text-slate-500"}`}>
             {showBalance ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}

@@ -4,6 +4,7 @@ import type { LayoutProps } from "@/types/props/layout";
 import { CounterProvider } from "@/context/CounterContext";
 import { CompareProvider } from "@/context/CompareContext";
 import WelcomePopup from "@/Components/WelcomePopup";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
 import RouterStaleRecovery from "@/Components/ReuseableComponent/CustomUIComponent/RouterStaleRecovery";
 import { switzer, bornomala, bornomalaTaka } from "@/lib/fonts";
 
@@ -16,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps) {
       >
         <CounterProvider>
           <CompareProvider>
-            <WelcomePopup />
+            <SplitStart height={0}><WelcomePopup /></SplitStart>
             <RouterStaleRecovery />
             {children}
           </CompareProvider>

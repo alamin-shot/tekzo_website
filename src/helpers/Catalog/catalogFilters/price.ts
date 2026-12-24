@@ -1,5 +1,6 @@
 import type { PriceRange } from "@/types/props/catalogFilter";
 import { rec, isList } from "@/lib/json";
+import { formatNumber } from "@/lib/formatNumber";
 
 /** Whole taka only: drops everything but digits and leading zeros ("" when nothing is left). */
 export function cleanPrice(value: string): string {
@@ -21,7 +22,7 @@ export const rangeIsInverted = (min: string, max: string): boolean => {
   return Boolean(lo && hi && Number(lo) > Number(hi));
 };
 
-export const taka = (value: string): string => `৳${Number(value).toLocaleString("en-US")}`;
+export const taka = (value: string): string => `৳${formatNumber(Number(value))}`;
 
 export function priceLabel(min: string, max: string): string {
   if (min && max) return `${taka(min)} – ${taka(max)}`;

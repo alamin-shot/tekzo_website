@@ -5,6 +5,7 @@ import { rand4 } from "@/helpers/context/affiliate/affiliate.helpers";
 import type { useAffiliateToasts } from "@/hooks/context/affiliate/useAffiliateToasts";
 import type { useAffiliateStats } from "@/hooks/context/affiliate/useAffiliateStats";
 import type { useAffiliateData } from "@/hooks/context/affiliate/useAffiliateData";
+import { formatNumber } from "@/lib/formatNumber";
 
 type UseAffiliateWithdrawalParams = Pick<ReturnType<typeof useAffiliateToasts>, "showToast"> & Pick<ReturnType<typeof useAffiliateStats>, "derivedStats"> & Pick<
   ReturnType<typeof useAffiliateData>,
@@ -22,7 +23,7 @@ export function useAffiliateWithdrawal({ showToast, derivedStats, paymentMethods
       }
       if (parsed > derivedStats.availableBalance) {
         showToast(
-          `Amount exceeds your available balance of ৳${derivedStats.availableBalance.toLocaleString()}.`,
+          `Amount exceeds your available balance of ৳${formatNumber(derivedStats.availableBalance)}.`,
           "error",
           "Insufficient Balance",
         );
@@ -55,7 +56,7 @@ export function useAffiliateWithdrawal({ showToast, derivedStats, paymentMethods
       };
       setTransactions((prev) => [txn, ...prev]);
       showToast(
-        `Withdrawal request for ৳${parsed.toLocaleString()} submitted. Processing usually takes 24–48 hours.`,
+        `Withdrawal request for ৳${formatNumber(parsed)} submitted. Processing usually takes 24–48 hours.`,
         "success",
         "Payout Requested",
       );

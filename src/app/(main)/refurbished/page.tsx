@@ -43,10 +43,10 @@ export default async function RefurbishedPage({ searchParams }: SearchPageProps)
         <ProductListJsonLd products={allProducts} path="/refurbished" name="Refurbished Smartphones" />
         <Banner image={seoData?.banner || "/all-product-banner.webp"} title="Refurbished Smartphones" />
       </div>
-      <main>
+      <div>
         <Breadcrumbs />
         <RefurbishedProductGrid initialProducts={allProducts} pagination={refurbishedResult?.pagination} currentPage={Number(params?.page) || 1} brands={brands} initialBrand={currentBrand} initialSearch={searchQuery} />
-      </main>
+      </div>
       <PageDescription
         title="Learn More About Our Refurbished Smartphones"
         description={

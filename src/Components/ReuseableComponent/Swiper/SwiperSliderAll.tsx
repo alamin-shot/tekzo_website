@@ -5,7 +5,8 @@ import type { SliderProps } from "@/types/props/home";
 import React from "react";
 import { Swiper } from "swiper/react";
 
-import { Autoplay, FreeMode } from "swiper/modules";
+import { FreeMode } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 
 export default function SwiperSliderAll({ children }: SliderProps) {
   return (
@@ -27,7 +28,7 @@ export default function SwiperSliderAll({ children }: SliderProps) {
           768: { slidesPerView: 2.5, spaceBetween: 20 },
           1024: { slidesPerView: 3.5, spaceBetween: 30 },
         }}
-        modules={[Autoplay, FreeMode]}
+        modules={[QuietAutoplay, FreeMode]}
         className="mySwiper marquee-swiper"
       >
         {children}

@@ -13,7 +13,7 @@ interface DiscoveryContentProps {
 
 export default function DiscoveryContent({ seoData }: DiscoveryContentProps) {
   return (
-    <main className="min-h-screen my-mt">
+    <div className="min-h-screen my-mt">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-secondary/10 via-primary/5 to-secondary/10 py-16 lg:py-24 rounded-3xl lg:rounded-[40px]">
         <div className="container mx-auto px-4 text-center">
@@ -67,6 +67,6 @@ export default function DiscoveryContent({ seoData }: DiscoveryContentProps) {
         title="Learn More About TEKZO Discovery"
         description={seoData?.description}
       />
-    </main>
+    </div>
   );
 }

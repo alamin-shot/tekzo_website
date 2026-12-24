@@ -23,7 +23,7 @@ export default async function OutletsPage() {
         title={seoData?.title ?? "Our Stores"}
       />
 
-      <main className="container">
+      <div className="container">
         <GrLocation className="fixed top-10 -right-20 lg:-top-[100px] lg:-right-[200px] text-[400px] lg:text-[1000px] -z-10 text-gray-100 opacity-50" />
         <Breadcrumbs />
 
@@ -55,7 +55,7 @@ export default async function OutletsPage() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export default function OfferEndingSection({
   pageDescription,
 }: OfferEndingSectionProps) {
   return (
-    <main>
+    <div>
       <Breadcrumbs />
 
       <Section>
@@ -65,6 +65,6 @@ export default function OfferEndingSection({
         title={`Learn More About ${String(seo?.siteName || "TEKZO")} Flash Sale`}
         description={pageDescription}
       />
-    </main>
+    </div>
   );
 }

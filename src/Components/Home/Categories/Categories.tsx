@@ -59,7 +59,7 @@ const Categories = ({ slidersData, categoriesData }: HomeSectionProps) => {
                       alt={str(rec(card)?.heading) || "banner image"}
                       className="w-full h-auto rounded-2xl lg:rounded-[40px]"
                       width={800}
-                      height={600}
+                      height={447}
                       sizes="(max-width: 1023px) 50vw, 33vw"
                     />
                   </PreFetchLink>

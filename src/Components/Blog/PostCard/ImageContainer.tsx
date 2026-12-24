@@ -17,7 +17,8 @@ export default function ImageContainer({ p }: ImageContainerProps) {
         fill
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         sizes="(max-width: 1024px) 100vw, 50vw"
-        priority
+        loading="eager"
+        fetchPriority="high"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
       <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-white text-xs font-bold uppercase tracking-wider shadow-sm">

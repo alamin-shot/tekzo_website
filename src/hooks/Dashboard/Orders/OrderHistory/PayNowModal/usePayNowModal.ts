@@ -1,6 +1,7 @@
 import { fieldsOf, rec, errMessage } from "@/lib/json";
 import { useState } from "react";
 import { repayOrder } from "@/services/customer/order.service";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface UsePayNowModalParams {
   order: unknown;
@@ -20,7 +21,7 @@ export function usePayNowModal({ order }: UsePayNowModalParams) {
     amount !== "" && (isNaN(parsedAmount) || parsedAmount <= 0)
       ? "Enter a valid amount."
       : parsedAmount > maxAmount
-        ? `Amount cannot exceed ৳${maxAmount.toLocaleString()}.`
+        ? `Amount cannot exceed ৳${formatNumber(maxAmount)}.`
         : null;
 
   const handlePay = async () => {

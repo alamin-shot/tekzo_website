@@ -1,3 +1,4 @@
+import { nextPaint } from "@/helpers/nextPaint";
 import { getAuthUser } from "@/services/customer/getAuthUser";
 import { addCartItem } from "@/services/customer/cart.service";
 import { fieldsOf, rec, requireString } from "@/lib/json";
@@ -22,6 +23,7 @@ export function useCartModalAddToCart({ cartModalState, selectedVariant, saveGue
     if (addingToCart || isAdded || !productData || !selectedVariant) return;
     setAddingToCart(true);
     try {
+      await nextPaint();
       const user = await getAuthUser();
       if (user) {
         await addCartItem({
@@ -67,6 +69,7 @@ export function useCartModalAddToCart({ cartModalState, selectedVariant, saveGue
     if (!productData || !selectedVariant) return;
     setAddingToCart(true);
     try {
+      await nextPaint();
       const user = await getAuthUser();
       if (user) {
         await addCartItem({

@@ -2,6 +2,7 @@
 
 import type { CatalogLayoutProps } from "@/types/props/catalogFilter";
 import { SORT_OPTIONS, clearAllPatch } from "@/helpers/Catalog/catalogFilters";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
 import FilterConsole from "./FilterConsole";
 import {
   DEFAULT_PRICE_CEILING
@@ -43,7 +44,8 @@ export default function CatalogLayout({
         priceCeiling={priceCeiling}
       />
 
-      <FilterConsole
+      {/* closed at first, and never shown on phones */}
+      <SplitStart height={0}><FilterConsole
         open={consoleOpen}
         filters={filters}
         setFilters={setFilters}
@@ -55,7 +57,7 @@ export default function CatalogLayout({
         pending={isPending}
         onReset={() => setFilters({ ...clearAllPatch(), sort_by: filters.sort_by })}
         onClose={() => setConsoleOpen(false)}
-      />
+      /></SplitStart>
 
       {/* ── Active filters · title · sort ── */}
       <ActiveFiltersTitleList

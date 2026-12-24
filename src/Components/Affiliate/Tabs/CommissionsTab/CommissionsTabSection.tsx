@@ -1,5 +1,6 @@
 import { CheckCircle2, ShieldCheck, Clock, AlertCircle } from "lucide-react";
 import type { useCommissionsTab } from "@/hooks/Affiliate/Tabs/CommissionsTab/useCommissionsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type CommissionsTabSectionProps = Pick<
   ReturnType<typeof useCommissionsTab>,
@@ -21,7 +22,7 @@ export default function CommissionsTabSection({ isLight, totals }: CommissionsTa
           </div>
         </div>
         <div className={`text-2xl font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{totals.approved.toLocaleString()}
+          ৳{formatNumber(totals.approved)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Available for on-demand payout</p>
       </div>
@@ -38,7 +39,7 @@ export default function CommissionsTabSection({ isLight, totals }: CommissionsTa
           </div>
         </div>
         <div className={`text-2xl font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{totals.disbursed.toLocaleString()}
+          ৳{formatNumber(totals.disbursed)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Completed disbursement cycles</p>
       </div>
@@ -55,7 +56,7 @@ export default function CommissionsTabSection({ isLight, totals }: CommissionsTa
           </div>
         </div>
         <div className={`text-2xl font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{totals.pending.toLocaleString()}
+          ৳{formatNumber(totals.pending)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Clearing after return window</p>
       </div>
@@ -72,7 +73,7 @@ export default function CommissionsTabSection({ isLight, totals }: CommissionsTa
           </div>
         </div>
         <div className={`text-2xl font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{totals.reversed.toLocaleString()}
+          ৳{formatNumber(totals.reversed)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Customer returned or cancelled</p>
       </div>

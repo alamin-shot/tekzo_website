@@ -1,6 +1,7 @@
 import TotalPromotedSection from "@/Components/Affiliate/Tabs/PromotedProductsTab/TotalPromotedSection";
 import { MousePointerClick, ShoppingBag, Wallet } from "lucide-react";
 import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type PromotedProductsKpisProps = Pick<
   ReturnType<typeof usePromotedProductsTab>,
@@ -29,7 +30,7 @@ export default function PromotedProductsKpis({ isLight, summaryMetrics }: Promot
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <span className={`text-2xl sm:text-3xl font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-            {summaryMetrics.totalClicks.toLocaleString()}
+            {formatNumber(summaryMetrics.totalClicks)}
           </span>
           <span className={`text-xs font-medium ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
             tracked
@@ -79,7 +80,7 @@ export default function PromotedProductsKpis({ isLight, summaryMetrics }: Promot
           <span className={`text-2xl sm:text-3xl font-black font-mono ${
               isLight ? "text-emerald-700" : "text-emerald-400"
             }`}>
-            ৳{summaryMetrics.totalCommission.toLocaleString()}
+            ৳{formatNumber(summaryMetrics.totalCommission)}
           </span>
         </div>
       </div>

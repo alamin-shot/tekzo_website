@@ -4,6 +4,7 @@ import { Calendar, ExternalLink, type LucideIcon } from "lucide-react";
 import { toDateInput, rec, fieldsOf } from "@/lib/json";
 import { ORDER_STATUS_BADGE_CLASS } from "@/helpers/Dashboard/orderStatus";
 import type { JsonRecord } from "@/types/json";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface TrackRowProps {
   o: JsonRecord;
@@ -45,7 +46,7 @@ export default function TrackRow({ o, badge, StatusIcon }: TrackRowProps) {
       </td>
 
       <td className="px-6 py-4 text-xs font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
-        ৳{Number(o.grand_total || 0).toLocaleString()}
+        ৳{formatNumber(Number(o.grand_total || 0))}
       </td>
 
       <td className="px-6 py-4 whitespace-nowrap">

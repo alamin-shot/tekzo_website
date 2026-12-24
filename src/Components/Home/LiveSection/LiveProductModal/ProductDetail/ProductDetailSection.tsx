@@ -2,6 +2,7 @@ import Image from "next/image";
 import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import type { JsonRecord } from "@/types/json";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface ProductDetailSectionProps {
   brand: JsonRecord | undefined;
@@ -48,11 +49,11 @@ export default function ProductDetailSection({ brand, productData, priceCond }: 
       <div className="mb-2 lg:mb-2">
         <div className="flex items-baseline gap-2 lg:gap-3 flex-wrap">
           <span className="text-xl font-bold text-gray-900">
-            ৳{Number(productData?.final_price || 0).toLocaleString()}
+            ৳{formatNumber(Number(productData?.final_price || 0))}
           </span>
           {priceCond ? (
               <span className="text-xs lg:text-sm text-gray-600 line-through">
-                ৳{Number(productData?.regular_price).toLocaleString()}
+                ৳{formatNumber(Number(productData?.regular_price))}
               </span>
             ) : (
               nodeOf(priceCond)

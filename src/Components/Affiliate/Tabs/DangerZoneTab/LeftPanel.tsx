@@ -1,6 +1,7 @@
 import { Clock } from "lucide-react";
 import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 import type { AffiliateCoupon } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type LeftPanelProps = Pick<ReturnType<typeof useDangerZoneTab>, "isLight"> & {
   coupon: AffiliateCoupon;
@@ -75,7 +76,7 @@ export default function LeftPanel({ isLight, coupon, isActive, hasExpiry }: Left
           <span>Uses: {coupon.usesCount || 0}</span>
           <span>•</span>
           <span>
-            Sales: ৳{(coupon.totalSalesGenerated || 0).toLocaleString()}
+            Sales: ৳{formatNumber(coupon.totalSalesGenerated || 0)}
           </span>
         </div>
       </div>

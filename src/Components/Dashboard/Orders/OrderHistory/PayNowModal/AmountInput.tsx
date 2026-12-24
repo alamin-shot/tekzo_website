@@ -1,4 +1,5 @@
 import type { usePayNowModal } from "@/hooks/Dashboard/Orders/OrderHistory/PayNowModal/usePayNowModal";
+import { formatNumber } from "@/lib/formatNumber";
 
 type AmountInputProps = Pick<
   ReturnType<typeof usePayNowModal>,
@@ -40,14 +41,14 @@ export default function AmountInput({ setAmount, maxAmount, amount, amountError 
                   ? "border-rose-400 bg-rose-50/20 text-rose-600"
                   : "border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:border-[#02a98e] focus:ring-2 focus:ring-[#02a98e]/20"
               }`}
-          placeholder={`Max ৳${maxAmount.toLocaleString()}`}
+          placeholder={`Max ৳${formatNumber(maxAmount)}`}
         />
       </div>
       {amountError ? (
         <p className="text-xs text-rose-500 mt-1 font-medium">{amountError}</p>
       ) : (
         <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-          Max payable: ৳{maxAmount.toLocaleString()}
+          Max payable: ৳{formatNumber(maxAmount)}
         </p>
       )}
     </div>

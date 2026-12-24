@@ -1,4 +1,5 @@
 import type { OrderSummaryProps } from "@/types/props/dashboard";
+import { formatNumber } from "@/lib/formatNumber";
 
 // --- Your Order Summary ---
 export function OrderSummary({ subtotal, shipping }: OrderSummaryProps) {
@@ -13,20 +14,20 @@ export function OrderSummary({ subtotal, shipping }: OrderSummaryProps) {
         <div className="flex justify-between text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           <span>Items Subtotal</span>
           <span className="font-bold text-slate-800 dark:text-slate-200">
-            ৳{Number(subtotal || 0).toLocaleString()}
+            ৳{formatNumber(Number(subtotal || 0))}
           </span>
         </div>
         <div className="flex justify-between text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           <span>Standard Delivery Fee</span>
           <span className="font-bold text-slate-800 dark:text-slate-200">
-            ৳{Number(shipping || 0).toLocaleString()}
+            ৳{formatNumber(Number(shipping || 0))}
           </span>
         </div>
         <div className="h-px bg-slate-200/80 dark:border-white/10 my-1" />
         <div className="flex justify-between text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
           <span>Grand Total</span>
           <span className="font-black text-dash-accent-strong">
-            ৳{Number(total || 0).toLocaleString()}
+            ৳{formatNumber(Number(total || 0))}
           </span>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import type { DashboardOrderRowProps } from "@/types/props/dashboard";
 import { StatusBadge } from "@/Components/Dashboard/StatusBadge";
+import { formatNumber } from "@/lib/formatNumber";
 
 // --- Single Order Row ---
 export function OrderRow({ order }: DashboardOrderRowProps) {
@@ -13,7 +14,7 @@ export function OrderRow({ order }: DashboardOrderRowProps) {
         {order.qty}
       </td>
       <td className="px-6 py-4 text-sm font-semibold text-gray-800">
-        ৳ {order.total.toLocaleString()}
+        ৳ {formatNumber(order.total)}
       </td>
       <td className="px-6 py-4">
         <StatusBadge status={order.status} />

@@ -4,6 +4,7 @@ import type {
   CompareSpecSection,
   CompareSpecSide,
 } from "@/types/props/checkout";
+import { formatNumber } from "@/lib/formatNumber";
 
 // `list?.some(fn)` for an API value (a non-list throws, as before)
 export const someOpt = (list: unknown, fn: (item: unknown) => unknown): boolean | undefined =>
@@ -13,9 +14,9 @@ export const someOpt = (list: unknown, fn: (item: unknown) => unknown): boolean 
 
 export const fmt = (amount: unknown) => {
   if (amount === undefined || amount === null || amount === "") return "—";
-  if (typeof amount === "number") return `৳ ${amount.toLocaleString()}`;
+  if (typeof amount === "number") return `৳ ${formatNumber(amount)}`;
   if (!Number.isNaN(Number(amount)))
-    return `৳ ${Number(amount).toLocaleString()}`;
+    return `৳ ${formatNumber(Number(amount))}`;
   return "—";
 };
 

@@ -20,6 +20,10 @@ export const BURSTS: Burst[] = [
   { x: 28, y: 90, delay: 3.7, radius: 50, duration: 3.3, rise: 90, palette: GOLD },
 ];
 
+// Sparks in the outer and the inner ring of each burst.
+export const OUTER_SPARKS = 22;
+export const INNER_SPARKS = 12;
+
 // Twinkling glitter in the background between bursts.
 export const GLITTER = Array.from({ length: 18 }, (_, i) => ({
   x: (i * 37 + 11) % 100,

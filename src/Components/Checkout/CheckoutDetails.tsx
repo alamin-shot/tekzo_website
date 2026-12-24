@@ -7,6 +7,7 @@ import { rec } from "@/lib/json";
 import CheckoutRecipient from "@/Components/Checkout/CheckoutRecipient";
 import GuestAddressForm from "@/Components/Checkout/GuestAddressForm";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface CheckoutDetailsProps {
   checkout: ReturnType<typeof useCheckout>;
@@ -84,7 +85,7 @@ export default function CheckoutDetails({ checkout }: CheckoutDetailsProps) {
                         : "bg-secondary hover:bg-[#15a084]"
                     }`}
       >
-        {placingOrder ? "Placing order…" : <>Place Order — ৳{payOption === "booking" ? bookingTotal.toLocaleString() : totalAmount.toLocaleString()}</>}
+        {placingOrder ? "Placing order…" : <>Place Order — ৳{payOption === "booking" ? formatNumber(bookingTotal) : formatNumber(totalAmount)}</>}
       </button>
     </div>
   );

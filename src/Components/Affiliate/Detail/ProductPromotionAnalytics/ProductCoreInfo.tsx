@@ -1,5 +1,6 @@
 import { BadgePercent } from "lucide-react";
 import type { ProductCoreInfoProps } from "@/types/components/Affiliate/Detail/ProductPromotionAnalytics/ProductCoreInfo/saveCommissionPerSection.types";
+import { formatNumber } from "@/lib/formatNumber";
 
 export default function ProductCoreInfo({
   isRunning,
@@ -62,17 +63,17 @@ export default function ProductCoreInfo({
       {/* Pricing & Commission Preview */}
       <div className="flex flex-wrap items-baseline gap-3 pt-1">
         <span className={`text-2xl font-black font-mono ${isLight ? "text-sky-600" : "text-sky-400"}`}>
-          ৳{Number(product.price || 0).toLocaleString()}
+          ৳{formatNumber(Number(product.price || 0))}
         </span>
         {hasDiscount && (
           <>
             <span className={`text-sm line-through font-mono ${isLight ? "text-slate-400" : "text-dash-text-muted"}`}>
-              ৳{Number(regularPrice).toLocaleString()}
+              ৳{formatNumber(Number(regularPrice))}
             </span>
             <span className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
                       isLight ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                     }`}>
-              Save ৳{discountAmount.toLocaleString()}
+              Save ৳{formatNumber(discountAmount)}
             </span>
           </>
         )}
@@ -82,7 +83,7 @@ export default function ProductCoreInfo({
           <BadgePercent className="w-3.5 h-3.5" />
           <span>
             {product.commissionRate || 8.0}% Commission (~৳
-            {commissionEst.toLocaleString()} per sale)
+            {formatNumber(commissionEst)} per sale)
           </span>
         </span>
       </div>

@@ -6,6 +6,7 @@ import type { FilterConsoleProps } from "@/types/props/catalogFilter";
 import { optionItems } from "@/helpers/Catalog/catalogFilters";
 import { OptionGrid, StockCards } from "./FilterSidebar";
 import PriceBudget from "./PriceBudget";
+import { formatNumber } from "@/lib/formatNumber";
 
 // Desktop "All filters": the full filter set laid out as columns directly
 // under the top filter row. Every control writes straight to the URL through
@@ -33,7 +34,7 @@ export default function FilterConsole({ open, filters, setFilters, brands, categ
   const grid = cols === 4 ? "lg:grid-cols-[1fr_1.3fr_0.8fr_1.05fr]" : cols === 3 ? "lg:grid-cols-[1.3fr_0.9fr_1.1fr]" : "lg:grid-cols-2";
 
   return (
-    <div className={`hidden lg:grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`hidden lg:grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"}`} aria-hidden={!open} inert={!open}>
       <div className="overflow-hidden">
         <div role="region" aria-label="All filters" className="rounded-[22px] bg-white ring-1 ring-gray-200/70 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(13,122,111,0.25)] p-3">
           <div className={`grid gap-3 ${grid}`}>
@@ -63,7 +64,7 @@ export default function FilterConsole({ open, filters, setFilters, brands, categ
             <span className="text-[12px] text-gray-500" aria-live="polite">
               {pending ? "Updating results…" : typeof total === "number" ? (
                 <>
-                  Showing <span className="font-semibold text-gray-900">{total.toLocaleString("en-US")}</span> {total === 1 ? "product" : "products"}
+                  Showing <span className="font-semibold text-gray-900">{formatNumber(total)}</span> {total === 1 ? "product" : "products"}
                 </>
               ) : "Results are up to date"}
             </span>

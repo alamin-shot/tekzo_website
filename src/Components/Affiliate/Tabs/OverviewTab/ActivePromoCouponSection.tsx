@@ -1,4 +1,5 @@
 import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type ActivePromoCouponSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,
@@ -44,7 +45,7 @@ export default function ActivePromoCouponSection({ isLight, activeCoupon }: Acti
         <div className="flex items-center justify-between">
           <span>Volume generated:</span>
           <strong className={isLight ? "text-slate-900 font-bold" : "text-dash-text-primary"}>
-            ৳{(activeCoupon.totalSales || 0).toLocaleString()}
+            ৳{formatNumber(activeCoupon.totalSales || 0)}
           </strong>
         </div>
       </div>

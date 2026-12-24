@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { useOrderRow } from "@/hooks/Dashboard/Orders/OrderHistory/OrderRow/useOrderRow";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrderPaidCellProps = Pick<ReturnType<typeof useOrderRow>, "o">;
 
@@ -9,7 +10,7 @@ export default function OrderPaidCell({ o }: OrderPaidCellProps) {
       <Link href={`/dashboard/order-status/${String(o.id)}`} className="block">
         {o.payable_amount != null ? (
           <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-            ৳{Number(o.payable_amount).toLocaleString()}
+            ৳{formatNumber(Number(o.payable_amount))}
           </span>
         ) : (
           <span className="text-slate-300 dark:text-slate-600">—</span>

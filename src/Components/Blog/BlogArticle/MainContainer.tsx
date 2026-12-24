@@ -11,7 +11,7 @@ import RelatedPostsList from "@/Components/Blog/BlogArticle/MainContainer/Relate
 
 export default function MainContainer({ category, post, author, seoData, recentPosts, relatedPosts }: MainContainerProps) {
   return (
-    <main className="my-mt">
+    <div className="my-mt">
       {/* Post Title Section */}
       <div className="mx-auto max-w-5xl text-center space-y-4 mb-8">
         {nodeOf(category?.name && (
@@ -60,6 +60,6 @@ export default function MainContainer({ category, post, author, seoData, recentP
           description={post.excerpt || seoData?.description}
         />
       </div>
-    </main>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import OrderProductRow from "@/Components/Checkout/OrderProductRow";
 import Image from "next/image";
 import { mediaSrc } from "@/helpers/media";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface OrderItemListProps {
   checkout: ReturnType<typeof useCheckout>;
@@ -63,7 +64,7 @@ export default function OrderItemList({ checkout }: OrderItemListProps) {
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-semibold text-gray-800 line-clamp-2">{nodeOf(item.tekzoCarePlanName || "Tekzo Care")}</h4>
                     <div className="flex items-center mt-0.5">
-                      <span className="ml-auto text-xs font-bold text-gray-900">৳{itemCareAmount.toLocaleString()}</span>
+                      <span className="ml-auto text-xs font-bold text-gray-900">৳{formatNumber(itemCareAmount)}</span>
                     </div>
                   </div>
                 </div>

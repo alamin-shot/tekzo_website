@@ -1,3 +1,4 @@
+import { nextPaint } from "@/helpers/nextPaint";
 import { getAuthUser } from "@/services/customer/getAuthUser";
 import { addCartItem } from "@/services/customer/cart.service";
 import { fieldsOf, rec } from "@/lib/json";
@@ -30,6 +31,7 @@ export function useAddToCart({
     if (addingToCart || isAdded) return;
     setAddingToCart(true);
     try {
+      await nextPaint();
       const user = await getAuthUser();
       const isPrebook = sv?.is_prebook || pd?.is_prebook;
 

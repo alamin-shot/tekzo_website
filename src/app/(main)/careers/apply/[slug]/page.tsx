@@ -58,7 +58,7 @@ export default async function JobDetails({ params }: ParamsOnlyProps) {
         title={"apply to Tekzo"}
       />
 
-      <main className="max-w-7xl mx-auto pt-4 lg:pt-16">
+      <div className="max-w-7xl mx-auto pt-4 lg:pt-16">
         <div className="lg:flex gap-8 lg:gap-16">
           {/* LEFT COLUMN: Description + Image */}
           <div className="lg:w-3/5 hidden lg:block">
@@ -83,7 +83,7 @@ export default async function JobDetails({ params }: ParamsOnlyProps) {
           {/* RIGHT COLUMN: Sidebar */}
           <RightColumnSection j={j} slug={slug} />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

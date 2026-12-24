@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server';
 import { fetchProfileWithToken } from "@/services/auth/sessionCheck";
 import { resolveLegacyImage } from "@/lib/proxy/legacyImages";
 import { resolveLegacyRedirect } from "@/lib/proxy/legacyRedirects";
+import { OPTIMIZED_IMAGE_PATH, serveOptimizedImage } from "@/lib/proxy/optimizedImages";
 
 const PROTECTED_ROUTES = ['/dashboard'];
 const PUBLIC_ROUTES = ['/login', '/register'];
@@ -11,6 +12,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     const { pathname, search, searchParams } = request.nextUrl;
 
     // Image requests stop here: none of the page rules below apply to them.
+    if (pathname === OPTIMIZED_IMAGE_PATH) return serveOptimizedImage(request);
     if (pathname === '/_next/image') {
         const image = resolveLegacyImage(pathname, searchParams);
         return image ? NextResponse.redirect(new URL(image, request.url), 301) : NextResponse.next();
@@ -84,5 +86,7 @@ export const config = {
         '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|avif|ico|txt|xml|js|css|map|woff2?)$).*)',
         // Only the old image links; every other image request skips the proxy.
         { source: '/_next/image', has: [{ type: 'query', key: 'q', value: '75' }] },
+        // OPTIMIZED_IMAGE_PATH; Next needs it written out here.
+        '/images/optimized.webp',
     ],
 };

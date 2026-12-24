@@ -4,6 +4,7 @@ import { lengthStrict, mapList, fieldsOf, localeOpt } from "@/lib/json";
 import { FiCheckCircle, FiLock } from "react-icons/fi";
 import CurrentTierList from "@/Components/Dashboard/EliteStatus/EliteContent/CurrentTierList";
 import type { JsonRecord } from "@/types/json";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface BenefitsSectionProps {
   activeStyle: { color: string; gradient: string; accent: string; };
@@ -71,10 +72,10 @@ export default function BenefitsSection({
             to unlock {nodeOf(activeTier?.status_name)} benefits
           </p>
           <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-            {Math.max(
+            {formatNumber(Math.max(
               0,
               Number(activeTier?.point ?? 0) - Number(totalPoints),
-            ).toLocaleString()}{" "}
+            ))}{" "}
             more points needed to reach this tier
           </p>
         </div>

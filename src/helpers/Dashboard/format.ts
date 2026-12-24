@@ -1,3 +1,5 @@
+import { formatNumber } from "@/lib/formatNumber";
+
 // Formatting for the dashboard overview. Dates and months are shown in the
 // shop's timezone (backend doc: "Convert them to local time for display").
 
@@ -19,12 +21,12 @@ export function toNumberOrNull(value: unknown): number | null {
 export const currencySymbol = (currency: string): string => (currency === "BDT" ? "৳" : `${currency} `);
 
 export const money = (n: number, currency = "BDT"): string =>
-  `${currencySymbol(currency)}${Math.round(n).toLocaleString("en-US")}`;
+  `${currencySymbol(currency)}${formatNumber(Math.round(n))}`;
 
 export const compact = (n: number): string =>
   new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
-export const points = (n: number): string => n.toLocaleString("en-US");
+export const points = (n: number): string => formatNumber(n);
 
 /** "2026-11" → "Nov" */
 export const monthLabel = (ym: string): string => {

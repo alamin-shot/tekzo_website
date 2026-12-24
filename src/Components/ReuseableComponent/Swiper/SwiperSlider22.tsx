@@ -4,7 +4,8 @@ import type { SliderProps } from "@/types/props/home";
 
 import LazySwiper from "./LazySwiper";
 
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Pagination, Navigation } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 import SkeletonFlashSell from "@/Components/Home/FlashSale/SkeletonFlashSell";
 import { useSwiperSlider22 } from "@/hooks/ReuseableComponent/Swiper/SwiperSlider22/useSwiperSlider22";
 
@@ -14,7 +15,7 @@ const DEFAULT_BREAKPOINTS: SliderProps["breakpoints"] = {
   1024: { slidesPerView: 4, spaceBetween: 30 },
 };
 
-export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPOINTS }: SliderProps) {
+export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPOINTS, slidesClass = "slides-2-4" }: SliderProps) {
   const { isLoaded, setIsLoaded } = useSwiperSlider22();
 
   return (
@@ -44,9 +45,9 @@ export default function SwiperSlider22({ children, breakpoints = DEFAULT_BREAKPO
           }}
           pagination={{ clickable: true }}
           navigation={false}
-          modules={[Autoplay, Pagination, Navigation]}
+          modules={[QuietAutoplay, Pagination, Navigation]}
           onInit={() => setIsLoaded(true)}
-          className="mySwiper22 relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
+          className={`mySwiper22 ${slidesClass} relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full`}
           slidesPerView={2}
           breakpoints={breakpoints}
         >

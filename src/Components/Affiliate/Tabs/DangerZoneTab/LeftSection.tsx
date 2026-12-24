@@ -3,6 +3,7 @@ import { Package } from "lucide-react";
 import Link from "next/link";
 import type { useDangerZoneTab } from "@/hooks/Affiliate/Tabs/DangerZoneTab/useDangerZoneTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type LeftSectionProps = Pick<ReturnType<typeof useDangerZoneTab>, "isLight"> & {
   imageUrl: string;
@@ -57,7 +58,7 @@ export default function LeftSection({ isLight, imageUrl, product }: LeftSectionP
                               isLight ? "text-sky-700" : "text-sky-400"
                             }`}
           >
-            ৳{Number(product.price || 0).toLocaleString()}
+            ৳{formatNumber(Number(product.price || 0))}
           </span>
           {product.category && (
             <>

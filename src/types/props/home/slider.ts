@@ -6,6 +6,8 @@ export type SliderProps = {
   children?: ReactNode;
   /** Overrides the slider's default slidesPerView breakpoints. */
   breakpoints?: SwiperProps["breakpoints"];
+  /** The class in theme.css with the same numbers as `breakpoints`. */
+  slidesClass?: string;
 };
 
 /** LazySwiper: every <Swiper> prop, plus the IntersectionObserver margin. */

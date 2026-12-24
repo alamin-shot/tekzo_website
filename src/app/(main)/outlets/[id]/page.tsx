@@ -36,7 +36,7 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
   const galleryImages = outlet.images ?? [];
 
   return (
-    <main className="overflow-x-hidden">
+    <div className="overflow-x-hidden">
       <BreadcrumbJsonLd items={[{ name: "Outlets", path: "/outlets" }, { name: outlet.name, path: `/outlets/${id}` }]} />
       <Banner image={"/loginPage/contact-about-bg.webp"} title={outlet.name} />
 
@@ -87,6 +87,6 @@ export default async function OutletDetailPage({ params }: ParamsOnlyProps) {
           </div>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

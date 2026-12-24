@@ -16,7 +16,8 @@ export default function CheckoutContent({ checkout }: CheckoutContentProps) {
   return (
     <div className="max-w-7xl mx-auto mt-6 lg:mt-10 ">
       {loading && cartItems.length === 0 ? (
-        <div className="py-28 flex flex-col items-center justify-center gap-3">
+        // as tall as the empty box below, so the footer does not move
+        <div className="my-8 min-h-[410px] sm:min-h-[466px] flex flex-col items-center justify-center gap-3">
           <Loader2 className="animate-spin text-secondary" size={36} />
           <span className="text-sm text-gray-500 font-medium">Loading checkout...</span>
         </div>
@@ -25,7 +26,7 @@ export default function CheckoutContent({ checkout }: CheckoutContentProps) {
           <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mb-5 text-secondary">
             <ShoppingBag size={40} className="stroke-[1.5]" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">No Product Added to Checkout</h3>
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">No Product Added to Checkout</h2>
           <p className="text-gray-500 text-sm sm:text-base max-w-md mb-8">Your checkout is currently empty. Explore our shop and add your desired products to proceed with your order.</p>
           <Link
             href="/shop"

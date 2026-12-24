@@ -53,10 +53,10 @@ export default async function AboutUs() {
     <div>
       <Banner h1="About TEKZO" image={seoData?.banner || "/all-product-banner.webp"} 
       title={seoData?.title || "About Us"} />
-      <main className="container">
+      <div className="container">
         <Breadcrumbs />
         <AboutHeading/>
-      </main>
+      </div>
     </div>
   );
 }

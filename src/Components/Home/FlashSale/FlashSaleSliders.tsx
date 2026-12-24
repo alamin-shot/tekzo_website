@@ -8,6 +8,7 @@ import { lengthOf, mapList, rec } from "@/lib/json";
 import { idKey } from "@/lib/render";
 
 // The hero card takes the left column from lg up, so three cards fit beside it.
+// `.slides-flash-sale` in theme.css has the same numbers.
 const BREAKPOINTS = {
   640: { slidesPerView: 2, spaceBetween: 16 },
   768: { slidesPerView: 3, spaceBetween: 18 },
@@ -21,7 +22,7 @@ const FlashSaleSliders = ({ products }: HomeSectionProps) => {
 
   // Same product card as the rest of the site (CardMain), same props as before.
   return (
-    <SwiperSlider22 breakpoints={BREAKPOINTS}>
+    <SwiperSlider22 breakpoints={BREAKPOINTS} slidesClass="slides-flash-sale">
       {mapList(products, (entry) => {
         const product = rec(entry);
         return (

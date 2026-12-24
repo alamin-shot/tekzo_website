@@ -1,4 +1,5 @@
 import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrderIDDateTableProps = Pick<
   ReturnType<typeof useLinkAnalytics>,
@@ -53,10 +54,10 @@ export default function OrderIDDateTable({ isLight, attributedOrders }: OrderIDD
                   </div>
                 </td>
                 <td className={`py-3 px-3 text-right font-mono font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                  ৳{order.orderValue.toLocaleString()}
+                  ৳{formatNumber(order.orderValue)}
                 </td>
                 <td className={`py-3 px-3 text-right font-mono font-bold ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
-                  +৳{order.commission.toLocaleString()}
+                  +৳{formatNumber(order.commission)}
                 </td>
                 <td className="py-3 px-4 text-center">
                   <span

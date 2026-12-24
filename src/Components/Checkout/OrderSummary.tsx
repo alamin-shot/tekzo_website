@@ -2,6 +2,7 @@ import { labelClass } from "@/Components/Checkout/checkoutStyles";
 import OrderItemList from "@/Components/Checkout/OrderItemList";
 import { nodeOf } from "@/lib/render";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface OrderSummaryProps {
   checkout: ReturnType<typeof useCheckout>;
@@ -22,18 +23,18 @@ export default function OrderSummary({ checkout, couponCode }: OrderSummaryProps
       <div className="mt-6 pt-6 border-t border-gray-100 space-y-3">
         <div className="flex justify-between text-sm text-gray-500">
           <span>Subtotal</span>
-          <span className="text-gray-900 font-medium">৳{subtotal.toLocaleString()}</span>
+          <span className="text-gray-900 font-medium">৳{formatNumber(subtotal)}</span>
         </div>
         {cartItems.length > 0 && careTotal > 0 ? (
           <div className="flex justify-between text-sm text-gray-500">
             <span>Tekzo Care</span>
-            <span className="text-gray-900 font-medium">৳{careTotal.toLocaleString()}</span>
+            <span className="text-gray-900 font-medium">৳{formatNumber(careTotal)}</span>
           </div>
         ) : null}
         {discount > 0 && (
           <div className="flex justify-between text-sm text-red-500">
             <span>Discount {couponCode ? `(${String(couponCode)})` : ""}</span>
-            <span className="font-medium">-৳{discount.toLocaleString()}</span>
+            <span className="font-medium">-৳{formatNumber(discount)}</span>
           </div>
         )}
         {!user && couponApplied && discount === 0 && (
@@ -44,11 +45,11 @@ export default function OrderSummary({ checkout, couponCode }: OrderSummaryProps
         )}
         <div className="flex justify-between text-sm text-gray-500">
           <span>Shipping</span>
-          {shippingCharge > 0 ? <span className="text-gray-900 font-medium">৳{shippingCharge.toLocaleString()}</span> : <span className="text-green-500 font-bold">0</span>}
+          {shippingCharge > 0 ? <span className="text-gray-900 font-medium">৳{formatNumber(shippingCharge)}</span> : <span className="text-green-500 font-bold">0</span>}
         </div>
         <div className="flex justify-between text-xl font-bold text-gray-900 pt-2">
           <span>Grand Total</span>
-          <span className="text-secondary">৳{totalAmount.toLocaleString()}</span>
+          <span className="text-secondary">৳{formatNumber(totalAmount)}</span>
         </div>
       </div>
     </div>

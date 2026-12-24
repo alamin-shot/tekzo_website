@@ -1,5 +1,6 @@
 import { Wallet, ArrowUpRight, Sparkles, RotateCcw } from "lucide-react";
 import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type BalanceCardsProps = Pick<
   ReturnType<typeof useTransactionsTab>,
@@ -23,7 +24,7 @@ export default function BalanceCards({ isLight, derivedStats }: BalanceCardsProp
         <div className={`text-2xl font-black ${
             isLight ? "text-emerald-700" : "text-dash-text-primary"
           }`}>
-          ৳{(derivedStats?.availableBalance || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.availableBalance || 0)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Ready for on-demand withdrawal</p>
       </div>
@@ -42,7 +43,7 @@ export default function BalanceCards({ isLight, derivedStats }: BalanceCardsProp
         <div className={`text-2xl font-black ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-          ৳{(derivedStats?.totalPayouts || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.totalPayouts || 0)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Disbursed to Bank / bKash</p>
       </div>
@@ -61,7 +62,7 @@ export default function BalanceCards({ isLight, derivedStats }: BalanceCardsProp
         <div className={`text-2xl font-black ${
             isLight ? "text-purple-700" : "text-dash-text-primary"
           }`}>
-          ৳{(derivedStats?.totalBonuses || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.totalBonuses || 0)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Milestone & tier bonuses</p>
       </div>
@@ -80,7 +81,7 @@ export default function BalanceCards({ isLight, derivedStats }: BalanceCardsProp
         <div className={`text-2xl font-black ${
             isLight ? "text-rose-700" : "text-dash-text-primary"
           }`}>
-          ৳{(derivedStats?.totalAdjustments || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.totalAdjustments || 0)}
         </div>
         <p className={`text-[11px] mt-1 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Returns deducted from earnings</p>
       </div>

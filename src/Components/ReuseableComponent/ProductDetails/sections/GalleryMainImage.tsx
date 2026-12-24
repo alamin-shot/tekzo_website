@@ -30,6 +30,7 @@ export default function GalleryMainImage({ productDetailsState, productDetails }
           alt={str(mainSlide?.alt || fieldsOf(productDetails).product_name) ?? ""}
           width={1000}
           height={1000}
+          sizes="(max-width: 767px) 84vw, (max-width: 1023px) 90vw, 28vw"
           priority
           fetchPriority="high"
           onLoad={() => setMainImageLoaded(true)}

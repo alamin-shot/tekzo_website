@@ -28,7 +28,8 @@ export default function ConfirmPasswordField({ login }: ConfirmPasswordFieldProp
         <button
           type="button"
           onMouseDown={(e) => toggleVisibility(e, confirmPassRef, setShowConfirmPassword)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#18c5a8]"
+          aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-[#18c5a8]"
         >
           {showConfirmPassword ? <Eye size={20} /> : <EyeOff size={20} />}
         </button>

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { SwiperSlide } from "swiper/react";
 import type { HomeBannerProps } from "@/types/props/catalog";
-import { mapOpt, rec } from "@/lib/json";
+import { isList, mapOpt, rec } from "@/lib/json";
+import { useAfterLoad } from "@/hooks/useAfterLoad";
 import { str } from "@/lib/render";
 import SwiperSliderHome from "./Swiper/HomeSlider";
 import PreFetchLink from "./CustomUIComponent/PreFetchLink";
@@ -15,7 +16,11 @@ import { isVideo, keyOf } from "@/helpers/ReuseableComponent/homeBanner.helpers"
 // whose bundle pays for it. See Banner.jsx for why a dynamic()-wrapped
 // version of this inside the shared component didn't achieve that.
 const HomeBanner = ({ slidersData }: HomeBannerProps) => {
-  const heroImage = rec(slidersData)?.sliders || [];
+  const afterLoad = useAfterLoad();
+  const allSlides = rec(slidersData)?.sliders || [];
+  // Only the first slide loads with the page (it is the LCP image). The others
+  // are not visible yet, and their files slowed it down on phones.
+  const heroImage = isList(allSlides) && !afterLoad ? allSlides.slice(0, 1) : allSlides;
 
   return (
     <div className="relative">

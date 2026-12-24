@@ -5,6 +5,7 @@ import { nodeOf } from "@/lib/render";
 import { X } from "lucide-react";
 import type { JsonRecord } from "../../types/json";
 import type { useCheckout } from "@/hooks/Checkout/useCheckout";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrderProductRowProps = Pick<
   ReturnType<typeof useCheckout>,
@@ -61,7 +62,7 @@ export default function OrderProductRow({ item, handleDeleteItem, isDeleting, ha
               +
             </button>
           </div>
-          <span className="ml-auto font-bold text-gray-900">৳{(Number(rec(item.variant)?.final_price || 0) * Number(item.quantity)).toLocaleString()}</span>
+          <span className="ml-auto font-bold text-gray-900">৳{formatNumber(Number(rec(item.variant)?.final_price || 0) * Number(item.quantity))}</span>
         </div>
       </div>
     </div>

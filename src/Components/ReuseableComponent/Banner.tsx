@@ -36,7 +36,8 @@ const Banner = ({ image, title, hideImageOnMobile = false, h1 }: BannerProps) =>
             width={1920}
             quality={90}
             sizes="100vw"
-            priority
+            // Hidden on phones there: lazy, so they don't download it.
+            preload={!hideImageOnMobile}
             fetchPriority="high"
           />
         </div>

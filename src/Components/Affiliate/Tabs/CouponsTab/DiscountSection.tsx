@@ -1,6 +1,7 @@
 import TopRow from "@/Components/Affiliate/Tabs/CouponsTab/TopRow";
 import { Check, Copy } from "lucide-react";
 import type { useCouponsTab } from "@/hooks/Affiliate/Tabs/CouponsTab/useCouponsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type DiscountSectionProps = Pick<
   ReturnType<typeof useCouponsTab>,
@@ -30,7 +31,7 @@ export default function DiscountSection({ filteredCoupons, isLight, handleCopy, 
                   isLight ? "border-slate-100" : "border-dash-border-subtle"
                 }`}>
               <span className={`text-[11px] font-medium ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-                Sales: ৳{(coupon.totalSalesGenerated || coupon.totalSales || 0).toLocaleString()}
+                Sales: ৳{formatNumber(coupon.totalSalesGenerated || coupon.totalSales || 0)}
               </span>
               <button
                 type="button"

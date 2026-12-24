@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type UniqueVisitorsSectionProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {
   link: AffiliateLink;
@@ -24,7 +25,7 @@ export default function UniqueVisitorsSection({ isLight, link, uniqueRatio }: Un
         <span className={`text-lg font-black font-mono ${
               isLight ? "text-slate-900" : "text-dash-text-primary"
             }`}>
-          {link.uniqueVisitors.toLocaleString()}
+          {formatNumber(link.uniqueVisitors)}
         </span>
         <span className={`text-[10px] font-bold ${
               isLight ? "text-purple-600" : "text-purple-400"

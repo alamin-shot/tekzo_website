@@ -1,4 +1,5 @@
 import { isStockOut as isVariantStockOut } from "@/helpers/stock";
+import { nextPaint } from "@/helpers/nextPaint";
 import { getAuthUser } from "@/services/customer/getAuthUser";
 import { addCartItem } from "@/services/customer/cart.service";
 import { fieldsOf } from "@/lib/json";
@@ -34,6 +35,7 @@ export function useBuyNow({
     setBuyingNow(true);
 
     try {
+      await nextPaint();
       const user = await getAuthUser();
       const isPrebook = sv?.is_prebook || pd?.is_prebook;
 

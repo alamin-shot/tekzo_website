@@ -18,6 +18,7 @@ export default function FilterByBrandSection({ mobileFilterSidebar, onClose }: F
         <div className="flex items-center justify-between">
           <button
             onClick={onClose}
+            aria-label="Close filters"
             className="p-2 hover:bg-slate-100 rounded-full transition-all duration-200 text-slate-500 hover:text-slate-900"
           >
             <IoClose className="text-2xl" />

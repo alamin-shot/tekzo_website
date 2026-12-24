@@ -4,6 +4,7 @@ import FooterPage from "@/Components/Footer/FooterPage";
 import ConsentBanner from "@/Components/ConsentBanner/ConsentBanner";
 import CompanyJsonLd from "@/Components/SEO/CompanyJsonLd";
 import DecorativeMotion from "@/Components/Motion/DecorativeMotion";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
 import GTM from "@/Components/GTM/GTM";
 import WebVitalsReporter from "@/Components/GTM/WebVitalsReporter";
 import Navbar2 from "@/Components/Navbar/Navbar2";
@@ -28,9 +29,9 @@ export default async function MainLayout({ children }: LayoutProps) {
       </NavbarVisibilityWrapper>
       <main className="grow p-3 md:px-5 lg:px-7 xl:px-10 ">{children}</main>
 
-      <FooterPage companySetting={companySetting} />
-      <WhatsAppPopUp companySetting={companySetting}></WhatsAppPopUp>
-      <ConsentBanner />
+      <SplitStart height={1400}><FooterPage companySetting={companySetting} /></SplitStart>
+      <SplitStart height={0}><WhatsAppPopUp companySetting={companySetting}></WhatsAppPopUp></SplitStart>
+      <SplitStart height={0}><ConsentBanner /></SplitStart>
     </div>
   );
 }

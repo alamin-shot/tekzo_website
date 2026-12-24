@@ -1,4 +1,5 @@
 import CardMain from "@/Components/ReuseableComponent/CardMain";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
 import { idKey, nodeOf } from "@/lib/render";
 import { rec, lowerOpt } from "@/lib/json";
 import Image from "next/image";
@@ -41,6 +42,7 @@ export default function CategoryProductsSection({
         ))}
       </div>
       <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap">
+        <SplitStart height={1600}>
         {filteredProducts.slice(4).map((product) => (
           <CardMain
             key={idKey(product)}
@@ -66,9 +68,10 @@ export default function CategoryProductsSection({
             fromCategory={fromCategory}
           />
         ))}
+        </SplitStart>
       </div>
 
-      <Pagination shopProducts={{ pagination }} currentPage={currentPage} />
+      <SplitStart height={80}><Pagination shopProducts={{ pagination }} currentPage={currentPage} /></SplitStart>
     </div>
   );
 }

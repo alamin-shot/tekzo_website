@@ -27,7 +27,7 @@ export default function ShopSection({
   seoData,
 }: ShopSectionProps) {
   return (
-    <main>
+    <div>
       <Breadcrumbs />
 
 
@@ -59,6 +59,6 @@ export default function ShopSection({
         title="Learn More About Tekzo Shop"
         description={seoData?.page_description}
       />
-    </main>
+    </div>
   );
 }

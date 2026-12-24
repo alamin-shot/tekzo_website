@@ -4,6 +4,7 @@ import { localeOpt, rec } from "@/lib/json";
 import ButtonRow from "@/Components/ReuseableComponent/CardMain/ButtonRow";
 import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 import type { ElementType } from "react";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface CardContentProps {
   cardMain: ReturnType<typeof useCardMain>;
@@ -37,19 +38,19 @@ export default function CardContent({ cardMain, TitleTag, name, from, priceRange
             ) : isUpcoming && currentPrice > 0 ? (
               <span className="flex flex-col min-w-0">
                 <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">
-                  ৳ {currentPrice.toLocaleString()} <span className="expected-tag text-[9px] lg:text-xs 2xl:text-sm">Expected</span>
+                  ৳ {formatNumber(currentPrice)} <span className="expected-tag text-[9px] lg:text-xs 2xl:text-sm">Expected</span>
                 </span>
                 {showPreOrderPrice && (
-                  <span className="text-[10px] lg:text-sm 2xl:text-base font-medium text-primary whitespace-nowrap">Book for ৳ {preOrderPrice.toLocaleString()}</span>
+                  <span className="text-[10px] lg:text-sm 2xl:text-base font-medium text-primary whitespace-nowrap">Book for ৳ {formatNumber(preOrderPrice)}</span>
                 )}
               </span>
             ) : showPreOrderPrice ? (
               <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">
-                ৳ {preOrderPrice?.toLocaleString()} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-600">(Booking Money) </span>
+                ৳ {localeOpt(preOrderPrice)} <span className="text-[10px] lg:text-xs 2xl:text-sm font-normal text-gray-600">(Booking Money) </span>
               </span>
             ) : (
               currentPrice > 0 ? (
-                <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">৳ {currentPrice.toLocaleString()}</span>
+                <span className="font-bold text-gray-900 text-sm lg:text-xl 2xl:text-2xl whitespace-nowrap">৳ {formatNumber(currentPrice)}</span>
               ) : (
                 // A product without a price yet showed "৳ 0"
                 <span className="font-semibold text-xs lg:text-base text-gray-500 whitespace-nowrap">Price coming soon</span>
@@ -58,7 +59,7 @@ export default function CardContent({ cardMain, TitleTag, name, from, priceRange
 
             {/* AUDIT_NOTES N16 fixed: a 0 original price no longer renders a stray "0" */}
             {originalPriceCond ? (
-              <span className="text-gray-400 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {originalPrice?.toLocaleString()}</span>
+              <span className="text-gray-400 line-through text-[8px] lg:text-sm 2xl:text-base font-normal whitespace-nowrap">৳ {localeOpt(originalPrice)}</span>
             ) : null}
           </div>
           {discountCond ? (

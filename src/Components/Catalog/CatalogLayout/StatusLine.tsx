@@ -1,3 +1,5 @@
+import { formatNumber } from "@/lib/formatNumber";
+
 export function StatusLine({ total, pending }: { total?: number; pending: boolean }) {
   return (
     <div className="flex items-center gap-2 text-[12px] text-gray-500" aria-live="polite">
@@ -9,7 +11,7 @@ export function StatusLine({ total, pending }: { total?: number; pending: boolea
         <span>Updating results…</span>
       ) : typeof total === "number" ? (
         <span>
-          Showing <span className="font-semibold text-gray-900">{total.toLocaleString("en-US")}</span> {total === 1 ? "product" : "products"}
+          Showing <span className="font-semibold text-gray-900">{formatNumber(total)}</span> {total === 1 ? "product" : "products"}
         </span>
       ) : (
         <span>Results are up to date</span>

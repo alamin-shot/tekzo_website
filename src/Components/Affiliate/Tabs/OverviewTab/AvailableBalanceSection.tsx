@@ -1,6 +1,7 @@
 import { Wallet, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type AvailableBalanceSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,
@@ -26,7 +27,7 @@ export default function AvailableBalanceSection({ isLight, derivedStats, handleN
           </div>
         </div>
         <div className={`text-2xl sm:text-3xl font-black tracking-tight ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{(derivedStats?.availableBalance || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.availableBalance || 0)}
         </div>
       </div>
       <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs ${isLight ? "border-slate-100" : "border-dash-border-subtle"}`}>

@@ -5,6 +5,8 @@
      keep the same hue but land at ~5:1+ in both those cases. */
   --color-primary: #e55a40;
   --color-secondary: #0e7a80;
+  /* One step darker than Tailwind's #6a7282, which misses 4.5:1 on the page (#EFF4F4). */
+  --color-gray-500: #616877;
   /* Card surface on the storefront. Was lavender #f3f2f7 for the old grey
      #D9D7D7 page; the page is now #EFF4F4 (main layout), so cards use a
      near-white green-grey that sits lighter than the page and still parts
@@ -50,4 +52,41 @@
   width: 0 !important;
   height: 0 !important;
   background: transparent !important;
+}
+
+/* Sections below the first screen (Components/ReuseableComponent/DeferredSection).
+   Phones only: there the section heights are known, so Back returns to the same spot.
+   The clip margin keeps card shadows that reach a little outside. */
+@media (max-width: 767px) {
+  .defer-offscreen {
+    content-visibility: auto;
+    overflow-clip-margin: 24px;
+  }
+}
+
+/* Sliders before their script starts: the slide widths and gaps that script will
+   set (same numbers as its breakpoints), so the page doesn't jump when it does. */
+.slides-2-3, .slides-2-4, .slides-flash-sale {
+  --gap: 15px;
+  --per-view: 2;
+}
+:is(.slides-2-3, .slides-2-4, .slides-flash-sale):not(.swiper-initialized) .swiper-slide {
+  width: calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+  margin-right: var(--gap);
+}
+@media (min-width: 640px) {
+  .slides-2-3, .slides-2-4 { --gap: 20px; }
+  .slides-flash-sale { --gap: 16px; }
+}
+@media (min-width: 768px) {
+  .slides-2-3 { --gap: 25px; }
+  .slides-2-4 { --gap: 25px; --per-view: 4; }
+  .slides-flash-sale { --gap: 18px; --per-view: 3; }
+}
+@media (min-width: 1024px) {
+  .slides-2-3 { --gap: 30px; --per-view: 3; }
+  .slides-2-4 { --gap: 30px; }
+}
+@media (min-width: 1280px) {
+  .slides-flash-sale { --gap: 20px; }
 }

@@ -5,7 +5,8 @@ import type { SliderProps } from "@/types/props/home";
 import React from "react";
 import { Swiper } from "swiper/react";
 
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Pagination, Navigation } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
 
 export default function SwiperSlider({ children }: SliderProps) {
   return (
@@ -20,7 +21,7 @@ export default function SwiperSlider({ children }: SliderProps) {
         }}
         pagination={{ clickable: true }}
         navigation={false}
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[QuietAutoplay, Pagination, Navigation]}
         className="mySwiper relative [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:!items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide>*]:!h-full"
         slidesPerView={2}
         breakpoints={{

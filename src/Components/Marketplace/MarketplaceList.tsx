@@ -23,7 +23,7 @@ export default function MarketplaceList({ brands, groups, pagination, currentPag
     <div className="">
       <Breadcrumbs />
 
-      <main className="">
+      <div className="">
         {/* Marketplace Header with Logo, Title & Links */}
         <MarketplaceHeader />
 
@@ -59,7 +59,7 @@ export default function MarketplaceList({ brands, groups, pagination, currentPag
             />
           </div>
         </div>
-      </main>
+      </div>
       <PageDescription
         title="Learn More About Tekzo Marketplace"
         description={seoData?.page_description}

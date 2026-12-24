@@ -1,5 +1,6 @@
 import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TrafficSourcesTableProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {
   link: AffiliateLink;
@@ -48,16 +49,16 @@ export default function TrafficSourcesTable({ isLight, link }: TrafficSourcesTab
                       {src.source}
                     </td>
                     <td className={`py-3 px-3 text-right font-mono ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                      {src.clicks.toLocaleString()}
+                      {formatNumber(src.clicks)}
                     </td>
                     <td className={`py-3 px-3 text-right font-mono ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-                      {src.uniques.toLocaleString()}
+                      {formatNumber(src.uniques)}
                     </td>
                     <td className={`py-3 px-3 text-right font-bold ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
                       {src.orders}
                     </td>
                     <td className={`py-3 px-3 text-right font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                      ৳{(src.commission || 0).toLocaleString()}
+                      ৳{formatNumber(src.commission || 0)}
                     </td>
                     <td className={`py-3 px-3 text-right font-mono font-semibold ${isLight ? "text-sky-600" : "text-sky-400"}`}>
                       {cr}

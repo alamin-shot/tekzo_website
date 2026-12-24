@@ -2,6 +2,7 @@ import ActiveLinksSection from "@/Components/Affiliate/Tabs/TrackingTab/ActiveLi
 import TotalClicksSection from "@/Components/Affiliate/Tabs/TrackingTab/TotalClicksSection";
 import { Users, ShoppingBag, Percent, Wallet } from "lucide-react";
 import type { useTrackingTab } from "@/hooks/Affiliate/Tabs/TrackingTab/useTrackingTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TrackingKpiCardsProps = Pick<
   ReturnType<typeof useTrackingTab>,
@@ -28,7 +29,7 @@ export default function TrackingKpiCards({ isLight, aggregatedStats }: TrackingK
         </div>
         <span className={`text-[11px] block ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Unique Visitors</span>
         <span className={`text-lg font-black font-mono block ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          {aggregatedStats.uniqueVisitors.toLocaleString()}
+          {formatNumber(aggregatedStats.uniqueVisitors)}
         </span>
       </div>
 
@@ -73,7 +74,7 @@ export default function TrackingKpiCards({ isLight, aggregatedStats }: TrackingK
         </div>
         <span className={`text-[11px] block ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>Total Commission</span>
         <span className={`text-base sm:text-lg font-mono block ${isLight ? "text-emerald-600 font-bold" : "text-emerald-400 font-black"}`}>
-          ৳{aggregatedStats.totalCommission.toLocaleString()}
+          ৳{formatNumber(aggregatedStats.totalCommission)}
         </span>
       </div>
     </div>

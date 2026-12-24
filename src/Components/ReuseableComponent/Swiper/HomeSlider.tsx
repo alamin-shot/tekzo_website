@@ -1,36 +1,23 @@
 "use client";
 
 import type { SliderProps } from "@/types/props/home";
+import type { SwiperOptions } from "swiper/types";
+import { Pagination } from "swiper/modules";
+import { QuietAutoplay } from "@/lib/swiper/quietAutoplay";
+import SteadySwiper from "./SteadySwiper";
 
-import React from "react";
-import { Swiper } from "swiper/react";
-
-// import "swiper/css/pagination";
-// import "swiper/css/navigation";
-
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+const OPTIONS: SwiperOptions = {
+  modules: [QuietAutoplay, Pagination],
+  slidesPerView: 1,
+  spaceBetween: 15,
+  speed: 1000,
+  autoplay: { delay: 4500, disableOnInteraction: false },
+};
 
 export default function SwiperSliderHome({ children }: SliderProps) {
   return (
     <div className="relative w-full rounded-2xl lg:rounded-[40px] overflow-hidden ">
-      <Swiper
-        spaceBetween={15}
-        speed={1000}
-        centeredSlides={false}
-        autoplay={{
-          delay: 4500,
-          disableOnInteraction: false,
-        }}
-        pagination={{ clickable: true }}
-        navigation={false}
-        modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper relative"
-        slidesPerView={1}
-      >
-        {children}
-      </Swiper>
-
-      {/* Style the pagination absolutely */}
+      <SteadySwiper options={OPTIONS} className="mySwiper relative">{children}</SteadySwiper>
     </div>
   );
 }

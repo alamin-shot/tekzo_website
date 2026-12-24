@@ -1,6 +1,7 @@
 import { BarChart3, TrendingUp } from "lucide-react";
 import { PERIODS } from "@/data/Affiliate/Charts/AffiliateBarCharts/affiliateBarCharts.data";
 import type { useAffiliateBarCharts } from "@/hooks/Affiliate/Charts/AffiliateBarCharts/useAffiliateBarCharts";
+import { formatNumber } from "@/lib/formatNumber";
 
 type RevenueChartHeaderProps = Pick<
   ReturnType<typeof useAffiliateBarCharts>,
@@ -56,7 +57,7 @@ export default function RevenueChartHeader({ isLight, period, setPeriod, current
         <div className={`text-2xl sm:text-3xl font-black font-mono tracking-tight ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-          ৳{currentData.total.toLocaleString()}
+          ৳{formatNumber(currentData.total)}
         </div>
         <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full border ${
             isLight

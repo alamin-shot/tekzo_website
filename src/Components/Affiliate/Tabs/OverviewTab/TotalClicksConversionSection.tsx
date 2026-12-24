@@ -1,5 +1,6 @@
 import { MousePointerClick, TrendingUp, ShoppingBag, Percent } from "lucide-react";
 import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TotalClicksConversionSectionProps = Pick<
   ReturnType<typeof useOverviewTab>,
@@ -17,7 +18,7 @@ export default function TotalClicksConversionSection({ isLight, derivedStats, pr
           <span>Total Clicks</span>
         </div>
         <div className={`text-lg font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          {(derivedStats?.totalClicks || 0).toLocaleString()}
+          {formatNumber(derivedStats?.totalClicks || 0)}
         </div>
       </div>
 
@@ -41,7 +42,7 @@ export default function TotalClicksConversionSection({ isLight, derivedStats, pr
           <span>Avg. Order Value</span>
         </div>
         <div className={`text-lg font-black ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{(derivedStats?.averageOrderValue || 0).toLocaleString()}
+          ৳{formatNumber(derivedStats?.averageOrderValue || 0)}
         </div>
       </div>
 

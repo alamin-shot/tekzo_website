@@ -1,6 +1,7 @@
 import { MousePointerClick } from "lucide-react";
 import type { useLinkAnalytics } from "@/hooks/Affiliate/Detail/LinkAnalytics/useLinkAnalytics";
 import type { AffiliateLink } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TotalClicksSectionProps = Pick<ReturnType<typeof useLinkAnalytics>, "isLight"> & {
   link: AffiliateLink;
@@ -22,7 +23,7 @@ export default function TotalClicksSection({ isLight, link }: TotalClicksSection
       <span className={`text-lg font-black font-mono block ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-        {link.totalClicks.toLocaleString()}
+        {formatNumber(link.totalClicks)}
       </span>
     </div>
   );

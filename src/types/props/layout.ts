@@ -6,3 +6,4 @@
 export type * from "@/types/props/layout/layout";
 export type * from "@/types/props/layout/expandableContent";
 export type * from "@/types/props/layout/linkClickHandler";
+export type * from "@/types/props/layout/deferredSection";

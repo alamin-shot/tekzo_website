@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { mapList, fieldsOf, rec } from "@/lib/json";
 import type { ReelCardItem } from "@/types/props/home";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface UseLiveProductsParams {
   reels: unknown;
@@ -18,7 +19,7 @@ export function useLiveProducts({ reels }: UseLiveProductsParams) {
     id: reel.id,
     name: product?.product_name || "",
     brand: rec(product?.brand)?.name || "",
-    price: `৳${Number(product?.final_price || 0).toLocaleString()}`,
+    price: `৳${formatNumber(Number(product?.final_price || 0))}`,
     currentPrice: product?.final_price || 0,
     originalPrice: product?.regular_price || 0,
     discount: product?.discount_label || "",

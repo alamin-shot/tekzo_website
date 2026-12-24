@@ -1,5 +1,6 @@
 import { useState, useRef, useId, useEffect } from "react";
 import { fieldsOf } from "@/lib/json";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface UseVariantSelectParams {
   variants: unknown[];
@@ -18,7 +19,7 @@ export function useVariantSelect({ variants, selectedId, onSelect }: UseVariantS
   const idOf = (variant: unknown) => String(fieldsOf(variant).id);
   const priceOf = (variant: unknown) => {
     const price = Number(fieldsOf(variant).final_price);
-    return Number.isFinite(price) ? price.toLocaleString() : String(fieldsOf(variant).final_price ?? "");
+    return Number.isFinite(price) ? formatNumber(price) : String(fieldsOf(variant).final_price ?? "");
   };
   const selectedIndex = Math.max(0, variants.findIndex((variant) => idOf(variant) === selectedId));
   const selected = variants[selectedIndex];

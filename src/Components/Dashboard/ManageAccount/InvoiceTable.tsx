@@ -3,6 +3,7 @@ import { Package, Calendar, ArrowRight, type LucideProps } from "lucide-react";
 import Link from "next/link";
 import { idKey, nodeOf } from "@/lib/render";
 import React from "react";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface InvoiceTableProps {
   recentOrders: unknown;
@@ -65,7 +66,7 @@ export default function InvoiceTable({ recentOrders, getStatusBadge }: InvoiceTa
                   <td className="px-6 py-4 text-xs text-slate-600 dark:text-slate-400 text-center font-medium">
                     <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.04] text-[11px] font-bold">{nodeOf(fieldsOf(order).total_item || 1)}</span>
                   </td>
-                  <td className="px-6 py-4 text-xs font-extrabold text-slate-900 dark:text-white">৳{Number(fieldsOf(order).grand_total || 0).toLocaleString()}</td>
+                  <td className="px-6 py-4 text-xs font-extrabold text-slate-900 dark:text-white">৳{formatNumber(Number(fieldsOf(order).grand_total || 0))}</td>
                   <td className="px-6 py-4">
                     <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border ${badge.style}`}>
                       <StatusIcon className="w-3 h-3" />

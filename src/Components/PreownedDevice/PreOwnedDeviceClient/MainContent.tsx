@@ -20,7 +20,7 @@ export default function MainContent({ preOwnedDevice, listings, pagination, curr
   } = preOwnedDevice;
 
   return (
-    <main className="py-6 lg:py-8">
+    <div className="py-6 lg:py-8">
       {/* Header */}
       <div className="mb-6">
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight">
@@ -84,6 +84,6 @@ export default function MainContent({ preOwnedDevice, listings, pagination, curr
           currentPage={currentPage}
         />
       )}
-    </main>
+    </div>
   );
 }

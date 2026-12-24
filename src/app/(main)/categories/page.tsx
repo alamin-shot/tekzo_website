@@ -57,7 +57,7 @@ const Categories = async ({ searchParams }: SearchPageProps) => {
   return (
     <div>
       <Banner image={seoData?.banner || "/all-product-banner.webp"} title={seoData?.title || "categories"} h1={undefined} hideImageOnMobile={undefined} />
-      <main className="">
+      <div className="">
         <Breadcrumbs />
 
         {/* Search Filter - Client Component */}
@@ -65,7 +65,7 @@ const Categories = async ({ searchParams }: SearchPageProps) => {
 
         {/* Category List - Server Component */}
         <CategoryList categoryFilter={currentCategory} searchQuery={searchQuery} />
-      </main>
+      </div>
       <PageDescription title="Learn More About Our Categories" description={seoData?.page_description} />
     </div>
   );

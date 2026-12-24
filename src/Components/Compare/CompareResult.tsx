@@ -24,7 +24,7 @@ export default function CompareResult({ products = [], onRemove = () => {} }: Co
 
   return (
     <div className="lg:bg-dark min-h-screen my-rounded my-mt pb-6 lg:pb-10">
-      <main id="compare-result" className="max-w-7xl mx-auto pt-6 md:pt-10 ">
+      <div id="compare-result" className="max-w-7xl mx-auto pt-6 md:pt-10 ">
         <Title2>Product Comparison</Title2>
 
         {/* placeholder */}
@@ -59,7 +59,7 @@ export default function CompareResult({ products = [], onRemove = () => {} }: Co
             selectedCount={selectedCount}
           />
         )}
-      </main>
+      </div>
     </div>
   );
 }

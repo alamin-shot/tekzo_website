@@ -1,5 +1,6 @@
 import { CreditCard } from "lucide-react";
 import type { useTransactionsTab } from "@/hooks/Affiliate/Tabs/TransactionsTab/useTransactionsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type NoTransactionsMatchTableProps = Pick<
   ReturnType<typeof useTransactionsTab>,
@@ -64,7 +65,7 @@ export default function NoTransactionsMatchTable({ isLight, paginatedList }: NoT
                           }`}
                 >
                   {isAdjustment ? "-" : isBonus ? "+" : ""}৳
-                  {Number(tx.amount).toLocaleString()}
+                  {formatNumber(Number(tx.amount))}
                 </span>
               </td>
               <td className="py-4 pr-6 text-center">

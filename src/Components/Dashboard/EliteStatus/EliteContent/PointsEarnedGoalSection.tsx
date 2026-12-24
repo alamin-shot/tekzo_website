@@ -1,5 +1,6 @@
 import { localeOpt } from "@/lib/json";
 import { FiTrendingUp } from "react-icons/fi";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface PointsEarnedGoalSectionProps {
   totalPoints: {};
@@ -41,7 +42,7 @@ export default function PointsEarnedGoalSection({ totalPoints, requiredPoints, p
         </span>
         {pointsLeft > 0 ? (
           <span className="text-slate-500 dark:text-slate-400 font-medium">
-            {pointsLeft.toLocaleString()} points needed to level up
+            {formatNumber(pointsLeft)} points needed to level up
           </span>
         ) : (
           <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">

@@ -46,8 +46,6 @@ export default function GiftPopup({ productDetails, onSelectGift }: GiftPopupPro
               width={120}
               height={120}
               className="object-contain max-h-full max-w-full"
-              priority
-              fetchPriority="high"
             />
           </div>
 

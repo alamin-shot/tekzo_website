@@ -1,16 +1,21 @@
 "use client";
+import { memo } from "react";
 import Banner from "../Banner";
-import DynamicPills from "@/Components/ReuseableComponent/ProductDetails/DynamicPills";
-import RelatedProducts from "./RelatedProducts";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
+import DynamicPillsBase from "@/Components/ReuseableComponent/ProductDetails/DynamicPills";
+import RelatedProductsBase from "./RelatedProducts";
 import StickyBottomBar from "./StickyBottomBar";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import type { ProductDetailsProps } from "@/types/props/product";
 import { rec } from "@/lib/json";
-import { ProductTopNav } from "@/Components/ReuseableComponent/ProductDetails/sections/ProductTopNav";
+import { ProductTopNav as ProductTopNavBase } from "@/Components/ReuseableComponent/ProductDetails/sections/ProductTopNav";
 import { useProductDetails } from "@/hooks/ReuseableComponent/ProductDetails/useProductDetails";
 import ProductOverview from "@/Components/ReuseableComponent/ProductDetails/sections/ProductOverview";
 
-const MobileProductTopNav = ProductTopNav;
+// These don't depend on the quantity or the "Adding…" state, so a tap on those buttons skips them.
+const ProductTopNav = memo(ProductTopNavBase);
+const DynamicPills = memo(DynamicPillsBase);
+const RelatedProducts = memo(RelatedProductsBase);
 
 export default function ProductDetails({ productDetails, relatedProductsData, reviewsData, supportPhone, companySetting, policies = [], afterDetails }: ProductDetailsProps) {
   const productDetailsState = useProductDetails({ productDetails, companySetting, policies });
@@ -52,15 +57,15 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
         supportPhone={supportPhone}
       />
       <div className="">
-        <DynamicPills productDetails={productDetails} reviewsData={reviewsData} supportPhone={supportPhone} activeTab={activePillTab} setActiveTab={setActivePillTab} />
+        <SplitStart height={1200}><DynamicPills productDetails={productDetails} reviewsData={reviewsData} supportPhone={supportPhone} activeTab={activePillTab} setActiveTab={setActivePillTab} /></SplitStart>
       </div>
 
       {/* Server-rendered slot (e.g. Quick Answers) shown above Related Products */}
-      {afterDetails}
+      <SplitStart height={600}>{afterDetails}</SplitStart>
 
-      <RelatedProducts relatedProductsData={relatedProductsData} />
+      <SplitStart height={900}><RelatedProducts relatedProductsData={relatedProductsData} /></SplitStart>
       <div className="h-20 lg:h-24 w-full" />
-      <StickyBottomBar
+      <SplitStart height={0}><StickyBottomBar
         productDetails={productDetails}
         companySetting={activeCompanySetting}
         selectedVariant={selectedVariant}
@@ -75,7 +80,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
         selectedTekzoCare={selectedTekzoCare}
         selectedGiftId={selectedGiftId}
         onGiftSelect={setSelectedGiftId}
-      />
+      /></SplitStart>
     </div>
   );
 }

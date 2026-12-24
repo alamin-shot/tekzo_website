@@ -3,6 +3,7 @@ import StatusCell from "@/Components/Affiliate/Tracking/LinkPerformanceTable/Sta
 import Actions from "@/Components/Affiliate/Tracking/LinkPerformanceTable/Actions";
 import type { AffiliateLink } from "@/types/affiliate";
 import type { useLinkPerformanceTable } from "@/hooks/Affiliate/Tracking/LinkPerformanceTable/useLinkPerformanceTable";
+import { formatNumber } from "@/lib/formatNumber";
 
 type LinkPerformanceRowProps = Pick<
   ReturnType<typeof useLinkPerformanceTable>,
@@ -50,12 +51,12 @@ export default function LinkPerformanceRow({
       {/* Clicks & Unique Devices */}
       <td className="py-3.5 px-3 text-right whitespace-nowrap">
         <div className={`font-mono font-bold text-xs ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          {link.totalClicks.toLocaleString()}
+          {formatNumber(link.totalClicks)}
         </div>
         <div className={`text-[10px] flex items-center justify-end gap-1 mt-0.5 ${
                         isLight ? "text-slate-500" : "text-dash-text-muted"
                       }`}>
-          <span>{link.uniqueVisitors.toLocaleString()} unique</span>
+          <span>{formatNumber(link.uniqueVisitors)} unique</span>
           <span className={isLight ? "text-purple-600 font-semibold" : "text-purple-400"}>({uniqueRatio}%)</span>
         </div>
       </td>
@@ -73,10 +74,10 @@ export default function LinkPerformanceRow({
       {/* Sales & Commission */}
       <td className="py-3.5 px-3 text-right whitespace-nowrap">
         <div className={`font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          ৳{link.totalCommission.toLocaleString()}
+          ৳{formatNumber(link.totalCommission)}
         </div>
         <div className={`text-[10px] mt-0.5 ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-          Gross: ৳{link.totalSales.toLocaleString()}
+          Gross: ৳{formatNumber(link.totalSales)}
         </div>
       </td>
 

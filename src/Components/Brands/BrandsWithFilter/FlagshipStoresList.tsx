@@ -36,6 +36,8 @@ export default function FlagshipStoresList({ flagship }: FlagshipStoresListProps
                 src={mediaSrc(brand.shop_banner || "/all-product-banner.webp")}
                 alt=""
                 fill
+                loading={big ? "eager" : "lazy"}
+                fetchPriority={big ? "high" : "auto"}
                 sizes={big ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
                 className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
               />

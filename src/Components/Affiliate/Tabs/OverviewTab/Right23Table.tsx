@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { useOverviewTab } from "@/hooks/Affiliate/Tabs/OverviewTab/useOverviewTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type Right23TableProps = Pick<
   ReturnType<typeof useOverviewTab>,
@@ -56,10 +57,10 @@ export default function Right23Table({ isLight, activeCoupon, handleNavClick, re
                   {order.product}
                 </td>
                 <td className={`py-3 text-right font-semibold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                  ৳{Number(order.orderValue).toLocaleString()}
+                  ৳{formatNumber(Number(order.orderValue))}
                 </td>
                 <td className={`py-3 text-right font-bold ${isLight ? "text-emerald-600 font-bold" : "text-emerald-400 font-black"}`}>
-                  +৳{Number(order.commission).toLocaleString()}
+                  +৳{formatNumber(Number(order.commission))}
                 </td>
                 <td className="py-3 text-center">
                   <span

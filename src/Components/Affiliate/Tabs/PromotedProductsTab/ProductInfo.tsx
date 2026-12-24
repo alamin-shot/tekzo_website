@@ -3,6 +3,7 @@ import { Package } from "lucide-react";
 import Link from "next/link";
 import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type ProductInfoProps = Pick<ReturnType<typeof usePromotedProductsTab>, "isLight"> & {
   imageUrl: string;
@@ -42,7 +43,7 @@ export default function ProductInfo({ isLight, imageUrl, product }: ProductInfoP
                               isLight ? "text-slate-500" : "text-dash-text-muted"
                             }`}>
             <span className={`font-mono font-bold ${isLight ? "text-sky-600" : "text-sky-400"}`}>
-              ৳{Number(product.price || 0).toLocaleString()}
+              ৳{formatNumber(Number(product.price || 0))}
             </span>
             {product.category && (
               <>

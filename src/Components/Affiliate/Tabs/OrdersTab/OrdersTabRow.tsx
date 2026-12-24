@@ -1,6 +1,7 @@
 import { Tag, Eye } from "lucide-react";
 import type { AffiliateOrder } from "@/types/affiliate";
 import type { useOrdersTab } from "@/hooks/Affiliate/Tabs/OrdersTab/useOrdersTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrdersTabRowProps = Pick<
   ReturnType<typeof useOrdersTab>,
@@ -44,12 +45,12 @@ export default function OrdersTabRow({ order, isLight, isApproved, isDisbursed, 
       </td>
 
       <td className={`py-4 px-4 text-right font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-        ৳{Number(order.orderValue).toLocaleString()}
+        ৳{formatNumber(Number(order.orderValue))}
       </td>
 
       <td className="py-4 px-4 text-right">
         <span className={`font-bold block ${isLight ? "text-emerald-600 font-bold" : "text-emerald-400 font-black"}`}>
-          +৳{Number(order.commission).toLocaleString()}
+          +৳{formatNumber(Number(order.commission))}
         </span>
         <span className={`text-[10px] block ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
           ({order.commissionRate})

@@ -26,7 +26,7 @@ export default function BlogContent({
 
   return (
     <div className="my-mt">
-      <main className="space-y-12 sm:space-y-16">
+      <div className="space-y-12 sm:space-y-16">
         {/* Featured Section */}
         {featuredPost && (
           <section aria-labelledby="featured-heading">
@@ -56,7 +56,7 @@ export default function BlogContent({
           popular={popular}
           trending={trending}
         />
-      </main>
+      </div>
     </div>
   );
 }

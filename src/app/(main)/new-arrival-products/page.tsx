@@ -74,7 +74,7 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
       <ProductListJsonLd products={displayProducts} path="/new-arrival-products" name="New Arrival" description={rec(seoData)?.description} />
       <Banner image="/all-product-banner.webp" title="New Arrival" h1={undefined} hideImageOnMobile={undefined} />
 
-      <main>
+      <div>
         <Breadcrumbs />
 
         <TekzoNewArrivalSection
@@ -88,7 +88,7 @@ export default async function NewArrivalProductsPage({ searchParams }: SearchPag
           title="Learn More About TEKZO New Arrivals"
           description={pageDescription}
         />
-      </main>
+      </div>
     </div>
   );
 }

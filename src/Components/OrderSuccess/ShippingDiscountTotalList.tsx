@@ -1,5 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import type { OrderSummaryView } from "@/types/props/checkout";
+import { formatNumber } from "@/lib/formatNumber";
 
 interface ShippingDiscountTotalListProps {
   summary: OrderSummaryView;
@@ -17,19 +18,19 @@ export default function ShippingDiscountTotalList({ summary }: ShippingDiscountT
             </div>
             <div className="text-right shrink-0 text-gray-700">
               <span className="text-gray-500">×{nodeOf(line.quantity)}</span>{" "}
-              <span className="font-semibold">৳{Number(line.price || 0).toLocaleString()}</span>
+              <span className="font-semibold">৳{formatNumber(Number(line.price || 0))}</span>
             </div>
           </div>
         ))}
       </div>
       <div className="bg-gray-50 px-5 py-3 text-sm space-y-1">
         {Number(summary.shippingCharge) > 0 && (
-          <div className="flex justify-between text-gray-600"><span>Shipping</span><span>৳{Number(summary.shippingCharge).toLocaleString()}</span></div>
+          <div className="flex justify-between text-gray-600"><span>Shipping</span><span>৳{formatNumber(Number(summary.shippingCharge))}</span></div>
         )}
         {Number(summary.discountAmount) > 0 && (
-          <div className="flex justify-between text-gray-600"><span>Discount</span><span>-৳{Number(summary.discountAmount).toLocaleString()}</span></div>
+          <div className="flex justify-between text-gray-600"><span>Discount</span><span>-৳{formatNumber(Number(summary.discountAmount))}</span></div>
         )}
-        <div className="flex justify-between font-bold text-gray-900"><span>Total</span><span>৳{Number(summary.grandTotal || 0).toLocaleString()}</span></div>
+        <div className="flex justify-between font-bold text-gray-900"><span>Total</span><span>৳{formatNumber(Number(summary.grandTotal || 0))}</span></div>
         {nodeOf(summary.paymentMethod && (
           <div className="flex justify-between text-gray-500 text-xs pt-1">
             <span>Payment</span>

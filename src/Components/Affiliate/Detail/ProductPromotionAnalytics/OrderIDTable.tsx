@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
+import { formatNumber } from "@/lib/formatNumber";
 
 type OrderIDTableProps = Pick<
   ReturnType<typeof useProductPromotionAnalytics>,
@@ -51,10 +52,10 @@ export default function OrderIDTable({ isLight, attributedOrders }: OrderIDTable
                   {order.referralSource || "Affiliate Direct"}
                 </td>
                 <td className={`py-3 px-3 text-right font-mono font-bold ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-                  ৳{Number(order.orderValue).toLocaleString()}
+                  ৳{formatNumber(Number(order.orderValue))}
                 </td>
                 <td className={`py-3 px-3 text-right font-mono font-bold ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
-                  ৳{Number(order.commission).toLocaleString()}
+                  ৳{formatNumber(Number(order.commission))}
                 </td>
                 <td className="py-3 px-4 text-center">
                   <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${

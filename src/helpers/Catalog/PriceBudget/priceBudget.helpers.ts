@@ -1,9 +1,11 @@
+import { formatNumber } from "@/lib/formatNumber";
+
 // "Price & Budget": histogram of the loaded prices with the selected span
 // highlighted, two handles riding the bars' baseline, and Min / Max boxes.
 // The range is drafted while dragging or typing and committed through
 // `onChange` on release / Enter / blur, so the URL isn't rewritten per step.
 
-export const fmt = (n: number): string => `৳${Math.round(n).toLocaleString("en-US")}`;
+export const fmt = (n: number): string => `৳${formatNumber(Math.round(n))}`;
 
 /** Rounds a top price up to a tidy scale end (e.g. 187,400 → 190,000). */
 export function niceCeil(n: number): number {

@@ -6,6 +6,7 @@ import ConversionRateSection from "@/Components/Affiliate/Detail/ProductPromotio
 import { TrendingUp, Sparkles } from "lucide-react";
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type PerformanceKpiCardsProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {
   product: AffiliatePromotedProduct;
@@ -42,7 +43,7 @@ export default function PerformanceKpiCards({ isLight, product }: PerformanceKpi
         <div className={`mt-2 text-lg sm:text-xl font-black font-mono truncate ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-          ৳{Number(product.grossRevenue || 0).toLocaleString()}
+          ৳{formatNumber(Number(product.grossRevenue || 0))}
         </div>
       </div>
 

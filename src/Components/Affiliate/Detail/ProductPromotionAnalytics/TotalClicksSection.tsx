@@ -1,6 +1,7 @@
 import { MousePointerClick } from "lucide-react";
 import type { useProductPromotionAnalytics } from "@/hooks/Affiliate/Detail/ProductPromotionAnalytics/useProductPromotionAnalytics";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
+import { formatNumber } from "@/lib/formatNumber";
 
 type TotalClicksSectionProps = Pick<ReturnType<typeof useProductPromotionAnalytics>, "isLight"> & {
   product: AffiliatePromotedProduct;
@@ -20,7 +21,7 @@ export default function TotalClicksSection({ isLight, product }: TotalClicksSect
       <div className={`mt-2 text-xl sm:text-2xl font-black ${
             isLight ? "text-slate-900" : "text-dash-text-primary"
           }`}>
-        {(product.totalClicks || 0).toLocaleString()}
+        {formatNumber(product.totalClicks || 0)}
       </div>
     </div>
   );

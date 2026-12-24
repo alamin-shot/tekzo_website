@@ -76,7 +76,7 @@ const FeaturedProductsPage = async ({ searchParams }: SearchPageProps) => {
     <div>
       <ProductListJsonLd products={products} path="/featured-products" name="Featured Products" />
       <Banner image="/all-product-banner.webp" title="Featured Products" h1={undefined} hideImageOnMobile={undefined} />
-      <main className="">
+      <div className="">
         <Breadcrumbs />
 
         {/* Search Filter Header - Client Component */}
@@ -84,7 +84,7 @@ const FeaturedProductsPage = async ({ searchParams }: SearchPageProps) => {
 
         {/* Product Grid List - Server Component */}
         <FeaturedProductsList products={products} searchQuery={searchQuery} />
-      </main>
+      </div>
 
       <PageDescription
         title="Learn More About Our Featured Products"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { DashboardStatCardProps } from "@/types/props/dashboard";
 import { nodeOf } from "@/lib/render";
+import { formatNumber } from "@/lib/formatNumber";
 
 export default function DashboardStatCard({
   label,
@@ -37,7 +38,7 @@ export default function DashboardStatCard({
           )}
         </div>
         <div className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-          {typeof value === "number" ? value.toLocaleString() : nodeOf(value)}
+          {typeof value === "number" ? formatNumber(value) : nodeOf(value)}
         </div>
       </div>
 

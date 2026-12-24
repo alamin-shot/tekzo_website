@@ -9,11 +9,11 @@ const Retailer = () => {
   return (
     <div>
       <Banner h1="Become a TEKZO Retailer" image={"/all-product-banner.webp"} title={"Become a Retailer"}></Banner>
-      <main className="container">
+      <div className="container">
         <Breadcrumbs></Breadcrumbs>
         <BusinessRegisterFormHeader title={title}></BusinessRegisterFormHeader>
         <PartnerRegisterForm title={title}></PartnerRegisterForm>
-      </main>
+      </div>
     </div>
   );
 };

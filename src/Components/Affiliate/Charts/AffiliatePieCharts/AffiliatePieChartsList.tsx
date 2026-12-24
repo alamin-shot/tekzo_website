@@ -1,4 +1,5 @@
 import type { useAffiliatePieCharts } from "@/hooks/Affiliate/Charts/AffiliatePieCharts/useAffiliatePieCharts";
+import { formatNumber } from "@/lib/formatNumber";
 
 type AffiliatePieChartsListProps = Pick<
   ReturnType<typeof useAffiliatePieCharts>,
@@ -34,7 +35,7 @@ export default function AffiliatePieChartsList({ isLight, currentData, activeInd
                     {item.name}
                   </p>
                   <p className={`text-[10px] font-mono ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-                    ৳{Number(item.revenue).toLocaleString()}
+                    ৳{formatNumber(Number(item.revenue))}
                   </p>
                 </div>
               </div>

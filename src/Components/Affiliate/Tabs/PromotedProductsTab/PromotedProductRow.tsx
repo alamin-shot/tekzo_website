@@ -4,6 +4,7 @@ import StatusCell from "@/Components/Affiliate/Tabs/PromotedProductsTab/StatusCe
 import Actions from "@/Components/Affiliate/Tabs/PromotedProductsTab/Actions";
 import type { AffiliatePromotedProduct } from "@/types/affiliate";
 import type { usePromotedProductsTab } from "@/hooks/Affiliate/Tabs/PromotedProductsTab/usePromotedProductsTab";
+import { formatNumber } from "@/lib/formatNumber";
 
 type PromotedProductRowProps = Pick<
   ReturnType<typeof usePromotedProductsTab>,
@@ -52,17 +53,17 @@ export default function PromotedProductRow({
       {/* Total Clicks */}
       <td className="py-3.5 px-3 text-right whitespace-nowrap">
         <div className={`font-mono font-bold text-sm ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          {(product.totalClicks || 0).toLocaleString()}
+          {formatNumber(product.totalClicks || 0)}
         </div>
         <div className={`text-[10px] font-mono ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-          {(product.uniqueVisitors || 0).toLocaleString()} uniques
+          {formatNumber(product.uniqueVisitors || 0)} uniques
         </div>
       </td>
 
       {/* Total Purchases */}
       <td className="py-3.5 px-3 text-right whitespace-nowrap">
         <div className={`font-mono font-bold text-sm ${isLight ? "text-slate-900" : "text-dash-text-primary"}`}>
-          {(product.totalPurchases || 0).toLocaleString()}
+          {formatNumber(product.totalPurchases || 0)}
         </div>
         <div className={`text-[10px] font-mono ${isLight ? "text-amber-700" : "text-amber-400"}`}>
           {product.conversionRate || "0.00%"} CR
@@ -72,10 +73,10 @@ export default function PromotedProductRow({
       {/* Total Commission Earned */}
       <td className="py-3.5 px-3 text-right whitespace-nowrap">
         <div className={`font-mono font-bold text-sm ${isLight ? "text-emerald-700" : "text-emerald-400"}`}>
-          ৳{(product.totalCommission || 0).toLocaleString()}
+          ৳{formatNumber(product.totalCommission || 0)}
         </div>
         <div className={`text-[10px] font-mono ${isLight ? "text-slate-500" : "text-dash-text-muted"}`}>
-          ৳{Number(product.grossRevenue || 0).toLocaleString()} gross
+          ৳{formatNumber(Number(product.grossRevenue || 0))} gross
         </div>
       </td>
 
