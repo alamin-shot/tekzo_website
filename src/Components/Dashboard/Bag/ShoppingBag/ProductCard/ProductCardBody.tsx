@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { anyHostImage } from "@/helpers/media";
 import { FiCheck, FiTrash2 } from "react-icons/fi";
 import { str, nodeOf } from "@/lib/render";
 import { VariantBadges } from "@/Components/Dashboard/Bag/ShoppingBag/VariantBadges";
@@ -42,11 +44,12 @@ export default function ProductCardBody({ onSelect, product, onRemove }: Product
 
       {/* Product Image */}
       <div className="bg-slate-50/60 dark:bg-white/[0.02] flex items-center justify-center h-48 p-4 relative">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={str(product.image)}
-          alt={str(product.name)}
-          className="h-40 object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
+        <Image
+          {...anyHostImage(product.image)}
+          alt={str(product.name) ?? ""}
+          width={320}
+          height={320}
+          className="h-40 w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
         />
         {nodeOf(product.isPreOwned && (
           <span className="absolute top-3 left-3 bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full">

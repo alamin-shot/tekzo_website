@@ -37,7 +37,7 @@ const ShopProducts = ({ shopProducts }: ShopProductsProps) => {
     <div className="">
       <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap my-my">
         {sortedProducts?.slice(0, FIRST_ROWS).map(card)}
-        <SplitStart height={2200}>{sortedProducts?.slice(FIRST_ROWS).map(card)}</SplitStart>
+        <SplitStart>{sortedProducts?.slice(FIRST_ROWS).map(card)}</SplitStart>
       </div>
     </div>
   );

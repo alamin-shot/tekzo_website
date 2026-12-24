@@ -18,7 +18,19 @@ test("no tag loads before an answer or after Decline, and the answer is remember
   await page.waitForTimeout(TAGS_WOULD_HAVE_LOADED);
   expect(tags).toEqual([]);
 
+  // Ignored for that long, the question has rolled up, and stays so on the next page.
+  const tucked = page.getByRole("button", { name: "Open cookie choice" });
+  await expect(tucked).toBeVisible();
+  await expect(banner(page).getByRole("button", { name: "Decline" })).toHaveCount(0);
+  await page.reload();
+  await tucked.click();
+  await expect(banner(page)).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(tucked).toBeFocused();
+  await tucked.click();
+
   await banner(page).getByRole("button", { name: "Decline" }).click();
+  await expect(banner(page).getByRole("status")).toContainText("Saved");
   await expect(banner(page)).toBeHidden();
   await page.reload();
   await page.waitForTimeout(TAGS_WOULD_HAVE_LOADED);
@@ -37,7 +49,7 @@ test("tags load after Accept, and a later Decline stops them and removes their c
   await settings.focus();
   await page.keyboard.press("Enter");
   await expect(banner(page)).toBeFocused();
-  await expect(banner(page)).toContainText("You accepted cookies.");
+  await expect(banner(page)).toContainText("Cookies accepted");
   await page.keyboard.press("Escape");
   await expect(banner(page)).toBeHidden();
   await expect(settings).toBeFocused();

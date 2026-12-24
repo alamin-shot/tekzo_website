@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { anyHostImage } from "@/helpers/media";
 import { mapList, fieldsOf } from "@/lib/json";
 import { str } from "@/helpers/OrderTracking/orderTracking.helpers";
 import { nodeOf } from "@/lib/render";
@@ -35,10 +37,11 @@ export default function OrderItemsSection({ od }: OrderItemsSectionProps) {
             >
               <div className="flex items-center gap-3">
                 {itemImage && (
-                  // eslint-disable-next-line @next/next/no-img-element -- 40px order thumbnail from any storage host; next/image only allows hosts in remotePatterns
-                  <img
-                    src={itemImage}
+                  <Image
+                    {...anyHostImage(itemImage)}
                     alt={String(itemName)}
+                    width={40}
+                    height={40}
                     className="w-10 h-10 rounded-lg object-cover border border-gray-100"
                   />
                 )}

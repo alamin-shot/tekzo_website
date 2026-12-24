@@ -1,4 +1,5 @@
-import { str } from "@/lib/render";
+import Image from "next/image";
+import { anyHostImage } from "@/helpers/media";
 import { FiUser, FiCamera } from "react-icons/fi";
 import { FieldError } from "@/Components/Dashboard/EditProfile/FieldError";
 import { Sparkles } from "lucide-react";
@@ -27,10 +28,11 @@ export default function ProfileForm({ editProfile, user }: ProfileFormProps) {
           >
             <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-md bg-slate-100 dark:bg-white/5 flex items-center justify-center ring-4 ring-slate-100 dark:ring-white/[0.06]">
               {!imgError ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={str(previewImage)}
+                <Image
+                  {...anyHostImage(previewImage)}
                   alt="Preview avatar"
+                  width={128}
+                  height={128}
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   onError={() => setImgError(true)}
                 />

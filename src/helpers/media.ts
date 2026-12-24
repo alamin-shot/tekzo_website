@@ -32,3 +32,15 @@ export function mediaUrl(value: unknown): string | null {
 export function mediaSrc(value: unknown, fallback: string = IMAGE_PLACEHOLDER): string {
   return mediaUrl(value) ?? fallback;
 }
+
+/**
+ * Props for an <Image> whose picture may be on any host (a customer's upload, a
+ * Google profile photo). A host next/image doesn't know is loaded directly
+ * instead of crashing the page; no picture at all gives the placeholder.
+ */
+export function anyHostImage(value: unknown): { src: string; unoptimized: boolean } {
+  const raw = typeof value === "string" ? value.trim() : "";
+  if (!raw) return { src: IMAGE_PLACEHOLDER, unoptimized: false };
+  const known = mediaUrl(raw);
+  return { src: known ?? raw, unoptimized: !known };
+}

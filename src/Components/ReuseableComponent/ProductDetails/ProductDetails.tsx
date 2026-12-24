@@ -57,15 +57,15 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
         supportPhone={supportPhone}
       />
       <div className="">
-        <SplitStart height={1200}><DynamicPills productDetails={productDetails} reviewsData={reviewsData} supportPhone={supportPhone} activeTab={activePillTab} setActiveTab={setActivePillTab} /></SplitStart>
+        <SplitStart><DynamicPills productDetails={productDetails} reviewsData={reviewsData} supportPhone={supportPhone} activeTab={activePillTab} setActiveTab={setActivePillTab} /></SplitStart>
       </div>
 
       {/* Server-rendered slot (e.g. Quick Answers) shown above Related Products */}
-      <SplitStart height={600}>{afterDetails}</SplitStart>
+      <SplitStart>{afterDetails}</SplitStart>
 
-      <SplitStart height={900}><RelatedProducts relatedProductsData={relatedProductsData} /></SplitStart>
+      <SplitStart><RelatedProducts relatedProductsData={relatedProductsData} /></SplitStart>
       <div className="h-20 lg:h-24 w-full" />
-      <SplitStart height={0}><StickyBottomBar
+      <SplitStart><StickyBottomBar
         productDetails={productDetails}
         companySetting={activeCompanySetting}
         selectedVariant={selectedVariant}

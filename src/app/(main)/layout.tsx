@@ -25,13 +25,13 @@ export default async function MainLayout({ children }: LayoutProps) {
       <CompanyJsonLd companySetting={companySetting} seo={rec(companySetting)?.seoData} outlets={outlets} />
 
       <NavbarVisibilityWrapper>
-        <Navbar2 companySetting={companySetting} />
+        <SplitStart><Navbar2 companySetting={companySetting} /></SplitStart>
       </NavbarVisibilityWrapper>
       <main className="grow p-3 md:px-5 lg:px-7 xl:px-10 ">{children}</main>
 
-      <SplitStart height={1400}><FooterPage companySetting={companySetting} /></SplitStart>
-      <SplitStart height={0}><WhatsAppPopUp companySetting={companySetting}></WhatsAppPopUp></SplitStart>
-      <SplitStart height={0}><ConsentBanner /></SplitStart>
+      <SplitStart><FooterPage companySetting={companySetting} /></SplitStart>
+      <SplitStart><WhatsAppPopUp companySetting={companySetting}></WhatsAppPopUp></SplitStart>
+      <SplitStart><ConsentBanner /></SplitStart>
     </div>
   );
 }

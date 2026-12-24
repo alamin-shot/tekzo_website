@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { anyHostImage } from "@/helpers/media";
 import type { WishlistCardProps } from "@/types/props/dashboard";
 import { nodeOf, str } from "@/lib/render";
 import { FiTrash2 } from "react-icons/fi";
@@ -27,11 +29,12 @@ export function WishlistCard({ product, onRemove, onAddToCart }: WishlistCardPro
 
         {/* Product Image */}
         <div className="relative bg-gradient-to-b from-slate-50/70 to-transparent dark:from-white/[0.02] dark:to-transparent flex items-center justify-center h-52 p-6 overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={str(product.image)}
-            alt={str(product.name)}
-            className="h-40 max-w-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500"
+          <Image
+            {...anyHostImage(product.image)}
+            alt={str(product.name) ?? ""}
+            width={320}
+            height={320}
+            className="h-40 w-auto max-w-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500"
           />
         </div>
 

@@ -33,17 +33,17 @@ const HomePage = async ({ slidersData, categoriesData, brands }: HomeSectionProp
     <div className="flex flex-col gap-6 md:gap-8 lg:gap-10">
       <h1 className="sr-only">TEKZO – Trusted Smartphone, Gadget & Electronics Store in Bangladesh</h1>
       <HomeBanner slidersData={slidersData} />
-      <Categories slidersData={slidersData} categoriesData={homeCards(categoriesData, ["logo", "image", "primary_logo"])}></Categories>
+      <SplitStart><Categories slidersData={slidersData} categoriesData={homeCards(categoriesData, ["logo", "image", "primary_logo"])}></Categories></SplitStart>
       <DeferredSection height={725}><FlashSale slidersData={slidersData} /></DeferredSection>
       <DeferredSection height={310}><Brands brands={homeCards(brands, ["primary_logo", "logo", "secondary_logo"])} /></DeferredSection>
       <DeferredSection height={1170}><Features slidersData={slidersData} brands={brands} /></DeferredSection>
       <DeferredSection height={350}><NewArrival /></DeferredSection>
-      <SplitStart height={480}><LiveSection /></SplitStart>
-      <SplitStart height={520}><UsedDeviceHomePage /></SplitStart>
+      <SplitStart><LiveSection /></SplitStart>
+      <SplitStart><UsedDeviceHomePage /></SplitStart>
       <DeferredSection height={1000}><TrustFeatures /></DeferredSection>
       <DeferredSection height={1380}><WhyChooseTekzo /></DeferredSection>
       <DeferredSection height={960}><HomeFAQ customerQuote={customerQuote} /></DeferredSection>
-      <SplitStart height={60}><PageDescriptionView className="!mt-0" title="More About Tekzo" html={homeDescHtml} /></SplitStart>
+      <SplitStart><PageDescriptionView className="!mt-0" title="More About Tekzo" html={homeDescHtml} /></SplitStart>
     </div>
   );
 };

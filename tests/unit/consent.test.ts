@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useConsentStore } from "@/stores/consent.store";
 import { clearTagCookies, readConsent, saveConsent } from "@/tracking/consent";
 
+const emptyStorage = () => {
+  const values = new Map<string, string>();
+  return { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) };
+};
 const DAY = 24 * 60 * 60 * 1000;
 let stored: Map<string, string>;
 
@@ -38,5 +43,36 @@ describe("cookie consent", () => {
     expect(new Set(written.map((cookie) => cookie.split("=")[0]))).toEqual(new Set(["_fbp", "_ga", "_ga_ABC", "_gcl_aw", "_ttp", "_clck"]));
     expect(written).toContain("_fbp=; Max-Age=0; path=/; domain=.shop.test");
     expect(written).toContain("_fbp=; Max-Age=0; path=/");
+  });
+});
+
+describe("how the cookie question is shown", () => {
+  const { getState, setState, getInitialState } = useConsentStore;
+  const newPage = () => { setState(getInitialState(), true); getState().hydrate(); };
+  beforeEach(() => { vi.stubGlobal("sessionStorage", emptyStorage()); newPage(); });
+
+  it("asks a new visitor, and nobody who has answered", () => {
+    expect(getState().view).toBe("none");
+    getState().ask();
+    expect(getState().view).toBe("open");
+    saveConsent("accepted");
+    newPage();
+    getState().ask();
+    expect(getState()).toMatchObject({ view: "none", choice: "accepted" });
+  });
+  it("stays small for the rest of the visit once ignored, which is no answer", () => {
+    getState().ask();
+    getState().tuck();
+    newPage();
+    getState().ask();
+    expect(getState()).toMatchObject({ view: "tucked", choice: null });
+    getState().reopen();
+    expect(getState()).toMatchObject({ view: "open", isReopened: true });
+  });
+  it("asks again when the visit's storage is blocked", () => {
+    vi.stubGlobal("sessionStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
+    expect(() => getState().tuck()).not.toThrow();
+    newPage();
+    expect(getState().view).toBe("none");
   });
 });

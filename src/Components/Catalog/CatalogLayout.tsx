@@ -45,7 +45,7 @@ export default function CatalogLayout({
       />
 
       {/* closed at first, and never shown on phones */}
-      <SplitStart height={0}><FilterConsole
+      <SplitStart><FilterConsole
         open={consoleOpen}
         filters={filters}
         setFilters={setFilters}

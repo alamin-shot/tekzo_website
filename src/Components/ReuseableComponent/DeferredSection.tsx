@@ -13,7 +13,7 @@ import type { DeferredSectionProps } from "@/types/props/layout";
 export default function DeferredSection({ height, children }: DeferredSectionProps) {
   return (
     <div className="defer-offscreen empty:hidden" style={{ containIntrinsicBlockSize: `auto ${height}px` }}>
-      <SplitStart height={height}>{children}</SplitStart>
+      <SplitStart>{children}</SplitStart>
     </div>
   );
 }

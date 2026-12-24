@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps) {
       >
         <CounterProvider>
           <CompareProvider>
-            <SplitStart height={0}><WelcomePopup /></SplitStart>
+            <SplitStart><WelcomePopup /></SplitStart>
             <RouterStaleRecovery />
             {children}
           </CompareProvider>

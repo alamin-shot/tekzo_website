@@ -55,7 +55,7 @@ Where things live and how big they are, measured at commit `622a1f9`. Counts cov
 | `src/config/env.ts` | `publicEnv`: literal `NEXT_PUBLIC_*` reads, no defaults | (P2) |
 | `src/config/env.server.ts` | `serverEnv`, `reportServerEnvIssues()`: zod-checked, `server-only`, never throws | (P2) |
 | `src/tracking/dataLayer.ts` | `pushDataLayer(event)`: does exactly `window.dataLayer = window.dataLayer \|\| []; push(event)` | (P4–P8) |
-| `src/tracking/consent.ts` | The cookie answer in `localStorage.cookie_consent` (asked again after 180 days); `clearTagCookies()`. Banner: `Components/ConsentBanner`, `hooks/ConsentBanner`, `stores/consent.store.ts` | `hooks/GTM/useGTM.ts` (through the store), `tracking/orderTracking.ts` |
+| `src/tracking/consent.ts` | The cookie answer in `localStorage.cookie_consent` (asked again after 180 days); `clearTagCookies()`. Banner: `Components/ConsentBanner`, `hooks/ConsentBanner`, `stores/consent.store.ts`. It appears after 2.5 s as a slim bar, rolls up into a cookie button when ignored for 8 s, and stays small for that visit (`sessionStorage.cookie_question_tucked`); ignoring it is never a yes | `hooks/GTM/useGTM.ts` (through the store), `tracking/orderTracking.ts` |
 | `src/tracking/orderTracking.ts` | `orderTracking()`: the `tracking` object sent with an order; `purchaseEventId()` | `hooks/Checkout/useCheckoutPayload.ts`, `hooks/Tracker/usePurchaseTracker.ts` |
 
 Planned type files, created in the batch that first needs them: `checkout.ts`, `order.ts`, `auth.ts`, `dashboard.ts`, `store.ts`, `ui.ts`, `props/<domain>.ts`.

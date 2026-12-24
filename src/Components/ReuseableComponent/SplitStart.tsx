@@ -1,16 +1,16 @@
-import { Suspense } from "react";
-import type { DeferredSectionProps } from "@/types/props/layout";
+import { Activity } from "react";
+import type { LayoutProps } from "@/types/props/layout";
 
 /**
- * A page section below the first screen that starts up (hydrates) on its own.
- * Without it React starts the whole page as one block, and a tap during loading
- * has to wait for all of it (INP). With it, React first starts the part that was
- * tapped, and does the rest in between.
+ * A part of the page that starts up (hydrates) on its own. Without it React
+ * starts the whole page as one block, and a tap during loading has to wait for
+ * all of it (INP). With it, React first starts the part that was tapped, and
+ * does the rest in between.
  *
- * Only for sections below the first screen, or fixed on top of it (`height` 0): React sends a large section at the
- * end of the HTML and moves it into place while the page is being read. `height`
- * (usual height on a phone) keeps its space until then.
+ * Don't use <Suspense> for this: React then moves the part to a hidden block at
+ * the end of the HTML, and search and AI crawlers that don't run JavaScript see
+ * an almost empty page. <Activity> leaves the HTML where it is.
  */
-export default function SplitStart({ height, children }: DeferredSectionProps) {
-  return <Suspense fallback={<div aria-hidden style={{ height }} />}>{children}</Suspense>;
+export default function SplitStart({ children }: LayoutProps) {
+  return <Activity mode="visible">{children}</Activity>;
 }
