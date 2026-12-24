@@ -75,6 +75,7 @@ Types that belong to one component or hook are in `src/types/components/` and `s
 | `customer/` | browser | Cart, coupon, checkout, address, profile, orders, reviews, wishlist, warranty, sell requests, logout |
 | `storefront/` | browser | Public data loaded in the browser: products, search, districts, EMI, popup |
 | `metadata/` | server | `generateMetadata` for each dynamic page |
+| `media/` | server | Reads uploaded pictures: `bannerTheme.service.ts` takes a deal's colours from its banner with `sharp`. Never export it from `api/index.ts`: client components import that file |
 | `routes/` | server | The code behind `/api/*` and `llms.txt`, including `revalidate/` (the POS webhook) |
 | `sitemap/` | server | The code behind every sitemap |
 | `unused/` | none | Three old JavaScript fetchers nothing imports |
@@ -84,6 +85,7 @@ Types that belong to one component or hook are in `src/types/components/` and `s
 ## Rules for requests
 
 - **Reads give up after 20 seconds** (`lib/http/readTimeout.ts`; 8 seconds for the login check in `proxy.ts`). The error has status 504, so cached pages keep their last good version.
+- **POS dates have no time zone and are Bangladesh time.** Read them with `parseBdTime` (`helpers/bangladeshTime.ts`), never with `new Date()`.
 - **Never put a timeout on a request that writes** (orders, payments, addresses). The API may still finish it, and the customer would send it again.
 - Use `withReadTimeout`, not an `AbortSignal`, in the shared fetch wrappers. A signal makes Next.js stop sharing identical requests within a page.
 - Check every "go back to" address with `safeRedirectPath` (`lib/safeRedirect.ts`).

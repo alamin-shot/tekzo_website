@@ -1,0 +1,111 @@
+/* A deal's ticket: banner, tear line, stub. The section sets --deal-tint,
+   --deal-strong and --deal-on (Deals/DealSection.tsx). Sizes follow the width
+   of the section (its @container), not the screen. */
+.ticket {
+  --notch: 9px;
+  display: grid;
+  filter: drop-shadow(0 8px 18px rgb(20 40 40 / 0.13));
+}
+
+.art,
+.stub {
+  overflow: hidden;
+}
+
+/* Phones: the stub hangs under the banner, notches left and right. */
+.art {
+  position: relative;
+  aspect-ratio: 3.76;
+  border-radius: 18px 18px 0 0;
+  background: var(--deal-strong);
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 0 0 18px 18px;
+  background: var(--deal-strong);
+  color: var(--deal-on);
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* The tear line */
+.stub::before {
+  content: "";
+  position: absolute;
+  inset: -1px 16px auto;
+  border-top: 3px dotted var(--deal-tint);
+}
+
+/* A deal without a banner is only the stub. */
+.plain .stub {
+  border-radius: 18px;
+  mask: none;
+}
+.plain .stub::before {
+  display: none;
+}
+
+/* Same 14% white as TILE in bannerTheme.helpers.ts, which checks the contrast. */
+.tile {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.track {
+  background: color-mix(in srgb, var(--deal-on) 28%, transparent);
+}
+.knob {
+  box-shadow: 0 0 0 4px var(--deal-strong);
+}
+
+@container (min-width: 56rem) {
+  .ticket:not(.plain) {
+    --notch: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 31%);
+  }
+  .ticket:not(.plain) .art {
+    border-radius: 24px 0 0 24px;
+    aspect-ratio: auto;
+    min-height: 238px;
+    mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket:not(.plain) .stub {
+    padding: 20px 26px 18px 30px;
+    border-radius: 0 24px 24px 0;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket:not(.plain) .stub::before {
+    inset: 22px auto 22px -1px;
+    border-top: 0;
+    border-left: 3px dotted var(--deal-tint);
+  }
+}
+
+/* Before "Show all": two full rows at each width (2, 3 or 4 cards per row).
+   Matches dealProducts.helpers.ts. */
+.collapsed > :nth-child(n + 5) {
+  display: none;
+}
+@container (min-width: 48rem) {
+  .collapsed > :nth-child(-n + 6) {
+    display: flex;
+  }
+}
+@container (min-width: 64rem) {
+  .collapsed > :nth-child(-n + 8) {
+    display: flex;
+  }
+}

@@ -1,10 +1,12 @@
 import Section from "../../ReuseableComponent/Section";
 import { getFlashSaleData } from "@/services/api";
+import { getFlashSaleDeals } from "@/services/api/offers/flashSaleDeals";
+import { maxDiscountPercent, toTiming } from "@/helpers/FlashSale/deals.helpers";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { Zap } from "lucide-react";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import type { HomeSectionProps } from "@/types/props/home";
-import { lengthOf, mapList, rec } from "@/lib/json";
+import { lengthOf, rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
 import { HOME_FLASH_SALE_LIMIT } from "@/data/Home/FlashSale/flashSale.data";
 import LimitedTimeSpecialSection from "@/Components/Home/FlashSale/LimitedTimeSpecialSection";
@@ -17,21 +19,14 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
     return null;
   }
 
+  const deals = (await getFlashSaleDeals(products)).map(toTiming);
   const flashSellBanner = rec(rec(slidersData)?.flashSellBanner);
   const bgImage = flashSellBanner?.image || seoData?.banner || seoData?.info_banner;
   const heading = flashSellBanner?.heading || seoData?.title || "Flash Sale";
 
   const dealCount = Number(lengthOf(products)) || 0;
   // Biggest real discount in the list, for "Up to X% off".
-  const maxPercent = Math.max(
-    0,
-    ...mapList(products, (entry) => {
-      const p = rec(entry);
-      const reg = Number(p?.regular_price) || 0;
-      const fin = Number(p?.final_price) || 0;
-      return reg > fin && fin > 0 ? Math.round(((reg - fin) / reg) * 100) : 0;
-    }),
-  );
+  const maxPercent = maxDiscountPercent(products);
   const seeAll = (
     <PreFetchLink
       prefetch={false}
@@ -71,6 +66,7 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
             bgImage={bgImage}
             maxPercent={maxPercent}
             endAt={endAt}
+            deals={deals}
             dealCount={dealCount}
             products={products}
           />

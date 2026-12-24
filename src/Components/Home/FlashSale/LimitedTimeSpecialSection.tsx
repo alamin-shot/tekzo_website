@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { DealTiming } from "@/types/components/FlashSale/deals.types";
 import { mediaSrc } from "@/helpers/media";
 import { nodeOf } from "@/lib/render";
 import Fireworks from "@/Components/Home/FlashSale/Fireworks";
@@ -14,11 +15,12 @@ interface LimitedTimeSpecialSectionProps {
   bgImage: unknown;
   maxPercent: number;
   endAt: unknown;
+  deals: DealTiming[];
   dealCount: number;
   products: unknown;
 }
 
-export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, dealCount, products }: LimitedTimeSpecialSectionProps) {
+export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, deals, dealCount, products }: LimitedTimeSpecialSectionProps) {
   return (
     <div className="grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-5">
       {/* Hero card: banner image as texture, countdown */}
@@ -45,7 +47,7 @@ export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, 
             {maxPercent > 0 ? `Up to ${maxPercent}% off on genuine gadgets.` : "Genuine gadgets at their lowest prices."} Grab your deal before the timer ends.
           </p>
         </div>
-        <FlashSaleCountdown endAt={endAt} variant="hero" />
+        <FlashSaleCountdown deals={deals} endAt={endAt} />
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 ring-1 ring-white/15">
           <span aria-hidden>🔥</span> {dealCount} deals live &bull; Selling fast
         </span>

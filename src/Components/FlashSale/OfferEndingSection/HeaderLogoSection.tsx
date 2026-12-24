@@ -2,16 +2,14 @@ import Image from "next/image";
 import { mediaSrc } from "@/helpers/media";
 import { str, nodeOf } from "@/lib/render";
 import { MdVerified } from "react-icons/md";
-import FlashSaleCountdown from "@/Components/Home/FlashSale/FlashSaleCountdown";
 
 interface HeaderLogoSectionProps {
   seo: Record<string, unknown>;
-  endAt: unknown;
 }
 
-export default function HeaderLogoSection({ seo, endAt }: HeaderLogoSectionProps) {
+export default function HeaderLogoSection({ seo }: HeaderLogoSectionProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div className="mb-6">
       {/* Left: Logo + Title */}
       <div className="flex items-center gap-3 lg:gap-4 min-w-0">
         {/* Logo Icon */}
@@ -37,12 +35,6 @@ export default function HeaderLogoSection({ seo, endAt }: HeaderLogoSectionProps
             {nodeOf(seo?.description || "Limited time deals \u2014 shop now before they're gone!")}
           </p>
         </div>
-      </div>
-
-      {/* Right / Next Line on Mobile: Countdown */}
-      <div className="flex flex-row sm:flex-col items-center sm:items-end justify-end gap-3 sm:justify-center gap-1 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
-        <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Offer Ending In:</p>
-        <FlashSaleCountdown endAt={endAt} />
       </div>
     </div>
   );

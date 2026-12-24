@@ -2,6 +2,7 @@
 // Tests read what it received at GET /__calls, and change how it behaves with
 // POST /__mode: { orders: "ok" | "broken", down: true | false }.
 import http from "node:http";
+import { flashSaleAnswer } from "./flashSale.mjs";
 import { PASSWORD, order, publicData, user } from "./fixtures.mjs";
 
 const PORT = Number(process.env.FAKE_API_PORT || 4100);
@@ -17,7 +18,9 @@ const readBody = async (request) => {
   try { return JSON.parse(text); } catch { return text; }
 };
 
-function answer(method, path, body, signedIn) {
+function answer(method, path, body, signedIn, query) {
+  const flashSale = method === "GET" && flashSaleAnswer(path, query);
+  if (flashSale) return [200, flashSale];
   if (path === "/auth/login") {
     return body?.password === PASSWORD ? [200, { data: { access_token: "test-token" } }] : [401, { message: "Wrong phone number or password." }];
   }
@@ -56,7 +59,7 @@ http.createServer(async (request, response) => {
 
   const path = url.pathname.replace(/^.*\/api\/v1/, "");
   calls.push({ method: request.method, path, body });
-  const [status, data] = answer(request.method, path, body, Boolean(request.headers.authorization));
+  const [status, data] = answer(request.method, path, body, Boolean(request.headers.authorization), url.searchParams);
   // Slow enough that a double click lands while the first order is on its way.
   setTimeout(() => send(status, data), request.method === "GET" ? 0 : 400);
 }).listen(PORT, () => console.log(`fake API on ${PORT}`));

@@ -1,8 +1,10 @@
+import type { ThemedDealSection } from "@/types/components/FlashSale/deals.types";
+
 export interface OfferEndingSectionProps {
   seo: Record<string, unknown>;
-  endAt: unknown;
   currentFilters: { min_price: {}; max_price: {}; sort_by: {}; brand: {}; category: {}; stock: {}; search: {}; };
-  displayProducts: unknown[];
-  products: unknown;
+  sections: ThemedDealSection[];
+  rest: unknown[];
+  visible: unknown[];
   pageDescription: {};
 }

@@ -34,6 +34,7 @@ export type FilterProps = {
   currentFilters?: Record<string, unknown>;
   /** Heading, count and loaded prices for the catalog layout. */
   title?: string;
+  titleSlot?: ReactNode;
   total?: number;
   prices?: number[];
   searchPlaceholder?: string;

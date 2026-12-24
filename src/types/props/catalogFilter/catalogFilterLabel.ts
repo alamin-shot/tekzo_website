@@ -36,6 +36,8 @@ export type CatalogLayoutProps = CatalogFilterBarProps & {
   hero?: ReactNode;
   /** Heading above the grid (default "All products"). */
   title?: string;
+  /** Replaces the heading and count; the row then stays in view while scrolling. */
+  titleSlot?: ReactNode;
   /** Matching product count for the header and the sidebar footer. */
   total?: number;
   /** Prices of the loaded products, for the price histogram (optional). */

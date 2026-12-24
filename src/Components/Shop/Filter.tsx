@@ -7,9 +7,9 @@ import type { FilterProps } from "@/types/props/shop";
 // category lists fetched client-side. Both endpoints filter, search and sort
 // server-side. `currentFilters` is accepted for the existing callers; the
 // layout reads the same values from the URL.
-export default function Filter({ title, total, prices, searchPlaceholder, children }: FilterProps) {
+export default function Filter({ title, titleSlot, total, prices, searchPlaceholder, children }: FilterProps) {
   return (
-    <CatalogLayout loadOptions title={title} total={total} prices={prices} searchPlaceholder={searchPlaceholder}>
+    <CatalogLayout loadOptions title={title} titleSlot={titleSlot} total={total} prices={prices} searchPlaceholder={searchPlaceholder}>
       {children}
     </CatalogLayout>
   );

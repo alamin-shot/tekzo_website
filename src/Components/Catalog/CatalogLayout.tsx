@@ -21,6 +21,7 @@ export default function CatalogLayout({
   sortOptions = SORT_OPTIONS,
   priceCeiling = DEFAULT_PRICE_CEILING,
   title = "All products",
+  titleSlot,
   hero,
   total,
   prices,
@@ -63,6 +64,7 @@ export default function CatalogLayout({
       <ActiveFiltersTitleList
         catalogLayout={catalogLayout}
         title={title}
+        titleSlot={titleSlot}
         total={total}
         sortOptions={sortOptions}
       />

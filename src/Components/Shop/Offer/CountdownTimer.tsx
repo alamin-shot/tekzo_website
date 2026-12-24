@@ -1,8 +1,7 @@
 "use client";
 
-import { useNowSeconds } from "@/hooks/useNowSeconds";
-import type { CountdownParts, CountdownTimerProps, TimeUnitProps } from "@/types/props/offer";
-import { toDateInput } from "@/lib/json";
+import { useCountdown } from "@/hooks/Shop/Offer/OfferCard/useCountdown";
+import type { CountdownTimerProps, TimeUnitProps } from "@/types/props/offer";
 
 function TimeUnit({ value, label }: TimeUnitProps) {
   return (
@@ -18,17 +17,7 @@ function TimeUnit({ value, label }: TimeUnitProps) {
 }
 
 export default function CountdownTimer({ endAt }: CountdownTimerProps) {
-  // 0 until the first client render, as before (no server/client mismatch)
-  const now = useNowSeconds();
-  const total =
-    now === null ? 0 : Math.max(0, Math.floor(new Date(toDateInput(endAt)).getTime() / 1000) - now);
-
-  const time: CountdownParts = {
-    days: Math.floor(total / 86400),
-    hours: Math.floor((total % 86400) / 3600),
-    mins: Math.floor((total % 3600) / 60),
-    secs: total % 60,
-  };
+  const time = useCountdown(endAt);
 
   return (
     <div className="flex items-center gap-4 border border-gray-400 rounded-xl px-4 py-3 shrink-0 self-start">
