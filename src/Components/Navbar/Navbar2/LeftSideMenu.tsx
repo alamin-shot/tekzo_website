@@ -14,7 +14,7 @@ interface LeftSideMenuProps {
 
 export default function LeftSideMenu({ categories, brands, companySetting, ecommerceType }: LeftSideMenuProps) {
   return (
-    <div className="w-full flex items-center bg-[#002620] h-[60px] lg:h-[50px] rounded-l-full rounded-tr-full lg:rounded-tr-none z-10 -mr-10 lg:-mr-0.5 ">
+    <div className="w-full flex items-center bg-[#002620]! h-[60px] lg:h-[50px] rounded-l-full rounded-tr-full lg:rounded-tr-none z-10 -mr-10 lg:-mr-0.5 ">
       <div className="w-full">
         {/* item for small screen */}
         <div className="flex w-full justify-evenly lg:hidden">

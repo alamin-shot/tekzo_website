@@ -363,6 +363,31 @@ table, th, td, blockquote,
 }
 
 /* ===== NAVBAR STYLES ===== */
+/* Dark mode extensions (Dark Reader's "Static" mode) add "every element gets
+   this background, every link is blue" to the page with !important. An
+   !important rule inside a layer beats that, so all nav colours live here and
+   a coloured part of the nav needs an important utility, like bg-white! */
+@layer utilities {
+  :where(.site-nav, .site-nav *) {
+    background-color: transparent !important;
+    color: inherit !important;
+  }
+  .site-nav {
+    color: #fff !important;
+  }
+  .nav-item,
+  .nav-item-lg {
+    color: rgb(255 255 255 / 0.75) !important;
+  }
+  .nav-icon {
+    color: rgb(255 255 255 / 0.85) !important;
+  }
+  .nav-item:hover,
+  .nav-item:hover .nav-icon,
+  .nav-item-lg:hover {
+    color: #ee8045 !important;
+  }
+}
 .nav-item {
   display: flex;
   flex-direction: column;
@@ -372,30 +397,20 @@ table, th, td, blockquote,
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.01em;
-  color: rgb(255 255 255 / 0.75);
   transition: color 0.2s ease;
-}
-.nav-item:hover,
-.nav-item:hover .nav-icon {
-  color: #ee8045;
 }
 .nav-icon {
   font-size: 21px;
-  color: rgb(255 255 255 / 0.85);
   transition: color 0.2s ease;
 }
 .nav-item-lg {
   display: flex;
   align-items: center;
   gap: 2px;
-  color: rgb(255 255 255 / 0.75);
   font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0.01em;
   transition: color 0.2s ease;
-}
-.nav-item-lg:hover {
-  color: #ee8045;
 }
 /* Small laptops: the bar keeps its side margins (clear of the WhatsApp button), so the labels shrink a touch to stop "Offers" running into "Marketplace". */
 @media (max-width: 1279px) {

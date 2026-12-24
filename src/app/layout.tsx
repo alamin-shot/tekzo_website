@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Viewport } from "next";
 import Script from "next/script";
 import type { LayoutProps } from "@/types/props/layout";
 import { CounterProvider } from "@/context/CounterContext";
@@ -7,6 +8,10 @@ import WelcomePopup from "@/Components/WelcomePopup";
 import SplitStart from "@/Components/ReuseableComponent/SplitStart";
 import RouterStaleRecovery from "@/Components/ReuseableComponent/CustomUIComponent/RouterStaleRecovery";
 import { switzer, bornomala, bornomalaTaka } from "@/lib/fonts";
+
+// The site picks its own colours (the dashboard has its own dark theme), so
+// browsers must not repaint it when the phone or computer is in dark mode.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
