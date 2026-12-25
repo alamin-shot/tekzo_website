@@ -14,17 +14,17 @@ interface LeftSideMenuProps {
 
 export default function LeftSideMenu({ categories, brands, companySetting, ecommerceType }: LeftSideMenuProps) {
   return (
-    <div className="w-full flex items-center bg-[#002620]! h-[60px] lg:h-[50px] rounded-l-full rounded-tr-full lg:rounded-tr-none z-10 -mr-10 lg:-mr-0.5 ">
+    <div className="relative flex-2 min-w-0 lg:flex-1 lg:min-w-auto">
       <div className="w-full">
         {/* item for small screen */}
-        <div className="flex w-full justify-evenly lg:hidden">
+        <div className="grid grid-cols-2 justify-items-center lg:hidden">
           <SidebarFunction categories={categories} brands={brands} companySetting={companySetting}>
             <span className="nav-item">
               <RxDashboard className="nav-icon" />
               <p>Menu</p>
             </span>
           </SidebarFunction>
-          <PreFetchLink prefetch={false} href={"/shop"} className="nav-item">
+          <PreFetchLink prefetch={false} href={"/shop"} className="nav-item" data-nav-item="shop">
             <BsShopWindow className="nav-icon" />
             <p>Shop</p>
           </PreFetchLink>
@@ -36,6 +36,7 @@ export default function LeftSideMenu({ categories, brands, companySetting, ecomm
               prefetch={false}
               href={"/categories"}
               className="nav-item-lg py-1"
+              data-nav-item="categories"
             >
               Categories <MdKeyboardArrowUp className="text-2xl" />
             </PreFetchLink>
@@ -46,6 +47,7 @@ export default function LeftSideMenu({ categories, brands, companySetting, ecomm
               prefetch={false}
               href={"/brands"}
               className="nav-item-lg py-1"
+              data-nav-item="brands"
             >
               Brands
               <MdKeyboardArrowUp className="text-2xl" />
@@ -58,6 +60,7 @@ export default function LeftSideMenu({ categories, brands, companySetting, ecomm
                 prefetch={false}
                 href={"/partners"}
                 className="nav-item-lg py-1"
+                data-nav-item="partners"
               >
                 Partners <MdKeyboardArrowUp className="text-2xl" />
               </PreFetchLink>
@@ -68,6 +71,7 @@ export default function LeftSideMenu({ categories, brands, companySetting, ecomm
             prefetch={false}
             href={"/shop"}
             className="nav-item-lg py-1"
+            data-nav-item="shop"
           >
             Shop
           </PreFetchLink>

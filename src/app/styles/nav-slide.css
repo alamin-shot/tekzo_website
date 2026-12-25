@@ -1,0 +1,72 @@
+/* TEKZO gliding along the bottom nav. useNavSlide sets --nav-x (where TEKZO
+   is), data-under (the item it sits on) and, for the first moments of a move,
+   data-gliding. Only transform and opacity move, so nothing is laid out or
+   painted again on the way. */
+@layer utilities {
+  .site-nav [data-under] {
+    color: #fff !important;
+  }
+  .site-nav [data-nav-still][aria-current] .nav-icon {
+    color: #ee8045 !important;
+  }
+}
+
+.nav-slide {
+  transform: translateX(var(--nav-x, 0px));
+}
+.nav-notch {
+  transform-origin: top;
+}
+
+/* Desktop: the label sinks to make room for TEKZO above it. */
+@media (min-width: 1024px) {
+  .site-nav [data-under] {
+    transform: translateY(10px);
+  }
+}
+/* Phone: the icon melts into TEKZO, its label stays. */
+@media (max-width: 1023px) {
+  .site-nav [data-under] > :is(svg, img) {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav {
+    --nav-glide: cubic-bezier(0.55, 0, 0.1, 1);
+    --nav-rise: cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  .nav-slide {
+    transition: transform 560ms var(--nav-glide);
+  }
+  .site-nav[data-snap] .nav-slide {
+    transition: none;
+  }
+
+  /* On the way TEKZO flattens into the bar like a drop, then rises again. */
+  .nav-notch,
+  .nav-pill {
+    transition: transform 420ms var(--nav-rise);
+  }
+  .site-nav[data-gliding] .nav-notch {
+    transform: scaleY(0.55); /* not below 0.5: the filled lower half starts there */
+    transition: transform 180ms ease-out;
+  }
+  .site-nav[data-gliding] .nav-pill {
+    transform: translateY(3px) scale(1.16, 0.84);
+    transition: transform 180ms ease-out;
+  }
+
+  .site-nav [data-nav-item] {
+    transition: transform 380ms var(--nav-glide), color 0.2s ease;
+  }
+  .site-nav [data-nav-item] > :is(svg, img) {
+    transition: transform 320ms var(--nav-glide), opacity 240ms ease-out, color 0.2s ease;
+  }
+  /* The next item waits for TEKZO to come near. */
+  .site-nav [data-under],
+  .site-nav [data-under] > :is(svg, img) {
+    transition-delay: 120ms, 120ms, 0s;
+  }
+}

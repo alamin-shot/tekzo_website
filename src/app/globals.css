@@ -19,6 +19,7 @@
 @import "swiper/css/navigation";
 @import "swiper/css/free-mode";
 @import "./styles/theme.css";
+@import "./styles/nav-slide.css";
 
 /* ------------------------------------ */
 html {

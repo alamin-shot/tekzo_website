@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BsHouse } from "react-icons/bs";
 import type { CompanySettingProps } from "@/types/props/layout";
 import NavAuthClient from "./NavAuthClient";
 import PreFetchLink from "../ReuseableComponent/CustomUIComponent/PreFetchLink";
@@ -7,14 +8,22 @@ import { rec } from "@/lib/json";
 import { mediaSrc } from "@/helpers/media";
 import { navItems } from "@/data/Navbar/Navbar2/navItems";
 import LeftSideMenu from "@/Components/Navbar/Navbar2/LeftSideMenu";
+import NavBarShape from "@/Components/Navbar/Navbar2/NavBarShape";
+import NavShell from "@/Components/Navbar/NavShell";
 
 const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
   const [categories, brands] = await Promise.all([getCategories(), getBrands()]);
   const ecommerceType = process.env.NEXT_PUBLIC_ECOMMERCE_TYPE;
 
   return (
-    <nav className="site-nav xl:mb-1.5 lg:mx-25 2xl:mx-30 px-3 flex justify-between items-center fixed bottom-3 left-0 right-0 z-[3000] ">
-      {/* Left side menu container */}
+    <NavShell>
+      <NavBarShape />
+      <PreFetchLink prefetch={false} href={"/"} className="nav-slide absolute left-1/2 -translate-x-1/2 -top-1 z-[3001]">
+        <span className="nav-pill flex-center w-14 h-[29px] lg:w-[51px] lg:h-6 rounded-full bg-[#002620]!">
+          <Image src={mediaSrc(rec(companySetting)?.company_logo)} alt="logo" width={40} height={40} className="w-10 lg:w-9" loading="lazy" />
+        </span>
+      </PreFetchLink>
+
       <LeftSideMenu
         categories={navItems(categories, "logo")}
         brands={navItems(brands, "primary_logo")}
@@ -22,39 +31,25 @@ const Navbar2 = async ({ companySetting }: CompanySettingProps) => {
         ecommerceType={ecommerceType}
       />
 
-      {/* FIXED MIDDLE LOGO/SVG AREA */}
-      <div className="relative w-max h-[48.5px] flex items-center shrink-0 pb-1 ">
-        {/* The SVG only cuts the shape; the colour is the same CSS colour as both
-            sides, so the bar stays one piece (see .site-nav in globals.css). */}
-        <div
-          aria-hidden
-          className="shrink-0 aspect-[162/64] h-[64px] lg:h-[53px] bg-[#002620]! mask-[url(/navbar/navbar-middle.svg)] mask-size-[100%_100%] mask-no-repeat"
-        />
-        <PreFetchLink prefetch={false} href={"/"}>
-          <Image
-            src={mediaSrc(rec(companySetting)?.company_logo)}
-            alt="logo"
-            width={40}
-            height={40}
-            className="absolute left-1/2 -translate-x-1/2 -top-[0px] lg:top-1 ml-0.5 w-10 lg:w-9"
-            loading="lazy"
-          />
-        </PreFetchLink>
-
-        <div className="absolute left-1/2 -translate-x-1/2 top-[26px] lg:top-6 nav-item-lg">
-          <PreFetchLink prefetch={false} href={"/"} className={``}>
+      {/* TEKZO starts here (data-under) and useNavSlide moves it from there */}
+      <div className="relative flex-1 flex justify-center lg:flex-none lg:w-[90px] xl:w-[130px]">
+        <div className="lg:hidden">
+          <PreFetchLink prefetch={false} href={"/"} className="nav-item" data-nav-item="home" data-under="">
+            <BsHouse className="nav-icon" />
+            <p>Home</p>
+          </PreFetchLink>
+        </div>
+        <div className="hidden lg:block">
+          <PreFetchLink prefetch={false} href={"/"} className="nav-item-lg py-1" data-nav-item="home" data-under="">
             Home
           </PreFetchLink>
         </div>
       </div>
 
-      {/* Right side menu container */}
-      <div className="w-full flex items-center bg-[#002620]! h-[60px] lg:h-[50px] rounded-tl-full lg:rounded-tl-none rounded-r-full z-10 -ml-10 lg:-ml-0.5">
-        <div className="w-full">
-          <NavAuthClient />
-        </div>
+      <div className="relative flex-2 min-w-0 lg:flex-1 lg:min-w-auto">
+        <NavAuthClient />
       </div>
-    </nav>
+    </NavShell>
   );
 };
 

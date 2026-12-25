@@ -6,6 +6,7 @@ test("the browser's auto dark mode does not repaint the nav", async ({ page }) =
   await page.goto("/login");
   const wishlist = page.getByRole("link", { name: /^Wishlist, / });
   await expect(wishlist).toBeVisible();
+  await page.waitForTimeout(1000); // TEKZO has reached its item
   const normal = await wishlist.screenshot();
 
   const browser = await page.context().newCDPSession(page);
@@ -39,6 +40,7 @@ for (const [device, width] of [["desktop", 1280], ["phone", 390]] as const) {
           return `${node.tagName} ${node.getAttribute("class") ?? ""}: ${backgroundColor} ${color}`;
         }),
       );
+    await page.waitForTimeout(1000); // TEKZO has reached its item
     const normal = await colours();
 
     await page.addStyleTag({ content: DARK_READER_STATIC });

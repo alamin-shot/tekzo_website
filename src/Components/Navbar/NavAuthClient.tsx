@@ -16,9 +16,9 @@ export default function NavAuthClient() {
   return (
     <>
       {/* Small screen: cart + account */}
-      <div className="flex w-full justify-evenly lg:hidden">
+      <div className="grid grid-cols-2 justify-items-center lg:hidden">
         <NavCartBadgeSm isLoggedIn={isLoggedIn} />
-        <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item">
+        <PreFetchLink prefetch={false} href={isLoggedIn ? "/dashboard/dashboard" : "/login"} className="nav-item" data-nav-item="account">
           {isLoggedIn && profilePicture ? (
             <Image src={mediaSrc(profilePicture)} alt="User profile" width={32} height={32} className="w-6 h-6 rounded-full object-cover" />
           ) : (
@@ -29,19 +29,19 @@ export default function NavAuthClient() {
       </div>
 
       {/* Large screen: company profile + offers + user badges */}
-      <div className="hidden lg:flex justify-around gap-3 w-full xl:pr-8">
-        <PreFetchLink prefetch={false} href={"/shop/offer"} className="nav-item" style={{ flexDirection: "row" }}>
+      <div className="hidden lg:flex justify-around gap-3 w-full pr-3 xl:pr-8">
+        <PreFetchLink prefetch={false} href={"/shop/offer"} className="nav-item" data-nav-item="offers" style={{ flexDirection: "row" }}>
           <p className="text-[13px] xl:text-sm mr-1">Offers</p>
           <GoGift className="text-[21px]" />
         </PreFetchLink>
         <NavHoverEffect title={"usedDevice"}>
-          <PreFetchLink prefetch={false} href={"/marketplace"} className="nav-item-lg py-1">
+          <PreFetchLink prefetch={false} href={"/marketplace"} className="nav-item-lg py-1" data-nav-item="marketplace">
             Marketplace
             <MdKeyboardArrowUp className="text-2xl" />
           </PreFetchLink>
         </NavHoverEffect>
         <NavHoverEffect title={"discovery"}>
-          <PreFetchLink className="nav-item-lg py-1 " prefetch={false} href={"/discovery"}>
+          <PreFetchLink className="nav-item-lg py-1" prefetch={false} href={"/discovery"} data-nav-item="discovery">
             Discovery
             <MdKeyboardArrowUp className="text-2xl" />
           </PreFetchLink>
