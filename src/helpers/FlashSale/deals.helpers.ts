@@ -22,7 +22,7 @@ export const isRunning = (deal: DealTiming, now: number): boolean =>
   (deal.startAt === null || deal.startAt <= now) && (deal.endAt === null || deal.endAt > now);
 
 /** Soonest ending first (no end time last), then the one that started later. */
-function byEnd(a: DealTiming, b: DealTiming): number {
+export function byEnd(a: DealTiming, b: DealTiming): number {
   const end = (a.endAt ?? Number.MAX_SAFE_INTEGER) - (b.endAt ?? Number.MAX_SAFE_INTEGER);
   return end || (b.startAt ?? 0) - (a.startAt ?? 0);
 }

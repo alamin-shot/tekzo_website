@@ -1,0 +1,115 @@
+/* The turntable. A product's place is a fraction of --rx and --ry
+   (poseStyle in turntable.helpers.ts), so the script never measures anything. */
+.table {
+  --rx: min(470px, 36cqw);
+  --ry: 50px;
+  --item: 290px;
+  --floor: 470px;
+  position: absolute;
+  inset: 0;
+}
+
+.disc {
+  position: absolute;
+  top: calc(var(--floor) - 8px);
+  left: 50%;
+  width: min(1120px, 94%);
+  height: 172px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--strong) 74%, #fff);
+  box-shadow:
+    0 14px 0 color-mix(in srgb, var(--strong) 82%, #000),
+    0 44px 50px rgb(0 0 0 / 0.2);
+}
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: 16px 8%;
+  border: 2px dashed color-mix(in srgb, var(--on) 26%, transparent);
+  border-radius: 50%;
+}
+
+/* A point on the table's middle; the products are placed around it. */
+.items {
+  position: absolute;
+  top: var(--floor);
+  left: 50%;
+  width: 0;
+  height: 0;
+  isolation: isolate;
+  animation: arrive 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-60px) scale(0.12);
+  }
+}
+
+.item {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--item) / -2);
+  width: var(--item);
+  height: var(--item);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+/* Its shadow on the table */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: auto 4% -16px;
+  height: 40px;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), transparent);
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  cursor: inherit;
+  -webkit-touch-callout: none;
+}
+.front .link {
+  cursor: pointer;
+}
+.link:focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.photo {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  /* Only matters for a photo whose proportions aren't known */
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+/* A photo with its own background. Never add a colour here: most photos are see-through. */
+.framed {
+  border-radius: 28px;
+}
+
+@container (max-width: 700px) {
+  .table {
+    --rx: 37cqw;
+    --ry: 30px;
+    --item: 190px;
+    --floor: 410px;
+  }
+  .disc {
+    width: 116%;
+    height: 104px;
+  }
+  .disc::after {
+    inset-block: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items {
+    animation: none;
+  }
+}

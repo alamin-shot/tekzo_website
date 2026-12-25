@@ -10,7 +10,7 @@ const PRODUCTS_PER_PAGE = 48;
 const MAX_PAGES = 20;
 
 /** Reads page 1, then the pages it says exist. */
-async function readPages(endpoint: (page: number) => string, tags: string[], listOf: (answer: unknown) => unknown, paginationOf: (answer: unknown) => unknown): Promise<unknown[]> {
+export async function readPages(endpoint: (page: number) => string, tags: string[], listOf: (answer: unknown) => unknown, paginationOf: (answer: unknown) => unknown): Promise<unknown[]> {
   const read = (page: number) => fetchPublicAPI(endpoint(page), { tags, revalidate: false });
   const first = await read(1);
   const last = Math.min(MAX_PAGES, Number(rec(paginationOf(first))?.last_page) || 1);

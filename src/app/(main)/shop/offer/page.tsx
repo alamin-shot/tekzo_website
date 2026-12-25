@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import Breadcrumbs from "@/Components/ReuseableComponent/Breadcrumbs";
 import Pagination from "@/Components/Shop/Pagination";
-import OfferCard from "@/Components/Shop/Offer/OfferCard";
+import OfferStage from "@/Components/Shop/Offer/OfferStage";
 import { getOffers } from "@/services/api";
+import { getOfferStage } from "@/services/api/offers/offerStage";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import type { SearchPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
@@ -78,7 +79,7 @@ export default async function Offer({ searchParams }: SearchPageProps) {
       />
       <div>
         <Breadcrumbs />
-        <OfferCard offers={offers} />
+        <OfferStage offers={await getOfferStage(offers)} />
         <Pagination shopProducts={{ pagination }} currentPage={currentPage} />
       </div>
       <PageDescription

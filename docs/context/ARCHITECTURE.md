@@ -53,6 +53,7 @@ Both mirror the component's path, like `hooks/`:
 
 What stays with the code that uses it:
 
+- **Large custom styles:** CSS modules in `src/app/styles/<page>/` (`styles/offers/`). Only the page that imports them loads them.
 - **Styling:** class names, style objects and slider breakpoints (`checkoutStyles.ts`, `BusinessForm/styles/`).
 - **A single value** used in one file, such as a delay, a limit or a storage key, and the small functions a hook passes to React.
 - **Technical tables** inside `lib/`, and `GUEST_ENDPOINTS` in `services/routes/clientFetch.route.ts`: it decides what works without login, so it stays beside that check.
@@ -75,7 +76,7 @@ Types that belong to one component or hook are in `src/types/components/` and `s
 | `customer/` | browser | Cart, coupon, checkout, address, profile, orders, reviews, wishlist, warranty, sell requests, logout |
 | `storefront/` | browser | Public data loaded in the browser: products, search, districts, EMI, popup |
 | `metadata/` | server | `generateMetadata` for each dynamic page |
-| `media/` | server | Reads uploaded pictures: `bannerTheme.service.ts` takes a deal's colours from its banner with `sharp`. Never export it from `api/index.ts`: client components import that file |
+| `media/` | server | Reads uploaded pictures: `bannerTheme.service.ts` takes a deal's colours from its banner, and `productPhoto.service.ts` finds the product inside its photo, both with `sharp`. Never export them from `api/index.ts`: client components import that file |
 | `routes/` | server | The code behind `/api/*` and `llms.txt`, including `revalidate/` (the POS webhook) |
 | `sitemap/` | server | The code behind every sitemap |
 | `unused/` | none | Three old JavaScript fetchers nothing imports |

@@ -1,0 +1,146 @@
+/* The row at the foot of the stage: hint, product in front with its price, link to the offer. */
+.controls {
+  position: absolute;
+  inset: auto 36px 26px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.product {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 22px;
+}
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.text {
+  width: 310px;
+  text-align: center;
+}
+.name {
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prices {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.price {
+  font-size: 38px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.was {
+  font-size: 18px;
+}
+
+.all {
+  display: grid;
+  grid-column: 3;
+  place-items: center;
+  justify-self: end;
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 28px;
+  background: var(--on);
+  color: var(--strong);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+.arrow:focus-visible,
+.all:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.all:focus-visible {
+  outline-color: var(--on);
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    background: var(--on);
+    color: var(--strong);
+  }
+  .all:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@container (max-width: 1040px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hint {
+    display: none;
+  }
+  .product {
+    grid-column: 1;
+    gap: 12px;
+  }
+  .text {
+    flex: 0 1 240px;
+    width: auto;
+    min-width: 0;
+  }
+  .all {
+    grid-column: 2;
+  }
+}
+
+@container (max-width: 700px) {
+  .controls {
+    inset: auto 16px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .product {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .text {
+    flex: 1;
+  }
+  .arrow {
+    width: 46px;
+    height: 46px;
+  }
+  .name,
+  .was {
+    font-size: 15px;
+  }
+  .price {
+    font-size: 31px;
+  }
+  .all {
+    grid-column: 1;
+    justify-self: stretch;
+    height: 52px;
+  }
+}
