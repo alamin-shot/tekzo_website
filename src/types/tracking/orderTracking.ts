@@ -1,7 +1,7 @@
-/** Sent with an order, so the backend can report the sale to the ad platforms. Without consent, nothing else is sent. */
+/** Sent with an order, so the backend can report the sale to the ad platforms. After a no, nothing else is sent. */
 export type OrderTracking = {
-  /** true only after the visitor accepted cookies; the backend reports nothing on false. */
-  consent: boolean;
+  /** true: accepted. false: declined, and the backend reports nothing. Left out: no answer yet, which the backend reports. */
+  consent?: boolean;
   fbp?: string;
   fbc?: string;
   ttp?: string;

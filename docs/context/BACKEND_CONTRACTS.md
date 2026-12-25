@@ -58,7 +58,7 @@ On the same two order endpoints. Every field may be missing or `null`:
 }
 ```
 
-- `consent` is the visitor's answer in the cookie banner (`src/tracking/consent.ts`). After "Accept" we send `consent: true` with the fields above. After "Decline", or while the question is still open, we send only `{ "consent": false }`. We never leave it out: the backend reads a missing answer as "unknown" and would still report the order to Meta and TikTok.
+- `consent` is the visitor's answer in the cookie banner (`src/tracking/consent.ts`). After "Accept" we send `consent: true` with the fields above. After "Decline" we send only `{ "consent": false }`. While the question is still open we send the fields without `consent`: the backend reads that as "unknown" and still reports the order. We never send a yes that nobody gave.
 - The IDs come from the cookies of the tags, so they are missing when a visitor blocks the tags. `source_url` has no query, because that can hold personal data. A tracking problem never stops an order.
 - The browser's purchase event has `event_id` = `purchase.{invoice_number}`, the same as the backend's. The purchase tags in Google Tag Manager still use a random ID until marketing switches them to the data layer variable `event_id`. Event names must match too: `Purchase` for Meta, `PlaceAnOrder` for TikTok (the backend's change to this name is not deployed yet). The names in the browser are set in Google Tag Manager, not in our code. If marketing renames the TikTok event to `Purchase`, the backend must change on the same day.
 - The backend sends TikTok purchases 10 minutes after the order, so TikTok can merge the two copies. Allow for that when comparing.

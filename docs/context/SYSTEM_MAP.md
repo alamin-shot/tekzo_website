@@ -28,7 +28,7 @@ Browser ──► Next.js (src/proxy.ts, then App Router) ──► Backend REST
 - **POS:** the frontend has **no direct POS integration**. Everything POS-related goes through the backend API. The only POS or loyalty field the frontend handles is `purchase_point`:
   - shown on product cards (`CardMain.jsx:182`), in `ProductBenefits*` and in `lib/seo/quickAnswers.js:40`;
   - sent on cart and buy-now payloads (`ProductDetails.jsx:369,406`, used `ProductDetails.jsx:169,205`, `DeviceCard.jsx:105`).
-- **Third-party scripts** are injected by GTM ([GTM.jsx](../../src/Components/GTM/GTM.jsx)) after window `load` + 6 s + idle, with a 15 s fallback, and only when the visitor has accepted cookies (`Components/ConsentBanner`, `stores/consent.store.ts`). The container (live ID `GTM-P2…`) loads Meta Pixel, TikTok Pixel, Google Ads (AW), server-side GTM (`server.tekzo.com.bd`), Clarity and Bing. The local `.env.local` uses a **placeholder** GTM ID, so no tags fire locally.
+- **Third-party scripts** are injected by GTM ([GTM.jsx](../../src/Components/GTM/GTM.jsx)) after window `load` + 6 s + idle, with a 15 s fallback, unless the visitor has declined cookies; right after "load" on `/order/successful` (`tracking/tagStart.ts`). It then pushes `tags_meta`, `tags_tiktok` and `tags_clarity` one by one for GTM triggers (`Components/ConsentBanner`, `stores/consent.store.ts`). The container (live ID `GTM-P2…`) loads Meta Pixel, TikTok Pixel, Google Ads (AW), server-side GTM (`server.tekzo.com.bd`), Clarity and Bing. The local `.env.local` uses a **placeholder** GTM ID, so no tags fire locally.
 
 ## 2. Environment variables
 

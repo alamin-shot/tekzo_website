@@ -11,6 +11,11 @@ export type GtmIdleEvent = {
   event: "gtm_idle";
 };
 
+/** Tag Manager triggers: each starts one company's tags, a moment apart. */
+export type TagGroupEvent = {
+  event: "tags_meta" | "tags_tiktok" | "tags_clarity";
+};
+
 export type WebVitalsInpDetails = {
   inp_target?: string;
   inp_event?: string;

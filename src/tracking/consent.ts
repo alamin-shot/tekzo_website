@@ -5,14 +5,18 @@ const TUCKED_KEY = "cookie_question_tucked"; // sessionStorage: "1"
 const ASK_AGAIN_AFTER_MS = 180 * 24 * 60 * 60 * 1000;
 const TAG_COOKIE = /^(_fb[pc]|_ttp|_tt_.*|ttclid|ttcsid.*|_ga(_.*)?|_gid|_gat.*|_gcl_.*|_cl(ck|sk)|_uet.*)$/;
 
-/** The visitor's answer, or null when there is none, it is too old, or storage is blocked. */
+/**
+ * The visitor's answer, or null when there is none or it is too old. Tags run
+ * without an answer, so blocked storage counts as "declined": a no could not be
+ * remembered there.
+ */
 export function readConsent(): ConsentChoice | null {
   try {
     const [choice, time] = (localStorage.getItem(KEY) ?? "").split(":");
     if (choice !== "accepted" && choice !== "declined") return null;
     return Date.now() - Number(time) < ASK_AGAIN_AFTER_MS ? choice : null;
   } catch {
-    return null;
+    return "declined";
   }
 }
 

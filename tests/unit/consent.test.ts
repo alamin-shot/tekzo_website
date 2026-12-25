@@ -30,10 +30,10 @@ describe("cookie consent", () => {
       expect(readConsent()).toBeNull();
     }
   });
-  it("counts blocked storage as no answer", () => {
+  it("counts blocked storage as a no, because a no could not be remembered", () => {
     vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
     expect(() => saveConsent("accepted")).not.toThrow();
-    expect(readConsent()).toBeNull();
+    expect(readConsent()).toBe("declined");
   });
   it("removes the tags' cookies on every domain they may use, and no others", () => {
     const written: string[] = [];
@@ -51,6 +51,12 @@ describe("how the cookie question is shown", () => {
   const newPage = () => { setState(getInitialState(), true); getState().hydrate(); };
   beforeEach(() => { vi.stubGlobal("sessionStorage", emptyStorage()); newPage(); });
 
+  it("tells an unread answer from no answer", () => {
+    setState(getInitialState(), true);
+    expect(getState()).toMatchObject({ choice: null, isRead: false });
+    getState().hydrate();
+    expect(getState()).toMatchObject({ choice: null, isRead: true });
+  });
   it("asks a new visitor, and nobody who has answered", () => {
     expect(getState().view).toBe("none");
     getState().ask();

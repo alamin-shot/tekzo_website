@@ -26,7 +26,7 @@ export default function GTM() {
                     }}
                 />
             )}
-            {/* No <noscript> frame: without JavaScript a visitor can't accept cookies. */}
+            {/* No <noscript> frame: without JavaScript a visitor can't decline cookies. */}
         </>
     );
 }

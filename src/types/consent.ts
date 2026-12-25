@@ -10,6 +10,8 @@ export type ConsentView = "none" | "open" | "tucked" | "closed";
 export type ConsentStore = {
   /** null until the visitor answers. */
   choice: ConsentChoice | null;
+  /** True once the saved answer has been read; before that, null may still be a "declined". */
+  isRead: boolean;
   view: ConsentView;
   /** True after an answer, while the banner says so and leaves. */
   isSaved: boolean;

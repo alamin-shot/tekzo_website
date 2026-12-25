@@ -31,22 +31,24 @@ export function trackingFromCookies(text: string): Omit<OrderTracking, "consent"
 }
 
 /**
- * What goes with an order as `tracking`. A visitor who declined, or hasn't
- * answered, sends only `consent: false`: the backend reads a missing answer as
- * "unknown" and would still report the sale. Never throws, because tracking
- * must not stop an order.
+ * What goes with an order as `tracking`. A visitor who declined sends only
+ * `consent: false`. One who hasn't answered sends the IDs without `consent`,
+ * never a yes they didn't give: the backend reads that as "unknown" and still
+ * reports the sale. Never throws, because tracking must not stop an order.
  */
 export function orderTracking(): OrderTracking {
-  if (readConsent() !== "accepted") return { consent: false };
+  const choice = readConsent();
+  if (choice === "declined") return { consent: false };
+  const consent = choice === "accepted" || undefined;
   try {
     return {
-      consent: true,
+      consent,
       ...trackingFromCookies(document.cookie),
       source_url: `${window.location.origin}${window.location.pathname}`,
       user_agent: navigator.userAgent,
     };
   } catch {
-    return { consent: true };
+    return { consent };
   }
 }
 

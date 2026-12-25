@@ -6,6 +6,7 @@ import type { ConsentStore } from "@/types/consent";
 // render know no answer and show no banner; hydrate() reads it after mount.
 export const useConsentStore = create<ConsentStore>()((set, get) => ({
   choice: null,
+  isRead: false,
   view: "none",
   isSaved: false,
   isReopened: false,
@@ -14,7 +15,7 @@ export const useConsentStore = create<ConsentStore>()((set, get) => ({
     const choice = readConsent();
     // Again here, because a tag can write its cookies while the page is closing.
     if (choice === "declined") clearTagCookies();
-    set({ choice });
+    set({ choice, isRead: true });
     // Ignored earlier in this visit: keep to the small button.
     if (choice === null && get().view === "none" && readTucked()) set({ view: "tucked" });
   },

@@ -23,15 +23,17 @@ describe("tracking sent with an order", () => {
     for (const cookies of ["", "_ga=broken; _gcl_aw=x; _ga_ABC123=nonsense", "=; ;a"]) expect(JSON.stringify(trackingFromCookies(cookies))).toBe("{}");
     expect(trackingFromCookies("_fbp=100%").fbp).toBe("100%");
   });
-  it("sends the IDs and the page address without its query, but only after a yes", () => {
+  it("sends the IDs and the page address without its query, unless the visitor declined", () => {
     vi.stubGlobal("document", { cookie: "auth_note=secret; _fbp=f" });
     vi.stubGlobal("window", { location: { origin: "https://shop.test", pathname: "/checkout", search: "?phone=017" } });
     vi.stubGlobal("navigator", { userAgent: "Test Browser" });
-    expect(orderTracking()).toEqual({ consent: false });
+    const sent = () => JSON.parse(JSON.stringify(orderTracking()));
+    const ids = { fbp: "f", source_url: "https://shop.test/checkout", user_agent: "Test Browser" };
+    expect(sent()).toEqual(ids); // no answer: never sent as a yes
     saveConsent("declined");
     expect(orderTracking()).toEqual({ consent: false });
     saveConsent("accepted");
-    expect(JSON.parse(JSON.stringify(orderTracking()))).toEqual({ consent: true, fbp: "f", source_url: "https://shop.test/checkout", user_agent: "Test Browser" });
+    expect(sent()).toEqual({ consent: true, ...ids });
   });
   it("never stops an order", () => {
     vi.stubGlobal("document", { get cookie() { throw new Error("cookies are blocked"); } });

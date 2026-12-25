@@ -11,12 +11,13 @@ function countTagRequests(page: Page) {
   return seen;
 }
 
-test("no tag loads before an answer or after Decline, and the answer is remembered", async ({ page }) => {
+test("tags load for a visitor who ignores the question, not before the page is quiet", async ({ page }) => {
   const tags = countTagRequests(page);
   await page.goto("/");
   await expect(banner(page)).toBeVisible();
-  await page.waitForTimeout(TAGS_WOULD_HAVE_LOADED);
+  await page.waitForTimeout(3_000);
   expect(tags).toEqual([]);
+  await expect.poll(() => tags.length, { timeout: 12_000 }).toBe(1);
 
   // Ignored for that long, the question has rolled up, and stays so on the next page.
   const tucked = page.getByRole("button", { name: "Open cookie choice" });
@@ -27,11 +28,16 @@ test("no tag loads before an answer or after Decline, and the answer is remember
   await expect(banner(page)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(tucked).toBeFocused();
-  await tucked.click();
+});
 
+test("no tag loads after Decline, and the answer is remembered", async ({ page }) => {
+  const tags = countTagRequests(page);
+  await page.goto("/");
   await banner(page).getByRole("button", { name: "Decline" }).click();
   await expect(banner(page).getByRole("status")).toContainText("Saved");
   await expect(banner(page)).toBeHidden();
+  await page.waitForTimeout(TAGS_WOULD_HAVE_LOADED); // the start that was already planned is cancelled
+  expect(tags).toEqual([]);
   await page.reload();
   await page.waitForTimeout(TAGS_WOULD_HAVE_LOADED);
   await expect(banner(page)).toBeHidden();
@@ -42,7 +48,7 @@ test("tags load after Accept, and a later Decline stops them and removes their c
   const tags = countTagRequests(page);
   await page.goto("/");
   await banner(page).getByRole("button", { name: "Accept" }).click();
-  await expect.poll(() => tags.length).toBe(1);
+  await expect.poll(() => tags.length, { timeout: 12_000 }).toBe(1);
   await page.context().addCookies([{ name: "_fbp", value: "fb.1.1.test", url: "http://localhost:3100" }]);
 
   const settings = page.getByRole("button", { name: "Cookie settings" });

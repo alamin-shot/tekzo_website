@@ -1,6 +1,6 @@
 # Backend handoff: what is still open
 
-**For:** the backend developer. **Updated:** 23 December 2026, after your reply 6 (cookie banner added).
+**For:** the backend developer. **Updated:** 25 December 2026 (visitors who don't answer the cookie banner are now reported).
 
 Finished work has been removed from this file. Thank you for reply 6; everything in it works for us.
 
@@ -12,10 +12,21 @@ Finished work has been removed from this file. Thank you for reply 6; everything
 | 2 | TikTok purchases as `PlaceAnOrder` | Tell us when this is deployed |
 | 3 | Test mode for Meta and TikTok | Tell us when it starts, so we can compare it with real orders. We will allow for TikTok's 10-minute delay |
 
-**New: the website now asks for cookie consent.** With our next release every order carries `tracking.consent`, as your reply 6 describes it. No change is needed from you.
+**Changed: orders without a cookie answer.** Until now we sent `consent: false` for them, so most sales were not reported. From our next release:
 
-- "Accept": `consent: true` with the IDs, as before.
-- "Decline", or no answer yet: `{ "tracking": { "consent": false } }` and no other field. Please don't report these orders to Meta, TikTok or GA4.
+| Visitor | `tracking` | Report the sale? |
+|---|---|---|
+| Accepts | `consent: true` and the IDs | Yes |
+| Does not answer | The IDs, **without** `consent` | Yes |
+| Declines | `{ "consent": false }` only | **No** |
+
+By your reply 6 you already read a missing `consent` as "unknown" and report the order, so nothing should need changing. Please confirm three things:
+
+1. A missing `consent` is saved as "unknown" (null), never as `true`. We may have to show who really said yes.
+2. `consent: false` stops Meta, TikTok **and** GA4.
+3. An order whose `tracking` holds only `source_url` and `user_agent` is still reported. That happens when the ad tags are blocked or have not started yet.
+
+**Next: sales from your side, not the browser.** This is the biggest thing left for the site's tap speed. We need test mode (row 3) with `event_id` = `purchase.{invoice_number}`. Marketing is checking whether the server container (`server.tekzo.com.bd`) already sends purchases to Meta; please don't send real ones before they answer.
 
 From us: the invoice number of the first test order, after our next release.
 
@@ -28,8 +39,9 @@ Optional: `settings.seoData.shareImage`, a 1200×630 JPG or PNG. We use our own 
 | Staff | Barcodes: none of the 69 products we checked has one yet |
 | Staff | Search descriptions: of the same 69 products, 27 are under 70 characters and 23 are over 165. Aim for 70 to 155 |
 | Business owner | Returns are 15 days in the return policy, but exchanges are 14 days in the exchange policy |
-| Business owner | The privacy policy should mention the cookie banner: visitors can accept or decline, and change it with "Cookie settings" at the bottom of every page |
-| Marketing | Visits, sales and ad results in Google, Meta, TikTok and Clarity will drop after our next release, because only visitors who accept are counted. The real number of orders is in the admin |
+| Business owner | The privacy policy should say that cookies from Google, Meta, TikTok and Microsoft are on unless the visitor declines, and that "Cookie settings" at the bottom of every page changes it |
+| Business owner | Ask a lawyer whether "on unless declined" is enough under the Personal Data Protection Act 2026 (No. 63 of 2026), which asks for clear consent |
+| Marketing | Follow [the Tag Manager guide](../marketing/TAG-MANAGER-GUIDE.md) |
 | Business owner | Refunds take 3 days in the return policy, but 7 to 10 working days in the refund policy |
 | Marketing | Keys for the backend. Meta: pixel ID, Conversions API token, test event code. TikTok: pixel code, Events API token, test event code. Send them privately, not in this file. Test mode can't start without them |
 | Marketing | After our next release, in Google Tag Manager (`GTM-P2B3DNBX`): the purchase tags for GA4, Meta (`Purchase`) and TikTok (`PlaceAnOrder`) must take their event ID from the data layer variable `event_id`. Today they use a random one, so a sale sent by both the browser and the backend would count twice |

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useConsentStore } from "@/stores/consent.store";
+import { haveTagsStarted } from "@/tracking/tagStart";
 import type { ConsentChoice } from "@/types/consent";
 
 const ASK_AFTER_MS = 2500; // the visitor sees the shop first
@@ -51,11 +52,10 @@ export function useConsentBanner() {
   }, [isReopened]);
 
   const answer = (next: ConsentChoice) => {
-    const tagsMayRun = choice === "accepted" && next === "declined";
     setIsExpanded(false);
     choose(next);
     // A loaded tag can't be unloaded; a fresh page starts without it.
-    if (tagsMayRun) window.location.reload();
+    if (next === "declined" && haveTagsStarted()) window.location.reload();
   };
 
   const onKeyDown = (event: KeyboardEvent) => {

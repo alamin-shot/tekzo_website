@@ -53,6 +53,7 @@ test("when the API breaks during an order, the bag is kept and the message is cl
   await expect(page).toHaveURL(/\/checkout$/);
   const orders = await callsTo(ORDER);
   expect(orders).toHaveLength(1);
-  expect(orders[0].body.tracking).toEqual({ consent: false }); // the cookie question is still open
+  // The cookie question is still open: reported, but never as a yes.
+  expect(orders[0].body.tracking).toEqual({ source_url: "http://localhost:3100/checkout", user_agent: expect.any(String) });
   expect(await storedCart(page)).toHaveLength(1);
 });
