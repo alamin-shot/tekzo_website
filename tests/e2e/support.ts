@@ -1,7 +1,7 @@
 import { test as base, expect, type Page } from "@playwright/test";
 
 const API = "http://localhost:4100";
-type ApiMode = { orders?: "ok" | "broken"; down?: boolean };
+type ApiMode = { orders?: "ok" | "broken"; down?: boolean; banner?: string };
 type ApiCall = { method: string; path: string; body: Record<string, unknown> };
 
 export const setApi = async (mode: ApiMode = {}): Promise<void> => {
@@ -11,6 +11,12 @@ export const setApi = async (mode: ApiMode = {}): Promise<void> => {
 export const callsTo = async (path: string): Promise<ApiCall[]> => {
   const calls: ApiCall[] = await (await fetch(`${API}/__calls`)).json();
   return calls.filter((call) => call.path === path);
+};
+
+/** What the POS calls after staff save something. */
+export const refreshShop = async (type: string): Promise<void> => {
+  const answer = await fetch("http://localhost:3100/api/revalidate", { method: "POST", body: JSON.stringify({ secret: "test-revalidation-secret", type }) });
+  expect(answer.status).toBe(200);
 };
 
 /** Every test starts with a normal API, and the page can't reach the internet. */

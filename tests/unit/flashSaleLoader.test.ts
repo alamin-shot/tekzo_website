@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getFlashSaleDeals } from "@/services/api/offers/flashSaleDeals";
+
+// Loaded again for every test: the loader remembers its last good answers.
+let getFlashSaleDeals: typeof import("@/services/api/offers/flashSaleDeals").getFlashSaleDeals;
 
 const offer = (slug: string) => ({ id: slug, slug, title: slug, banner: null, start_at: null, end_at: "2026-12-31 01:47:00" });
 const products = [{ id: 1 }, { id: 60 }];
@@ -18,7 +20,11 @@ const api = (answer: (path: string, query: URLSearchParams) => Reply) => {
 const offers = (...slugs: string[]): Reply => [200, { data: { offers: slugs.map(offer), pagination: { last_page: 1 } } }];
 
 describe("getFlashSaleDeals", () => {
-  beforeEach(() => void vi.spyOn(console, "error").mockImplementation(() => {}));
+  beforeEach(async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.resetModules();
+    ({ getFlashSaleDeals } = await import("@/services/api/offers/flashSaleDeals"));
+  });
 
   it("reads every page of a deal's products", async () => {
     const calls = api((path, query) => {
@@ -43,6 +49,15 @@ describe("getFlashSaleDeals", () => {
   it("gives no deals, and does not fail, when the offers can't be read", async () => {
     api(() => [500, { message: "Server Error" }]);
     expect(await getFlashSaleDeals(products)).toEqual([]);
+  });
+
+  it("uses the last good answer while the API is failing", async () => {
+    let down = false;
+    api((path) => (down ? [500, { message: "Server Error" }] : path === "/offers" ? offers("a") : [200, { products: [{ id: 1 }] }]));
+    const before = await getFlashSaleDeals(products);
+    down = true;
+    expect(before).toHaveLength(1);
+    expect(await getFlashSaleDeals(products)).toEqual(before);
   });
 
   it("asks nothing when there is no flash sale product", async () => {

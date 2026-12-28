@@ -9,6 +9,8 @@ import { ARRIVALS_PATH } from "@/data/NewArrival/arrivalPage.data";
 import { arrivalMetadata } from "@/helpers/NewArrival/arrivalMetadata.helpers";
 import { arrivalHref } from "@/helpers/NewArrival/arrivalPage.helpers";
 import { rec } from "@/lib/json";
+import { getSliders } from "@/services/api";
+import { getPageBanner } from "@/services/media/pageBanner.service";
 import { getArrivalList, getArrivalPage } from "@/services/api/product/arrivalPage";
 import type { SearchPageProps } from "@/types/route";
 
@@ -20,12 +22,14 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
 
 export default async function NewArrivalProductsPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
-  const arrivals = await getArrivalPage(params);
+  const [arrivals, sliders] = await Promise.all([getArrivalPage(params), getSliders()]);
+  // POS "Sliders", type "New Feature"; null when staff switch it off
+  const banner = await getPageBanner(rec(rec(sliders)?.newFeatureBanner)?.image);
 
   return (
     <div className="min-h-screen">
       <ProductListJsonLd products={arrivals.raw} path={ARRIVALS_PATH} name="New Arrival" />
-      <Banner image="/all-product-banner.webp" title="New Arrival" h1={undefined} hideImageOnMobile={undefined} />
+      <Banner image={banner} title="New Arrival" h1={undefined} hideImageOnMobile={undefined} />
 
       <div>
         <Breadcrumbs />

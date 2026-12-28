@@ -37,5 +37,20 @@ export type DealGroups = {
 /** What the browser needs to count a deal down. */
 export type DealTiming = Pick<FlashDeal, "slug" | "title" | "startAt" | "endAt">;
 
+/** A product with the time its last running deal ends (null: no end). */
+export type TimedProduct = DealTiming & { product: unknown };
+
+export type HomeFlashSale = {
+  /** The cards of the section. */
+  items: TimedProduct[];
+  /** Running deals, soonest ending first; empty when they can't be read. */
+  deals: DealTiming[];
+  /** Every product on sale, not only the cards. */
+  total: number;
+  maxPercent: number;
+  endAt: unknown;
+  seoData: Record<string, unknown>;
+};
+
 /** What the row of deal buttons needs. */
 export type DealNavItem = DealTiming & Pick<FlashDeal, "banner" | "productIds">;

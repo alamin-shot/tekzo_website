@@ -7,6 +7,9 @@ import FeaturedProductsSearchFilter from "@/Components/FeaturedProducts/Featured
 import FeaturedProductsList from "@/Components/FeaturedProducts/FeaturedProductsList";
 import ShowcaseLayer from "@/Components/Showcase/ShowcaseLayer";
 import { getFeaturedPage } from "@/services/api/product/featuredPage";
+import { getSeoPage } from "@/services/api";
+import { getPageBanner } from "@/services/media/pageBanner.service";
+import { rec } from "@/lib/json";
 import type { SearchPageProps } from "@/types/route";
 
 export const revalidate = 3600;
@@ -62,12 +65,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // ─── Page Component (Server-Side) ───────────────────────────────
 const FeaturedProductsPage = async ({ searchParams }: SearchPageProps) => {
-  const page = await getFeaturedPage(await searchParams);
+  const [page, seo] = await Promise.all([getFeaturedPage(await searchParams), getSeoPage("featured-products")]);
+  // POS "Pages", page "Featured Products"
+  const banner = await getPageBanner(rec(seo)?.banner);
 
   return (
     <div>
       <ProductListJsonLd products={page.raw} path="/featured-products" name="Featured Products" />
-      <Banner image="/all-product-banner.webp" title="Featured Products" h1={undefined} hideImageOnMobile={undefined} />
+      <Banner image={banner} title="Featured Products" h1={undefined} hideImageOnMobile={undefined} />
       <div className="">
         <Breadcrumbs />
 

@@ -68,6 +68,21 @@ test("a deal button scrolls to its deal", async ({ page }) => {
   await expect(button).toBeInViewport();
 });
 
+test("the home section has only running deals, and a card leaves when its deal ends", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  const cards = page.locator(".slides-flash-sale");
+  await expect(cards.getByRole("heading", { name: "Power Hub" })).toBeAttached();
+  await expect(cards.getByText("Ended Speaker")).toHaveCount(0);
+  await expect(page.getByText("2 deals live")).toBeAttached();
+  await page.clock.setSystemTime(Date.now() + 3 * DAY);
+  await page.clock.runFor(2_000);
+  await expect(cards.getByRole("heading", { name: "Power Hub" })).toHaveCount(0);
+  // Also in the deal that is still running
+  await expect(cards.getByRole("heading", { name: "Shared Adapter" })).toBeAttached();
+  await expect(page.getByText("1 deal live")).toBeAttached();
+});
+
 test("the home timer names the deal ending soonest, then moves to the next one", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");

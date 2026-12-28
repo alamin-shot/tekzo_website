@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { FilterParams } from "@/types/json";
 import { failPage } from "@/services/api/pageFailure";
 import fetchPublicAPI from "@/services/http/fetchPublicAPI";
+import { fetchOffers } from "@/services/api/offers/fetchOffers";
 import { dataOf, logFetchError, setIf } from "./shared";
 export { getFlashSaleData } from "@/services/api/offers/flashSale";
 
@@ -10,10 +11,7 @@ export const getOffers = cache(async (params: FilterParams = {}): Promise<unknow
     const query = new URLSearchParams();
     setIf(query, "page", params.page);
 
-    const result = await fetchPublicAPI(`/offers?${query.toString()}`, {
-      tags: ["offers"],
-      revalidate: false,
-    });
+    const result = await fetchOffers(`/offers?${query.toString()}`, ["offers"]);
     return dataOf(result) ?? { offers: [], seoData: null, pagination: null };
   } catch (err) {
     logFetchError("Offers Fetch Error:", err);
@@ -33,10 +31,7 @@ export const getOfferWithProducts = cache(async (slug: unknown, page: unknown = 
     setIf(query, "stock", filterParams.stock);
     const qs = query.toString();
     const endpoint = qs ? `/offer/${slug}/products?${qs}` : `/offer/${slug}/products`;
-    const data = await fetchPublicAPI(endpoint, {
-      tags: ["offers", `offer-${slug}`],
-      revalidate: false,
-    });
+    const data = await fetchOffers(endpoint, ["offers", `offer-${slug}`]);
     return data ?? null;
   } catch (err) {
     logFetchError("Offer Fetch Error:", err);

@@ -1,4 +1,4 @@
-import type { DealGroups, DealNavItem, DealSection, DealTiming, FlashDeal } from "@/types/components/FlashSale/deals.types";
+import type { DealGroups, DealNavItem, DealSection, DealTiming, FlashDeal, TimedProduct } from "@/types/components/FlashSale/deals.types";
 import { mapList, rec } from "@/lib/json";
 import { mediaUrl } from "@/helpers/media";
 import { parseBdTime } from "@/helpers/bangladeshTime";
@@ -56,6 +56,15 @@ export function dealProgress({ startAt, endAt }: DealTiming, now: number): numbe
 
 /** Only what a countdown needs. */
 export const toTiming = ({ slug, title, startAt, endAt }: FlashDeal): DealTiming => ({ slug, title, startAt, endAt });
+
+/** Each product with its end time, in the shape `useLiveDeals` reads, so its card can disappear on time. */
+export const timedProducts = (products: unknown[], running: FlashDeal[]): TimedProduct[] =>
+  products.map((product) => {
+    const id = productId(product);
+    const ends = running.filter((deal) => deal.productIds.includes(id)).map((deal) => deal.endAt);
+    const endAt = ends.length === 0 || ends.includes(null) ? null : Math.max(...ends.map(Number));
+    return { slug: id, title: "", startAt: null, endAt, product };
+  });
 
 /** Only what the deal buttons need, with the products the filters left. */
 export const toNavItem = ({ slug, title, banner, startAt, endAt, products }: DealSection): DealNavItem => ({

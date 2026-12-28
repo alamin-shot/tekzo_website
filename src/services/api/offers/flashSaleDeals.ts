@@ -1,6 +1,6 @@
 import type { FlashDeal } from "@/types/components/FlashSale/deals.types";
 import { isList, orList, rec } from "@/lib/json";
-import fetchPublicAPI from "@/services/http/fetchPublicAPI";
+import { fetchOffers } from "@/services/api/offers/fetchOffers";
 import { dataOf, logFetchError } from "@/services/api/shared";
 import { productId, toDeal } from "@/helpers/FlashSale/deals.helpers";
 
@@ -11,7 +11,7 @@ const MAX_PAGES = 20;
 
 /** Reads page 1, then the pages it says exist. */
 export async function readPages(endpoint: (page: number) => string, tags: string[], listOf: (answer: unknown) => unknown, paginationOf: (answer: unknown) => unknown): Promise<unknown[]> {
-  const read = (page: number) => fetchPublicAPI(endpoint(page), { tags, revalidate: false });
+  const read = (page: number) => fetchOffers(endpoint(page), tags);
   const first = await read(1);
   const last = Math.min(MAX_PAGES, Number(rec(paginationOf(first))?.last_page) || 1);
   const others = await Promise.all(Array.from({ length: last - 1 }, (_, i) => read(i + 2)));

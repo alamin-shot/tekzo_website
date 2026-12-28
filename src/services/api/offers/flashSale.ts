@@ -2,7 +2,7 @@ import type { FlashSaleResult } from "@/types/catalog";
 import { cache } from "react";
 import type { FilterParams } from "@/types/json";
 import { setIf, dataOf, logFetchError } from "@/services/api/shared";
-import fetchPublicAPI from "@/services/http/fetchPublicAPI";
+import { fetchOffers } from "@/services/api/offers/fetchOffers";
 import { rec } from "@/lib/json";
 import { DEFAULT_FLASH_SALE_SEO } from "@/data/FlashSale/flashSaleSeo.data";
 
@@ -22,10 +22,7 @@ export const getFlashSaleData = cache(async (filterParams: FilterParams = {}): P
     setIf(query, "limit", filterParams.limit);
     const qs = query.toString();
     const endpoint = qs ? `/flash-sales?${qs}` : "/flash-sales";
-    const result = await fetchPublicAPI(endpoint, {
-      tags: ["offers"],
-      revalidate: false,
-    });
+    const result = await fetchOffers(endpoint, ["offers"]);
     const data = rec(dataOf(result));
     // `{ ...DEFAULT, ...cmsSeo }` — Object.assign({}, x) copies exactly what
     // object spread copies for any JSON value.

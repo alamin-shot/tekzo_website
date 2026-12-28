@@ -41,6 +41,11 @@ export const publicData = {
   "/brand/testbrand/products": listing("Testbrand", "testbrand", "/brands/testbrand"),
   "/categories": [{ id: 2, name: "Test Cables", slug: "Test-Cables", logo: IMAGE }],
   "/outlets/test-outlet/detail": { id: 1, name: "Test Outlet", slug: "test-outlet", opens: "10:00:00", closes: "20:00:00", address: "Dhaka", images: [] },
+  "/category-products": {
+    categories: Array.from({ length: 40 }, (_, i) => i + 1).map((n) => ({ id: n, name: `Group ${n}`, slug: `group-${n}`, logo: IMAGE, banner: `http://localhost:9000/salamat-innovation/group-${n}.webp`, products: [{ ...listed, id: n, name: `Item ${n}`, category: undefined }] })),
+    seoData: { title: "Categories From The Admin", description: "Categories text.", tags: "tag one, tag two", logo: "http://localhost:3100/logo.png" },
+  },
+  "/seos/featured-products": { title: "Featured", banner: "/featured/share.jpg" },
   // The admin's record points at the homepage, as the real one does.
   "/seos/refurbished": { title: "Refurbished Phones From The Admin", description: "Written in the admin.", tags: "a, b", banner: null, canonicalUrl: "http://localhost:3100" },
   "/search": { products: page, seoData: null },

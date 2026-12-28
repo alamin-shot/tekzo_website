@@ -8,36 +8,23 @@ import { getCategoryProducts } from "@/services/api";
 import type { SearchPageProps } from "@/types/route";
 import { rec } from "@/lib/json";
 import { str } from "@/lib/render";
+import { tagsOr } from "@/lib/seo/metadata";
 
-const revalidate = 3600;
 // ─── Metadata Generation ───────────────────────────────────────
-export async function generateMetadata({ searchParams }: SearchPageProps): Promise<Metadata> {
-  const params = await searchParams;
-
+export async function generateMetadata(): Promise<Metadata> {
   const result = await getCategoryProducts();
   const seoData = rec(rec(rec(result)?.data)?.seoData);
 
+  const title = str(seoData?.title) || "Categories | Shop by Category";
+  const description = str(seoData?.description) || "Browse all product categories";
+  // A missing logo leaves the url empty; Next skips images without one.
+  const image = str(seoData?.logo) ?? "";
+
   return {
-    title: str(seoData?.title) || "Categories | Shop by Category",
-
-    description: str(seoData?.description) || "Browse all product categories",
-
-    keywords: str(seoData?.meta_keywords) || "categories, products, shop",
-
-    openGraph: {
-      title: str(seoData?.meta_title) || "Categories",
-      description: str(seoData?.meta_description) || "Browse all product categories",
-
-      images: [
-        {
-          // A missing logo leaves url empty; Next skips images without one, as before.
-          url: str(seoData?.logo) ?? "",
-          width: 1200,
-          height: 630,
-          alt: str(seoData?.meta_title) || "Categories",
-        },
-      ],
-    },
+    title,
+    description,
+    keywords: tagsOr(seoData?.tags, ["categories", "products", "shop"]),
+    openGraph: { title, description, images: [{ url: image, width: 1200, height: 630, alt: title }] },
   };
 }
 

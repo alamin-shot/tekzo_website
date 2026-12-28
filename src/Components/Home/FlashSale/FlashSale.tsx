@@ -1,32 +1,21 @@
 import Section from "../../ReuseableComponent/Section";
-import { getFlashSaleData } from "@/services/api";
-import { getFlashSaleDeals } from "@/services/api/offers/flashSaleDeals";
-import { maxDiscountPercent, toTiming } from "@/helpers/FlashSale/deals.helpers";
+import { getHomeFlashSale } from "@/services/api/offers/homeFlashSale";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { Zap } from "lucide-react";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
 import type { HomeSectionProps } from "@/types/props/home";
-import { lengthOf, rec } from "@/lib/json";
+import { rec } from "@/lib/json";
 import { nodeOf } from "@/lib/render";
-import { HOME_FLASH_SALE_LIMIT } from "@/data/Home/FlashSale/flashSale.data";
 import LimitedTimeSpecialSection from "@/Components/Home/FlashSale/LimitedTimeSpecialSection";
 
 const FlashSale = async ({ slidersData }: HomeSectionProps) => {
-  const { products, endAt, seoData } = await getFlashSaleData({ limit: HOME_FLASH_SALE_LIMIT });
+  const { items, deals, total, maxPercent, endAt, seoData } = await getHomeFlashSale();
+  if (!items.length) return null;
 
-  // `products?.length`
-  if (!(products === null || products === undefined ? undefined : lengthOf(products))) {
-    return null;
-  }
-
-  const deals = (await getFlashSaleDeals(products)).map(toTiming);
   const flashSellBanner = rec(rec(slidersData)?.flashSellBanner);
   const bgImage = flashSellBanner?.image || seoData?.banner || seoData?.info_banner;
   const heading = flashSellBanner?.heading || seoData?.title || "Flash Sale";
 
-  const dealCount = Number(lengthOf(products)) || 0;
-  // Biggest real discount in the list, for "Up to X% off".
-  const maxPercent = maxDiscountPercent(products);
   const seeAll = (
     <PreFetchLink
       prefetch={false}
@@ -67,8 +56,8 @@ const FlashSale = async ({ slidersData }: HomeSectionProps) => {
             maxPercent={maxPercent}
             endAt={endAt}
             deals={deals}
-            dealCount={dealCount}
-            products={products}
+            total={total}
+            items={items}
           />
         </div>
       </Section>

@@ -34,6 +34,8 @@ export type SectionHeadingProps = {
   link?: unknown;
   title?: unknown;
   banner?: unknown;
+  /** Leaves the pictures out, for a heading that is far off screen. */
+  plain?: boolean;
 };
 
 export type MyImageSquireProps = {

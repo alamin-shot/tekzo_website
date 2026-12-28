@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { callsTo, expect, setApi, test } from "./support";
+import { callsTo, expect, refreshShop, setApi, test } from "./support";
 
 const PATH = "/new-arrival-products";
 const scene = (page: Page) => page.getByRole("region", { name: "Unbox the new arrivals" });
@@ -71,6 +71,23 @@ test("an alert that is only a demo says so and sends nothing", async ({ page }) 
   await page.goto(PATH);
   await clickUntil(() => card(page, "Future Phone 1").getByRole("button", { name: /^Notify me/ }).click({ timeout: 2_000 }), () => expect(page.getByRole("status").filter({ hasText: /^Demo:/ })).toBeVisible({ timeout: 2_000 }));
   expect(await callsTo("/customer/stock-alerts")).toEqual([]);
+});
+
+test("the banner comes from the POS, and is the standard one when staff switch it off", async ({ page }) => {
+  const banner = page.locator('img[alt="New Arrival"][width="1920"]'); // the title's icon has the same alt text
+  /** The first visit after a change may still show the old picture. */
+  const shows = (path: string, picture: string) => expect(async () => {
+    await page.goto(path);
+    await expect(banner).toHaveAttribute("src", new RegExp(encodeURIComponent(picture)), { timeout: 2_000 });
+  }).toPass();
+
+  await shows(PATH, "/all-product-banner.webp");
+  await setApi({ banner: "/featured/share.jpg" });
+  await refreshShop("slider");
+  for (const path of [PATH, `${PATH}?page=2`, `${PATH}?search=kettle`]) await shows(path, "/featured/share.jpg");
+  await setApi();
+  await refreshShop("slider");
+  await shows(PATH, "/all-product-banner.webp");
 });
 
 test("a broken API gives an error with a way to try again", async ({ page }) => {

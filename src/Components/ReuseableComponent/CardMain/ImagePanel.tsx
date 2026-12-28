@@ -55,7 +55,8 @@ export default function ImagePanel({
           </div>
         </div>
       ) : (
-        nodeOf(p?.purchase_point)
+        // 0 points printed a stray "0" above the picture
+        null
       )}
 
       <ImageBody

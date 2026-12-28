@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { DealTiming } from "@/types/components/FlashSale/deals.types";
+import type { DealTiming, TimedProduct } from "@/types/components/FlashSale/deals.types";
 import { mediaSrc } from "@/helpers/media";
 import { nodeOf } from "@/lib/render";
 import Fireworks from "@/Components/Home/FlashSale/Fireworks";
@@ -8,19 +8,18 @@ import MotionZone from "@/Components/Motion/MotionZone";
 import { Zap } from "lucide-react";
 import FlashSaleCountdown from "@/Components/Home/FlashSale/FlashSaleCountdown";
 import { FlashSaleSliders } from "@/Components/Home/FlashSale/flashSale.lazy";
-import { sliceOf } from "@/lib/json";
-import { HOME_FLASH_SALE_LIMIT } from "@/data/Home/FlashSale/flashSale.data";
+import FlashSaleDealCount from "@/Components/Home/FlashSale/FlashSaleDealCount";
 
 interface LimitedTimeSpecialSectionProps {
   bgImage: unknown;
   maxPercent: number;
   endAt: unknown;
   deals: DealTiming[];
-  dealCount: number;
-  products: unknown;
+  total: number;
+  items: TimedProduct[];
 }
 
-export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, deals, dealCount, products }: LimitedTimeSpecialSectionProps) {
+export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, deals, total, items }: LimitedTimeSpecialSectionProps) {
   return (
     <div className="grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-5">
       {/* Hero card: banner image as texture, countdown */}
@@ -49,13 +48,13 @@ export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, 
         </div>
         <FlashSaleCountdown deals={deals} endAt={endAt} />
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 ring-1 ring-white/15">
-          <span aria-hidden>🔥</span> {dealCount} deals live &bull; Selling fast
+          <span aria-hidden>🔥</span> <FlashSaleDealCount deals={deals} total={total} /> &bull; Selling fast
         </span>
       </div>
 
       {/* Products */}
       <div className="min-w-0 overflow-hidden rounded-2xl">
-        <FlashSaleSliders products={sliceOf(products, 0, HOME_FLASH_SALE_LIMIT)} />
+        <FlashSaleSliders items={items} />
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 // A small stand-in for the Laravel API, started by Playwright (port 4100).
 // Tests read what it received at GET /__calls, and change how it behaves with
-// POST /__mode: { orders: "ok" | "broken", down: true | false }.
+// POST /__mode: { orders: "ok" | "broken", down: true | false, banner: a picture for New Arrivals }.
 import http from "node:http";
 import { featuredAnswer } from "./featured.mjs";
 import { flashSaleAnswer } from "./flashSale.mjs";
@@ -8,7 +8,7 @@ import { newArrivalsAnswer } from "./newArrivals.mjs";
 import { PASSWORD, order, publicData, user } from "./fixtures.mjs";
 
 const PORT = Number(process.env.FAKE_API_PORT || 4100);
-const NORMAL = { orders: "ok", down: false };
+const NORMAL = { orders: "ok", down: false, banner: null };
 /** One product, outlet, post, ...: unknown ones answer 404, as the real API does. */
 const DETAIL = /^\/(product|category|brand|offer|outlets|blogs|blog-tags|careers|pre-owneds)\/./;
 let calls = [];
@@ -27,6 +27,7 @@ function answer(method, path, body, signedIn, query) {
   if (arrivals) return [200, arrivals];
   const featured = method === "GET" && featuredAnswer(path);
   if (featured) return [200, featured];
+  if (path === "/sliders" && mode.banner) return [200, { data: { newFeatureBanner: { image: mode.banner } } }];
   if (path === "/auth/login") {
     return body?.password === PASSWORD ? [200, { data: { access_token: "test-token" } }] : [401, { message: "Wrong phone number or password." }];
   }
