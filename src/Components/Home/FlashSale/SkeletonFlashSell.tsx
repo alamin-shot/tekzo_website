@@ -34,9 +34,9 @@ export default function SkeletonFlashSell() {
             </div>
           </div>
 
-          {/* 3. Bottom Actions: Add to Bag Pill Button & Wishlist Circle */}
+          {/* 3. Bottom Actions: Add to cart Pill Button & Wishlist Circle */}
           <div className="flex items-center gap-2 mt-auto pt-1">
-            {/* Add to Bag pill placeholder */}
+            {/* Add to cart pill placeholder */}
             <div className="h-9 bg-gray-100 border border-gray-200 rounded-full flex-grow"></div>
             {/* Wishlist button placeholder */}
             <div className="h-9 w-9 bg-gray-100 border border-gray-200 rounded-full shrink-0"></div>

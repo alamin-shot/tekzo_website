@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capGuestQuantity, incrementOrAddGuestItem, mergeGuestItem, replaceGuestItem } from "@/lib/guestCart/items";
+import { capGuestQuantity, incrementOrAddGuestItem, mergeGuestItem, replaceGuestItem, toStorageItem } from "@/lib/guestCart/items";
 import { fieldsOf } from "@/lib/json";
 
 const line = (quantity: number, extra = {}) => ({ slug: "charger", variantId: 1, quantity, ...extra });
@@ -28,5 +28,20 @@ describe("guest cart", () => {
     incrementOrAddGuestItem(cart, sameVariant, 1, () => line(1));
     incrementOrAddGuestItem(cart, sameVariant, 2, () => line(1));
     expect(cart).toEqual([line(3)]);
+  });
+});
+
+describe("checkout: a guest changes a quantity", () => {
+  const stored = {
+    slug: "fold", productId: 1607, variantId: 5, productVariantId: 5, quantity: 1, productName: "Fold", productImage: "/f.webp", variantPrice: 250000, regularPrice: 250000,
+    variantAttr: "Burgundy", variantSku: "SI-1", productBrand: "Xiaomi", productCategory: "Smart Phones", bookingAmount: 10000, is_prebook: true,
+  };
+
+  it("keeps the pre-order mark and what describes the product", () => {
+    expect(toStorageItem({ ...stored, quantity: 2 })).toEqual({ ...stored, quantity: 2 });
+  });
+
+  it("adds no pre-order mark to an ordinary line", () => {
+    expect(toStorageItem({ ...stored, is_prebook: undefined })).not.toHaveProperty("is_prebook");
   });
 });

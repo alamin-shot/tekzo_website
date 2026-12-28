@@ -1,0 +1,10 @@
+/* The colour behind a product: pale at rest, full on hover and in dialogs. */
+.mint { --tint-pale: #dff0e7; --tint: #a5d8c8; }
+.aqua { --tint-pale: #dcf0f1; --tint: #8fd3d7; }
+.slate { --tint-pale: #e6ebeb; --tint: #c3d0d0; }
+.cream { --tint-pale: #fbeede; --tint: #f3d6b0; }
+.peach { --tint-pale: #ffe7d6; --tint: #ffb07a; }
+.sun { --tint-pale: #ffeccf; --tint: #fdc973; }
+.rose { --tint-pale: #fbdddc; --tint: #ee9db0; }
+.lilac { --tint-pale: #ede8fb; --tint: #cbbff2; }
+.indigo { --tint-pale: #e2e2f9; --tint: #a8aaeb; }

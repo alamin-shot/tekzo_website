@@ -1,79 +1,34 @@
-import CardMain from "@/Components/ReuseableComponent/CardMain";
+import Claw from "@/Components/FeaturedProducts/Claw/Claw";
+import FeaturedGrid from "@/Components/FeaturedProducts/Grid/FeaturedGrid";
+import FeaturedSort from "@/Components/FeaturedProducts/Grid/FeaturedSort";
+import NoMatch from "@/Components/FeaturedProducts/Grid/NoMatch";
+import Scale from "@/Components/FeaturedProducts/Scale/Scale";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
-import type { FeaturedProductsListProps } from "@/types/props/home";
-import { fieldsOf, isList, lengthOf, mapList, rec } from "@/lib/json";
-import { keyFrom } from "@/lib/render";
-import { lower } from "@/helpers/FeaturedProducts/featuredProductsList.helpers";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
+import ListUnavailable from "@/Components/Showcase/ListUnavailable";
+import ShowcaseHeading from "@/Components/Showcase/ShowcaseHeading";
+import { featuredHrefWith } from "@/helpers/FeaturedProducts/featuredHref.helpers";
+import type { FeaturedPage } from "@/types/components/FeaturedProducts/featuredPage.types";
 
-const FeaturedProductsList = ({ products = [], searchQuery = "" }: FeaturedProductsListProps) => {
-  const productList = isList(products)
-    ? products
-    : rec(products)?.data || rec(products)?.products || [];
+/** Everything between the title row and "Learn more": the scenes and the grid, or what went wrong. */
+export default function FeaturedProductsList({ page }: { page: FeaturedPage }) {
+  const { failed, query, products, scenes } = page;
+  if (failed) return <ListUnavailable what="the featured products" href={featuredHrefWith(query.sort ? `sort_by=${query.sort}` : "", "search", query.search)} />;
+  if (!products.length) return query.search ? <NoMatch query={query} /> : <NoProductFound />;
 
-  // `productList.length` (strings and arrays have one)
-  if (!lengthOf(productList)) {
-    return <NoProductFound />;
-  }
-
-  // Filter products by search query if provided
-  let filteredProducts: unknown = productList;
-  if (searchQuery.trim()) {
-    const query = searchQuery.toLowerCase().trim();
-    // `.filter` on a non-array threw before; kept.
-    if (!isList(productList)) throw new TypeError("productList.filter is not a function");
-    filteredProducts = productList.filter((entry) => {
-      const product = rec(entry);
-      const nameMatch = lower(product?.product_name || product?.name)
-        .includes(query);
-      const categoryMatch = lower(rec(product?.category)?.name || product?.category)
-        .includes(query);
-      const brandMatch = lower(rec(product?.brand)?.name || product?.brand)
-        .includes(query);
-      return nameMatch || categoryMatch || brandMatch;
-    });
-  }
-
-  if (lengthOf(filteredProducts) === 0) {
-    return (
-      <div className="text-center py-12">
-        <p className="text-gray-600 text-lg mb-2">
-          No featured products found for &quot;{searchQuery}&quot;
-        </p>
-        <p className="text-gray-400 text-sm">
-          Try searching with different keywords
-        </p>
-      </div>
-    );
-  }
-
+  const isReady = products.every(({ status }) => status === "ready");
+  const count = `${products.length} ${products.length === 1 ? "product" : "products"}`;
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-gap my-my">
-      {mapList(filteredProducts, (entry) => {
-        // `product.id` threw for a null entry; fieldsOf keeps that.
-        const item = fieldsOf(entry);
-        const product = rec(entry);
-        return (
-        <CardMain
-          key={keyFrom(item.id || item._id || item.slug)}
-          product={entry}
-          name={product?.product_name || product?.name}
-          category={rec(product?.category)?.name || product?.category}
-          categoryLink={rec(product?.category)?.slug}
-          badge={product?.badge}
-          currentPrice={product?.final_price}
-          originalPrice={product?.regular_price}
-          discountPercentage={product?.discount_label}
-          discountAmount={product?.discount_amount}
-          rating={product?.rating}
-          image={product?.product_image}
-          link={product?.slug}
-          isStock={product?.is_stock}
-          from={"featured-products"}
-        />
-        );
-      })}
+    <div className="space-y-14 max-sm:space-y-9">
+      {scenes?.claw.length ? <SplitStart><Claw products={scenes.claw} /></SplitStart> : null}
+      <section id="products" className="scroll-mt-4">
+        <div className="mb-6 flex items-end justify-between gap-4 max-sm:mb-4">
+          <ShowcaseHeading title={query.search ? `Results for “${query.search}”` : "All featured products"} note={query.search ? count : `Handpicked devices and accessories${isReady ? ", ready to order" : ""}`} />
+          {products.length > 1 ? <FeaturedSort value={query.sort} /> : null}
+        </div>
+        <SplitStart><FeaturedGrid products={products} first={!scenes} /></SplitStart>
+      </section>
+      {scenes?.scale ? <SplitStart><Scale {...scenes.scale} /></SplitStart> : null}
     </div>
   );
-};
-
-export default FeaturedProductsList;
+}

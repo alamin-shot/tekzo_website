@@ -1,0 +1,21 @@
+/* The studio of the parcel scene. --u is 1/1840 of the scene's width, so everything scales together. */
+.panel { container-type: inline-size; }
+.scene {
+  --u: calc(100cqw / 1840);
+  position: relative; overflow: hidden; isolation: isolate; height: calc(860 * var(--u));
+  background:
+    radial-gradient(58% 46% at 47% 0%, rgb(190 226 223 / .75), transparent 72%),
+    linear-gradient(100deg, rgb(255 255 255 / .1), transparent 45%, rgb(0 92 88 / .26) 100%),
+    linear-gradient(#7fbdb9 0%, #5fb0ad 33%, #7dbdb9 45%, #5cadaa 62%, #41a09d 82%, #55a9a6 100%);
+}
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+.words { position: absolute; left: calc(52 * var(--u)); top: calc(48 * var(--u)); z-index: 5; pointer-events: none; }
+.controls { position: absolute; right: calc(44 * var(--u)); top: calc(44 * var(--u)); z-index: 7; display: flex; gap: 10px; }
+
+/* A phone shows one parcel at a time; the finds below choose which. */
+@container (max-width: 700px) {
+  .scene { --u: calc(100cqw / 660); height: auto; aspect-ratio: 390 / 590; }
+  .words { inset: 24px 20px auto; }
+  .controls { inset: auto 14px 14px; justify-content: space-between; }
+}

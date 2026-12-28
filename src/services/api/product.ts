@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { isList } from "@/lib/json";
 import { failPage } from "@/services/api/pageFailure";
 import fetchPublicAPI from "@/services/http/fetchPublicAPI";
 import { dataOf, logFetchError } from "./shared";
@@ -6,18 +7,22 @@ export { getHomeNewArrivalProducts, getNewArrivalProducts } from "@/services/api
 
 // ---------- Products ----------
 
-export const getFeaturedProducts = cache(async (): Promise<unknown> => {
+/** For the featured page, which tells "no products" from "no answer". */
+export const readFeaturedProducts = cache(async (): Promise<{ products: unknown[]; failed: boolean }> => {
   try {
     const result = await fetchPublicAPI("/featured-products", {
       tags: ["featured-products"],
       revalidate: false,
     });
-    return dataOf(result) ?? [];
+    const data = dataOf(result);
+    return { products: isList(data) ? data : [], failed: false };
   } catch (err) {
     logFetchError("Featured Products Fetch Error:", err);
-    return [];
+    return { products: [], failed: true };
   }
 });
+
+export const getFeaturedProducts = async (): Promise<unknown[]> => (await readFeaturedProducts()).products;
 
 // regular product page — carries revalidation tags
 export const getProduct = cache(async (slug: unknown): Promise<unknown> => {

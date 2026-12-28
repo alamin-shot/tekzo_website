@@ -1,0 +1,82 @@
+/* One parcel: a box of flat faces in CSS 3D. Its zero point is the middle of its floor. */
+@property --peel { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.parcel {
+  --peel: 0; --t: 38; --lid: 90deg; --back: -90deg; --sides: 90deg;
+  --half: calc(var(--d) / 2 * var(--u)); --wide: calc(var(--w) * var(--u)); --high: calc(var(--h) * var(--u)); --deep: calc(var(--d) * var(--u));
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: 0; height: 0;
+  perspective: calc(2500 * var(--u)); perspective-origin: calc((920 - var(--x)) * var(--u)) calc((260 - var(--y)) * var(--u));
+}
+.front { --x: 992; --y: 778; --w: 420; --h: 246; --d: 290; --yaw: -2deg; --size: 420; z-index: 3; }
+.right { --x: 1572; --y: 756; --w: 300; --h: 294; --d: 262; --yaw: 27deg; --size: 340; z-index: 2; }
+.left { --x: 316; --y: 742; --w: 382; --h: 210; --d: 240; --yaw: 2deg; --size: 340; z-index: 1; }
+.small { --x: 416; --y: 836; --w: 208; --h: 130; --d: 190; --yaw: -29deg; --size: 280; --t: 32; z-index: 4; }
+
+.box, .box * { transform-style: preserve-3d; }
+.box { position: absolute; transform: rotateX(-10deg) rotateY(calc(var(--yaw) + var(--shake, 0) * 4deg)) rotateZ(calc(var(--shake, 0) * 2deg)); }
+.face, .flap, .flap > *, .tape, .piece, .piece > i { position: absolute; display: block; }
+
+/* ── Cardboard ── */
+.face, .flap > * { background: url("/new-arrival/cardboard.webp") 0 0 / 112px, linear-gradient(var(--from), var(--to)); }
+/* Closes the hairlines the studio would shine through where two walls meet */
+.face { outline: 1px solid var(--to); }
+.wall { --from: #cda97f; --to: #b3925f; left: calc(var(--wide) / -2); top: calc(-1 * var(--high)); width: var(--wide); height: var(--high); transform: translateZ(var(--half)); }
+.wallRight, .wallLeft { left: calc(-1 * var(--half)); top: calc(-1 * var(--high)); width: var(--deep); height: var(--high); }
+.wallRight { --from: #b08a5f; --to: #94764c; transform: rotateY(90deg) translateZ(calc(var(--wide) / 2)); }
+.wallLeft { --from: #b98f66; --to: #9c7b50; transform: rotateY(-90deg) translateZ(calc(var(--wide) / 2)); }
+.inBack { --from: #d9a883; --to: #a87a55; left: calc(var(--wide) / -2); top: calc(-1 * var(--high)); width: var(--wide); height: var(--high); transform: translateZ(calc(-1 * var(--half))); }
+.inLeft, .inRight { --from: #cf9c77; --to: #a87a55; left: calc(-1 * var(--half)); top: calc(-1 * var(--high)); width: var(--deep); height: var(--high); }
+.inLeft { transform: translateX(calc(var(--wide) / -2 + 1px)) rotateY(90deg); }
+.inRight { transform: translateX(calc(var(--wide) / 2 - 1px)) rotateY(-90deg); }
+
+/* ── Lid: each flap turns on the edge of its wall ── */
+.flap { transform-origin: 50% 100%; transition: transform .75s cubic-bezier(.3, 1.35, .5, 1); }
+.flap > * { inset: 0; backface-visibility: hidden; }
+.outer { --from: #cfa884; --to: #d8b48f; }
+.inner { --from: #dfb892; --to: #c99f78; transform: rotateY(180deg); }
+.lidFront, .lidBack { left: calc(var(--wide) / -2); top: calc(-1 * var(--high) - var(--half)); width: var(--wide); height: var(--half); }
+.lidFront { transform: translateZ(var(--half)) rotateX(var(--lid)); }
+.lidBack { transform: translateZ(calc(-1 * var(--half))) rotateX(var(--back)); }
+.lidLeft, .lidRight { left: calc(-1 * var(--half)); top: calc(-1 * var(--high) - var(--half) * .86); width: var(--deep); height: calc(var(--half) * .86); }
+.lidLeft { transform: translate3d(calc(var(--wide) / -2), 2px, 0) rotateY(-90deg) rotateX(var(--sides)); }
+.lidRight { transform: translate3d(calc(var(--wide) / 2), 2px, 0) rotateY(90deg) rotateX(var(--sides)); }
+.lidLeft, .lidRight { transition-delay: .16s; }
+
+.ajar { --lid: -9deg; --back: 14deg; --sides: -34deg; }
+.ajar .lidFront .outer { background: linear-gradient(#0c7a80 0 calc(30 * var(--u)), transparent 0), url("/new-arrival/cardboard.webp") 0 0 / 112px, linear-gradient(#bd9a68, #a98a55); }
+.ajar .inBack, .ajar .lidBack .inner, .ajar .lidBack .outer { --from: #f0a17e; --to: #f9c6a2; }
+.ajar .wall { box-shadow: 0 calc(-2 * var(--u)) calc(9 * var(--u)) rgb(255 248 225 / .95); }
+.isOpen { --lid: -126deg; --back: 118deg; --sides: -52deg; }
+
+/* What only an open box shows costs nothing until then */
+.inside { visibility: hidden; }
+.ajar .inside, .isPeeling .inside, .isOpen .inside { visibility: visible; }
+
+/* ── Tape ── */
+.tape { --teal: #2f9698; left: calc(var(--wide) / -2); top: calc(-1 * var(--high) - var(--t) / 2 * var(--u)); width: var(--wide); height: calc(var(--t) * var(--u)); background: var(--teal); transform-origin: 0 50%; transform: rotateX(90deg) translateZ(1px) scaleX(calc(1 - var(--peel))); }
+.end { position: absolute; left: 50%; top: 0; width: calc(var(--t) * var(--u)); height: calc(var(--h) * .42 * var(--u)); margin-left: calc(var(--t) / -2 * var(--u)); background: #0f7076; transform-origin: 50% 0; transform: translateZ(1px); }
+.right .end { background: #12868b; }
+.end.loose { transform: translateZ(1px) scaleY(calc(1 - min(1, var(--peel) * 8))); }
+.curl { position: absolute; left: calc(var(--wide) / -2); top: calc(-1 * var(--high)); transform: translateX(calc(var(--wide) * (1 - var(--peel)))); transition: opacity .45s .1s, transform .6s ease-in; }
+.piece { --long: calc(var(--wide) / 8); left: 0; top: 0; transform: translateX(calc(var(--long) * var(--peel))) rotateZ(var(--bend)); }
+.curl > .piece { transform: rotateZ(var(--bend)); }
+.piece > i { left: 0; top: calc(var(--t) / -2 * var(--u)); width: calc(var(--long) + 1px); height: calc(var(--t) * var(--u)); background: #1f8589; transform-origin: 0 50%; transform: rotateX(90deg) scaleX(var(--peel)); }
+.curl > .piece { --bend: -14deg; }
+.curl > .piece > .piece { --bend: -34deg; }
+.curl > .piece > .piece > .piece { --bend: -36deg; }
+.curl > .piece > .piece > .piece > .piece { --bend: -26deg; }
+.curl > .piece > .piece > .piece > .piece > .piece { --bend: -12deg; }
+.curl > .piece > .piece > .piece > .piece > .piece > .piece { --bend: -5deg; }
+.isOpen .curl { opacity: 0; transform: translate3d(calc(var(--wide) * -.7), calc(-180 * var(--u)), 0) rotateZ(-40deg); }
+.parcel:not([data-dragging]) { transition: --peel .35s ease-out; }
+.isPeeling:not([data-dragging]) { --peel: 1; transition: --peel .95s cubic-bezier(.45, .05, .4, 1); }
+.isOpen, .ajar { --peel: 1; }
+
+/* ── Print and shipping label ── */
+.logo { position: absolute; left: 7%; bottom: 13%; width: 44%; height: auto; }
+.label { position: absolute; right: 6%; top: 15%; width: 33%; padding: calc(9 * var(--u)) calc(10 * var(--u)); background: #dfe3e2; color: #3c4a49; font-size: calc(9 * var(--u)); line-height: 1.25; transform: translateZ(1px) rotate(-1.5deg); }
+.label b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #0f1f1d; font-size: calc(15 * var(--u)); font-weight: 600; }
+.bars { display: block; height: calc(27 * var(--u)); margin-top: calc(7 * var(--u)); background: repeating-linear-gradient(90deg, #14201f 0 calc(2 * var(--u)), transparent 0 calc(4 * var(--u)), #14201f 0 calc(5 * var(--u)), transparent 0 calc(9 * var(--u)), #14201f 0 calc(12 * var(--u)), transparent 0 calc(14 * var(--u))); }
+@media (prefers-reduced-motion: reduce) {
+  .parcel, .parcel * { transition: none !important; }
+}

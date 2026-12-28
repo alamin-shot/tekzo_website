@@ -37,12 +37,6 @@ export type ReelTrackProps = {
   onClose: () => void;
 };
 
-/** FeaturedProductsList (/featured-products grid). */
-export type FeaturedProductsListProps = {
-  products?: unknown;
-  searchQuery?: string;
-};
-
 /** Home/Brands/Brand slider. */
 export type BrandSliderProps = {
   brandsData?: unknown;

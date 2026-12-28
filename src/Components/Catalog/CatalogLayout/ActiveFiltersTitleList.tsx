@@ -10,16 +10,19 @@ interface ActiveFiltersTitleListProps {
   catalogLayout: ReturnType<typeof useCatalogLayout>;
   title: string;
   titleSlot?: ReactNode;
+  stickyTitle?: boolean;
   total: number | undefined;
   sortOptions: FilterOption[];
 }
 
-export default function ActiveFiltersTitleList({ catalogLayout, title, titleSlot, total, sortOptions }: ActiveFiltersTitleListProps) {
+export default function ActiveFiltersTitleList({ catalogLayout, title, titleSlot, stickyTitle = true, total, sortOptions }: ActiveFiltersTitleListProps) {
   const { chips, setFilters, clearAll, isPending, filters } = catalogLayout;
 
+  const sticky = Boolean(titleSlot) && stickyTitle;
+
   return (
-    // With a titleSlot the row sticks. On phones only the slot does: "contents" takes the row's box away.
-    <div className={titleSlot ? "mt-4 mb-1 flex-wrap items-center gap-x-3 gap-y-2 max-lg:contents lg:sticky lg:top-0 lg:z-30 lg:-mx-3 lg:flex lg:rounded-b-3xl lg:bg-[#EFF4F4] lg:px-3 lg:py-2.5" : "mt-4 mb-1 flex flex-wrap items-center gap-x-3 gap-y-2"}>
+    // With a sticky titleSlot the row sticks. On phones only the slot does: "contents" takes the row's box away.
+    <div className={sticky ? "mt-4 mb-1 flex-wrap items-center gap-x-3 gap-y-2 max-lg:contents lg:sticky lg:top-0 lg:z-30 lg:-mx-3 lg:flex lg:rounded-b-3xl lg:bg-[#EFF4F4] lg:px-3 lg:py-2.5" : "mt-4 mb-1 flex flex-wrap items-center gap-x-3 gap-y-2"}>
       {chips.length ? (
         <div className="flex items-center gap-1.5 flex-wrap" aria-label="Active filters">
           {chips.map((chip) => (
@@ -43,7 +46,7 @@ export default function ActiveFiltersTitleList({ catalogLayout, title, titleSlot
         </div>
       ) : null}
       {titleSlot ? (
-        <div className="min-w-0 max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:-mx-3 max-lg:mt-3 max-lg:bg-[#EFF4F4] max-lg:px-3 max-lg:py-2 lg:flex-1">{titleSlot}</div>
+        <div className={sticky ? "min-w-0 max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:-mx-3 max-lg:mt-3 max-lg:bg-[#EFF4F4] max-lg:px-3 max-lg:py-2 lg:flex-1" : "min-w-0 flex-1"}>{titleSlot}</div>
       ) : <div className="min-w-0 flex items-baseline gap-2">
         <h2 className="text-base lg:text-lg font-semibold text-gray-900 truncate">{title}</h2>
         {typeof total === "number" ? <span className="shrink-0 text-xs font-medium text-gray-400">{formatNumber(total)} items</span> : null}

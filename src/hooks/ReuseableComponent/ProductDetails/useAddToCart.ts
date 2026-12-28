@@ -6,6 +6,7 @@ import { pushDataLayer } from "@/tracking/dataLayer";
 import { fireCartAdded } from "@/context/CounterContext";
 import type { useProductPurchaseState } from "@/hooks/ReuseableComponent/ProductDetails/useProductPurchaseState";
 import type { useVariantSelection } from "@/hooks/ReuseableComponent/ProductDetails/useVariantSelection";
+import { useShowcaseStore } from "@/stores/showcase.store";
 import type { JsonRecord } from "@/types/json";
 import type { useSaveToGuestCart } from "@/hooks/ReuseableComponent/ProductDetails/useSaveToGuestCart";
 import type { CareSelection } from "@/types/props/product";
@@ -72,8 +73,7 @@ export function useAddToCart({
       setTimeout(() => setIsAdded(false), 2000);
     } catch (err) {
       console.error("Add to Cart Error:", err);
-      // Show error message to user
-      alert(fieldsOf(err).message || "Failed to add item to cart. Please try again.");
+      useShowcaseStore.getState().say(String(fieldsOf(err).message || "We couldn't add this to your cart. Please try again."), { tone: "error" });
     } finally {
       setAddingToCart(false);
     }

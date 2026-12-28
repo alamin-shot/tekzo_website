@@ -1,5 +1,6 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useRef, useEffect, type ChangeEvent, startTransition } from "react";
+import { featuredHrefWith } from "@/helpers/FeaturedProducts/featuredHref.helpers";
 import { SEARCH_DEBOUNCE_MS } from "@/data/FeaturedProducts/FeaturedProductsSearchFilter/featuredProductsSearchFilter.data";
 
 export function useFeaturedProductsSearchFilter() {
@@ -31,18 +32,10 @@ export function useFeaturedProductsSearchFilter() {
 
     clearTimeout(timerRef.current ?? undefined);
     timerRef.current = setTimeout(() => {
-      const params = new URLSearchParams(window.location.search);
       const trimmed = value.trim();
-
-      if (trimmed) {
-        params.set("search", trimmed);
-      } else {
-        params.delete("search");
-      }
-
       lastWrittenRef.current = trimmed;
       startTransition(() => {
-        router.replace(`/featured-products?${params.toString()}`, { scroll: false });
+        router.replace(featuredHrefWith(window.location.search, "search", trimmed), { scroll: false });
       });
     }, SEARCH_DEBOUNCE_MS);
   };

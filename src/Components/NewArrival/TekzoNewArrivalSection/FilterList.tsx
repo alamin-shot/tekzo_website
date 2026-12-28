@@ -1,64 +1,32 @@
-import Filter from "@/Components/Shop/Filter";
-import { totalOf, pricesOf } from "@/helpers/Catalog/catalogFilters";
-import CardMain from "@/Components/ReuseableComponent/CardMain";
-import { idKey } from "@/lib/render";
-import { rec } from "@/lib/json";
-import Pagination from "@/Components/Shop/Pagination";
+import ArrivalProgressBar from "@/Components/NewArrival/Arrivals/ArrivalProgressBar";
+import ArrivalSectionsList from "@/Components/NewArrival/Arrivals/ArrivalSectionsList";
+import ProductGrid from "@/Components/NewArrival/Arrivals/ProductGrid";
+import Parcels from "@/Components/NewArrival/Parcels/Parcels";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
+import SplitStart from "@/Components/ReuseableComponent/SplitStart";
+import ListUnavailable from "@/Components/Showcase/ListUnavailable";
+import ShowcaseHeading from "@/Components/Showcase/ShowcaseHeading";
+import Filter from "@/Components/Shop/Filter";
+import { pricesOf } from "@/helpers/Catalog/catalogFilters";
+import type { TekzoNewArrivalSectionProps } from "@/types/components/NewArrival/TekzoNewArrivalSection/tekzoNewArrivalSection.types";
 
-interface FilterListProps {
-  currentFilters: { min_price: {}; max_price: {}; sort_by: {}; brand: {}; category: {}; stock: {}; search: {}; };
-  pagination: unknown;
-  products: unknown[];
-  displayProducts: unknown[];
-  currentPage: number;
-}
+/** The filter bar and everything under it: the designed page 1, or one plain grid. */
+export default function FilterList({ arrivals, hrefOf }: TekzoNewArrivalSectionProps) {
+  const { failed, raw, products, sections, progress } = arrivals;
+  const ready = sections?.ready ?? [];
+  // Only promised when it is true of every product under the heading
+  const note = ready.length && ready.every(({ officialWarranty }) => officialWarranty) ? "In stock today, with official warranty" : "In stock today";
 
-export default function FilterList({
-  currentFilters,
-  pagination,
-  products,
-  displayProducts,
-  currentPage,
-}: FilterListProps) {
   return (
-    <Filter currentFilters={currentFilters} title="New arrivals" total={totalOf(pagination, products)} prices={pricesOf(products)} searchPlaceholder="Search new arrivals…">
-
-    {/* Product Grid */}
-    {displayProducts.length > 0 ? (
-      <>
-        <div className="grid grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 my-gap my-my">
-          {displayProducts.map((product) => (
-            <CardMain
-              key={idKey(product)}
-              product={product}
-              name={rec(product)?.product_name}
-              category={rec(rec(product)?.category)?.name}
-              categoryLink={rec(rec(product)?.category)?.slug}
-              badge={rec(product)?.badge || rec(product)?.product_badge}
-              currentPrice={rec(product)?.final_price}
-              originalPrice={rec(product)?.regular_price}
-              discountPercentage={rec(product)?.discount_label}
-              discountAmount={rec(product)?.discount_amount}
-              rating={rec(product)?.rating ?? rec(product)?.avg_rating}
-              image={rec(product)?.product_image}
-              link={rec(product)?.slug}
-              isStock={rec(product)?.is_stock}
-              productData={product}
-              from={"new-arrival"}
-            />
-          ))}
-        </div>
-
-        {/* Pagination */}
-        <Pagination shopProducts={{ pagination }} currentPage={currentPage} />
-      </>
-    ) : (
-      <>
-        <title>No Products Found - Tekzo</title>
-        <NoProductFound />
-      </>
-    )}
+    <Filter title="New arrivals" total={failed ? undefined : progress.total} prices={pricesOf(raw)} searchPlaceholder="Search new arrivals…" stickyTitle={false}
+      intro={<>{sections?.parcels.length ? <SplitStart><Parcels products={sections.parcels} /></SplitStart> : null}<span id="products" className={`block scroll-mt-4 ${sections ? "h-7 max-sm:h-3" : ""}`} /></>}
+      titleSlot={ready.length ? <ShowcaseHeading title="Ready to buy now" note={note} /> : undefined}>
+      {failed ? <ListUnavailable what="the new arrivals" href={hrefOf(progress.page)} /> : products.length === 0 ? <><title>No Products Found - Tekzo</title><NoProductFound /></> : (
+        <>
+          {sections ? <ArrivalSectionsList {...sections} /> : <div className="pt-3"><ProductGrid products={products} first /></div>}
+          <ArrivalProgressBar progress={progress} hrefOf={hrefOf} />
+        </>
+      )}
     </Filter>
   );
 }

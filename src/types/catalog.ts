@@ -8,6 +8,8 @@ export type NewArrivalResult = {
   pagination: unknown;
   seoData: unknown;
   description: unknown;
+  /** The API didn't answer, so an empty list doesn't mean "no products". */
+  failed?: boolean;
 };
 
 /** getFlashSaleData() — `seoData` is DEFAULT_FLASH_SALE_SEO merged with the CMS seoData. */

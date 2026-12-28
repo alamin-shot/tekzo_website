@@ -1,0 +1,49 @@
+/* The scale: one rotation. The pans turn back by the same angle, so they always hang straight. */
+.panel { container-type: inline-size; overflow: hidden; border-radius: 44px; }
+.scene {
+  --u: calc(100cqw / 1840); position: relative; isolation: isolate; overflow: hidden; height: calc(700 * var(--u));
+  background: radial-gradient(60% 90% at 24% 10%, rgb(226 243 236 / .6), transparent), linear-gradient(#aad3c7, #a5d0c3 70%, #98c9ba);
+}
+.words { position: absolute; left: calc(52 * var(--u)); top: calc(62 * var(--u)); z-index: 3; width: 34%; }
+.result { position: absolute; left: calc(52 * var(--u)); bottom: calc(48 * var(--u)); z-index: 3; }
+
+.balance { --k: calc(122 * var(--u)); position: absolute; left: calc(593 * var(--u)); top: calc(-7 * var(--u)); width: calc(10 * var(--k)); height: calc(6 * var(--k)); }
+.shade { position: absolute; left: 0; right: 0; bottom: 1%; height: 15%; background: radial-gradient(closest-side, rgb(12 82 70 / .3), transparent); }
+/* The settling at the end is in the curve: it overshoots twice, each time less */
+.beam, .hang { transition: transform .9s linear(0, .3 14%, .86 32%, 1.1 44%, 1.12 50%, .98 66%, .965 72%, 1.01 88%, 1); }
+.beam { position: absolute; inset: 0; transform-origin: 50% 10%; transform: rotate(var(--tilt)); }
+.hang { position: absolute; top: calc(.78 * var(--k)); width: 0; height: 0; transform: rotate(calc(var(--tilt) * -1)); }
+.left { left: calc(1.9 * var(--k)); }
+.right { left: calc(8.1 * var(--k)); }
+
+.product { position: absolute; left: calc(-1.02 * var(--k)); top: calc(1.17 * var(--k)); width: calc(2.04 * var(--k)); height: calc(2.04 * var(--k)); animation: land .5s cubic-bezier(.3, 1.4, .5, 1); }
+.tag {
+  position: absolute; left: 0; top: calc(3.72 * var(--k)); transform: translateX(-50%); width: max-content; max-width: min(240px, calc(2.95 * var(--k)));
+  padding: 12px 20px; border-radius: 18px; background: #fff; color: #02231c; text-align: center; box-shadow: 0 10px 24px -10px rgb(2 60 48 / .5);
+}
+button.tag:hover { background: #f1f7f5; }
+button.tag:focus-visible { outline: 3px solid #02231c; outline-offset: 3px; }
+.name { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: clamp(13px, .87cqw, 16px); line-height: 1.2; }
+.price { display: block; margin-top: 4px; font-size: clamp(16px, 1.35cqw, 25px); line-height: 1.05; letter-spacing: -.02em; }
+
+.dialog { width: 1100px; }
+
+@keyframes land { from { transform: translateY(calc(-.5 * var(--k))); opacity: 0; } }
+
+@container (max-width: 1100px) { .tag { padding: 8px 12px; border-radius: 14px; } }
+
+/* A phone: words, the scale as wide as the screen, then the difference and the buttons */
+@container (max-width: 700px) {
+  .scene { display: flex; flex-direction: column; height: auto; padding: 24px 0 20px; }
+  .words, .result { position: static; width: auto; padding-inline: 20px; }
+  .balance { --k: calc(100cqw / 9.1); position: relative; left: calc(-.45 * var(--k)); top: 0; margin-top: 10px; height: calc(6.05 * var(--k)); }
+  .result { padding-top: 14px; }
+  /* Towards the middle, so that a long name stays on the screen */
+  .tag { left: calc(.36 * var(--k)); top: calc(3.62 * var(--k)); max-width: calc(3.38 * var(--k)); padding-inline: 10px; }
+  .right .tag { left: calc(-.36 * var(--k)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam, .hang { transition: none; }
+  .product { animation: none; }
+}

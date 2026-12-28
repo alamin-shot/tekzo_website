@@ -6,6 +6,7 @@ import DynamicPillsBase from "@/Components/ReuseableComponent/ProductDetails/Dyn
 import RelatedProductsBase from "./RelatedProducts";
 import StickyBottomBar from "./StickyBottomBar";
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
+import Notice from "@/Components/Showcase/Notice";
 import type { ProductDetailsProps } from "@/types/props/product";
 import { rec } from "@/lib/json";
 import { ProductTopNav as ProductTopNavBase } from "@/Components/ReuseableComponent/ProductDetails/sections/ProductTopNav";
@@ -81,6 +82,7 @@ export default function ProductDetails({ productDetails, relatedProductsData, re
         selectedGiftId={selectedGiftId}
         onGiftSelect={setSelectedGiftId}
       /></SplitStart>
+      <Notice />
     </div>
   );
 }

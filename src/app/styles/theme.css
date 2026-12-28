@@ -12,6 +12,13 @@
      near-white green-grey that sits lighter than the page and still parts
      from the white elements nested inside them. */
   --color-dark: #f8fafa;
+  /* Showcase pages (New Arrivals): text and dark buttons, quiet text, money saved, done. */
+  --color-ink: #02231c;
+  --color-ink-soft: #4c6460;
+  --color-save: #a5301a;
+  --color-save-bg: #fbe0d9;
+  --color-done: #075a50;
+  --color-done-bg: #d3ebe6;
   --font-sans: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-switzer: var(--font-switzer), var(--font-bornomala-taka), var(--font-bornomala), sans-serif;
   --font-bornomala: var(--font-bornomala), var(--font-switzer), sans-serif;

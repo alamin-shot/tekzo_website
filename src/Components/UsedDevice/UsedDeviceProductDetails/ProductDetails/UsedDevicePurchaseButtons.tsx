@@ -29,7 +29,7 @@ export default function UsedDevicePurchaseButtons({ productDetailsState }: UsedD
             disabled={addingToCart || isAdded}
             className="bg-primary text-white py-2.5 lg:py-4 2xl:py-7 rounded-[20px] font-semibold lg:font-bold transition-all active:translate-y-0.5 cursor-pointer disabled:opacity-70"
           >
-            {addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to Bag"}
+            {addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to cart"}
           </button>
         </div>
       ) : (

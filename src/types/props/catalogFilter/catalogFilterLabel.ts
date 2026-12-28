@@ -38,6 +38,10 @@ export type CatalogLayoutProps = CatalogFilterBarProps & {
   title?: string;
   /** Replaces the heading and count; the row then stays in view while scrolling. */
   titleSlot?: ReactNode;
+  /** False keeps a row with a titleSlot in the normal flow (default true). */
+  stickyTitle?: boolean;
+  /** Shown between the filter bar and the heading row. */
+  intro?: ReactNode;
   /** Matching product count for the header and the sidebar footer. */
   total?: number;
   /** Prices of the loaded products, for the price histogram (optional). */

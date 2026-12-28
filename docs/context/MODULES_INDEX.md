@@ -313,7 +313,10 @@ When a hook needs several smaller hooks, a `useFeatureState` hook owns the state
 
 ## SEO, sitemap and motion modules (23 Dec 2026)
 
-- `src/config/features.ts`: feature switches. `AFFILIATE_ENABLED` is off, so affiliate routes return 404 and nothing links to them.
+- `src/config/features.ts`: feature switches. `AFFILIATE_ENABLED` is off, so affiliate routes return 404 and nothing links to them. `STOCK_ALERTS_MOCKED` ("Notify me") is on only in `npm run dev`, until the backend can store alerts.
+- `Components/Showcase/*` (with `hooks/Showcase`, `helpers/Showcase`, `data/Showcase`, `services/media/productLook.service.ts`): tinted product cards, quick view, compare dialog. Used by `/new-arrival-products` and `/featured-products`; a page needs `ShowcaseLayer` once.
+- `Components/NewArrival/{Parcels,Torch,Picks,Arrivals}/*`: the sections of `/new-arrival-products`; the page's data comes from `services/api/product/arrivalPage.ts`.
+- `Components/FeaturedProducts/{Claw,Grid,Scale,Scene}/*`: the claw machine, the grid and the price scale of `/featured-products`; data from `services/api/product/featuredPage.ts`, pictures in `public/featured/`. See `docs/superpowers/specs/2026-12-28-featured-products-redesign.md`.
 - `src/services/api/pageFailure.ts`: an API 404 becomes a real 404 page; other API failures throw, so a cached page keeps its last good version.
 - `src/lib/seo/{sitemap,sitemapSources}.ts`: the only place sitemap XML is written, and the API lists behind it. Used by the five sitemap routes.
 - `src/lib/seo/{merchantPolicies,openingHours}.ts`: delivery and return terms, and outlet hours, for structured data.

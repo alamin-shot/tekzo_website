@@ -1,18 +1,12 @@
 import Section from "@/Components/ReuseableComponent/Section";
 import Image from "next/image";
 import { MdVerified } from "react-icons/md";
-import { nodeOf } from "@/lib/render";
-import { rec } from "@/lib/json";
 import type { TekzoNewArrivalSectionProps } from "@/types/components/NewArrival/TekzoNewArrivalSection/tekzoNewArrivalSection.types";
 import FilterList from "@/Components/NewArrival/TekzoNewArrivalSection/FilterList";
 
-export default function TekzoNewArrivalSection({
-  displayProducts,
-  pagination,
-  products,
-  currentFilters,
-  currentPage,
-}: TekzoNewArrivalSectionProps) {
+export default function TekzoNewArrivalSection({ arrivals, hrefOf }: TekzoNewArrivalSectionProps) {
+  const { failed, products, progress } = arrivals;
+
   return (
     <Section>
       <div>
@@ -46,19 +40,15 @@ export default function TekzoNewArrivalSection({
           </div>
 
           {/* Right: Item Count */}
-          <div className="text-xs lg:text-sm text-gray-500 shrink-0 font-medium">
-            Showing <span className="font-bold text-gray-900">{displayProducts.length}</span> of <span className="font-bold text-gray-900">{nodeOf(rec(pagination)?.total || products.length)}</span> items
-          </div>
+          {failed ? null : (
+            <div className="text-xs lg:text-sm text-gray-500 shrink-0 font-medium">
+              Showing <span className="font-bold text-gray-900">{products.length}</span> of <span className="font-bold text-gray-900">{progress.total}</span> items
+            </div>
+          )}
         </div>
 
         {/* Filter Section */}
-        <FilterList
-          currentFilters={currentFilters}
-          pagination={pagination}
-          products={products}
-          displayProducts={displayProducts}
-          currentPage={currentPage}
-        />
+        <FilterList arrivals={arrivals} hrefOf={hrefOf} />
       </div>
     </Section>
   );

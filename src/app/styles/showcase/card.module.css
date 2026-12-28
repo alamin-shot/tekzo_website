@@ -1,0 +1,37 @@
+/* Product cards. Hover moves only transform and opacity; it is for a mouse only. */
+.card { transition: transform .35s cubic-bezier(.34, 1.4, .64, 1); }
+
+.stage { position: relative; overflow: hidden; background: var(--tint-pale); perspective: 900px; }
+.full { background: var(--tint); }
+.stage::before {
+  content: ""; position: absolute; inset: 0; background: var(--tint);
+  opacity: 0; transition: opacity .3s ease-out;
+}
+
+.product {
+  position: absolute; left: 50%; top: 50%; width: auto; aspect-ratio: 1; height: var(--fit, 74%); max-width: 82%;
+  transform: translate(-50%, -50%);
+}
+.tilt { position: absolute; inset: 0; transition: transform .35s cubic-bezier(.34, 1.4, .64, 1); }
+
+/* A soft ellipse under the product: cheaper than a blurred shadow of every photo. */
+.product::before {
+  content: ""; position: absolute; inset: auto 4% -7%; height: 14%;
+  background: radial-gradient(closest-side, rgb(2 35 28 / .22), rgb(2 35 28 / 0));
+}
+
+.shadow { opacity: 0; transition: opacity .3s ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-10px); }
+  .card:hover .shadow { opacity: 1; }
+  .card:hover .stage::before { opacity: 1; }
+  .card:hover .tilt { transform: rotateX(calc(var(--tilt-y, 0) * -9deg)) rotateY(calc(var(--tilt-x, 0) * 12deg)) rotate(calc(var(--tilt-x, 0) * 2deg)) scale(1.05); }
+  .onHover { opacity: 0; transition: opacity .2s ease-out, border-color .15s; }
+  .card:hover .onHover, .card:focus-within .onHover { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .tilt { transition: none; }
+  .card:hover, .card:hover .tilt { transform: none; }
+}

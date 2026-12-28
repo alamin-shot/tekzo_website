@@ -64,6 +64,6 @@ export const getNewArrivalProducts = cache(async (page: unknown = 1, filterParam
     };
   } catch (err) {
     logFetchError("New Arrival Products Fetch Error:", err);
-    return { products: [], pagination: null, seoData: null, description: null };
+    return { products: [], pagination: null, seoData: null, description: null, failed: true };
   }
 });

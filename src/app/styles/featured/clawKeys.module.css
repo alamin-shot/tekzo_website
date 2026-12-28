@@ -1,0 +1,23 @@
+/* The keys beside the machine */
+.keys { position: absolute; left: calc(52 * var(--u)); top: max(190px, calc(390 * var(--u))); z-index: 12; display: grid; gap: max(8px, calc(18 * var(--u))); }
+.row { display: flex; align-items: center; gap: 10px; }
+.key {
+  display: grid; place-items: center; min-width: max(44px, calc(56 * var(--u))); height: max(44px, calc(52 * var(--u))); cursor: pointer;
+  border-radius: 14px; background: #fff; color: #02231c; font-size: clamp(15px, 1cqw, 18px); font-weight: 600;
+  box-shadow: 0 5px 0 #ab412a; transition: transform .1s, box-shadow .1s; touch-action: manipulation;
+}
+.key:active { transform: translateY(4px); box-shadow: 0 1px 0 #ab412a; }
+.key:focus-visible { outline: 3px solid #02231c; outline-offset: 3px; }
+.space { padding-inline: 18px; }
+.hint { padding-left: 8px; font-size: clamp(14px, 1cqw, 18px); font-weight: 600; color: #02231c; }
+.phoneOnly { display: none; }
+
+/* On a phone: three large buttons under the machine */
+@container (max-width: 700px) {
+  .keys { position: relative; left: 0; top: 0; grid-template-columns: 1fr 1fr 2fr; gap: 10px; padding: 14px 14px 0; }
+  .row { display: contents; }
+  .hint, .wideOnly { display: none; }
+  .phoneOnly { display: inline-flex; align-items: center; gap: 8px; }
+  .key { height: 56px; }
+  .space:first-child:last-child { grid-column: 1 / -1; }
+}

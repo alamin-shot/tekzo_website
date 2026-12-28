@@ -3,6 +3,7 @@
 import NoProductFound from "@/Components/ReuseableComponent/NoProductFound";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import ImageModal from "@/Components/PreownedDevice/ImageModal";
+import Notice from "@/Components/Showcase/Notice";
 import type { UsedProductDetailsProps } from "@/types/props/product";
 import { mapList, rec } from "@/lib/json";
 import { str } from "@/lib/render";
@@ -54,6 +55,7 @@ export default function ProductDetails({ productDetails, supportPhone, relatedPr
         afterDetails={afterDetails}
         relatedProducts={relatedProducts}
       />
+      <Notice />
       {/* <ProductVideo></ProductVideo> */}
       {/* Image Modal */}
       <ImageModal

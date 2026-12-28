@@ -9,7 +9,7 @@ import { afterPaint } from "@/tracking/afterPaint";
 // with the payload object passed through untouched (no cloning, defaults or key
 // reordering). Before the tag manager has loaded, a push only stores the entry,
 // so it happens at once. Afterwards a push runs every tag on the spot (about
-// 150 ms inside "Add to Bag" on a slow phone), so it waits for the next paint.
+// 150 ms inside "Add to cart" on a slow phone), so it waits for the next paint.
 export function pushDataLayer(payload: DataLayerEvent): void {
   if (typeof window === "undefined") return;
   const push = () => {

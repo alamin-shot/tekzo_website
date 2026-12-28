@@ -8,7 +8,8 @@ const SHOP = "http://localhost:3100";
 const FAKE_API = "http://localhost:4100";
 // Next.js keeps API answers between runs; a new address per fixture version
 // makes it forget the old ones.
-const version = createHash("sha1").update(readFileSync("tests/e2e/fake-api/fixtures.mjs")).digest("hex").slice(0, 8);
+const fixtures = ["fixtures", "flashSale", "newArrivals", "featured"].map((name) => readFileSync(`tests/e2e/fake-api/${name}.mjs`, "utf8")).join("");
+const version = createHash("sha1").update(fixtures).digest("hex").slice(0, 8);
 
 export default defineConfig({
   testDir: "tests/e2e",

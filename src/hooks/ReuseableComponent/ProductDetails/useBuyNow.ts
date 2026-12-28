@@ -4,6 +4,7 @@ import { getAuthUser } from "@/services/customer/getAuthUser";
 import { addCartItem } from "@/services/customer/cart.service";
 import { fieldsOf } from "@/lib/json";
 import type { useVariantSelection } from "@/hooks/ReuseableComponent/ProductDetails/useVariantSelection";
+import { useShowcaseStore } from "@/stores/showcase.store";
 import type { JsonRecord } from "@/types/json";
 import type { useProductPurchaseState } from "@/hooks/ReuseableComponent/ProductDetails/useProductPurchaseState";
 import type { CareSelection } from "@/types/props/product";
@@ -58,8 +59,7 @@ export function useBuyNow({
       router.push("/checkout");
     } catch (err) {
       console.error("Buy Now error:", err);
-      // Show error message to user
-      alert(fieldsOf(err).message || "Failed to process pre-order. Please try again or contact support.");
+      useShowcaseStore.getState().say(String(fieldsOf(err).message || "We couldn't start your order. Please try again or contact support."), { tone: "error" });
     } finally {
       setBuyingNow(false);
     }

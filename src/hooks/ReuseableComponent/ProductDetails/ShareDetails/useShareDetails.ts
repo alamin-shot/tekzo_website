@@ -6,6 +6,7 @@ import { getAuthUser } from "@/services/customer/getAuthUser";
 import { addWishlistItem } from "@/services/customer/wishlist.service";
 import { pushDataLayer } from "@/tracking/dataLayer";
 import { fireWishlistAdded } from "@/context/CounterContext";
+import { useShowcaseStore } from "@/stores/showcase.store";
 import type { UseShareDetailsParams } from "@/types/hooks/ReuseableComponent/ProductDetails/ShareDetails/useShareDetails.types";
 
 export function useShareDetails({ supportPhone, selectedVariant, quantity }: UseShareDetailsParams) {
@@ -34,8 +35,8 @@ export function useShareDetails({ supportPhone, selectedVariant, quantity }: Use
         throw err;
       }
     } else {
-      navigator.clipboard.writeText(currentUrl);
-      alert("Link copied to clipboard!");
+      const { say } = useShowcaseStore.getState();
+      await navigator.clipboard.writeText(currentUrl).then(() => say("Link copied."), () => say("We couldn't copy the link. Please copy it from the address bar.", { tone: "error" }));
     }
   };
 

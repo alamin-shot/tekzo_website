@@ -4,9 +4,9 @@ import { callsTo, expect, setApi, test } from "./support";
 const ORDER = "/customer/gust-buy-now";
 const storedCart = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("cart") ?? "[]"));
 
-async function addToBagAndFillCheckout(page: Page) {
+async function addToCartAndFillCheckout(page: Page) {
   await page.goto("/product/test-charger");
-  await page.getByRole("button", { name: "Add to Bag" }).first().click();
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
   await expect.poll(async () => (await storedCart(page)).length).toBe(1);
 
   await page.goto("/checkout");
@@ -24,7 +24,7 @@ test("a guest orders with cash on delivery, and a double click places one order"
   await page.context().addCookies([{ name: "_fbp", value: "fb.1.1.test", url: "http://localhost:3100" }]);
   await page.goto("/product/test-charger");
   await page.getByRole("region", { name: "Cookie choice" }).getByRole("button", { name: "Accept" }).click();
-  await addToBagAndFillCheckout(page);
+  await addToCartAndFillCheckout(page);
   const placeOrder = page.getByRole("button", { name: /Place Order/ });
   await expect(placeOrder).toContainText("520"); // 450 + 70 delivery
   await placeOrder.dblclick();
@@ -45,7 +45,7 @@ test("a guest orders with cash on delivery, and a double click places one order"
 });
 
 test("when the API breaks during an order, the bag is kept and the message is clear", async ({ page }) => {
-  await addToBagAndFillCheckout(page);
+  await addToCartAndFillCheckout(page);
   await setApi({ orders: "broken" });
   await page.getByRole("button", { name: /Place Order/ }).click();
 

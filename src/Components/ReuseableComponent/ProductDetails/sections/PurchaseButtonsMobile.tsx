@@ -30,7 +30,7 @@ export default function PurchaseButtonsMobile({ productDetailsState, productDeta
             className="relative rounded-xl bg-primary overflow-hidden transition-all active:translate-y-0.5 w-full group disabled:opacity-70 flex"
           >
             <div className=" rounded-[11px] w-full py-3 flex justify-center items-center relative">
-              <span className="font-semibold text-sm text-white">{addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to Bag"}</span>
+              <span className="font-semibold text-sm text-white">{addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to cart"}</span>
             </div>
           </button>
         </div>

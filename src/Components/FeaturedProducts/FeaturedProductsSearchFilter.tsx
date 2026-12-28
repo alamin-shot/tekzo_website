@@ -40,11 +40,12 @@ export default function FeaturedProductsSearchFilter() {
         {/* Search Bar - Desktop */}
         <div className="hidden lg:flex items-center relative">
           <input
-            type="text"
+            type="search"
+            aria-label="Search featured products"
             placeholder="Search featured products..."
             value={searchQuery}
             onChange={handleSearch}
-            className="w-64 px-4 py-2 pr-10 border bg-dark border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-teal-300 focus:border-transparent transition-all"
+            className="w-64 px-4 py-2 pr-10 [&::-webkit-search-cancel-button]:hidden border bg-dark border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-teal-300 focus:border-transparent transition-all"
           />
           <IoSearchOutline className="absolute right-3 text-gray-400 text-xl pointer-events-none" />
         </div>
@@ -53,11 +54,12 @@ export default function FeaturedProductsSearchFilter() {
       {/* Mobile Search Bar */}
       <div className="lg:hidden mb-4 relative">
         <input
-          type="text"
+          type="search"
+          aria-label="Search featured products"
           placeholder="Search featured products..."
           value={searchQuery}
           onChange={handleSearch}
-          className="w-full px-4 py-2 pr-10 border bg-dark border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-teal-300 focus:border-transparent transition-all"
+          className="w-full px-4 py-2 pr-10 [&::-webkit-search-cancel-button]:hidden border bg-dark border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-teal-300 focus:border-transparent transition-all"
         />
         <IoSearchOutline className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl pointer-events-none" />
       </div>

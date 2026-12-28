@@ -30,7 +30,7 @@ export default function PurchaseButtonsDesktop({ productDetailsState, productDet
             className=" rounded-[20px] bg-primary overflow-hidden transition-all active:translate-y-0.5 w-full group disabled:opacity-70"
           >
             <div className=" rounded-[20px] w-full h-full py-2.5 lg:py-4 flex justify-center items-center ">
-              <span className="font-semibold lg:font-bold text-white">{addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to Bag"}</span>
+              <span className="font-semibold lg:font-bold text-white">{addingToCart ? "Adding..." : isAdded ? "Added!" : "Add to cart"}</span>
             </div>
           </button>
         </div>

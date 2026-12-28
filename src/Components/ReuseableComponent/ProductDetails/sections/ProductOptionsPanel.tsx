@@ -52,7 +52,7 @@ export default function ProductOptionsPanel({ productDetailsState, productDetail
           productDetails={productDetails}
         />
 
-        {/* Share Details - Mobile (after Buy Now & Add to Bag) */}
+        {/* Share Details - Mobile (after Buy Now & Add to cart) */}
         <div className="lg:hidden pt-1">
           <ShareDetails selectedVariant={selectedVariant} quantity={quantity} supportPhone={supportPhone} />
         </div>

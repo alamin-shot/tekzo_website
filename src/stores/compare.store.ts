@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { CompareSlots, CompareStore } from "@/types/store";
-import { isList } from "@/lib/json";
+import { isList, rec } from "@/lib/json";
 
 // Two compare slots (was React state inside CompareProvider).
 //
@@ -39,6 +39,9 @@ export const useCompareStore = create<CompareStore>()((set) => ({
 
   addToCompare: (product) =>
     set((s) => {
+      // A product compared with itself says nothing: keep it in one slot
+      const slug = rec(product)?.slug;
+      if (slug && s.compareProducts.some((p) => rec(p)?.slug === slug)) return s;
       const next = [...s.compareProducts];
       // Find first empty slot
       const emptyIndex = next.findIndex((p) => p === null);

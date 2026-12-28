@@ -1,92 +1,44 @@
 import { nextPaint } from "@/helpers/nextPaint";
-import { getAuthUser } from "@/services/customer/getAuthUser";
-import { addCartItem } from "@/services/customer/cart.service";
-import { fieldsOf, rec, requireString } from "@/lib/json";
-import type { AddToCartEvent } from "@/types/tracking";
-import { pushDataLayer } from "@/tracking/dataLayer";
-import { fireCartAdded } from "@/context/CounterContext";
+import { apiErrorMessage } from "@/lib/http/apiErrorMessage";
+import { addVariantToCart } from "@/services/customer/addToCart.service";
 import type { useCartModalState } from "@/hooks/ReuseableComponent/CartModal/useCartModalState";
-import type { useCartModalSaveGuestCartItem } from "@/hooks/ReuseableComponent/CartModal/useCartModalSaveGuestCartItem";
-import type { JsonRecord } from "@/types/json";
 
-type UseCartModalAddToCartParams = Pick<ReturnType<typeof useCartModalSaveGuestCartItem>, "saveGuestCartItem"> & {
+interface UseCartModalAddToCartParams {
   cartModalState: ReturnType<typeof useCartModalState>;
-  selectedVariant: unknown;
-  sv: JsonRecord | undefined;
   setIsModalOpen: (open: boolean) => void;
-};
+}
 
-export function useCartModalAddToCart({ cartModalState, selectedVariant, saveGuestCartItem, sv, setIsModalOpen }: UseCartModalAddToCartParams) {
-  const { addingToCart, isAdded, productData, setAddingToCart, quantity, pdx, setIsAdded, router } = cartModalState;
+export function useCartModalAddToCart({ cartModalState, setIsModalOpen }: UseCartModalAddToCartParams) {
+  const { addingToCart, isAdded, productData, selectedVariant, setAddingToCart, quantity, setIsAdded, setCartError, router } = cartModalState;
 
-  const handleAddToCart = async () => {
-    if (addingToCart || isAdded || !productData || !selectedVariant) return;
+  /** Adds the chosen variant; on failure the dialog stays open and says why. */
+  const add = async (): Promise<boolean> => {
+    if (addingToCart || !productData || !selectedVariant) return false;
     setAddingToCart(true);
+    setCartError("");
     try {
       await nextPaint();
-      const user = await getAuthUser();
-      if (user) {
-        await addCartItem({
-          variant_id: fieldsOf(selectedVariant).id,
-          quantity,
-        });
-      } else {
-        saveGuestCartItem();
-      }
-      {
-        const gtmPayload: AddToCartEvent = {
-          event: "add_to_cart",
-          ecommerce: {
-            currency: "BDT",
-            value: sv?.regular_price || 0,
-            items: [
-              {
-                item_id: pdx?.id,
-                item_name: pdx?.product_name,
-                item_brand: rec(pdx?.brand)?.name,
-                item_category: rec(pdx?.category)?.name,
-                item_sku: sv?.sku,
-                item_variant: sv?.attribute_value ? requireString(sv.attribute_value).split(',').join('/') : "",
-                quantity,
-                price: sv?.regular_price || 0,
-              },
-            ],
-          },
-        };
-        pushDataLayer(gtmPayload);
-        setIsAdded(true);
-        fireCartAdded();
-        setTimeout(() => setIsAdded(false), 2000);
-      }
+      await addVariantToCart({ product: productData, variant: selectedVariant, quantity });
+      return true;
     } catch (error) {
-      console.error(error);
+      console.error("CartModal add to cart error:", error);
+      setCartError(apiErrorMessage(error, "We couldn't add this to your cart. Please try again."));
+      return false;
     } finally {
       setAddingToCart(false);
     }
   };
 
+  const handleAddToCart = async () => {
+    if (isAdded || !(await add())) return;
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 2000);
+  };
+
   const handleBuyNow = async () => {
-    if (!productData || !selectedVariant) return;
-    setAddingToCart(true);
-    try {
-      await nextPaint();
-      const user = await getAuthUser();
-      if (user) {
-        await addCartItem({
-          variant_id: fieldsOf(selectedVariant).id,
-          quantity,
-        });
-      } else {
-        saveGuestCartItem();
-      }
-      setIsModalOpen(false);
-      router.push("/checkout");
-    } catch (error) {
-      setIsModalOpen(false);
-      router.push("/checkout");
-    } finally {
-      setAddingToCart(false);
-    }
+    if (!(await add())) return;
+    setIsModalOpen(false);
+    router.push("/checkout");
   };
 
   return { handleBuyNow, handleAddToCart };

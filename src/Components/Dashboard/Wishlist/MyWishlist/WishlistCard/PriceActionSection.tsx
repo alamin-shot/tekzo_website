@@ -51,10 +51,10 @@ export default function PriceActionSection({
         <FiShoppingCart size={15} />
         <span>
           {addingToCart
-            ? "Adding to Bag..."
+            ? "Adding to cart..."
             : cartAdded
-              ? "Added to Bag! ✓"
-              : "Add to Bag"}
+              ? "Added to cart ✓"
+              : "Add to cart"}
         </span>
       </button>
     </div>

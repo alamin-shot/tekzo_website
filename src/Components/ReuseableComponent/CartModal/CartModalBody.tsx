@@ -25,12 +25,13 @@ interface CartModalBodyProps {
   handleSelectVariant: (variantId: string) => void;
   handleQuantity: (direction: "down" | "up") => void;
   quantity: number;
+  cartError: string;
 }
 
 export default function CartModalBody({
   selectedImage, name, handleBuyNow, isOutOfStock, handleAddToCart, addingToCart, isAdded,
   handleViewProduct, pdx, sv, currentPrice, colors, handleSelectColor, selectedColorId,
-  variantOptions, handleSelectVariant, handleQuantity, quantity,
+  variantOptions, handleSelectVariant, handleQuantity, quantity, cartError,
 }: CartModalBodyProps) {
   return (
     <motion.div
@@ -73,6 +74,7 @@ export default function CartModalBody({
         selectedColorId={selectedColorId}
         selectedImage={selectedImage}
       />
+      {cartError ? <p role="alert" className="md:col-span-12 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{cartError}</p> : null}
       {/* sm devices: View Product scrolls with the content; the two buy actions are pinned below it */}
       <button
         onClick={handleViewProduct}

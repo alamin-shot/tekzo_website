@@ -1,0 +1,48 @@
+/* A lit shelf under a dark layer with a hole of light. Only the layer moves, by transform,
+   so the browser never paints the phones again. --u is 1/1840 of the scene's width. */
+.panel { container-type: inline-size; }
+.scene {
+  --u: calc(100cqw / 1840); --phone: calc(286 * var(--u));
+  position: relative; overflow: hidden; isolation: isolate; height: calc(720 * var(--u)); touch-action: pan-y; cursor: none;
+  background: linear-gradient(#2d6c69, #57a19b 58%, #1d5551 81%, #4a938d 82%, #2f746f);
+}
+.shelf { position: absolute; left: 4%; right: 4%; bottom: calc(126 * var(--u)); display: flex; justify-content: center; }
+.place { position: relative; width: calc(204 * var(--u)); height: var(--phone); display: grid; justify-content: center; }
+.place:nth-child(odd) { z-index: 1; }
+.phone { position: relative; width: var(--phone); height: var(--phone); cursor: none; border-radius: 16px; }
+.phone:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.mirror { position: absolute; top: 100%; left: 50%; margin-left: calc(var(--phone) / -2); width: var(--phone); height: var(--phone); transform: scaleY(-1); opacity: .5; filter: blur(5px); pointer-events: none; mask-image: linear-gradient(to top, #000, transparent 46%); }
+
+.torch {
+  --dark: rgb(0 24 21 / .82); --size: calc(700 * var(--u));
+  position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2); width: var(--size); height: var(--size); z-index: 2; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 238 218 / .4), rgb(255 235 210 / .32) 45%, rgb(255 230 200 / .16) 60%, rgb(0 24 21 / .5) 70%, var(--dark) 84%);
+  /* One flat colour all around: the browser keeps no pixels for it */
+  box-shadow: 0 0 0 calc(2000 * var(--u)) var(--dark);
+  transform: translate3d(calc(660 * var(--u)), calc(430 * var(--u)), 0); will-change: transform;
+}
+.sweeps { animation: sweep 4.5s ease-in-out 2 alternate; }
+@keyframes sweep { from { transform: translate3d(calc(330 * var(--u)), calc(440 * var(--u)), 0); } to { transform: translate3d(calc(1500 * var(--u)), calc(430 * var(--u)), 0); } }
+
+.edge { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(75% 85% at 50% 60%, transparent 60%, rgb(0 6 6 / .7)), linear-gradient(rgb(0 6 6 / .8), transparent 9%); }
+.words { position: absolute; left: calc(54 * var(--u)); top: calc(46 * var(--u)); z-index: 4; color: #fff; pointer-events: none; }
+.count { position: absolute; right: calc(44 * var(--u)); top: calc(48 * var(--u)); z-index: 4; }
+.card { position: absolute; left: clamp(38%, var(--card-x, 60%), 89%); top: calc(74 * var(--u)); width: 330px; transform: translateX(-50%); z-index: 5; cursor: auto; animation: found .35s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes found { from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(.96); } }
+
+@container (max-width: 1100px) { .card { width: 260px; top: calc(36 * var(--u)); } .count { top: auto; bottom: 20px; } }
+/* A phone: two shelves of four, and the found card has its own place under them */
+@container (max-width: 700px) {
+  .scene { --u: calc(100cqw / 700); --phone: calc(196 * var(--u)); height: auto; padding: 24px 0 176px; }
+  .words { position: relative; left: 0; top: 0; padding: 0 20px; }
+  .shelf { position: relative; left: 0; right: 0; bottom: auto; flex-wrap: wrap; row-gap: 26px; margin: 26px 10px 0; }
+  .place { width: 25%; }
+  .mirror { opacity: .3; mask-image: linear-gradient(to top, #000, transparent 18%); }
+  .torch { --size: calc(560 * var(--u)); transform: translate3d(calc(200 * var(--u)), calc(520 * var(--u)), 0); }
+  .sweeps { animation: none; }
+  .count { position: absolute; top: auto; right: auto; left: 20px; bottom: 132px; }
+  .card { left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; transform: none; animation-name: foundUp; }
+}
+@keyframes foundUp { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .sweeps, .card { animation: none; } }
+@media (hover: none) { .scene, .phone { cursor: auto; } }

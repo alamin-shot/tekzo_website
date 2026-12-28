@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { str } from "@/lib/render";
 import CartModalSkeleton from "@/Components/ReuseableComponent/CartModal/CartModalSkeleton";
 import CartModalBody from "@/Components/ReuseableComponent/CartModal/CartModalBody";
 import type { useCartModalViewProduct } from "@/hooks/ReuseableComponent/CartModal/useCartModalViewProduct";
 import type { useCartModalAddToCart } from "@/hooks/ReuseableComponent/CartModal/useCartModalAddToCart";
-import type { useCartModalSaveGuestCartItem } from "@/hooks/ReuseableComponent/CartModal/useCartModalSaveGuestCartItem";
+import type { useCartModalSelection } from "@/hooks/ReuseableComponent/CartModal/useCartModalSelection";
 import type { useCartModalState } from "@/hooks/ReuseableComponent/CartModal/useCartModalState";
 
 type CartModalContentProps = Pick<
@@ -14,7 +15,7 @@ type CartModalContentProps = Pick<
   ReturnType<typeof useCartModalAddToCart>,
   | "handleBuyNow" | "handleAddToCart"
 > & Pick<
-  ReturnType<typeof useCartModalSaveGuestCartItem>,
+  ReturnType<typeof useCartModalSelection>,
   | "handleSelectColor" | "handleSelectVariant" | "handleQuantity"
 > & {
   cartModalState: ReturnType<typeof useCartModalState>;
@@ -31,7 +32,7 @@ export default function CartModalContent({
 }: CartModalContentProps) {
   const {
     loading, addingToCart, isAdded, pdx, sv, colors, selectedColorId, variantOptions,
-    quantity,
+    quantity, cartError, dialogRef,
   } = cartModalState;
 
   return (
@@ -45,13 +46,20 @@ export default function CartModalContent({
           onClick={() => setIsModalOpen(false)}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={str(pdx?.product_name || name) || "Choose options"}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[45px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[calc(100dvh-1.5rem)] md:max-h-[calc(100dvh-3rem)] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide"
+            className="relative w-full max-w-5xl bg-[#f0f1f5] rounded-3xl md:rounded-[45px] p-4 sm:p-6 md:p-12 shadow-2xl max-h-[calc(100dvh-1.5rem)] md:max-h-[calc(100dvh-3rem)] lg:max-h-[90vh] overflow-y-auto overscroll-contain scrollbar-hide outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close"
               onClick={() => setIsModalOpen(false)}
               className="absolute right-4 top-4 md:right-8 md:top-8 z-10 text-gray-400 hover:text-black transition-colors"
             >
@@ -80,6 +88,7 @@ export default function CartModalContent({
                 handleSelectVariant={handleSelectVariant}
                 handleQuantity={handleQuantity}
                 quantity={quantity}
+                cartError={cartError}
               />
             )}
           </motion.div>

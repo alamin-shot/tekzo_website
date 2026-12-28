@@ -35,6 +35,8 @@ export type FilterProps = {
   /** Heading, count and loaded prices for the catalog layout. */
   title?: string;
   titleSlot?: ReactNode;
+  stickyTitle?: boolean;
+  intro?: ReactNode;
   total?: number;
   prices?: number[];
   searchPlaceholder?: string;

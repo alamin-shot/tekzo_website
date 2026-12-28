@@ -70,6 +70,10 @@ export function toStorageItem(i: JsonRecord): JsonRecord {
     regularPrice: i.regularPrice ?? rec(i.variant)?.final_price ?? 0,
     variantAttr: i.variantAttr || rec(i.variant)?.attribute_value || "",
     bookingAmount: i.bookingAmount ?? rec(i.product)?.booking_amount ?? 0,
+    ...(i.is_prebook ? { is_prebook: true } : {}),
+    ...(i.variantSku ? { variantSku: i.variantSku } : {}),
+    ...(i.productBrand ? { productBrand: i.productBrand } : {}),
+    ...(i.productCategory ? { productCategory: i.productCategory } : {}),
     ...(i.maxRetailPrice ? { maxRetailPrice: i.maxRetailPrice } : {}),
     ...(i.giftId
       ? {

@@ -1,0 +1,39 @@
+/* Native <dialog>: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
+.dialog {
+  margin: auto; border: 0; padding: 0; color: inherit; background: #fff; overflow: hidden auto; overscroll-behavior: contain;
+  max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 44px;
+  animation: rise .38s cubic-bezier(.22, 1, .36, 1);
+}
+.quick { width: 1500px; }
+.compare { width: 1680px; }
+.dialog::backdrop { background: rgb(4 40 32 / .66); backdrop-filter: blur(10px); animation: fade .25s ease-out; }
+@media (max-width: 640px) { .dialog { border-radius: 28px; } }
+
+/* The brand behind the product, as wide as the panel whatever its length. */
+.brand {
+  position: absolute; left: 5%; top: 6%; width: 90%; height: 28%; color: #fff; font-weight: 800;
+}
+.floor {
+  position: absolute; left: 15%; right: 15%; bottom: 11%; height: 9%;
+  border-radius: 50%; background: rgb(255 255 255 / .5);
+}
+.product { position: absolute; left: 50%; bottom: 14%; height: 66%; max-width: 76%; aspect-ratio: 1; transform: translateX(-50%); perspective: 1000px; }
+.tilt {
+  position: absolute; inset: 0; transition: transform .25s ease-out;
+  transform: rotateX(calc(var(--tilt-y, 0) * -14deg)) rotateY(calc(var(--tilt-x, 0) * 20deg));
+}
+
+/* Compare: the price bar grows to its share of the highest price. */
+.bar { position: absolute; inset: 0; background: var(--tint); border-radius: inherit; transform-origin: left; animation: grow .6s cubic-bezier(.22, 1, .36, 1) backwards; }
+
+/* Messages (Notice.tsx) */
+.message { animation: message .3s cubic-bezier(.22, 1, .36, 1); }
+
+@keyframes message { from { opacity: 0; transform: translateY(12px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .dialog, .dialog::backdrop, .bar, .message { animation: none; }
+  .tilt { transform: none; }
+}

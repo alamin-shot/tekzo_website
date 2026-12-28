@@ -22,6 +22,8 @@ export default function CatalogLayout({
   priceCeiling = DEFAULT_PRICE_CEILING,
   title = "All products",
   titleSlot,
+  stickyTitle = true,
+  intro,
   hero,
   total,
   prices,
@@ -60,11 +62,14 @@ export default function CatalogLayout({
         onClose={() => setConsoleOpen(false)}
       /></SplitStart>
 
+      {intro}
+
       {/* ── Active filters · title · sort ── */}
       <ActiveFiltersTitleList
         catalogLayout={catalogLayout}
         title={title}
         titleSlot={titleSlot}
+        stickyTitle={stickyTitle}
         total={total}
         sortOptions={sortOptions}
       />

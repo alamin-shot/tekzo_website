@@ -1,7 +1,7 @@
 import { useCartModalState } from "@/hooks/ReuseableComponent/CartModal/useCartModalState";
 import { useCartModalEffects } from "@/hooks/ReuseableComponent/CartModal/useCartModalEffects";
 import { useCartModalProductLoader } from "@/hooks/ReuseableComponent/CartModal/useCartModalProductLoader";
-import { useCartModalSaveGuestCartItem } from "@/hooks/ReuseableComponent/CartModal/useCartModalSaveGuestCartItem";
+import { useCartModalSelection } from "@/hooks/ReuseableComponent/CartModal/useCartModalSelection";
 import { useCartModalAddToCart } from "@/hooks/ReuseableComponent/CartModal/useCartModalAddToCart";
 import { useCartModalViewProduct } from "@/hooks/ReuseableComponent/CartModal/useCartModalViewProduct";
 
@@ -16,14 +16,14 @@ interface UseCartModalParams {
 
 export function useCartModal({ slug, name, isModalOpen, setIsModalOpen, image, currentPrice }: UseCartModalParams) {
   const cartModalState = useCartModalState({ slug, name });
-  const { productData, selectedVariant, sv, mounted } = cartModalState;
-  useCartModalEffects({ cartModalState, isModalOpen });
+  const { productData, mounted } = cartModalState;
+  useCartModalEffects({ cartModalState, isModalOpen, setIsModalOpen });
 
   useCartModalProductLoader({ cartModalState, isModalOpen });
 
-  const { saveGuestCartItem, handleSelectColor, handleSelectVariant, handleQuantity } = useCartModalSaveGuestCartItem({ cartModalState });
+  const { handleSelectColor, handleSelectVariant, handleQuantity } = useCartModalSelection({ cartModalState });
 
-  const { handleBuyNow, handleAddToCart } = useCartModalAddToCart({ cartModalState, selectedVariant, saveGuestCartItem, sv, setIsModalOpen });
+  const { handleBuyNow, handleAddToCart } = useCartModalAddToCart({ cartModalState, setIsModalOpen });
 
   const { selectedImage, isOutOfStock, handleViewProduct } = useCartModalViewProduct({ cartModalState, productData, setIsModalOpen, image });
 

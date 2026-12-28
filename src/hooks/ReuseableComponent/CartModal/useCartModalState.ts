@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CartColorOption } from "@/types/props/product";
 import { rec, requireString } from "@/lib/json";
 import { useIsClient } from "@/hooks/useIsClient";
@@ -23,6 +23,9 @@ export function useCartModalState({ slug, name }: UseCartModalStateParams) {
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
+  /** Why the last add failed, shown above the buttons. */
+  const [cartError, setCartError] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
   const mounted = useIsClient();
 
   const productSlug =
@@ -37,5 +40,6 @@ export function useCartModalState({ slug, name }: UseCartModalStateParams) {
     setColors, setSelectedColorId, setVariantOptions, setSelectedVariant, productData, pdx,
     setQuantity, selectedVariant, quantity, sv, addingToCart, isAdded, setAddingToCart,
     router, selectedColorId, loading, colors, variantOptions, mounted,
+    cartError, setCartError, dialogRef,
   };
 }

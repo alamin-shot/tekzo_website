@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { subscribeToNothing } from "@/helpers/UsedDevice/UsedDeviceProductDetails/ProductDetails/ShareDetails/shareDetails.helpers";
+import { useShowcaseStore } from "@/stores/showcase.store";
 import { requireString } from "@/lib/json";
 
 interface UseShareDetailsParams {
@@ -29,8 +30,11 @@ export function useShareDetails({ supportPhone }: UseShareDetailsParams) {
         throw err;
       }
     } else {
-      navigator.clipboard.writeText(currentUrl);
-      alert("Link copied to clipboard!");
+      const { say } = useShowcaseStore.getState();
+      await navigator.clipboard.writeText(currentUrl).then(
+        () => say("Link copied."),
+        () => say("We couldn't copy the link. Please copy it from the address bar.", { tone: "error" }),
+      );
     }
   };
 

@@ -1,0 +1,6 @@
+/* "Which one would you pick?" */
+.choice { background: var(--tint); transition: transform .3s cubic-bezier(.34, 1.4, .64, 1); animation: arrive .4s cubic-bezier(.22, 1, .36, 1); }
+.photo { position: absolute; left: 50%; top: 6%; height: 66%; max-width: 88%; aspect-ratio: 1; transform: translateX(-50%); }
+@media (hover: hover) { .choice:hover { transform: scale(1.02); } }
+@keyframes arrive { from { opacity: 0; transform: translateX(28px); } }
+@media (prefers-reduced-motion: reduce) { .choice { animation: none; transition: none; } .choice:hover { transform: none; } }

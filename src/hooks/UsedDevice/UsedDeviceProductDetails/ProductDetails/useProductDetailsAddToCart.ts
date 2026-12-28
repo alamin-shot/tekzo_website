@@ -1,4 +1,5 @@
 import { getAuthUser } from "@/services/customer/getAuthUser";
+import { useShowcaseStore } from "@/stores/showcase.store";
 import type { JsonRecord } from "@/types/json";
 import { addCartItem } from "@/services/customer/cart.service";
 import { fireCartAdded } from "@/context/CounterContext";
@@ -76,8 +77,7 @@ export function useProductDetailsAddToCart({ productDetailsEffects, pd, selected
       setTimeout(() => setIsAdded(false), 2000);
     } catch (err) {
       console.error("Add to Cart Error:", err);
-      // Show error message to user
-      alert(fieldsOf(err).message || "Failed to add item to cart. Please try again.");
+      useShowcaseStore.getState().say(String(fieldsOf(err).message || "We couldn't add this to your cart. Please try again."), { tone: "error" });
     } finally {
       setAddingToCart(false);
     }
