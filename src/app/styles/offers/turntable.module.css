@@ -5,6 +5,7 @@
   --ry: 50px;
   --item: 290px;
   --floor: 470px;
+  --phone: 0;
   position: absolute;
   inset: 0;
 }
@@ -94,10 +95,11 @@
 
 @container (max-width: 700px) {
   .table {
-    --rx: 37cqw;
-    --ry: 30px;
-    --item: 190px;
-    --floor: 410px;
+    --rx: 38cqw;
+    --ry: 34px;
+    --item: 220px;
+    --floor: 414px;
+    --phone: 1;
   }
   .disc {
     width: 116%;

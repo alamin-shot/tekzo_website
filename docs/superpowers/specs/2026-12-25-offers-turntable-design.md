@@ -26,6 +26,7 @@ Approved look and motion: `.playwright-mcp/offers-page-mockups/spin/` (`plan.png
 - Prices, dates and links are in the server's HTML. Nothing important waits for an animation or a touch.
 - The turntable wiggles at most three times, only on screen, and never again after the first touch.
 - One product: no arrows, no hint. No products (or their request failed): the offer's banner stands on the stage. No discount: no percentage. No offers: a short message and a link to the shop.
+- On a phone only the front product is large. Its neighbours are about 40% of its size and stand at the sides, however many products there are (`phoneX`, `phoneScale`).
 - The stage never puts a colour behind a photo. A photo that can't be read (image server slow or down) is shown as it is; one with its own background gets round corners.
 - "Reduce motion" on the customer's device: no spin, wiggle, count or curtain. Everything still works.
 

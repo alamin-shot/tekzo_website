@@ -25,7 +25,26 @@ export function settleAngle(angle: number, velocity: number): number {
   return Math.min(near + MAX_FLICK, Math.max(near - MAX_FLICK, Math.round(angle + velocity * GLIDE)));
 }
 
-export type ItemPose = { x: number; y: number; scale: number; light: number; layer: number };
+/** `phoneX` and `phoneScale` replace `x` and `scale` on a narrow stage. */
+export type ItemPose = { x: number; y: number; scale: number; phoneX: number; phoneScale: number; light: number; layer: number };
+
+/** On a phone only the front product is large. Its neighbours are the same size however many products there are. */
+function phoneScale(index: number, angle: number, count: number): number {
+  const ahead = wrap(index - angle, count);
+  const steps = Math.min(ahead, count - ahead);
+  return 0.16 + 0.84 / (1 + (1.55 * steps) ** 2);
+}
+
+/** Where the front product's neighbours stand on a phone, at least: clear of the large one. */
+const PHONE_SIDE = 0.88;
+
+/** With seven or eight products the neighbours would stand behind the front one, so on a phone they move outwards. */
+function phoneX(x: number, count: number): number {
+  const side = Math.sin((2 * Math.PI) / count);
+  if (count < 5 || side >= PHONE_SIDE) return x;
+  const spread = (PHONE_SIDE ** 2 * (1 - side ** 2)) / (side ** 2 * (1 - PHONE_SIDE ** 2));
+  return (x * Math.sqrt(spread)) / Math.sqrt(1 + (spread - 1) * x ** 2);
+}
 
 /** A product's place: x and y from -1 to 1 across the table, with y = 1 nearest the customer. */
 export function itemPose(index: number, angle: number, count: number): ItemPose {
@@ -35,19 +54,24 @@ export function itemPose(index: number, angle: number, count: number): ItemPose 
   // With two products the second would stand exactly behind the first.
   const pair = count === 2;
   const smallest = pair ? 0.56 : 0.3;
+  const x = Math.sin(turn) + (pair ? 0.66 * (1 - near) : 0);
   return {
-    x: Math.sin(turn) + (pair ? 0.66 * (1 - near) : 0),
+    x,
+    phoneX: phoneX(x, count),
     y,
     scale: smallest + (1 - smallest) * near ** 1.7,
+    phoneScale: phoneScale(index, angle, count),
     light: 0.72 + 0.28 * near,
     layer: Math.round(near * 100),
   };
 }
 
-/** A pose as CSS. --rx and --ry are the table's half width and depth (turntable.module.css). */
-export function poseStyle({ x, y, scale, light, layer }: ItemPose): Pick<CSSProperties, "transform" | "zIndex" | "filter"> {
+/** A pose as CSS. --rx and --ry are the table's half width and depth, --phone is 1 on a narrow stage and 0 elsewhere (turntable.module.css). */
+export function poseStyle(pose: ItemPose): Pick<CSSProperties, "transform" | "zIndex" | "filter"> {
+  const { x, y, scale, light, layer } = pose;
+  const either = (wide: number, phone: number) => `(${wide.toFixed(4)} + ${(phone - wide).toFixed(4)} * var(--phone))`;
   return {
-    transform: `translate3d(calc(${x.toFixed(4)} * var(--rx)), calc(${y.toFixed(4)} * var(--ry)), 0) scale(${scale.toFixed(4)})`,
+    transform: `translate3d(calc(${either(x, pose.phoneX)} * var(--rx)), calc(${y.toFixed(4)} * var(--ry)), 0) scale(calc${either(scale, pose.phoneScale)})`,
     zIndex: layer,
     filter: light > 0.99 ? "none" : `brightness(${light.toFixed(2)})`,
   };

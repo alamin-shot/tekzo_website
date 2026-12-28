@@ -41,10 +41,32 @@ describe("itemPose", () => {
     expect(back.scale).toBeGreaterThan(0.5);
   });
 
+  it("makes only the front product large on a phone", () => {
+    for (let count = 2; count <= 8; count++) {
+      const sizes = Array.from({ length: count }, (_, i) => itemPose(i, 1, count).phoneScale);
+      expect(sizes[1]).toBe(1);
+      for (const [i, size] of sizes.entries()) if (i !== 1) expect(size).toBeLessThan(0.5);
+      expect(sizes[0]).toBeCloseTo(sizes[2 % count]);
+      expect(Math.min(...sizes)).toBeGreaterThan(0.16);
+    }
+    expect(itemPose(0, 0, 1).phoneScale).toBe(1);
+  });
+
+  it("keeps the neighbours clear of the front product on a phone", () => {
+    for (let count = 3; count <= 8; count++) {
+      const [left, right] = [itemPose(count - 1, 0, count), itemPose(1, 0, count)];
+      expect(right.phoneX).toBeGreaterThan(0.86);
+      expect(left.phoneX).toBeCloseTo(-right.phoneX);
+      expect(itemPose(0, 0, count).phoneX).toBeCloseTo(0);
+      for (let i = 0; i < count; i++) expect(Math.abs(itemPose(i, 0, count).phoneX)).toBeLessThanOrEqual(1);
+    }
+  });
+
   it("moves smoothly through a whole turn", () => {
     for (const count of [2, 3, 8]) for (let a = 0; a < count; a += 0.01) {
       const [p, q] = [itemPose(0, a, count), itemPose(0, a + 0.01, count)];
       expect(Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + Math.abs(p.scale - q.scale)).toBeLessThan(0.12);
+      expect(Math.abs(p.phoneScale - q.phoneScale) + Math.abs(p.phoneX - q.phoneX)).toBeLessThan(0.06);
     }
   });
 });
