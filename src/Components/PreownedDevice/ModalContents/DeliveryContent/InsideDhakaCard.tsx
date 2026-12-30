@@ -8,7 +8,7 @@ export default function InsideDhakaCard() {
               Inside Dhaka
             </p>
             <h4 className="text-2xl lg:text-3xl font-extrabold text-gray-900">
-              24-48 Hours
+              2-3 Business Days
             </h4>
           </div>
           <div className="shrink-0">

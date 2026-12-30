@@ -39,6 +39,7 @@ const fetchPublicAPI = async (endpoint: string, options: PublicFetchOptions = {}
     if (!response.ok) {
       const error: ApiHttpError = Object.assign(new Error(String(rec(data)?.message || `HTTP error! status: ${response.status}`)), {
         status: response.status,
+        redirectTo: rec(rec(data)?.data)?.redirect_to,
       });
       throw error;
     }

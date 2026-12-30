@@ -8,6 +8,8 @@ export type DeviceCardProps = {
   listing?: unknown;
   from?: string;
   className?: string;
+  /** Marks the card as sold instead of offering to buy it. */
+  isSold?: boolean;
 };
 
 /** PreownedDevice/DeviceSidebar (quick view of a listing). */

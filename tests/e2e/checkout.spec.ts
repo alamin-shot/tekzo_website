@@ -10,6 +10,10 @@ async function addToCartAndFillCheckout(page: Page) {
   await expect.poll(async () => (await storedCart(page)).length).toBe(1);
 
   await page.goto("/checkout");
+  await fillCheckout(page);
+}
+
+async function fillCheckout(page: Page) {
   await page.locator('form input[name="email"]').fill("buyer@example.com");
   await page.locator('form input[name="phone"]').fill("+8801712345678");
   await page.getByPlaceholder("Search District...").fill("dha");
@@ -56,4 +60,17 @@ test("when the API breaks during an order, the bag is kept and the message is cl
   // The cookie question is still open: reported, but never as a yes.
   expect(orders[0].body.tracking).toEqual({ source_url: "http://localhost:3100/checkout", user_agent: expect.any(String) });
   expect(await storedCart(page)).toHaveLength(1);
+});
+
+test("a guest buys a used phone from its model page", async ({ page }) => {
+  await page.goto("/used-device/test-phone-13");
+  await page.getByRole("button", { name: "Buy Now" }).first().click();
+  await expect(page).toHaveURL(/\/checkout$/);
+  await fillCheckout(page);
+  await page.getByRole("button", { name: /Place Order/ }).click();
+
+  await expect(page).toHaveURL(/\/order\/successful\?invoice=TEST-1001/);
+  const orders = await callsTo(ORDER);
+  expect(orders).toHaveLength(1);
+  expect(orders[0].body).toMatchObject({ carts: [{ product_id: 700, product_variant_id: 7001, pre_owned_id: 1, quantity: 1 }] });
 });

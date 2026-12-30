@@ -20,10 +20,11 @@ export type ClientFetchError = Error & {
   errors: unknown;
 };
 
-/** Error thrown by fetchPublicAPI (status only) and fetchAPI (status + raw `errors`). */
+/** Error thrown by fetchPublicAPI (status, and where a gone product now leads) and fetchAPI (status + raw `errors`). */
 export type ApiHttpError = Error & {
   status: number;
   errors?: unknown;
+  redirectTo?: unknown;
 };
 
 /** fetchPublicAPI options: fetch init plus the `tags`/`revalidate` shorthands it maps onto `next`. */

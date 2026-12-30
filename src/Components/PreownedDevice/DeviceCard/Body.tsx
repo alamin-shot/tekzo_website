@@ -9,9 +9,10 @@ interface BodyProps {
   deviceCard: ReturnType<typeof useDeviceCard>;
   listing: unknown;
   from: string | undefined;
+  isSold: boolean;
 }
 
-export default function Body({ deviceCard, listing, from }: BodyProps) {
+export default function Body({ deviceCard, listing, from, isSold }: BodyProps) {
   const {
     lst, qualityLevel, finalPrice, hasDiscount, regularPrice, isStock, handleBuyNow,
     buyingNow,
@@ -49,7 +50,9 @@ export default function Body({ deviceCard, listing, from }: BodyProps) {
 
       {/* Buttons with 50/50 width split */}
 
-      {isStock ? (
+      {isSold ? (
+        <p className="bg-gray-200 text-gray-700 rounded-lg py-2 lg:py-2.5 text-xs lg:text-sm font-semibold text-center">Sold</p>
+      ) : isStock ? (
         <div className="flex gap-2">
           <button
             onClick={handleBuyNow}

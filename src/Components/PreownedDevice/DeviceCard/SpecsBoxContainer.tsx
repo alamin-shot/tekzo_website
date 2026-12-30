@@ -1,4 +1,5 @@
 import { nodeOf } from "@/lib/render";
+import { batteryLabel } from "@/helpers/batteryLabel";
 import {
   attrsFind,
   attrName,
@@ -38,7 +39,7 @@ export default function SpecsBoxContainer({ listing, lst, qualityLevel }: SpecsB
                 : "text-amber-600"
             }
           >
-            {nodeOf(lst?.battery_health)}%
+            {batteryLabel(lst?.battery_health)}
           </span>
         </div>
       ))}

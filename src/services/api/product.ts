@@ -1,5 +1,7 @@
 import { cache } from "react";
-import { isList } from "@/lib/json";
+import { permanentRedirect } from "next/navigation";
+import { isList, rec } from "@/lib/json";
+import { safeRedirectPath } from "@/lib/safeRedirect";
 import { failPage } from "@/services/api/pageFailure";
 import fetchPublicAPI from "@/services/http/fetchPublicAPI";
 import { dataOf, logFetchError } from "./shared";
@@ -34,6 +36,9 @@ export const getProduct = cache(async (slug: unknown): Promise<unknown> => {
     return dataOf(result) ?? null;
   } catch (err) {
     logFetchError("Product Fetch Error:", err);
+    // Switched off or deleted: the API names the used page of the model, or its category
+    const redirectTo = safeRedirectPath(rec(err)?.redirectTo, "");
+    if (redirectTo) permanentRedirect(redirectTo);
     failPage(err);
     return null;
   }

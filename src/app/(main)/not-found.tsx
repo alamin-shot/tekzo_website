@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import FeatureProductAPI from "@/Components/FeatureProductFor404Page/FeatureProductAPI";
 import ClientNotFoundContent from "@/Components/ErrorFallback/ClientNotFoundContent";
+
+// The layout says "index, follow", and Next.js adds "noindex" to every 404 page
+// by itself. Null takes the first one away, so only "noindex" is left.
+export const metadata: Metadata = { robots: null };
 
 export default function NotFound() {
   return (

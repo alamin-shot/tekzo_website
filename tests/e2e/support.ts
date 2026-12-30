@@ -1,7 +1,7 @@
 import { test as base, expect, type Page } from "@playwright/test";
 
 const API = "http://localhost:4100";
-type ApiMode = { orders?: "ok" | "broken"; down?: boolean; banner?: string };
+type ApiMode = { orders?: "ok" | "broken"; down?: boolean; banner?: string; gone?: string };
 type ApiCall = { method: string; path: string; body: Record<string, unknown> };
 
 export const setApi = async (mode: ApiMode = {}): Promise<void> => {

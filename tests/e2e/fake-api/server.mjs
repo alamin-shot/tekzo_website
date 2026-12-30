@@ -1,14 +1,16 @@
 // A small stand-in for the Laravel API, started by Playwright (port 4100).
 // Tests read what it received at GET /__calls, and change how it behaves with
-// POST /__mode: { orders: "ok" | "broken", down: true | false, banner: a picture for New Arrivals }.
+// POST /__mode: { orders: "ok" | "broken", down: true | false, banner: a picture for New Arrivals,
+// gone: where a switched-off /product/test-charger sends the visitor }.
 import http from "node:http";
 import { featuredAnswer } from "./featured.mjs";
 import { flashSaleAnswer } from "./flashSale.mjs";
 import { newArrivalsAnswer } from "./newArrivals.mjs";
+import { usedDevicesAnswer } from "./usedDevices.mjs";
 import { PASSWORD, order, publicData, user } from "./fixtures.mjs";
 
 const PORT = Number(process.env.FAKE_API_PORT || 4100);
-const NORMAL = { orders: "ok", down: false, banner: null };
+const NORMAL = { orders: "ok", down: false, banner: null, gone: null };
 /** One product, outlet, post, ...: unknown ones answer 404, as the real API does. */
 const DETAIL = /^\/(product|category|brand|offer|outlets|blogs|blog-tags|careers|pre-owneds)\/./;
 let calls = [];
@@ -27,6 +29,10 @@ function answer(method, path, body, signedIn, query) {
   if (arrivals) return [200, arrivals];
   const featured = method === "GET" && featuredAnswer(path);
   if (featured) return [200, featured];
+  const used = method === "GET" && usedDevicesAnswer(path);
+  if (used) return [200, used];
+  if (mode.gone && path === "/product/test-charger") return [404, { message: "Product not found", data: { redirect_to: mode.gone } }];
+  if (path === "/product/old-phone") return [404, { message: "Product not found", data: { redirect_to: "/used-device/test-phone-15" } }];
   if (path === "/sliders" && mode.banner) return [200, { data: { newFeatureBanner: { image: mode.banner } } }];
   if (path === "/auth/login") {
     return body?.password === PASSWORD ? [200, { data: { access_token: "test-token" } }] : [401, { message: "Wrong phone number or password." }];

@@ -1,35 +1,15 @@
-import { getPreOwnedProducts, getConditions, getStorages } from "@/services/api";
+import { getPreOwnedProducts, getConditions, getGroupedPreOwnedProducts, getStorages } from "@/services/api";
 import PreOwnedDeviceClient from "@/Components/PreownedDevice/PreOwnedDeviceClient";
+import RecentlySold from "@/Components/PreownedDevice/RecentlySold";
+import SimilarModels from "@/Components/PreownedDevice/SimilarModels";
+import UsedPhoneFaq from "@/Components/PreownedDevice/UsedPhoneFaq";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
-import type { Metadata } from "next";
 import type { SlugPageProps } from "@/types/route";
 import { fieldsOf, rec } from "@/lib/json";
-import { str } from "@/lib/render";
-import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
 import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
-
-export async function generateMetadata({ params, searchParams }: SlugPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const res = await getPreOwnedProducts(slug);
-  const data = rec(rec(res)?.data);
-  const seo = rec(data?.seoData);
-  if (!seo) return {};
-  const query = await searchParams;
-  const lastPage = rec(data?.pagination)?.last_page;
-  const canonical = str(seo.canonical);
-  return {
-    title: pagedTitle(str(seo.title), query, lastPage),
-    description: str(seo.description),
-    keywords: str(seo.tags),
-    alternates: { canonical: canonical && pagedCanonical(canonical, query, lastPage) },
-    openGraph: {
-      title: str(seo.title),
-      description: str(seo.description),
-      siteName: str(seo.siteName),
-      images: seo.ogImage ? [{ url: str(seo.ogImage) ?? "" }] : [],
-    },
-  };
-}
+import UsedModelJsonLd from "@/Components/SEO/UsedModelJsonLd";
+import { modelStock, similarModels } from "@/helpers/PreownedDevice/usedModel.helpers";
+export { generateMetadata } from "@/services/metadata/usedDeviceModel.metadata";
 
 export default async function PreOwnedDevicePage({ params, searchParams }: SlugPageProps) {
   const { slug } = await params;
@@ -64,10 +44,15 @@ export default async function PreOwnedDevicePage({ params, searchParams }: SlugP
   const brand = rec(brandRaw);
   const seo = rec(resData?.seoData ?? null);
   const pagination = resData?.pagination ?? null;
+  const firstUnit = rec(listings)?.[0];
+  const stock = modelStock(resData);
+  // 48 is the API's largest page: every model in stock, to pick the closest from
+  const similar = stock.isSoldOut ? similarModels(rec(await getGroupedPreOwnedProducts(1, 48))?.groups, slug) : [];
 
   return (
     <div>
-      <BreadcrumbJsonLd items={[{ name: "Used Devices", path: "/used-device" }, { name: rec(rec(listings)?.[0])?.product_name, path: `/used-device/${slug}` }]} />
+      <BreadcrumbJsonLd items={[{ name: "Used Devices", path: "/used-device" }, { name: rec(firstUnit)?.product_name, path: `/used-device/${slug}` }]} />
+      <UsedModelJsonLd unit={firstUnit} brand={brand} stock={stock} />
       <PreOwnedDeviceClient
         listings={listings}
         conditions={conditions}
@@ -75,7 +60,11 @@ export default async function PreOwnedDevicePage({ params, searchParams }: SlugP
         brand={brandRaw}
         pagination={pagination}
         currentPage={currentPage}
+        stock={stock}
+        similarModels={<SimilarModels models={similar} />}
       />
+      <RecentlySold units={stock.recentlySold} />
+      <UsedPhoneFaq />
       <PageDescription
         title={
           brand?.name

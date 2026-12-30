@@ -5,6 +5,7 @@
  * Displays the benefits and perks of purchasing pre-owned devices
  */
 export default function PerksContent() {
+  // Warranty, returns and EMI for used phones come back when the shop confirms them
   const perks = [
     {
       icon: "✅",
@@ -17,24 +18,9 @@ export default function PerksContent() {
       desc: "70+ point quality check process",
     },
     {
-      icon: "🛡️",
-      title: "Warranty Included",
-      desc: "6 months comprehensive warranty",
-    },
-    {
-      icon: "🔄",
-      title: "Easy Returns",
-      desc: "7-day hassle-free return policy",
-    },
-    {
       icon: "🎁",
       title: "Free Accessories",
       desc: "Charging cable and adapter included",
-    },
-    {
-      icon: "💳",
-      title: "Flexible Payment",
-      desc: "EMI options available",
     },
   ];
 

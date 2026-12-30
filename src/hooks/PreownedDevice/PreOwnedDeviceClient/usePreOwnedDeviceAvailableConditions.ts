@@ -71,7 +71,7 @@ export function usePreOwnedDeviceAvailableConditions({ preOwnedDeviceRomOnlyStor
   const keyFeatures = [
     { icon: "📱", label: "Authentic Devices", desc: "100% genuine products" },
     { icon: "🛡️", label: "Quality Assured", desc: "Rigorous testing process" },
-    { icon: "🔋", label: "Battery Health", desc: "Minimum 80% capacity" },
+    { icon: "🔋", label: "Battery Health", desc: "Shown for each phone" },
     { icon: "📦", label: "Secure Packaging", desc: "Protected delivery" },
   ];
 

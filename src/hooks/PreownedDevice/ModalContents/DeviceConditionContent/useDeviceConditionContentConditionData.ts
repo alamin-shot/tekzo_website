@@ -13,11 +13,10 @@ export function useDeviceConditionContentConditionData() {
         body: "The device has visible scratches or dents.",
       },
       technicalCondition:
-        "All our devices are 100% functional which is guaranteed. Any kind of issue in technical condition will fall under our 12-months limited warranty.",
+        "All our devices are 100% functional which is guaranteed.",
       features: [
         { icon: "📱", text: "Fully functional device" },
         { icon: "✓", text: "Minor cosmetic wear" },
-        { icon: "🔋", text: "80%+ battery health" },
         { icon: "📦", text: "Original accessories included (Limited Device)" },
       ],
     },
@@ -29,11 +28,10 @@ export function useDeviceConditionContentConditionData() {
         body: "Light signs of use with minimal scratches or marks.",
       },
       technicalCondition:
-        "All our devices are 100% functional which is guaranteed. Any kind of issue in technical condition will fall under our 12-months limited warranty.",
+        "All our devices are 100% functional which is guaranteed.",
       features: [
         { icon: "📱", text: "Excellent functionality" },
         { icon: "✓", text: "Light cosmetic wear" },
-        { icon: "🔋", text: "85%+ battery health" },
         { icon: "📦", text: "Original accessories included (Limited Device)" },
       ],
     },
@@ -44,11 +42,10 @@ export function useDeviceConditionContentConditionData() {
         body: "Minimal to no signs of use, looks almost brand new.",
       },
       technicalCondition:
-        "All our devices are 100% functional which is guaranteed. Any kind of issue in technical condition will fall under our 12-months limited warranty.",
+        "All our devices are 100% functional which is guaranteed.",
       features: [
         { icon: "📱", text: "Like-new performance" },
         { icon: "✓", text: "Minimal to no wear" },
-        { icon: "🔋", text: "90%+ battery health" },
         { icon: "📦", text: "Original accessories included (Limited Device)" },
       ],
     },

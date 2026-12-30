@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { UsedFilterOverrides } from "@/types/props/product";
+import type { UsedModelStock } from "@/types/components/PreownedDevice/usedModel.types";
 
 /** Marketplace brand filters: the raw brand list. */
 export type MarketplaceBrandsProps = {
@@ -42,6 +43,9 @@ export type PreOwnedDeviceClientProps = {
   brand?: unknown;
   pagination?: unknown;
   currentPage: number;
+  stock: UsedModelStock;
+  /** Links shown when the model is sold out, rendered on the server. */
+  similarModels?: ReactNode;
 };
 
 /** PreownedDevice/ProductSidebar (no importers, AUDIT_NOTES N7). */

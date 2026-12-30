@@ -1,13 +1,15 @@
 import { nodeOf } from "@/lib/render";
 import { formatHtml } from "@/helpers/formatHtml";
 import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
+import StockSummary from "@/Components/PreownedDevice/PreOwnedDeviceClient/StockSummary";
+import type { UsedModelStock } from "@/types/components/PreownedDevice/usedModel.types";
 
 type ProductInfoProps = Pick<
   ReturnType<typeof usePreOwnedDevice>,
   | "product" | "keyFeatures" | "setShowConditionModal"
->;
+> & { stock: UsedModelStock };
 
-export default function ProductInfo({ product, keyFeatures, setShowConditionModal }: ProductInfoProps) {
+export default function ProductInfo({ product, stock, keyFeatures, setShowConditionModal }: ProductInfoProps) {
   return (
     <div className="lg:col-span-8">
       <div className="flex flex-col h-full">
@@ -16,13 +18,14 @@ export default function ProductInfo({ product, keyFeatures, setShowConditionModa
           <h1 className="text-2xl lg:text-3xl font-extrabold text-gray-900 leading-tight mb-3">
             {nodeOf(product?.product_name)}
           </h1>
+          <StockSummary stock={stock} />
           <div className="max-h-30 overflow-auto">
-            <p
+            <div
               className="text-sm lg:text-base text-gray-600 leading-relaxed rendered-html"
               dangerouslySetInnerHTML={{
                 __html: formatHtml(product?.short_description),
               }}
-            ></p>
+            ></div>
           </div>
         </div>
 

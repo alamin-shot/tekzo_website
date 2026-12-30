@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Banner from "@/Components/ReuseableComponent/Banner";
 import { rec } from "@/lib/json";
 import TopProductInformationSection from "@/Components/PreownedDevice/PreOwnedDeviceClient/TopProductInformationSection";
@@ -9,6 +10,7 @@ import FAQModal from "@/Components/PreownedDevice/PreOwnedDeviceClient/FAQModal"
 import DeliveryInformationModal from "@/Components/PreownedDevice/PreOwnedDeviceClient/DeliveryInformationModal";
 import DeviceConditionContent from "@/Components/PreownedDevice/ModalContents/DeviceConditionContent";
 import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
+import type { UsedModelStock } from "@/types/components/PreownedDevice/usedModel.types";
 
 interface AvailableUnitsSectionProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;
@@ -16,9 +18,11 @@ interface AvailableUnitsSectionProps {
   listings: unknown;
   pagination: unknown;
   currentPage: number;
+  stock: UsedModelStock;
+  similarModels: ReactNode;
 }
 
-export default function AvailableUnitsSection({ preOwnedDevice, brand, listings, pagination, currentPage }: AvailableUnitsSectionProps) {
+export default function AvailableUnitsSection({ preOwnedDevice, brand, listings, pagination, currentPage, stock, similarModels }: AvailableUnitsSectionProps) {
   const {
     showSpecsModal, setShowSpecsModal, product, showPerksModal, setShowPerksModal,
     showFAQModal, setShowFAQModal, showDeliveryModal, setShowDeliveryModal,
@@ -32,14 +36,15 @@ export default function AvailableUnitsSection({ preOwnedDevice, brand, listings,
         title={rec(brand)?.name || "Pre-Owned Devices"}
       />
       {/* Top Product Information Section */}
-      <TopProductInformationSection preOwnedDevice={preOwnedDevice} />
+      <TopProductInformationSection preOwnedDevice={preOwnedDevice} stock={stock} />
 
       {/* Main Content */}
       <MainContent
         preOwnedDevice={preOwnedDevice}
         listings={listings}
         pagination={pagination}
-        currentPage={currentPage}
+        currentPage={currentPage} stock={stock}
+        similarModels={similarModels}
       />
 
       {/* Technical Specifications Modal */}

@@ -5,12 +5,14 @@ import { str } from "@/lib/render";
 import ProductInfo from "@/Components/PreownedDevice/PreOwnedDeviceClient/ProductInfo";
 import ActionInfoCardsSection from "@/Components/PreownedDevice/PreOwnedDeviceClient/ActionInfoCardsSection";
 import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
+import type { UsedModelStock } from "@/types/components/PreownedDevice/usedModel.types";
 
 interface TopProductInformationSectionProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;
+  stock: UsedModelStock;
 }
 
-export default function TopProductInformationSection({ preOwnedDevice }: TopProductInformationSectionProps) {
+export default function TopProductInformationSection({ preOwnedDevice, stock }: TopProductInformationSectionProps) {
   const {
     product, keyFeatures, setShowConditionModal, setShowSpecsModal, setShowPerksModal,
     setShowFAQModal, setShowDeliveryModal,
@@ -41,6 +43,7 @@ export default function TopProductInformationSection({ preOwnedDevice }: TopProd
                 {/* Product Info */}
                 <ProductInfo
                   product={product}
+                  stock={stock}
                   keyFeatures={keyFeatures}
                   setShowConditionModal={setShowConditionModal}
                 />

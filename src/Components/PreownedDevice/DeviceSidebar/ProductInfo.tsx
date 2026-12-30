@@ -1,4 +1,5 @@
 import { nodeOf } from "@/lib/render";
+import { batteryLabel } from "@/helpers/batteryLabel";
 import { Heart } from "lucide-react";
 import { mapList, rec } from "@/lib/json";
 import { formatHtml } from "@/helpers/formatHtml";
@@ -57,7 +58,7 @@ export default function ProductInfo({ lst, handleWishlistToggle, isWishlisted }:
           <p
             className={`text-lg font-bold ${Number(lst?.battery_health) >= 85 ? "text-secondary" : Number(lst?.battery_health) >= 70 ? "text-amber-600" : "text-red-500"}`}
           >
-            {nodeOf(lst?.battery_health)}%
+            {batteryLabel(lst?.battery_health) ?? "Not listed"}
           </p>
         </div>
       </div>

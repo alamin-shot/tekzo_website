@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { nodeOf, idKey } from "@/lib/render";
 import { lengthStrict } from "@/lib/json";
 import ConditionChipsList from "@/Components/PreownedDevice/PreOwnedDeviceClient/ConditionChipsList";
@@ -5,15 +6,18 @@ import PreOwnedFilter from "@/Components/PreownedDevice/PreOwnedFilter";
 import DeviceCard from "@/Components/PreownedDevice/DeviceCard";
 import Pagination from "@/Components/Shop/Pagination";
 import type { usePreOwnedDevice } from "@/hooks/PreownedDevice/PreOwnedDeviceClient/usePreOwnedDevice";
+import type { UsedModelStock } from "@/types/components/PreownedDevice/usedModel.types";
 
 interface MainContentProps {
   preOwnedDevice: ReturnType<typeof usePreOwnedDevice>;
   listings: unknown;
   pagination: unknown;
   currentPage: number;
+  stock: UsedModelStock;
+  similarModels: ReactNode;
 }
 
-export default function MainContent({ preOwnedDevice, listings, pagination, currentPage }: MainContentProps) {
+export default function MainContent({ preOwnedDevice, listings, pagination, currentPage, stock, similarModels }: MainContentProps) {
   const {
     filteredListings, hasAnyFilter, availableConditions, handleConditionFilter,
     selectedCondition, minPrice, maxPrice, sortBy, batteryHealth, selectedStorage,
@@ -24,13 +28,19 @@ export default function MainContent({ preOwnedDevice, listings, pagination, curr
       {/* Header */}
       <div className="mb-6">
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight">
-          Available Units
+          {stock.isSoldOut ? "Sold out right now" : "Available Units"}
         </h2>
-        <p className="text-sm text-gray-500 mt-1">
-          {filteredListings.length} of {nodeOf(lengthStrict(listings))} listings{" "}
-          {hasAnyFilter && "(filtered)"}
-        </p>
+        {/* The filters work on this page of the list only, so only they count its cards */}
+        {hasAnyFilter ? (
+          <p className="text-sm text-gray-500 mt-1">
+            {filteredListings.length} of {nodeOf(lengthStrict(listings))} listings (filtered)
+          </p>
+        ) : stock.availableCount ? (
+          <p className="text-sm text-gray-500 mt-1">{`${stock.availableCount} available`}</p>
+        ) : null}
       </div>
+
+      {stock.isSoldOut && similarModels}
 
       {/* Condition Chips */}
       {availableConditions && availableConditions.length > 0 && (
@@ -70,7 +80,7 @@ export default function MainContent({ preOwnedDevice, listings, pagination, curr
           style={{ animation: "fadeUp 0.3s ease" }}
         >
           {filteredListings.map((listing) => (
-            <DeviceCard key={idKey(listing)} listing={listing} />
+            <DeviceCard key={idKey(listing)} listing={listing} isSold={stock.isSoldOut} />
           ))}
         </div>
       )}

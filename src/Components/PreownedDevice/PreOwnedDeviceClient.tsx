@@ -13,6 +13,8 @@ export default function PreOwnedDeviceClient({
   brand,
   pagination,
   currentPage,
+  stock,
+  similarModels,
 }: PreOwnedDeviceClientProps) {
   const preOwnedDevice = usePreOwnedDevice({ storages, listings, conditions });
   return (
@@ -29,6 +31,8 @@ export default function PreOwnedDeviceClient({
         listings={listings}
         pagination={pagination}
         currentPage={currentPage}
+        stock={stock}
+        similarModels={similarModels}
       />
     </>
   );

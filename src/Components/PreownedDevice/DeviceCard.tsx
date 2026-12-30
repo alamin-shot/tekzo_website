@@ -15,7 +15,7 @@ const DeviceSidebar = dynamic(() => import("./DeviceSidebar"), {
   ssr: false,
 });
 
-export default function DeviceCard({ listing, from, className }: DeviceCardProps) {
+export default function DeviceCard({ listing, from, className, isSold = false }: DeviceCardProps) {
   const deviceCard = useDeviceCard({ listing, from });
   const { lst, imageLoaded, imageRef, setImageLoaded, isSidebarOpen, setIsSidebarOpen } = deviceCard;
 
@@ -45,6 +45,9 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
             className={`object-cover transition-all duration-300 ease-in-out group-hover:scale-105 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           />
 
+          {isSold && (
+            <span className="absolute top-2 left-2 z-10 rounded-lg bg-gray-900 px-2.5 py-1 text-xs font-semibold text-white">Sold</span>
+          )}
           {nodeOf(lst?.is_box && (
             <div className="absolute bottom-0 left-0 z-10 rounded-tr-lg lg:rounded-tr-2xl bg-dark text-primary text-[7px] lg:text-[9px] 2xl:text-[10px] font-medium px-1.5 lg:px-2.5 py-0.5 lg:py-1 pr-2 lg:pr-4 tracking-wide uppercase">
               {lst?.is_box ? "Original Box Available" : ""}
@@ -52,7 +55,7 @@ export default function DeviceCard({ listing, from, className }: DeviceCardProps
           ))}
         </PreFetchLink>
         {/* Body Section */}
-        <Body deviceCard={deviceCard} listing={listing} from={from} />
+        <Body deviceCard={deviceCard} listing={listing} from={from} isSold={isSold} />
       </div>
 
       {/* Device Sidebar — only mount when open to avoid stacking fixed layers per card */}

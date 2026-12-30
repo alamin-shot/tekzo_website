@@ -1,5 +1,6 @@
 import { Layers } from "lucide-react";
 import { nodeOf, idKey, str } from "@/lib/render";
+import { batteryLabel } from "@/helpers/batteryLabel";
 import { mapOpt, rec, lowerOpt } from "@/lib/json";
 import type { JsonRecord } from "@/types/json";
 
@@ -32,7 +33,7 @@ export default function ProductDetailsPanel({ sv, pd }: ProductDetailsPanelProps
         {nodeOf(pd?.battery_health && (
           <div className="text-left px-4 py-3 text-sm font-medium rounded-lg bg-slate-50 border border-slate-100 text-slate-800 break-all flex items-center">
             <span className="font-semibold text-slate-700 mr-1">Battery Health:</span>
-            <span>{nodeOf(pd?.battery_health)}%</span>
+            <span>{batteryLabel(pd?.battery_health)}</span>
           </div>
         ))}
 
