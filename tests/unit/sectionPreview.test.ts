@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reelPreview, usedPhonePreview } from "@/helpers/Home/sectionPreview.helpers";
+import { reelPreview, usedPhonePreview, reelsTitle } from "@/helpers/Home/sectionPreview.helpers";
 
 describe("the lists shown before the home sliders load", () => {
   it("names each used phone with what is known about it", () => {
@@ -17,4 +17,11 @@ describe("the lists shown before the home sliders load", () => {
       .toEqual([{ href: "/product/cable", name: "Cable", details: "৳700" }]);
   });
   it("copes with missing lists", () => expect([usedPhonePreview(null), reelPreview(undefined)]).toEqual([[], []]));
+});
+
+it("names the videos after their brand", () => {
+  const reel = (name: string) => ({ product: { brand: { name } } });
+  expect(reelsTitle([reel("Anker"), reel("Anker")])).toBe("Anker Products in Action");
+  expect(reelsTitle([reel("Anker"), reel("Voltme")])).toBe("Our Products in Action");
+  expect(reelsTitle(null)).toBe("Our Products in Action");
 });

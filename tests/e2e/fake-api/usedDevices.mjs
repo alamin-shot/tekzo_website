@@ -26,7 +26,7 @@ const models = {
   "test-phone-15": model("test-phone-15", "Test Phone 15", [unit(4, "test-phone-15", "Test Phone 15", 60000, false, "90")], [], "Used Test Phone 15 Price in Bangladesh"),
 };
 
-const group = (slug, name, total_available) => ({ product: { id: total_available, name, slug }, total_available, preOwneds: [] });
+const group = (slug, name, total_available) => ({ product: { id: total_available, name, slug }, total_available, preOwneds: models[slug]?.preOwneds ?? [] });
 const grouped = { groups: [group("other-tab", "Other Tab", 1), group("test-phone-13", "Test Phone 13", 2)], pagination: null, seoData: null };
 
 /** Answers the used-phone addresses, or undefined for any other path. */

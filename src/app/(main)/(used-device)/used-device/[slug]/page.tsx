@@ -1,7 +1,8 @@
-import { getPreOwnedProducts, getConditions, getGroupedPreOwnedProducts, getStorages } from "@/services/api";
+import { getPreOwnedProducts, getConditions, getGroupedPreOwnedProducts, getSettings, getStorages } from "@/services/api";
 import PreOwnedDeviceClient from "@/Components/PreownedDevice/PreOwnedDeviceClient";
 import RecentlySold from "@/Components/PreownedDevice/RecentlySold";
 import SimilarModels from "@/Components/PreownedDevice/SimilarModels";
+import NotifyOnWhatsApp from "@/Components/ReuseableComponent/NotifyOnWhatsApp";
 import UsedPhoneFaq from "@/Components/PreownedDevice/UsedPhoneFaq";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import type { SlugPageProps } from "@/types/route";
@@ -49,6 +50,13 @@ export default async function PreOwnedDevicePage({ params, searchParams }: SlugP
   // 48 is the API's largest page: every model in stock, to pick the closest from
   const similar = stock.isSoldOut ? similarModels(rec(await getGroupedPreOwnedProducts(1, 48))?.groups, slug) : [];
 
+  const soldOutLinks = stock.isSoldOut ? (
+    <>
+      <div className="mb-6"><NotifyOnWhatsApp companySetting={await getSettings()} productName={`used ${String(rec(firstUnit)?.product_name || slug.replace(/-/g, " "))}`} /></div>
+      <SimilarModels models={similar} />
+    </>
+  ) : null;
+
   return (
     <div>
       <BreadcrumbJsonLd items={[{ name: "Used Devices", path: "/used-device" }, { name: rec(firstUnit)?.product_name, path: `/used-device/${slug}` }]} />
@@ -61,7 +69,7 @@ export default async function PreOwnedDevicePage({ params, searchParams }: SlugP
         pagination={pagination}
         currentPage={currentPage}
         stock={stock}
-        similarModels={<SimilarModels models={similar} />}
+        similarModels={soldOutLinks}
       />
       <RecentlySold units={stock.recentlySold} />
       <UsedPhoneFaq />

@@ -32,7 +32,7 @@ test("Refurbished uses the title and description from the admin", async ({ reque
 test("page 2 of a list is its own page, a filtered list is not", async ({ request }) => {
   const second = await read(request, "/categories/Test-Cables?page=2");
   expect(second.canonical).toBe("/categories/Test-Cables?page=2");
-  expect(second.title).toMatch(/^Test Cables - Page 2/);
+  expect(second.title).toMatch(/^Test Cables Price in Bangladesh - Page 2/);
   expect((await read(request, "/categories/Test-Cables?page=2&sort_by=price_low")).canonical).toBe("/categories/Test-Cables");
   expect((await read(request, "/categories/Test-Cables?page=99")).canonical).toBe("/categories/Test-Cables");
   expect((await read(request, "/brands/testbrand?page=2")).canonical).toBe("/brands/testbrand?page=2");

@@ -4,7 +4,8 @@ import { rec } from "@/lib/json";
 import { getUsedDevices } from "@/services/api";
 import { buildUsedDeviceQuery } from "@/services/api/queries/usedDeviceQuery";
 import { str } from "@/lib/render";
-import { tagsOr } from "@/lib/seo/metadata";
+import { priceTitle } from "@/lib/seo/priceTitle";
+import { tagsOr, withoutSiteName } from "@/lib/seo/metadata";
 import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
 
 // Dynamic SEO Metadata
@@ -14,7 +15,7 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
   const seo = rec(result?.seoData);
   const lastPage = rec(result?.pagination)?.last_page;
 
-  const title = pagedTitle(str(seo?.title) || "Used Devices", query, lastPage);
+  const title = pagedTitle(priceTitle(withoutSiteName(str(seo?.title)), "Used Phone"), query, lastPage);
   const description = seo?.description ? str(seo.description) : "";
   const keywords = tagsOr(seo?.tags, []);
   const canonical = pagedCanonical(str(seo?.canonical) || "/used-device", query, lastPage);

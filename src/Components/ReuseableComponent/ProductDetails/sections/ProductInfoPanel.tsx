@@ -1,4 +1,6 @@
 import { nodeOf } from "@/lib/render";
+import NotifyOnWhatsApp from "@/Components/ReuseableComponent/NotifyOnWhatsApp";
+import { isSoldOut } from "@/helpers/ReuseableComponent/ProductDetails/priceRows.helpers";
 import ProductQuickInfo from "@/Components/ReuseableComponent/ProductDetails/sections/ProductQuickInfo";
 import PricingSelector from "@/Components/ReuseableComponent/ProductDetails/PricingSelector";
 import ProductBenefits from "@/Components/ReuseableComponent/ProductDetails/ProductBenefits";
@@ -25,7 +27,7 @@ export default function ProductInfoPanel({
   const {
     pd, isUpcoming, selectedVariant, quantity, setQuantity, selectedTekzoCare, isPreOrder,
     sv, variantContainerRef, availableVariants, currentActiveColorId, handleVariantClick,
-    hasCoupon, hasGifts, setSelectedGiftId,
+    hasCoupon, hasGifts, setSelectedGiftId, activeCompanySetting,
   } = productDetailsState;
 
   return (
@@ -73,6 +75,8 @@ export default function ProductInfoPanel({
         productDetailsState={productDetailsState}
         productDetails={productDetails}
       />
+
+      {isSoldOut(pd) ? <NotifyOnWhatsApp companySetting={activeCompanySetting} productName={String(pd?.product_name ?? "")} /> : null}
 
       {/* Share Details - Large screen only (after Buy Now) */}
       <div className="hidden lg:block pt-1">

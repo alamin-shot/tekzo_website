@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { fieldsOf, rec } from "@/lib/json";
 import { getCategoryInfo, getCategoryProductsBySlug } from "@/services/api";
 import { str } from "@/lib/render";
+import { hasPrice, priceTitle } from "@/lib/seo/priceTitle";
 import { tagsOr, absoluteOgImage, withoutSiteName } from "@/lib/seo/metadata";
 import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
     // Build fallback title and description
     // (template strings and the keyword list stringify the name, as String() does)
     const categoryName = String(rec(categoryInfo)?.name || slug.replace(/-/g, " "));
-    const title = pagedTitle(withoutSiteName(str(seo?.title)) || `${categoryName} - Shop Premium Tech Products`, query, lastPage);
+    const ownTitle = withoutSiteName(str(seo?.title));
+    const title = pagedTitle(hasPrice(rec(data)?.products) ? priceTitle(ownTitle, categoryName) : ownTitle || categoryName, query, lastPage);
     const description =
       str(seo?.description) || str(rec(data)?.description) || `Explore ${categoryName} products at TEKZO, with prices in taka and delivery across Bangladesh.`;
 

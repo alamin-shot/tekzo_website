@@ -10,7 +10,7 @@ export default function ProductTypeBadges({ pd }: ProductTypeBadgesProps) {
       {nodeOf(pd?.official_warranty && (
         <Image
           src={"/official-logoo.webp"}
-          alt="warranty logo"
+          alt="Official"
           width={120}
           height={120}
           className="w-25 lg:w-[100px] 2xl:w-[120px] absolute top-0 right-4 lg:top-4 lg:right-4 2xl:top-8 2xl:right-8  z-10"
@@ -19,7 +19,7 @@ export default function ProductTypeBadges({ pd }: ProductTypeBadgesProps) {
       {nodeOf(pd?.is_unofficial && (
         <Image
           src={"/unofficial-iconn.webp"}
-          alt="warranty logo"
+          alt="Unofficial"
           width={120}
           height={120}
           className="w-25 lg:w-[100px] 2xl:w-[120px] absolute top-0 right-4 lg:top-4 lg:right-4 2xl:top-8 2xl:right-8  z-10"
@@ -28,7 +28,7 @@ export default function ProductTypeBadges({ pd }: ProductTypeBadgesProps) {
       {nodeOf(pd?.is_chinese && (
         <Image
           src={"/Chinese.svg"}
-          alt="warranty logo"
+          alt="China version"
           width={120}
           height={120}
           className="w-25 lg:w-[100px] 2xl:w-[120px] absolute top-0 right-4 lg:top-4 lg:right-4 2xl:top-8 2xl:right-8  z-10"
@@ -37,7 +37,7 @@ export default function ProductTypeBadges({ pd }: ProductTypeBadgesProps) {
       {nodeOf((pd?.is_refurbished || pd?.is_Refurbished) && (
         <Image
           src={"/Refurbish.webp"}
-          alt="warranty logo"
+          alt="Refurbished"
           width={120}
           height={120}
           className="w-25 lg:w-[100px] 2xl:w-[120px] absolute top-0 right-4 lg:top-4 lg:right-4 2xl:top-8 2xl:right-8  z-10"

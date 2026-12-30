@@ -6,7 +6,7 @@
 ## 1. Search title and description (changed in the POS)
 
 - **Title:** TEKZO | Phones, Gadgets & Accessories in Bangladesh
-- **Description:** Buy new and used phones, chargers, power banks and gadgets from TEKZO at Jamuna Future Park, Dhaka. Delivery in 2–5 business days after processing, cash on delivery, bKash and EMI.
+- **Description:** New and used phones, chargers and gadgets at Jamuna Future Park, Dhaka. Delivery 2–5 business days after processing. Cash on delivery, bKash, EMI.
 
 "Authorised" is gone from the title, because only Voltme has authorised TEKZO.
 
@@ -45,7 +45,7 @@ Delivery takes 2–3 business days in Dhaka and 3–5 business days in other dis
 Delivery costs ৳70 in Dhaka and ৳120 in other districts. It is free from ৳1,000, as long as the discount on your order is 14% or less.
 
 **4. Can I buy a phone or laptop on EMI?**
-Yes, if the product costs ৳5,000 or more and you have a credit card. The number of months and the charge depend on your bank: for example, 3 months costs 3.09% and 12 months costs 9.29% at BRAC Bank. Our EMI policy lists every bank.
+Yes, if the product costs ৳5,000 or more and you have a credit card. The number of months and the charge depend on your bank. According to the list in our EMI policy, a BRAC Bank card costs 3.09% for 3 months and 9.29% for 12 months. Online EMI payments go through SSLCommerz.
 
 **5. Do all products come with a warranty?**
 No. Warranty depends on the product, so check its page before you order. Some products have an official brand warranty and some have none. Our warranty policy explains each type.
@@ -72,7 +72,7 @@ TEKZO is a phone and gadget shop at Jamuna Future Park, Dhaka, and a brand of Sa
 
 ## 6. The parts AITDK sees as empty or double
 
-- **Certified Used Devices** and **Join the Tribe:** their product and video names go into the page itself, so search engines can read them. The design stays the same.
+- **Certified Used Devices** and the videos (heading now "Anker Products in Action", from the brand of the videos): their product and video names go into the page itself, so search engines can read them. The design stays the same.
 - **"Why choose" twice:** the page holds one copy for phones and one for computers. We make it one copy that fits both, and compare screenshots before and after.
 
 ## 7. Pages that disagree with these answers

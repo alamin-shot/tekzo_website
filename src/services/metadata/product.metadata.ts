@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { rec, requireString, isList } from "@/lib/json";
 import { getProduct } from "@/services/api";
 import { str } from "@/lib/render";
+import { hasPrice, priceTitle } from "@/lib/seo/priceTitle";
 import { dealerNote } from "@/helpers/dealerNote";
 import { tagsOr, absoluteOgImage, withoutSiteName } from "@/lib/seo/metadata";
 
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Met
     ).replace(/\/$/, "");
 
     // Build fallback title and description
-    const title =
-      withoutSiteName(str(seo?.title)) || str(data?.product_name) || `Product - ${productDetails}`;
+    const ownTitle = withoutSiteName(str(seo?.title)) || str(data?.product_name);
+    const title = ownTitle && hasPrice(data?.variants) ? priceTitle(ownTitle, str(data?.product_name) || ownTitle) : ownTitle || `Product - ${productDetails}`;
     // `.substring` on a truthy non-string threw; kept
     const description =
       str(seo?.description) ||

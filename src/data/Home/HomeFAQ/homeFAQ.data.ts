@@ -41,9 +41,9 @@ export const HOME_FAQS: HomeFaqEntry[] = [
   {
     question: "Can I buy a phone or laptop on EMI?",
     answer: [
-      "Yes, if the product costs ৳5,000 or more and you have a credit card. The number of months and the charge depend on your bank: for example, 3 months costs 3.09% and 12 months costs 9.29% at BRAC Bank. The ",
+      "Yes, if the product costs ৳5,000 or more and you have a credit card. The number of months and the charge depend on your bank. According to the list in our ",
       { text: "EMI policy", href: "/policy/emi-policy" },
-      " lists every bank.",
+      ", a BRAC Bank card costs 3.09% for 3 months and 9.29% for 12 months. Online EMI payments go through SSLCommerz.",
     ],
   },
   {

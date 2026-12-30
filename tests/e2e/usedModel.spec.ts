@@ -56,6 +56,8 @@ test("a sold-out model stays open and links to models in stock", async ({ reques
   await page.goto("/used-device/test-phone-15");
   await expect(page.getByRole("heading", { name: "Sold out right now" })).toBeVisible();
   await expect(page.getByText("Available Units")).toHaveCount(0);
+  const notify = page.getByRole("link", { name: "Notify me on WhatsApp" });
+  await expect(notify).toHaveAttribute("href", `https://wa.me/8801000000000?text=${encodeURIComponent("Hi TEKZO, please tell me when used Test Phone 15 is back in stock.")}`);
   const links = page.getByRole("navigation", { name: "Models in stock now" }).getByRole("link");
   await expect(links).toHaveText([/Test Phone 13.*2 available/, /Other Tab.*1 available/]);
   await expect(links.first()).toHaveAttribute("href", "/used-device/test-phone-13");
@@ -92,6 +94,10 @@ test("the used phone list has the new heading", async ({ request }) => {
   const list = await read(request, "/used-device");
   expect(list.headings).toEqual(["Used Phone Price in Bangladesh"]);
   expect(list.html).toContain("second hand phone");
+  const table = list.html.match(/<table[\s\S]*?<\/table>/)?.[0] ?? "";
+  expect(list.html).toContain("Used phone price list in Bangladesh");
+  expect(table).toContain('href="/used-device/test-phone-13"');
+  expect(table).toContain("৳39,000");
 });
 
 test("a product that is gone sends the visitor to its used page", async ({ request }) => {

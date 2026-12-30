@@ -10,6 +10,7 @@ import type { SingleCategoryProps } from "@/types/props/shop";
 import { rec } from "@/lib/json";
 import { nodeOf, str } from "@/lib/render";
 import { mediaSrc } from "@/helpers/media";
+import { PHRASE, hasPrice } from "@/lib/seo/priceTitle";
 
 // Brand and category listing pages. The category / brand tab walls and the
 // separate search + Filter strip were replaced by the centralized
@@ -17,6 +18,7 @@ import { mediaSrc } from "@/helpers/media";
 // (the only cross-filter each endpoint accepts), plus search, stock, price, sort.
 const SingleCategory = ({ product, fromCategory, pagination, currentPage }: SingleCategoryProps) => {
   const info = rec(product);
+  const isPriced = Boolean(info?.name) && hasPrice(info?.products);
   const total = totalOf(pagination, info?.products);
 
   return (
@@ -42,9 +44,12 @@ const SingleCategory = ({ product, fromCategory, pagination, currentPage }: Sing
 
             <div className="lg:space-y-2.5">
               <div>
-                <h1 className="text-lg lg:text-xl xl:text-2xl font-semibold text-gray-700 capitalize flex gap-3 items-center">
-                  {nodeOf(info?.name)}
-                  <MdVerified className="text-blue-500" />
+                <h1 className="text-lg lg:text-xl xl:text-2xl font-semibold text-gray-700 capitalize">
+                  <span className="flex items-center gap-3">
+                    <span>{nodeOf(info?.name)}{isPriced && !fromCategory ? " Products" : null}</span>
+                    <MdVerified className="shrink-0 text-blue-500" />
+                  </span>
+                  {isPriced ? <span className="block normal-case">{` ${PHRASE}`}</span> : null}
                 </h1>
                 <p className="mt-px italic text-xs font-medium uppercase tracking-widest text-slate-500">
                   {nodeOf(info?.tagline)}

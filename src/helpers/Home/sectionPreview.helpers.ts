@@ -18,6 +18,13 @@ export function usedPhonePreview(products: unknown): SectionPreviewItem[] {
   });
 }
 
+/** "Anker Products in Action" while every video shows one brand; the videos are chosen in the POS. */
+export function reelsTitle(reels: unknown): string {
+  const brands = new Set(isList(reels) ? reels.map((reel) => rec(rec(rec(reel)?.product)?.brand)?.name) : []);
+  const [brand] = brands;
+  return brands.size === 1 && brand ? `${String(brand)} Products in Action` : "Our Products in Action";
+}
+
 /** The products shown in the home videos. */
 export function reelPreview(reels: unknown): SectionPreviewItem[] {
   if (!isList(reels)) return [];

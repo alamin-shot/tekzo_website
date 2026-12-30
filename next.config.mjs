@@ -86,6 +86,9 @@ const nextConfig = {
       fullUrl: true,
     },
   },
+  // The page title and description always come inside <head>, for every visitor and
+  // crawler. By default Next.js adds them later in the page for unknown ones.
+  htmlLimitedBots: /.*/,
   devIndicators: {
     position: "bottom-right",
   },

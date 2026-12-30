@@ -3,6 +3,8 @@ import ProductOpenGraph from "@/Components/SEO/ProductOpenGraph";
 import ProductJsonLd from "@/Components/SEO/ProductJsonLd";
 import BreadcrumbJsonLd from "@/Components/SEO/BreadcrumbJsonLd";
 import { productCrumbs } from "@/lib/seo/breadcrumbs";
+import PriceTable from "@/Components/ReuseableComponent/PriceTable";
+import { storagePriceRows, versionLabel } from "@/helpers/ReuseableComponent/ProductDetails/priceRows.helpers";
 import QuickAnswers from "@/Components/SEO/QuickAnswers";
 import { buildProductAnswers } from "@/lib/seo/quickAnswers";
 import ProductViewTracker from "@/Components/Tracker/ProductViewTracker";
@@ -67,7 +69,19 @@ const ProductDetailsPage = async ({ params }: ParamsOnlyProps) => {
         policies={policies}
         afterDetails={(() => {
           const qa = buildProductAnswers(data, reviewsData, brandTagline);
-          return qa ? <QuickAnswers {...qa} /> : null;
+          const version = versionLabel(data);
+          return (
+            <>
+              <PriceTable
+                id="price-list"
+                title={`${String(rec(data)?.product_name)} price list in Bangladesh`}
+                note={version ? `Version: ${version}` : null}
+                columns={["Storage", "Price", "Availability"]}
+                rows={storagePriceRows(data)}
+              />
+              {qa ? <QuickAnswers {...qa} /> : null}
+            </>
+          );
         })()}
       />
     </div>

@@ -4,7 +4,7 @@ import TitleHeading from "@/Components/ReuseableComponent/TitleHeading";
 import { getReels } from "@/services/api";
 import { REELS_HEIGHT } from "@/data/Home/LiveSection/liveSection.data";
 import SectionPreview from "@/Components/Home/SectionPreview";
-import { reelPreview } from "@/helpers/Home/sectionPreview.helpers";
+import { reelPreview, reelsTitle } from "@/helpers/Home/sectionPreview.helpers";
 
 async function LiveSection() {
   const reels = await getReels();
@@ -12,7 +12,7 @@ async function LiveSection() {
   return (
     <div>
       <TitleHeading>
-        <Title>Join the Tribe</Title>
+        <Title>{reelsTitle(reels)}</Title>
       </TitleHeading>
       <LiveSectionClient reels={reels}>
         <SectionPreview items={reelPreview(reels)} className={REELS_HEIGHT} />

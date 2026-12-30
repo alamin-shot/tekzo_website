@@ -48,7 +48,7 @@ export function buildListingAnswers({ kind, entity, products, total, brand, tagl
     const max = Math.max(...prices);
     const scope = count > n ? `the ${n} ${label} products shown on this page` : `${label} products at TEKZO`;
     items.push({
-      q: `How much do ${label} products cost in Bangladesh?`,
+      q: `What is the ${label}${kind === "brand" ? " product" : ""} price in Bangladesh?`,
       a: min === max ? `Prices for ${scope} are ${taka(min)}.` : `Prices for ${scope} range from ${taka(min)} to ${taka(max)}.`,
     });
   }

@@ -24,12 +24,14 @@ export function buildProductAnswers(product: unknown, reviewsData: unknown, bran
     const prices = variants.map((v) => Math.trunc(Number(v.final_price)));
     const min = Math.min(...prices);
     const max = Math.max(...prices);
-    const discounted = variants.find((v) => Number(v.regular_price) > Number(v.final_price));
+    // Named only when it is true for every variant.
+    const regular = Number(variants[0]?.regular_price);
+    const isShared = variants.every((v) => Number(v.regular_price) === regular && regular > Number(v.final_price));
     let a =
       min === max
         ? `The ${name} price in Bangladesh is ${taka(min)} at TEKZO.`
         : `The ${name} price in Bangladesh starts at ${taka(min)} and goes up to ${taka(max)} at TEKZO, depending on the variant.`;
-    if (discounted) a += ` That includes a discount from the regular price of ${taka(discounted.regular_price)}.`;
+    if (isShared) a += ` That includes a discount from the regular price of ${taka(regular)}.`;
     if (Number(p.purchase_point) > 0) a += ` Buying it earns you ${p.purchase_point} TEKZO points.`;
     items.push({ q: `What is the price of ${name} in Bangladesh?`, a });
   }

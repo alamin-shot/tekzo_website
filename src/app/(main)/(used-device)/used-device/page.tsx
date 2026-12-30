@@ -1,4 +1,6 @@
-import { getUsedDevices } from "@/services/api";
+import { getGroupedPreOwnedProducts, getUsedDevices } from "@/services/api";
+import PriceTable from "@/Components/ReuseableComponent/PriceTable";
+import { usedPriceRows } from "@/helpers/UsedDevice/usedPriceRows.helpers";
 import PageDescription from "@/Components/ReuseableComponent/PageDescription";
 import WhyChooseSection from "@/Components/UsedDevice/WhyChooseSection/WhyChooseSection";
 import type { SearchPageProps } from "@/types/route";
@@ -19,7 +21,8 @@ export default async function Page({ searchParams }: SearchPageProps) {
   const sortBy = params?.sort_by || null;
   const stock = params?.stock || null;
 
-  const result = rec(await getUsedDevices(
+  // 48 is the API's largest page, 50 the most phones per model: enough for the lowest price of each
+  const [devices, grouped] = await Promise.all([getUsedDevices(
     buildUsedDeviceQuery({
       page: currentPage,
       brand: selectedBrand,
@@ -30,7 +33,8 @@ export default async function Page({ searchParams }: SearchPageProps) {
       stock,
       sort_by: sortBy,
     }),
-  ));
+  ), getGroupedPreOwnedProducts(1, 48, 50)]);
+  const result = rec(devices);
 
   const products = result?.pre_owneds ?? [];
   const filterData = result?.brands ?? [];
@@ -55,6 +59,13 @@ export default async function Page({ searchParams }: SearchPageProps) {
         maxPrice={maxPrice}
         sortBy={sortBy}
         stock={stock}
+      />
+
+      <PriceTable
+        id="used-price-list"
+        title="Used phone price list in Bangladesh"
+        columns={["Model", "Price from", "Phones available"]}
+        rows={usedPriceRows(rec(grouped)?.groups)}
       />
 
       <WhyChooseSection brandName={seo?.siteName || "Tekzo"} />

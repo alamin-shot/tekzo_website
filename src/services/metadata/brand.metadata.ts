@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { rec } from "@/lib/json";
 import { getBrandProducts } from "@/services/api";
 import { str } from "@/lib/render";
+import { hasPrice, priceTitle } from "@/lib/seo/priceTitle";
 import { dealerNote } from "@/helpers/dealerNote";
 import { tagsOr, absoluteOgImage, withoutSiteName } from "@/lib/seo/metadata";
 import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
@@ -21,7 +22,10 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
     // Build fallback title and description
     // (template strings and the keyword list stringify the name, as String() does)
     const brandName = String(data?.name || slug.replace(/-/g, " "));
-    const title = pagedTitle(withoutSiteName(str(seo?.title)) || `${brandName} Products - Shop Authentic & Original`, query, lastPage);
+    const ownTitle = withoutSiteName(str(seo?.title));
+    // a title that is only the brand's name reads better as "Anker Products Price in Bangladesh"
+    const shopTitle = ownTitle?.toLowerCase() === brandName.toLowerCase() ? undefined : ownTitle;
+    const title = pagedTitle(hasPrice(data?.products) ? priceTitle(shopTitle, `${brandName} Products`) : ownTitle || `${brandName} Products`, query, lastPage);
     const description =
       str(seo?.description) || str(data?.description) || `Shop ${brandName} products at TEKZO, with prices in taka and delivery across Bangladesh.${dealerNote(brandName)}`;
 
