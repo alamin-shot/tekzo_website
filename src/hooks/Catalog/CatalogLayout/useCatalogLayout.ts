@@ -26,6 +26,6 @@ export function useCatalogLayout({ loadOptions, brands, categories, showSearch, 
     isPending, searchHolderRef, filters, setFilters, quickKey, quick, quickValue, quickList,
     inStock, toggleFilters, consoleOpen, filterCount, hasBrands, brandList, hasCategories,
     categoryList, ceiling, setConsoleOpen, chips, clearAll, setDrawerOpen, drawerOpen,
-    drawerKey, draft, setDraft, applyDraft,
+    drawerKey, draft, setDraft, applyDraft, loadOptions,
   };
 }

@@ -15,17 +15,13 @@ export default function LeftContent({ pillKeys, setActivePill, activePill }: Lef
         {/* STATIC TEXT: This stays the same */}
         <div className="space-y-3 lg:space-y-4 text-gray-800 font-medium text-sm mb-4 lg:text-lg leading-relaxed lg:pr-15">
           <div className="">
-            <span className="font-bold text-gray-900">TEKZO</span> is more than a
-            seller—it’s an{" "}
+            <span className="font-bold text-gray-900">TEKZO</span> is a{" "}
             <span className="font-bold text-gray-900">
-              <span className="font-bold text-gray-900">
-                officially authorized gateway to genuine multi-branded
-                reseller chain shop
-              </span>{" "}
+              multi-brand phone and gadget shop
             </span>{" "}
-            for your premier destination for authentic smartphones,
-            cutting‑edge gadgets, and high‑quality tech accessories in
-            Bangladesh.
+            at Jamuna Future Park, Dhaka. We sell new and used smartphones,
+            gadgets and tech accessories across Bangladesh, and we are an
+            officially authorised dealer of Voltme.
           </div>
           <div className="">
             At <span className="font-bold text-gray-900">TEKZO</span>, we believe that

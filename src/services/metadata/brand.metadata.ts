@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { rec } from "@/lib/json";
 import { getBrandProducts } from "@/services/api";
 import { str } from "@/lib/render";
+import { dealerNote } from "@/helpers/dealerNote";
 import { tagsOr, absoluteOgImage, withoutSiteName } from "@/lib/seo/metadata";
 import { pagedCanonical, pagedTitle } from "@/lib/seo/pagination";
 
@@ -22,9 +23,9 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
     const brandName = String(data?.name || slug.replace(/-/g, " "));
     const title = pagedTitle(withoutSiteName(str(seo?.title)) || `${brandName} Products - Shop Authentic & Original`, query, lastPage);
     const description =
-      str(seo?.description) || str(data?.description) || `Shop genuine ${brandName} products at Tekzo. Authorized dealer offering authentic products, official warranty, and competitive prices in Bangladesh.`;
+      str(seo?.description) || str(data?.description) || `Shop ${brandName} products at TEKZO, with prices in taka and delivery across Bangladesh.${dealerNote(brandName)}`;
 
-    const keywords = tagsOr(seo?.tags, [brandName, "tekzo", "bangladesh", "authorized dealer"]);
+    const keywords = tagsOr(seo?.tags, [brandName, "tekzo", "bangladesh", ...(dealerNote(brandName) ? ["authorised dealer"] : [])]);
 
     const canonical = pagedCanonical(str(seo?.canonical) || `${baseUrl}/brands/${slug}`, query, lastPage);
 
@@ -76,7 +77,7 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
 
     return {
       title: "Brand Products",
-      description: "Shop authentic brand products at Tekzo. Authorized dealer with genuine products, warranty, and best prices in Bangladesh.",
+      description: "Shop phones, gadgets and accessories by brand at TEKZO, with delivery across Bangladesh.",
       metadataBase: new URL(baseUrl),
     };
   }

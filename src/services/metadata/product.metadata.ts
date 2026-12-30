@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { rec, requireString, isList } from "@/lib/json";
 import { getProduct } from "@/services/api";
 import { str } from "@/lib/render";
+import { dealerNote } from "@/helpers/dealerNote";
 import { tagsOr, absoluteOgImage, withoutSiteName } from "@/lib/seo/metadata";
 
 // ─── Dynamic Metadata ─────────────────────────────────────
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Met
       (data?.short_description
         ? requireString(data.short_description).substring(0, 160)
         : "") ||
-      `Shop ${String(data?.product_name || productDetails)} at Tekzo. Authorized dealer with genuine products, warranty, and best prices in Bangladesh.`;
+      `Shop ${String(data?.product_name || productDetails)} at TEKZO, with its price in taka and delivery across Bangladesh.${dealerNote(rec(data?.brand)?.name)}`;
 
     const keywords = tagsOr(seo?.tags, [data?.product_name, data?.brand_name, "tekzo"].filter(Boolean).map(String));
 
@@ -88,7 +89,7 @@ export async function generateMetadata({ params }: ParamsOnlyProps): Promise<Met
     return {
       title: "Product",
       description:
-        "Shop premium tech products at Tekzo. Authorized dealer with genuine products, warranty, and best prices in Bangladesh.",
+        "Shop phones, gadgets and accessories at TEKZO, with delivery across Bangladesh.",
       metadataBase: new URL(baseUrl),
     };
   }

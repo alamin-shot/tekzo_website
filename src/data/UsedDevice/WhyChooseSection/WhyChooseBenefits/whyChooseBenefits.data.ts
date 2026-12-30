@@ -19,9 +19,9 @@ export const benefits = [
   },
   {
     icon: FaDollarSign,
-    title: "Best Price Guaranteed",
+    title: "Clear Prices in Taka",
     description:
-      "Get top-quality pre-owned devices at fair, pocket-friendly prices without breaking the bank.",
+      "Each phone's page shows its price, so you know what you pay before you order.",
     gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
@@ -46,18 +46,18 @@ export const benefits = [
   },
   {
     icon: FaShieldAlt,
-    title: "Official Warranty",
+    title: "Warranty Shown per Phone",
     description:
-      "Stay worry-free with our solid warranty protection plans on every device.",
+      "Some used phones have a warranty and some have none. Each phone's page shows it.",
     gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",
   },
   {
     icon: FaSyncAlt,
-    title: "15 Days Replacement",
+    title: "Battery Health Shown",
     description:
-      "Easy and fast 15-day replacement policy if you face any issues.",
+      "See the battery health, condition and price of each phone before you buy.",
     gradient: "from-secondary/20 to-secondary/5",
     iconBg: "bg-secondary/10",
     iconColor: "text-secondary",

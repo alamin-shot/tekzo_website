@@ -40,9 +40,9 @@ const HomePage = async ({ slidersData, categoriesData, brands }: HomeSectionProp
       <DeferredSection height={350}><NewArrival /></DeferredSection>
       <SplitStart><LiveSection /></SplitStart>
       <SplitStart><UsedDeviceHomePage /></SplitStart>
-      <DeferredSection height={1000}><TrustFeatures /></DeferredSection>
-      <DeferredSection height={1380}><WhyChooseTekzo /></DeferredSection>
-      <DeferredSection height={960}><HomeFAQ customerQuote={customerQuote} /></DeferredSection>
+      <DeferredSection height={960}><TrustFeatures /></DeferredSection>
+      <DeferredSection height={1090}><WhyChooseTekzo /></DeferredSection>
+      <DeferredSection height={915}><HomeFAQ customerQuote={customerQuote} /></DeferredSection>
       <SplitStart><PageDescriptionView className="!mt-0" title="More About Tekzo" html={homeDescHtml} /></SplitStart>
     </div>
   );

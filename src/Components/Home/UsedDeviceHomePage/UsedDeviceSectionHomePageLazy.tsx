@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { HomeSectionProps } from "@/types/props/home";
+import type { ChildrenOnlyProps } from "@/types/props/catalog";
 import { lengthOf } from "@/lib/json";
 import { useUsedDeviceSectionHomePageLazy } from "@/hooks/Home/UsedDeviceHomePage/UsedDeviceSectionHomePageLazy/useUsedDeviceSectionHomePageLazy";
 
@@ -14,7 +15,7 @@ const UsedDeviceSectionHomePage = dynamic(
   { ssr: false },
 );
 
-export default function UsedDeviceSectionHomePageLazy({ products }: HomeSectionProps) {
+export default function UsedDeviceSectionHomePageLazy({ products, children }: HomeSectionProps & Partial<ChildrenOnlyProps>) {
   const { containerRef, show } = useUsedDeviceSectionHomePageLazy();
 
   return (
@@ -22,7 +23,7 @@ export default function UsedDeviceSectionHomePageLazy({ products }: HomeSectionP
       ref={containerRef}
       className={Number(lengthOf(products)) > 0 ? "empty:min-h-[calc(50vw+270px)] lg:empty:min-h-[calc(15vw+415px)]" : undefined}
     >
-      {show && <UsedDeviceSectionHomePage products={products} />}
+      {show ? <UsedDeviceSectionHomePage products={products} /> : children}
     </div>
   );
 }

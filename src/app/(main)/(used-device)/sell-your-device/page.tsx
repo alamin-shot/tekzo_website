@@ -10,7 +10,7 @@ import { tagsOr } from "@/lib/seo/metadata";
 
 export const revalidate = 3600;
 
-const FALLBACK_TITLE = "Sell Your Used Device | Get Best Price at Tekzo";
+const FALLBACK_TITLE = "Sell Your Used Phone or Tablet | TEKZO";
 const FALLBACK_DESCRIPTION = "Sell your used smartphones and tablets to Tekzo. Get instant price quotes and quick payment. Safe, secure and hassle-free.";
 const FALLBACK_IMAGE = "/loginPage/contact-about-bg.webp";
 

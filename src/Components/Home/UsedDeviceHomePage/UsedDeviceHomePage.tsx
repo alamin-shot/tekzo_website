@@ -6,6 +6,8 @@ import React from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import Section from "@/Components/ReuseableComponent/Section";
 import { getHomePreOwnedProducts } from "@/services/api";
+import SectionPreview from "@/Components/Home/SectionPreview";
+import { usedPhonePreview } from "@/helpers/Home/sectionPreview.helpers";
 
 // swiper only ships to routes that actually render a slider
 const UsedDeviceSectionHomePage = dynamic(
@@ -32,7 +34,9 @@ export default async function UsedDeviceHomePage() {
             </PreFetchLink>
           </div>
         </TitleHeading>
-        <UsedDeviceSectionHomePage products={preOwnedProducts} />
+        <UsedDeviceSectionHomePage products={preOwnedProducts}>
+          <SectionPreview items={usedPhonePreview(preOwnedProducts)} className="min-h-[calc(50vw+270px)] lg:min-h-[calc(15vw+415px)]" />
+        </UsedDeviceSectionHomePage>
       </Section>
     </div>
   );

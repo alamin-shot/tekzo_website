@@ -13,9 +13,9 @@ import {
 export const features = [
   {
     icon: DollarSign,
-    title: "Best Price Guarantee",
+    title: "Get a Price Quote",
     description:
-      "Get the most competitive prices for your used devices in the market",
+      "Tell us about your device and we will quote a price for it",
   },
   {
     icon: Clock,

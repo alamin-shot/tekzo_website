@@ -6,28 +6,28 @@ const TrustFeatures = () => {
   const features = [
     {
       icon: Headphones,
-      title: "Available 24/7 to Guide You",
-      description: "Reach out anytime—our dedicated team is always online to help you.",
+      title: "Help 24/7",
+      description: "Call or message us at any hour, any day of the week.",
     },
     {
       icon: PackageCheck,
-      title: "The Real Deal, Guaranteed",
-      description: "Every item in our catalog is rigorously verified and traced directly back to authorized brand distributors.",
+      title: "Authorised Voltme Dealer",
+      description: "Voltme has officially authorised TEKZO to sell its products.",
     },
     {
       icon: Truck,
-      title: "Fastest Delivery",
-      description: "Enjoy rapid shipping across Bangladesh, backed by secure handling every step of the way.",
+      title: "Delivery in 2–5 Business Days",
+      description: "Dhaka takes 2–3 business days and other districts 3–5, after 1–2 days of processing.",
     },
     {
       icon: Shield,
-      title: "Secure Payment",
-      description: "Shop with complete confidence using our multi-layer encrypted transactions and trusted payment gateways safeguard your financial privacy every time.",
+      title: "Many Ways to Pay",
+      description: "Cash on delivery, bKash, Nagad, cards and credit card EMI.",
     },
     {
       icon: BadgeCheck,
-      title: "Genuine Product",
-      description: "Rigorously inspected and verified genuine goods, backed by our authenticity guarantee.",
+      title: "Used Phones Checked",
+      description: "We check every used phone on 30+ points before we sell it.",
     },
   ];
 

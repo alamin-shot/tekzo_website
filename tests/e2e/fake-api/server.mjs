@@ -1,7 +1,8 @@
 // A small stand-in for the Laravel API, started by Playwright (port 4100).
 // Tests read what it received at GET /__calls, and change how it behaves with
 // POST /__mode: { orders: "ok" | "broken", down: true | false, banner: a picture for New Arrivals,
-// gone: where a switched-off /product/test-charger sends the visitor }.
+// gone: where a switched-off /product/test-charger sends the visitor, points: what the order earned,
+// elite: true makes the customer a Bronze member with 9,000 points }.
 import http from "node:http";
 import { featuredAnswer } from "./featured.mjs";
 import { flashSaleAnswer } from "./flashSale.mjs";
@@ -10,9 +11,15 @@ import { usedDevicesAnswer } from "./usedDevices.mjs";
 import { PASSWORD, order, publicData, user } from "./fixtures.mjs";
 
 const PORT = Number(process.env.FAKE_API_PORT || 4100);
-const NORMAL = { orders: "ok", down: false, banner: null, gone: null };
+const NORMAL = { orders: "ok", down: false, banner: null, gone: null, points: null, elite: false };
 /** One product, outlet, post, ...: unknown ones answer 404, as the real API does. */
 const DETAIL = /^\/(product|category|brand|offer|outlets|blogs|blog-tags|careers|pre-owneds)\/./;
+const [bronze, silver] = [{ id: 1, status_name: "Bronze", point: 8000 }, { id: 2, status_name: "Silver", point: 15000 }];
+const eliteAnswers = {
+  "/elite": [bronze, silver],
+  "/customer/profile": { ...user, total_points: 9000, elite: bronze, elite_history: [{ elite: { ...bronze, benefits: [] } }] },
+  "/customer/dashboard": { elite_progress: { points: 9000, current: bronze, next: silver, points_to_next: 6000, progress_percent: 14 } },
+};
 let calls = [];
 let mode = { ...NORMAL };
 
@@ -37,11 +44,13 @@ function answer(method, path, body, signedIn, query) {
   if (path === "/auth/login") {
     return body?.password === PASSWORD ? [200, { data: { access_token: "test-token" } }] : [401, { message: "Wrong phone number or password." }];
   }
+  if (mode.elite && signedIn && path in eliteAnswers) return [200, { data: eliteAnswers[path] }];
   if (path === "/customer/profile") return signedIn ? [200, { data: user }] : [401, { message: "Unauthenticated." }];
   if (path === "/customer/gust-buy-now" || path === "/customer/checkouts") {
     // What a proxy in front of the API sends when the API crashes or restarts.
     return mode.orders === "broken" ? [502, "<html>502 Bad Gateway</html>"] : [200, { data: order }];
   }
+  if (path === "/customer/recent-order" && mode.points) return [200, { data: { ...publicData[path], ...mode.points } }];
   if (method === "GET" && path in publicData) return [200, { data: publicData[path] }];
   if (DETAIL.test(path) && !path.endsWith("/reviews")) return [404, { message: "Not found" }];
   return [200, { data: [] }];

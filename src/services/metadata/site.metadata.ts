@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // below already applied.)
   const base = String(seo?.canonical || (process.env.NEXT_PUBLIC_URL || "https://www.tekzo.com.bd").replace(/\/$/, ""));
 
-  const title = str(seo?.title) || "TEKZO - Authorised & Multi-Brand Tech Store";
+  const title = str(seo?.title) || "TEKZO - Multi-Brand Tech Store in Bangladesh";
   const siteName = str(seo?.siteName) || "Tekzo";
   const description = str(seo?.description) || "Gadgets and Tech Distributor in Bangladesh";
 

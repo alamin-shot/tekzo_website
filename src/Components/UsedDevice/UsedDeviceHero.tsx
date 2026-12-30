@@ -13,7 +13,7 @@ export default function UsedDeviceHero() {
           <h1 className="text-xl lg:text-2xl font-bold text-gray-900">Used Phone Price in Bangladesh</h1>
           <MdVerified className="text-blue-500 text-lg lg:text-xl shrink-0" />
         </div>
-        <p className="mt-1 text-sm text-gray-600">Compare used and second hand phone prices in Bangladesh. Every phone shows its battery health, condition and price.</p>
+        <p className="mt-1 text-sm text-gray-600 xl:max-w-[365px]">Compare used and second hand phone prices in Bangladesh. Every phone shows its battery health, condition and price.</p>
       </div>
     </div>
   );

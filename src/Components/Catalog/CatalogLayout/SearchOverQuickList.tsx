@@ -13,11 +13,14 @@ interface SearchOverQuickListProps {
 
 export default function SearchOverQuickList({ catalogLayout, showSearch, searchPlaceholder, quickKey }: SearchOverQuickListProps) {
   const {
-    searchHolderRef, filters, setFilters, quick, quickValue, quickList,
+    searchHolderRef, filters, setFilters, quick, quickValue, quickList, loadOptions,
   } = catalogLayout;
 
+  // no brands to come: the search box is alone, so centre it (lists still loading would make it jump)
+  const searchAlone = !quickKey && !loadOptions;
+
   return (
-    <div className="flex-1 min-w-0 flex flex-col gap-2">
+    <div className={`flex-1 min-w-0 flex flex-col gap-2 ${searchAlone ? "xl:justify-center" : ""}`}>
       {showSearch ? (
         <div
           ref={searchHolderRef}
@@ -30,7 +33,7 @@ export default function SearchOverQuickList({ catalogLayout, showSearch, searchP
         </div>
       ) : null}
       {quickKey ? (
-        <div className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_92%,transparent)] pr-4" aria-label={quickKey === "brand" ? "Brands" : "Categories"}>
+        <div className="relative flex xl:flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_92%,transparent)] pr-4" aria-label={quickKey === "brand" ? "Brands" : "Categories"}>
           {quick.map((o) => {
             const active = o.slug === quickValue;
             const logo = quickKey === "brand" ? logoOf(quickList, o.slug) : "";

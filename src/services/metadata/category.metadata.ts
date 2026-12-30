@@ -28,7 +28,7 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
     const categoryName = String(rec(categoryInfo)?.name || slug.replace(/-/g, " "));
     const title = pagedTitle(withoutSiteName(str(seo?.title)) || `${categoryName} - Shop Premium Tech Products`, query, lastPage);
     const description =
-      str(seo?.description) || str(rec(data)?.description) || `Explore our wide range of ${categoryName} products at Tekzo. Authorized dealer with genuine products, warranty, and best prices in Bangladesh.`;
+      str(seo?.description) || str(rec(data)?.description) || `Explore ${categoryName} products at TEKZO, with prices in taka and delivery across Bangladesh.`;
 
     const keywords = tagsOr(seo?.tags, [categoryName, "tekzo", "bangladesh"]);
 
@@ -84,7 +84,7 @@ export async function generateMetadata({ params, searchParams }: SlugPageProps):
 
     return {
       title: "Shop Tech Products",
-      description: "Explore our wide range of tech products at Tekzo. Authorized dealer with genuine products, warranty, and best prices in Bangladesh.",
+      description: "Explore phones, gadgets and accessories at TEKZO, with delivery across Bangladesh.",
       metadataBase: new URL(baseUrl),
     };
   }

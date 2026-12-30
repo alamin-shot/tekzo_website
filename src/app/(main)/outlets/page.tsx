@@ -34,7 +34,7 @@ export default async function OutletsPage() {
           </h1>
           <div className="h-1 w-20 bg-primary mb-8 rounded-full" />
           <p className="text-xl text-zinc-500 max-w-2xl font-medium leading-relaxed">
-            Find an authorized location to explore the latest products or get
+            Find a TEKZO shop to explore the latest products or get
             professional service.
           </p>
         </section>

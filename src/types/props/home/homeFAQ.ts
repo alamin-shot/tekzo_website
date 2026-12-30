@@ -1,14 +1,17 @@
-import type { ReactNode } from "react";
 import type { HomeCustomerQuote } from "@/types/content";
 
 export type HomeFAQProps = {
   customerQuote?: HomeCustomerQuote | null;
 };
 
-/** Outbound manufacturer link inside FAQ answers. */
-export type OfficialLinkProps = {
-  href: string;
-  children?: ReactNode;
+/** Plain text, or a link inside it. */
+export type HomeFaqPart = string | { text: string; href: string };
+
+export type HomeFaqEntry = {
+  question: string;
+  answer: HomeFaqPart[];
+  /** A real customer review follows this answer, when there is one. */
+  hasCustomerQuote?: boolean;
 };
 
 /** HomePageNews slider (raw /news list). */

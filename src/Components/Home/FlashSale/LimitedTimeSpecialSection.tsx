@@ -43,7 +43,7 @@ export default function LimitedTimeSpecialSection({ bgImage, maxPercent, endAt, 
         <div>
           <p className="text-3xl lg:text-4xl xl:text-[2.75rem] font-bold leading-tight tracking-tight [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]">Flash Sale</p>
           <p className="mt-2 text-sm lg:text-[15px] leading-relaxed text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
-            {maxPercent > 0 ? `Up to ${maxPercent}% off on genuine gadgets.` : "Genuine gadgets at their lowest prices."} Grab your deal before the timer ends.
+            {maxPercent > 0 ? `Up to ${maxPercent}% off on genuine gadgets.` : "Deals on phones and gadgets."} Grab your deal before the timer ends.
           </p>
         </div>
         <FlashSaleCountdown deals={deals} endAt={endAt} />

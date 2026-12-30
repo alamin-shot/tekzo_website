@@ -41,10 +41,19 @@ export type SkeletonRowProps = {
   isLast: boolean;
 };
 
+/** The points a customer has, and what the next tier asks. */
+export type EliteGoal = {
+  points: number;
+  required: number;
+  left: number;
+  percent: number;
+};
+
 /** app/dashboard/elite-status/EliteContent (user from getAuthUser, tiers from /elite). */
 export type EliteContentProps = {
   user?: unknown;
   tiers?: unknown;
+  goal: EliteGoal;
 };
 
 /** my-sell-requests status pill (keyed by the API status code). */

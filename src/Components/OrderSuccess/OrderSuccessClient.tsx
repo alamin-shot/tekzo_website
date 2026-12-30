@@ -5,6 +5,7 @@ import PurchaseTracker from "@/Components/Tracker/PurchaseTracker";
 import type { OrderSuccessClientProps } from "@/types/props/checkout";
 import { useOrderSuccess } from "@/hooks/OrderSuccess/useOrderSuccess";
 import OrderReceipt from "@/Components/OrderSuccess/OrderReceipt";
+import EarnedPointsPopup from "@/Components/OrderSuccess/EarnedPointsPopup";
 
 const OrderSuccessClient = ({ invoiceNumber, accessToken }: OrderSuccessClientProps) => {
   const { order, summary, handleInvoiceAction, loadingPdf } = useOrderSuccess({ invoiceNumber, accessToken });
@@ -12,6 +13,7 @@ const OrderSuccessClient = ({ invoiceNumber, accessToken }: OrderSuccessClientPr
   return (
     <>
       <PurchaseTracker order={order} />
+      <EarnedPointsPopup order={order} />
 
       <div className="flex flex-col items-center py-10 md:py-16">
         <div className="w-full max-w-4xl bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-20 flex flex-col items-center text-center">

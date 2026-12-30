@@ -10,10 +10,10 @@ import PointsEarnedGoalSection from "@/Components/Dashboard/EliteStatus/EliteCon
 import BenefitsSection from "@/Components/Dashboard/EliteStatus/EliteContent/BenefitsSection";
 import TierTabs from "@/Components/Dashboard/EliteStatus/EliteContent/TierTabs";
 
-export default function EliteContent({ user, tiers }: EliteContentProps) {
+export default function EliteContent({ user, tiers, goal }: EliteContentProps) {
   const {
-    u, elite, activeId, setActiveId, activeTier, activeStyle, totalPoints, requiredPoints,
-    progress, pointsLeft, getTierStatus, activeStatus, activeHistoryEntry, activeBenefits,
+    u, elite, activeId, setActiveId, activeTier, activeStyle, totalPoints,
+    getTierStatus, activeStatus, activeHistoryEntry, activeBenefits,
   } = useEliteContent({ user, tiers });
 
   return (
@@ -21,13 +21,13 @@ export default function EliteContent({ user, tiers }: EliteContentProps) {
       {/* ── Hero Banner ── */}
       <EliteHero elite={elite} totalPoints={totalPoints} />
 
-      {/* ── Current Tier Progress ── */}
+      {/* ── Progress to the Next Tier ── */}
       {nodeOf(u?.elite && (
         <PointsEarnedGoalSection
-          totalPoints={totalPoints}
-          requiredPoints={requiredPoints}
-          progress={progress}
-          pointsLeft={pointsLeft}
+          totalPoints={goal.points}
+          requiredPoints={goal.required}
+          progress={goal.percent}
+          pointsLeft={goal.left}
         />
       ))}
 

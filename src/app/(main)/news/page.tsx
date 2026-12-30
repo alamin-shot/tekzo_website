@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = rec(rec(data)?.seoData);
 
   const title = str(seo?.title) || "TEKZO News & Media Coverage";
-  const description = str(seo?.description) || "Press coverage, launches and announcements from TEKZO, the authorised multi-brand tech store in Dhaka, Bangladesh.";
+  const description = str(seo?.description) || "Press coverage, launches and announcements from TEKZO, a multi-brand tech store in Dhaka, Bangladesh.";
   const keywords = tagsOr(seo?.tags, []);
   const baseUrl = (process.env.NEXT_PUBLIC_URL || "https://www.tekzo.com.bd").replace(/\/$/, "");
   const canonical = str(seo?.canonical) || `${baseUrl}/news`;

@@ -8,3 +8,10 @@ export type PurchasePoint = number;
 export type PurchasePointPayload = {
   purchase_point?: PurchasePoint;
 };
+
+/** What an order earned, from GET /customer/recent-order (`earned_points`, `points_credited`). */
+export type EarnedPoints = {
+  points: number;
+  /** False while the points wait for delivery. */
+  isCredited: boolean;
+};

@@ -1,7 +1,7 @@
 // src/Components/SEO/ProductJsonLd.tsx
 import type { ProductJsonLdProps } from "@/types/props/layout";
 import { SITE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo/jsonLd";
-import { RETURN_POLICY, SHIPPING_DETAILS } from "@/data/SEO/merchantPolicies.data";
+import { SHIPPING_DETAILS } from "@/data/SEO/merchantPolicies.data";
 import { productCodes } from "@/lib/seo/productCodes";
 import { rec } from "@/lib/json";
 
@@ -67,8 +67,8 @@ const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
         "@type": "Organization",
         name: "TEKZO",
       },
-      // The published return terms cover new products.
-      ...(isUsed || !p ? {} : { shippingDetails: SHIPPING_DETAILS, hasMerchantReturnPolicy: RETURN_POLICY }),
+      // The delivery terms cover new products.
+      ...(isUsed || !p ? {} : { shippingDetails: SHIPPING_DETAILS }),
     } } : {}),
 
     // ─── Rating — reviewCount ─

@@ -4,13 +4,13 @@ export const features = [
   {
     icon: FaShieldAlt,
     title: "WARRANTY",
-    description: "12-months warranty",
+    description: "Shown for each phone",
     color: "#18ac8f",
   },
   {
     icon: FaSyncAlt,
-    title: "REPLACEMENT",
-    description: "15-Days Replacement",
+    title: "CHECKED",
+    description: "On 30+ points",
     color: "#18ac8f",
   },
   {

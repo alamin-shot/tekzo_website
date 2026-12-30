@@ -14,8 +14,8 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
   const seoData = rec(seoRaw);
   const lastPage = rec(result?.pagination)?.last_page;
 
-  const title = pagedTitle(withoutSiteName(str(seoData?.title)) || "Certified Refurbished Smartphones | Best Prices & Warranty", params, lastPage);
-  const description = str(seoData?.description) || "Browse top certified refurbished smartphones at Tekzo. Best prices, authentic quality, and official warranty in Bangladesh.";
+  const title = pagedTitle(withoutSiteName(str(seoData?.title)) || "Certified Refurbished Smartphones in Bangladesh", params, lastPage);
+  const description = str(seoData?.description) || "Browse certified refurbished smartphones at TEKZO, with prices in taka and delivery across Bangladesh.";
   const canonical = pagedCanonical(pageCanonical(seoData?.canonicalUrl, "/refurbished"), params, lastPage);
   const ogImage = str(seoData?.ogImage) || "/sidebar-icons/used-device.png";
 

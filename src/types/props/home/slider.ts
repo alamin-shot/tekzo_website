@@ -49,10 +49,3 @@ export type FaqCardProps = {
   question: ReactNode;
   children?: ReactNode;
 };
-
-/** One static FAQ entry rendered by HomeFAQ. */
-export type FaqItem = {
-  id: string;
-  question: string;
-  answer: ReactNode;
-};
