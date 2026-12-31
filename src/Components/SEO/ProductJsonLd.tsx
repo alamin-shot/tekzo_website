@@ -67,7 +67,7 @@ const ProductJsonLd = ({ seo, product }: ProductJsonLdProps) => {
         "@type": "Organization",
         name: "TEKZO",
       },
-      ...(p ? { shippingDetails: SHIPPING_DETAILS } : {}),
+      shippingDetails: SHIPPING_DETAILS,
     } } : {}),
 
     // ─── Rating — reviewCount ─
