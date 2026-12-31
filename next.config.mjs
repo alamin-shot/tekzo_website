@@ -8,12 +8,6 @@ const lanHost = isLanApi ? new URL(API_URL).hostname : "";
 const nextConfig = {
     output: "standalone",
     poweredByHeader: false,
-    // Pre-existing `searchParams is possibly null` type errors across
-    // client components (Next.js 15 typing). Keep the production build
-    // green; these are runtime-safe at the call sites.
-    typescript: {
-        ignoreBuildErrors: true,
-    },
     async headers() {
         return [
             {
