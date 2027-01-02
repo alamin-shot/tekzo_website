@@ -1,4 +1,4 @@
-import { Youtube } from "lucide-react";
+import { FiYoutube } from "react-icons/fi";
 import NotificationPreferencesFields from "@/Components/Affiliate/Tabs/ProfileTab/NotificationPreferencesFields";
 import type { useProfileTab } from "@/hooks/Affiliate/Tabs/ProfileTab/useProfileTab";
 
@@ -19,7 +19,7 @@ export default function RightColumnFields({ profileTab }: RightColumnFieldsProps
       <h3 className={`text-sm font-bold flex items-center gap-2 ${
               isLight ? "text-slate-900" : "text-dash-text-primary"
             }`}>
-        <Youtube className="w-4 h-4 text-rose-500" />
+        <FiYoutube className="w-4 h-4 text-rose-500" />
         <span>Audience & Marketing Channels</span>
       </h3>
 

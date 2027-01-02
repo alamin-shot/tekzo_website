@@ -8,7 +8,7 @@ import type { LoginPageAnimationProps } from "@/types/props/content";
 // lottie-react (and its lottie-web runtime) only ships when the login page
 // is actually visited, instead of getting hoisted into the shared/common
 // chunk that loads on every route.
-const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
+const Lottie = dynamic(() => import("lottie-react").then((mod) => mod.Lottie), { ssr: false });
 
 const LoginPageAnimation = ({ children, title }: LoginPageAnimationProps) => {
   return (
@@ -18,7 +18,7 @@ const LoginPageAnimation = ({ children, title }: LoginPageAnimationProps) => {
         {title} Your Account
       </h2>
       <Lottie
-        animationData={loginAnimation}
+        src={loginAnimation}
         loop
         autoplay
         className="w-full  opacity-50"

@@ -1,6 +1,6 @@
 "use client";
 
-import Lottie from "lottie-react";
+import { Lottie } from "lottie-react";
 import waveAnimation from "../../assets/lottie/water-wave.json";
 import robotAssistant from "../../assets/lottie/robot-assistant.json";
 
@@ -14,7 +14,7 @@ export default function FooterAnimations() {
       {/* water wave animation */}
       <div className="absolute -bottom-2 w-full left-0 hidden md:block">
         <Lottie
-          animationData={waveAnimation}
+          src={waveAnimation}
           loop={true}
           autoplay={true}
           className="w-full h-full opacity-40"
@@ -24,7 +24,7 @@ export default function FooterAnimations() {
           link columns it used to sit behind */}
       <div className="absolute right-4 bottom-2 xl:right-10 hidden lg:block">
         <Lottie
-          animationData={robotAssistant}
+          src={robotAssistant}
           loop={true}
           autoplay={true}
           className="w-[150px] xl:w-[170px] h-auto opacity-80"

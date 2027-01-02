@@ -1,7 +1,10 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# every folder whose name starts with a dot (.next, .vscode, .playwright-mcp, .claude, ...)
+.*/
 .idea/
 .next/
 .vscode/
+.playwright-mcp
 .out/
 .kiro/
 .claude/

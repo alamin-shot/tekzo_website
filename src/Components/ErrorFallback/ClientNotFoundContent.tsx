@@ -6,7 +6,7 @@ import { useClientNotFoundContent } from "@/hooks/ErrorFallback/ClientNotFoundCo
 // lottie-react (and its lottie-web runtime) only ships when this page is
 // actually visited, instead of getting hoisted into the shared/common
 // chunk that loads on every route.
-const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
+const Lottie = dynamic(() => import("lottie-react").then((mod) => mod.Lottie), { ssr: false });
 
 export default function ClientNotFoundContent() {
   const { animationData } = useClientNotFoundContent();
@@ -14,7 +14,7 @@ export default function ClientNotFoundContent() {
   return (
     <div className="flex flex-col items-center">
       {/* Lottie Animation Container */}
-      <div className="w-full max-w-125">{animationData ? <Lottie animationData={animationData} loop={true} autoplay={true} /> : null}</div>
+      <div className="w-full max-w-125">{animationData ? <Lottie src={animationData} loop={true} autoplay={true} /> : null}</div>
     </div>
   );
 }

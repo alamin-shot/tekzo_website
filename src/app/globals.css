@@ -1,3 +1,5 @@
+/* Ranks lottie-react's default styles below Tailwind, so width classes on <Lottie> win. */
+@layer lottie-react;
 @import "tailwindcss";
 /* Dashboard-only utilities are compiled into src/app/dashboard/dashboard-tailwind.css
    instead, so storefront pages don't block rendering on them (PR 12).
