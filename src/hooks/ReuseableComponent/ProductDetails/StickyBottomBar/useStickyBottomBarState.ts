@@ -13,13 +13,12 @@ export function useStickyBottomBarState({ productDetails, selectedVariant, compa
   const setting = rec(companySetting);
   const [isEmiOpen, setIsEmiOpen] = useState(false);
   const [hasOpenedEmi, setHasOpenedEmi] = useState(false);
-  const [copiedCoupon, setCopiedCoupon] = useState(false);
   const [isGiftPopupOpen, setIsGiftPopupOpen] = useState(false);
   const giftPopupRef = useRef<HTMLDivElement>(null);
   const giftButtonRef = useRef<HTMLButtonElement>(null);
 
   return {
-    isGiftPopupOpen, giftPopupRef, giftButtonRef, setIsGiftPopupOpen, pd, setCopiedCoupon,
-    variant, setHasOpenedEmi, setIsEmiOpen, setting, copiedCoupon, hasOpenedEmi, isEmiOpen,
+    isGiftPopupOpen, giftPopupRef, giftButtonRef, setIsGiftPopupOpen, pd,
+    variant, setHasOpenedEmi, setIsEmiOpen, setting, hasOpenedEmi, isEmiOpen,
   };
 }

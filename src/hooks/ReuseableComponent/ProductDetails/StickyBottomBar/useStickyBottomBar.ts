@@ -14,12 +14,12 @@ export function useStickyBottomBar({ productDetails, selectedVariant, companySet
   const stickyBottomBarState = useStickyBottomBarState({ productDetails, selectedVariant, companySetting });
   const {
     isGiftPopupOpen, giftPopupRef, giftButtonRef, setIsGiftPopupOpen, pd, variant,
-    setHasOpenedEmi, setIsEmiOpen, setting, copiedCoupon, hasOpenedEmi, isEmiOpen,
+    setHasOpenedEmi, setIsEmiOpen, setting, hasOpenedEmi, isEmiOpen,
   } = stickyBottomBarState;
 
   const {
     care, basePriceWithoutCare, baseFinalPrice, isPreOrder, hasCoupon, couponAmount,
-    couponCode, handleCopyCoupon, hasGifts, giftProducts, activeGiftProduct,
+    couponCode, hasGifts, giftProducts, activeGiftProduct,
   } = useStickyBottomBarCopyCoupon({ stickyBottomBarState, selectedGiftId, selectedTekzoCare });
   const {
     isUpcoming, regularPrice, displayPrice, hasOffer, isEmiDisabled, handleOpenEmi,
@@ -30,7 +30,7 @@ export function useStickyBottomBar({ productDetails, selectedVariant, companySet
   });
 
   return {
-    setting, hasCoupon, couponAmount, couponCode, handleCopyCoupon, copiedCoupon, hasGifts,
+    setting, hasCoupon, couponAmount, couponCode, hasGifts,
     giftProducts, giftButtonRef, setIsGiftPopupOpen, activeGiftProduct, isGiftPopupOpen,
     giftPopupRef, isUpcoming, regularPrice, displayPrice, hasOffer, isPreOrder,
     isEmiDisabled, handleOpenEmi, isOutOfStock, hasOpenedEmi, isEmiOpen, setIsEmiOpen,
