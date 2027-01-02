@@ -1,6 +1,6 @@
 import { nodeOf } from "@/lib/render";
 import PreFetchLink from "@/Components/ReuseableComponent/CustomUIComponent/PreFetchLink";
-import { rec } from "@/lib/json";
+import { couponSaving } from "@/helpers/ReuseableComponent/ProductDetails/Coupon/coupon.helpers";
 import type { useCardMain } from "@/hooks/ReuseableComponent/CardMain/useCardMain";
 
 type BadgeSectionProps = Pick<
@@ -35,7 +35,7 @@ export default function BadgeSection({ shownBadge, from, quantity, brand, coupon
 
       {couponCond ? (
         <span className={`bg-gray-800 text-white px-2 py-0.5 lg:py-1 rounded-full ${from === "flashSale" ? "text-[6px] lg:text-xs whitespace-nowrap" : "text-[8px] lg:text-xs"}`}>
-          Coupon: Get {nodeOf(rec(p?.coupon)?.amount)} OFF
+          Coupon: Get {couponSaving(p?.coupon)} OFF
         </span>
       ) : (
         nodeOf(couponCond)

@@ -1,9 +1,18 @@
 import { formatNumber } from "@/lib/formatNumber";
+import { rec } from "@/lib/json";
 
-/** "200.00" becomes "৳200". Empty when the coupon has no amount to show. */
-export function couponSaving(amount: unknown): string {
-  const value = Number(amount);
-  return value > 0 ? `৳${formatNumber(value)}` : "";
+/** "200.00" becomes "৳200", or "10%" for a percentage coupon. Empty when there is no amount to show. */
+export function couponSaving(coupon: unknown): string {
+  const data = rec(coupon);
+  const value = Number(data?.amount);
+  if (!(value > 0)) return "";
+  return data?.discount_type === "percentage" ? `${formatNumber(value)}%` : `৳${formatNumber(value)}`;
+}
+
+/** "For orders of ৳5,000 or more." Empty when the coupon has no minimum. */
+export function couponMinimum(coupon: unknown): string {
+  const value = Number(rec(coupon)?.min_purchase_amount);
+  return value > 0 ? `For orders of ৳${formatNumber(value)} or more.` : "";
 }
 
 /** Copies text, also on http pages and older phones. Answers whether it worked. */

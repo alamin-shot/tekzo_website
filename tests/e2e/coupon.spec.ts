@@ -48,3 +48,9 @@ test("a product without a coupon shows no ticket", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Buy Now" }).last()).toBeVisible();
   await expect(page.getByRole("button", { name: /Copy coupon/ })).toHaveCount(0);
 });
+
+test("a percentage coupon shows a percent and its minimum order", async ({ page }) => {
+  await page.goto("/product/percent-coupon");
+  await page.getByRole("button", { name: "Copy coupon code TENOFF, save 10%" }).click();
+  await expect(page.locator("[data-open]").getByText("For orders of ৳5,000 or more.")).toBeVisible();
+});

@@ -5,7 +5,7 @@ import CouponTicket from "@/Components/ReuseableComponent/ProductDetails/Coupon/
 const Coupon = ({ productDetails }: ProductDetailsProp) => {
   const coupon = rec(rec(productDetails)?.coupon);
 
-  return coupon?.code ? <CouponTicket code={String(coupon.code)} amount={coupon.amount} place="page" /> : null;
+  return coupon?.code ? <CouponTicket coupon={coupon} place="page" /> : null;
 };
 
 export default Coupon;

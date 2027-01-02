@@ -19,7 +19,7 @@ function cardProduct(value: unknown): JsonRecord {
   for (const key of CARD_FIELDS) if (product[key] !== null && product[key] !== undefined) card[key] = product[key];
   const brand = rec(product.brand);
   if (brand) card.brand = { name: brand.name, slug: brand.slug };
-  if (product.coupon) card.coupon = { amount: rec(product.coupon)?.amount };
+  if (product.coupon) card.coupon = { amount: rec(product.coupon)?.amount, discount_type: rec(product.coupon)?.discount_type };
   if (product.gift) card.gift = true;
   return card;
 }

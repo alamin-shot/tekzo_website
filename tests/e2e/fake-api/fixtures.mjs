@@ -37,6 +37,7 @@ export const publicData = {
   "/settings": { company_name: "TEKZO", company_logo: IMAGE, primary_phone_number: "+8801000000000", seoData: { title: "TEKZO" } },
   [`/product/${product.slug}`]: product,
   "/product/coupon-charger": { ...product, slug: "coupon-charger", coupon: { code: "PURELOOP", amount: "200.00" } },
+  "/product/percent-coupon": { ...product, slug: "percent-coupon", coupon: { code: "TENOFF", discount_type: "percentage", amount: "10.00", min_purchase_amount: 5000 } },
   "/product/long-coupon": { ...product, slug: "long-coupon", coupon: { code: "NEWYEARSUPERSALE2027", amount: "12500.00" } },
   "/category/Test-Cables": cables,
   "/category/Test-Cables/products": cables,

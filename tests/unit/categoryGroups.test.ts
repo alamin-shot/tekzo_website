@@ -14,8 +14,8 @@ describe("toCategoryGroups", () => {
     ]);
   });
 
-  it("keeps a coupon's amount and that there is a gift", () => {
-    const [group] = toCategoryGroups([{ id: 1, slug: "a", products: [product(1, { coupon: { id: 4, amount: 50, code: "X" }, gift: { id: 2 } })] }]);
-    expect(group.products[0]).toMatchObject({ coupon: { amount: 50 }, gift: true });
+  it("keeps a coupon's amount and type, and that there is a gift", () => {
+    const [group] = toCategoryGroups([{ id: 1, slug: "a", products: [product(1, { coupon: { id: 4, amount: 50, discount_type: "percentage", code: "X" }, gift: { id: 2 } })] }]);
+    expect(group.products[0]).toMatchObject({ coupon: { amount: 50, discount_type: "percentage" }, gift: true });
   });
 });

@@ -23,7 +23,7 @@ export default function DesktopSingleRow({
   buyingNow,
 }: DesktopSingleRowProps) {
   const {
-    setting, hasCoupon, couponAmount, couponCode,
+    setting, hasCoupon, couponData,
     isOutOfStock, isUpcoming, isPreOrder,
   } = stickyBottomBar;
 
@@ -45,8 +45,7 @@ export default function DesktopSingleRow({
       {/* Coupon Section - Only show if coupon exists */}
       {hasCoupon && (
         <CouponSection
-          couponAmount={couponAmount}
-          couponCode={couponCode}
+          couponData={couponData}
         />
       )}
 

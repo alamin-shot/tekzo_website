@@ -28,7 +28,6 @@ export function useStickyBottomBarCopyCoupon({ stickyBottomBarState, selectedGif
 
   const couponData = rec(pd?.coupon);
   const couponCode = couponData?.code;
-  const couponAmount = couponData?.amount;
   const hasCoupon = Boolean(couponCode);
 
   const giftProducts = pd?.gift_products || [];
@@ -44,7 +43,7 @@ export function useStickyBottomBarCopyCoupon({ stickyBottomBarState, selectedGif
   const care = rec(selectedTekzoCare);
 
   return {
-    care, basePriceWithoutCare, baseFinalPrice, isPreOrder, hasCoupon, couponAmount,
-    couponCode, hasGifts, giftProducts, activeGiftProduct,
+    care, basePriceWithoutCare, baseFinalPrice, isPreOrder, hasCoupon, couponData,
+    hasGifts, giftProducts, activeGiftProduct,
   };
 }

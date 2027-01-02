@@ -3,22 +3,23 @@
 import { Check, Copy } from "lucide-react";
 import css from "@/app/styles/coupon/ticket.module.css";
 import { COUPON_TEXT } from "@/data/ReuseableComponent/ProductDetails/Coupon/coupon.data";
-import { couponSaving } from "@/helpers/ReuseableComponent/ProductDetails/Coupon/coupon.helpers";
+import { couponMinimum, couponSaving } from "@/helpers/ReuseableComponent/ProductDetails/Coupon/coupon.helpers";
 import { useCouponTicket } from "@/hooks/ReuseableComponent/ProductDetails/Coupon/useCouponTicket";
 import { useSeenOnce } from "@/hooks/ReuseableComponent/ProductDetails/Coupon/useSeenOnce";
+import type { JsonRecord } from "@/types/json";
 import CouponMessage from "@/Components/ReuseableComponent/ProductDetails/Coupon/CouponMessage";
 
 interface CouponTicketProps {
-  code: string;
-  amount: unknown;
+  coupon: JsonRecord;
   /** "bar": the bottom bar on large screens. "page": full width, inside the page. */
   place: "bar" | "page";
 }
 
-export default function CouponTicket({ code, amount, place }: CouponTicketProps) {
+export default function CouponTicket({ coupon, place }: CouponTicketProps) {
+  const code = String(coupon.code);
   const ticket = useCouponTicket(code);
   const { ref, seen } = useSeenOnce<HTMLDivElement>();
-  const saving = couponSaving(amount);
+  const saving = couponSaving(coupon);
   const copied = ticket.open && ticket.result === "copied";
 
   return (
@@ -37,7 +38,7 @@ export default function CouponTicket({ code, amount, place }: CouponTicketProps)
           <i className={css.shine} />
         </span>
       </button>
-      <CouponMessage code={code} ticket={ticket} />
+      <CouponMessage code={code} minimum={couponMinimum(coupon)} ticket={ticket} />
     </div>
   );
 }
